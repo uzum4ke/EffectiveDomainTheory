@@ -12,7 +12,12 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.37.0-rc2"
+rev = "v4.37.0-rc1"
+
+[[require]]
+name = "EffectiveTopos"
+git = "https://github.com/uzum4ke/EffectiveTopos.git"
+rev = "02de66ff9cf6349b267618f32418157c93f1fba6"
 
 [[lean_lib]]
 name = "EffectiveDomainTheory"

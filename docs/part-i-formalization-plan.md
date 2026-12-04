@@ -1,0 +1,200 @@
+# Part I formalization roadmap
+
+Formalize **Synthetic computability in a Rosolini-dominant topos**, §§2–7 (pp. 17–122) of Conor Sheridan’s [*Synthetic Algorithmic Information and Randomness*](./manuscript/Synthetic_Algorithmic_Probability_and_Randomness.pdf), dated 20 October 2026. The endpoint is a Lean account of Theorems A–C and all 182 numbered Part I items, including the examples and counterexamples that delimit the results.
+
+Use EffectiveTopos as a dependency, not a second implementation of the effective topos. Prove the internal domain theory before specializing it to realizability, and construct extensional computation before introducing program names. Include the supporting results from Appendix C where Part I uses them: oracle and function models, raw application, products of searchable presentations, and the internal construction of observation structures. The certificate type theory of Appendix A and the quantitative theory of Part II are outside this roadmap; §7’s finite descriptions are in scope.
+
+## Starting point and reuse
+
+At the start of the project, EffectiveDomainTheory had only a starter Lean module. The [EffectiveTopos dependency](https://github.com/uzum4ke/EffectiveTopos) is pinned to `02de66ff9cf6349b267618f32418157c93f1fba6`.
+
+| Layer | Reuse from EffectiveTopos | New work for Part I |
+| --- | --- | --- |
+| Internal logic | `EffectiveTopos.Topos`, `Topos.Logic`, `Topos.PowerObjects`: elementary-topos structure, the NNO, subobject logic, quantifiers and power-family classification. | A small ambient interface for arbitrary Rosolini-dominant toposes. Some existing logic APIs are specialized to `RealizabilityObject`; provide generic versions or adapters where the manuscript requires them. |
+| Semidecision and partiality | `Topos.Partiality`: the finite-hit image, `rosoliniDominance`, `semidecidable_exists_nat`, natural partial-map classification, `rosoliniLiftingMonad`, and `rosoliniStrength`. | General dominance and overtness calculus, then the order-sensitive lift and distributive law. Identify the native instance with the generic construction, including domains and values. |
+| Names and realization | `Assemblies.Partitioned`, `Topos.Projective`, `ExactCompletion`, and the realizability relation calculus: tracked maps, projective lifting, proof-relevant predicate entailment, quotients and descent. | A separate ambient name PCA and permitted tracker sub-PCA, modest PERs and split search, plus domain-specific presentation theorems. The existing single-PCA construction is the `B = A` starting point, not a proof of the proper relative case. |
+| Numerical computation | `Computability.Abstraction`, the verified native compiler and reference numbering, `nativeReferenceEquivalence`, `Topos.Principles`, and `Topos.Partiality.NumericalPartiality`: abstraction, universal application, specialization, Markov’s principle, and numerical partial-map adequacy. | The internal function and enumerable-set objects; Bauer’s model theorem and its remaining principles; effective-domain semantics of the name cover, finite-information witnesses, and the oracle comparison. |
+
+**Toolchain baseline.** The project now matches EffectiveTopos on Lean and mathlib `v4.37.0-rc1`. The [Lake manifest](../lake-manifest.json) records the resolved revisions and does not depend on a sibling checkout path.
+
+The pinned imports expose `subobject_exists_beckChevalley` in `Topos.QuantifierSubstitution`,
+`rosoliniDominance`, `referenceDominance`, and `compareLift_bind` in `Topos.Partiality.Comparison`,
+and `exists_partitionedPresentation` in `Topos.Projective`.
+
+Three distinctions should guide the Lean interfaces:
+
+- **Internal versus external.** Interpret order, directedness, observation families and quantification as subobjects and morphisms in context. Mathlib’s external order constructions can guide the Set instance, but cannot replace internal ideals or establish a statement uniformly in a slice.
+- **Semantic versus computational.** An observed semantic dcpo has all internal directed suprema. A `JΣ`-algebra requires only the admitted ones. Neither the completed order nor every semantic observation is assumed to be Σ-valued; effective-point evaluation is. The comparison is an equivalence on canonical semantic retracts, not on every observed dcpo.
+- **Denotation versus implementation.** Track classified extents and values separately. A regular-epimorphic presentation supplies local names, not a globally chosen name. A raw application equation is not a typed-name validity proof or a least-fixed-point theorem.
+
+## Milestones
+
+The prerequisites below describe proof dependencies, not a requirement to merge everything in numerical order. In particular, the relative model work in M7 can start after M1, and the extensional work in M9–M10 need not wait for the general presentation theorem in M8.
+
+### M0 — Reproducible dependency baseline
+
+Align the toolchains, pin a buildable EffectiveTopos revision and check a minimal downstream import of topos logic, Rosolini partiality, and projective presentations. Record the resolved versions and use narrower public imports rather than depending on upstream example modules. Put reusable changes to PCA or topos foundations upstream where practical; keep domain-specific adapters here. Start a declaration ledger keyed by manuscript number.
+
+**Exit:** A clean checkout resolves the pinned dependencies and builds without a local path override. The import checks identify exactly which native and reference instances are available.
+
+### M1 — Internal logic, Rosolini dominance and overt search
+
+**Covers:** 2.1–2.14. **Depends on:** M0.
+
+Establish the needed finite-limit, exactness, power-object and slice interfaces, with regular images and descent along covers. Define or identify Σ as the image of the finite-hit map and prove its finite closure without choosing stream representatives. Relate dependent conjunction to composition of classified monos. Construct the generic restriction category and strong partial-map classifier, and prove substitution and the laws of restricted existential quantification over overt objects. Adapt the existing native proofs rather than duplicate their stream programs.
+
+**Exit:** The generic interface instantiates in Set and in the existing effective topos. In a nonterminal parameter context, a composite partial map has the expected dependent extent and value, and overt relational composition satisfies Frobenius, Fubini and substitution. Overtness of the NNO is an explicit hypothesis where needed until proved in the realizability models.
+
+### M2 — Internal Ω-enrichment and ordinary ideal completion
+
+**Covers:** 3.1–3.16. **Depends on:** M1.
+
+Develop the order theory as **internal enrichment over Ω**, with conjunction as tensor and truth as unit. Internal orders arise from the represented Ω-valued homs, enriched units and composition; functors preserve those homs. Construct separated quotients, Ω-distributors with the manuscript’s variance, and the right-extension calculation. Build inhabited directed lower ideals as flat weights, their pairing with upper predicates, and the upper-predicate/character adjunction. Prove the ordinary ideal monad is Kock–Zöberlein (KZ), identify its algebras with internal dcpos, and prove free extension and the Scott trace isomorphism. Develop internal function objects, way-below, compactness, and the free/split algebra and Karoubi descriptions.
+
+**Exit:** Prove the ideal-supremum algebra recognition and ordinary continuous-completion equivalence for arrows as well as objects. The adjunction `⇓ ⊣ sup ⊣ y`, interpolation and reconstruction by compacts are available without any Σ-valued order assumption.
+
+### M3 — Admitted ideals and computational algebras
+
+**Covers:** 4.1–4.9. **Depends on:** M1–M2.
+
+Construct `JΣ P` by the pullback requiring that an ideal pair uniformly into Σ with the whole object of positive upper predicates. Prove closure under lower image and union, the monad inclusion, and maximality among internal submonads admitting the specified suprema on Σ. Develop algebra maps, the split-algebra adjoint triple, compact recognition, finite products and cartesian closedness. Do not infer that all admitted ideal memberships are positive or that the completion is overt.
+
+**Exit:** Theorem 4.2 and the algebraic/split and cartesian-closed results hold internally. In particular, application and currying preserve admitted suprema, and redundant preorder presentations agree with the separated quotient.
+
+### M4 — Observed dcpos and the effective-point comparison
+
+**Covers:** 4.10–4.34. **Depends on:** M2–M3.
+
+Construct observation closure inside power objects (including the slice argument in C.6) and lift **ordinary** ideal completion to observed preorders. Identify the algebras, their effective maps and finite limits. Prove free algebraic and split continuous recognition. For general domains construct the directed-cover completion inside cover-closed lower subsets, prove its trace and extension universal properties, and show that arrows land in completed targets. Prove the algebraic coequalizer comparison separately from this completion. Form the effective-point pullback and the canonical adjunction `FΣ ⊣ PtΣ`; identify its monad and restrict the comparison to the canonical retracts.
+
+**Exit:** Prove the locally ordered equivalences of Theorems 4.21, 4.26, 4.30 and 4.33. Check both the noncontinuous two-chain dcpo and the example where effective points alone do not distinguish observation structures. Verify that canonical retracts have the stated approximation and observation comparison.
+
+### M5 — Searchable presentations and positive observation duality
+
+**Covers:** 4.35–4.51 and the product calculation in C.4. **Depends on:** M3–M4.
+
+Split a deflationary Kleisli idempotent `r` on an overt basis with Σ-classified approximation, leaving the basis order Ω-valued. Prove the rounded ideal and trace reconstruction, the admission–membership equivalence for rounded ideals, and the recognition of effective maps by positive rounded matrices. Prove identities, convolution, products, separation by coordinates and determination by basic points, and the two spectra of one positive trace algebra. Include the ordinary approximation presentation, the compact-basis specialization, and reconstruction from non-injective Scott bases.
+
+**Exit:** A positive rounded matrix determines the same map in semantic and computational completions, and a trace homomorphism recovers that matrix. Check the rounded rational-cut example: it is continuous and searchable with no compact elements.
+
+### M6 — Domain lifting and lifted partial computation
+
+**Covers:** 4.52–4.56 and the §4.14 comparison. **Depends on:** M1, M3–M5.
+
+Construct the ordinary Ω-extent lift of an observed dcpo and its generated observations, free pointed property, commutative strength and monad operations. Prove `PtΣ(D⊥) ≅ LΣ(PtΣ D)`, including the lifting-by-a-new-basis-point calculation. Construct and check all four laws of `JΣ LΣ ⇒ LΣ JΣ`; identify the lifted algebra structure under the semantic comparison. Use dependent extents, not an option type outside the Set boundary case.
+
+**Exit:** Unit, bind and strength agree on classified domains and values for an arbitrary observed domain, and lift has the expected rounded presentation on a searchable one.
+
+### M7 — Relative realizability and witnessed search
+
+**Covers:** 5.1–5.13 and 5.15, with the model constructions in C.1–C.2. **Depends on:** M1; the completed-point result also needs M5.
+
+Extend the assembly and exact-completion interfaces to an elementary sub-PCA `B ↪ A`: names may be ambient, but all uniform transformations have permitted trackers. Recover EffectiveTopos in the absolute case; construct the oracle Kleene models and both the absolute and proper relative function models, including their named examples. Account for the one-element PCA separately where the numeral/Boolean or modesty arguments require nondegeneracy. Prove finite-hit support descent, Rosolini dominance and NNO overtness in the models. Construct modest PERs, equality-proof covers for arbitrary carriers, witness extraction, and the two witness maps between search hits and existential membership. Establish modesty of effective rounded ideals and their regular-epimorphic support covers.
+
+**Exit:** A parameterized guarded composition and a search over a presented overt carrier decode to actual hit witnesses and descend on quotient contexts. The model library exhibits a proper tracker sub-PCA; no proof assumes that every ambient name supplies a global element.
+
+### M8 — Realizability characterization of domains and maps
+
+**Covers:** 5.14, 5.16–5.24, including Theorem B. **Depends on:** M4–M7.
+
+Interpret the finitary positive-geometric signatures on modest and arbitrary carriers, with ordinary proof relations and positive stream relations kept distinct. Prove both presentation theorems, including equality of interpreted morphisms and refinement. Apply them to observed directed covers and empty-cover algebraic presentations, and validate the direct presentation of general structures on their actual ideal objects. Prove the rounded-matrix comparison and the external partial-map adequacy theorem: the designated hit support is the domain, regardless of any extra points where its tracker happens to run. Include the example of an externally countable basis that is not overt.
+
+**Exit:** Theorems 5.17, 5.20 and 5.22 give the general, partial and searchable equivalences at their stated scope. Verify finite-product, lifting, substitution and change-of-presentation compatibility, including the four-corner comparison for searchable modest bases.
+
+### M9 — Extensional functions, observations and extension
+
+**Covers:** 6.1–6.10. **Depends on:** M3–M6; assumes an overt NNO for the numerical objects.
+
+Build ordinary semantic ideals of finite partial graphs and of finite subsets, with their computational points `(LΣ N)^N` and `Σ^N`. Prove typed evaluation, currying and composition without assigning program indices. Represent points and observations, prove the intrinsic extension criterion and enriched Chu full faithfulness, and develop finite-information witnesses, the abstract decision theorem, positive predicate transformers and slice substitution.
+
+**Exit:** An observed numerical function can be evaluated, specialized and composed in arbitrary contexts without code. The extension theorem requires an observation transpose in general; the Set counterexample rules out assuming automatic extension. The finite-information theorem treats basic approximants as witnesses, not necessarily compact or literally finite data.
+
+### M10 — Least solutions, finite returns and interaction
+
+**Covers:** 6.11–6.30. **Depends on:** M3, M6, M9; use M7 to discharge overtness in the realizability instances.
+
+Prove parameterized least-fixed-point iteration, finite observation witnesses, Conway laws, Bekić and strict simulation. Separately construct the exact disjoint finite-return strata and their classified union, and prove the complete Elgot laws on the ambient topos and on computational algebras. Construct the coproduct execution trace with the finite-history transformations and domain equalities. Build the internal finite-stage diagram category and guarded fixed points, then identify finite completion of running processes with Elgot iteration and feedback. Construct the compact-closed Int category using the trace laws.
+
+**Exit:** A continuing-only process retains running stages but gives no completed result; a terminating feedback process has exactly the same extent, output and positive observations in the guarded, finite-return and least-iteration interpretations. Keep the cartesian Conway trace distinct from the coproduct execution trace.
+
+### M11 — Effective-topos model theorems
+
+**Covers:** 6.31–6.41. **Depends on:** M7–M9.
+
+Prove the internal Lawvere and relational transport results. Formalize the cited Bauer argument: total relations on countably generated ω-cppos have fixed points, and internal maps from ω-cpos to countably generated domains with compact bases preserve order and increasing sequential suprema. Reuse the native Markov proof; verify the internal Countable Choice and Enumeration principles and all three oracle instances with their correct quantifiers. Identify the admitted ideals of the enumerated decidable bases with countable ideals and construct cofinal chains locally. Derive observation fullness, intrinsic Rice and halting, nonobservability of totality and bottom, and automatic extension for the function and enumerable-set objects.
+
+**Exit:** Theorem 6.32 is proved and instantiated in Eff and the oracle-effective models without an unproved model assumption. The isomorphism `O_F ≅ Σ^P` is natural on generalized parameters, not just a bijection of global predicates. These results do not depend on the later numbering of `P`.
+
+### M12 — Presentation fibration and relative descriptions
+
+**Covers:** 7.1–7.16 and the raw-application boundary checks in C.3. **Depends on:** M7–M11.
+
+Construct the fibration of regular-epimorphic presentations and pull it back along effective points. Use projective refinements for implementation lifts, without treating those lifts as a second fibration or selecting canonical names for denotations. Prove conservativity by semantic-arrow quotient; use point-level equality as a sufficient test on the searchable fragment. Implement total and classified partial operations, evaluation, specialization, iteration and feedback, including exact extents and preservation of trace and Int after quotient. Construct finite description trees with supplied name parameters, tracked substitution and quotation, delayed abstraction, and the uniform relative recursion compiler.
+
+**Exit:** Theorem C’s comparison is natural under reindexing and refinement. Implementation squares preserve both domain and value. Check the failure of unrestricted fixed-point transport in the trivial model, and distinguish the exact two-sided PCA equation from the implication available under the weaker convention.
+
+### M13 — Numerical and oracle recovery
+
+**Covers:** 7.17–7.31. **Depends on:** M8–M12.
+
+Build the regular-epimorphic numerical cover of the function object, with a kernel pair given by equality of partial functions and uniform translations to and from finite-graph names. Reuse the verified native/reference simulation and specialization machinery; prove the bridge to the manuscript’s register-program presentation and transfer partial values rather than code equality. Recover halting, the completed-order obstruction, uniform numerical recursion, Rice, Rice–Shapiro and Myhill–Shepherdson. Obtain the extensional results by descent and give the explicit switching, freezing and matrix witness transformations separately. Relativize the numerical constructions to the oracle model and check the direct-image and finite-trigger examples.
+
+**Exit:** Evaluation, composition and specialization squares preserve complete partial values, including divergence. The finite-information and extension theorems in both numerical domains have parameter-uniform witnesses, and the oracle versions preserve all stated hypotheses.
+
+### M14 — Coverage and proof audit
+
+**Depends on:** M0–M13.
+
+Close the ledger against §§2–7: map each numbered statement to its Lean declaration or an explicitly stated equivalent, and check the supporting display equations, examples and Theorems A–C. Record where a result needs only the generic topos interface, where it needs overt N, and where it needs the specific realizability or synthetic model hypotheses. A dependent generalization may use hypotheses named in the manuscript; a concrete required instance must discharge them.
+
+**Exit:** The root library imports the completed development; the pinned build passes, with no `sorry`, `admit` or new unproved axioms in the principal theorem dependencies. Audit those dependencies using EffectiveTopos’s convention for Lean’s standard metatheoretic axioms. Check the Set boundaries, absolute/native/reference comparisons, oracle instances, and proper relative example, as well as the searchable versus general map comparisons. The ledger has no remaining gaps.
+
+## Early integration checks
+
+- **Internal representation:** Before expanding the category API, prototype one power-object construction in a nonterminal slice and use the two-element chain to check `PtΣ(FΣ 2) ≅ JΣ 2 ≅ Σ`. This tests universe levels, substitution, and the distinction between internal and external predicates.
+- **Relative trackers:** After the first absolute-model bridge, test a computation with a supplied noncomputable ambient name and a permitted tracker. This detects an accidental identification of realizers, trackers, and global points before the general presentation work depends on it.
+- **Synthetic continuity:** Begin the model-principles proof while building the domain hierarchy. It is a separate dependency of the strongest §6 results; numerical Rice–Shapiro or Myhill–Shepherdson alone would not discharge it.
+
+## M1 declaration ledger
+
+The generic modules work with subobjects and generalized test contexts. The model
+modules identify those constructions with the finite-hit and partial-map presentations
+used in Set and in EffectiveTopos.
+
+| Part I items | Lean declarations |
+| --- | --- |
+| 2.1–2.2 | [InternalLogic](../EffectiveDomainTheory/InternalLogic.lean): `LocalRepresentative`, `localRepresentative`, `descends_iff`, `uniqueValue`. Reflection of subobject inclusion is reused from EffectiveTopos. |
+| 2.3–2.4 | [Rosolini](../EffectiveDomainTheory/Rosolini.lean): `finiteHit`, `rosoliniImage`, `admissible_iff_local_hit`, `admissible_of_decision`, `finiteHit_top`, `finiteHit_bot`, `finiteHit_sup`, `finiteHit_inf`. The closure proofs take the Boolean truth-table laws and, for meets, a regular-epimorphic enumeration of numerical pairs. They do not use dominance or choose global stream representatives. |
+| 2.5–2.6 | [Rosolini](../EffectiveDomainTheory/Rosolini.lean): `IsRosoliniDominant`, `dominance_iff_dependent`, `dependent_admissible`, using the EffectiveTopos `IsDominance` and classified-domain interfaces. |
+| 2.7–2.8 | [PartialMapClassifier](../EffectiveDomainTheory/PartialMapClassifier.lean): `PartialSingleton.classifier`. [Lifting](../EffectiveDomainTheory/Lifting.lean): `partialMapEquiv`, `liftingMonad`, `bind_pullback`. [StrongLifting](../EffectiveDomainTheory/StrongLifting.lean): `liftingStrength`. |
+| 2.9–2.11 | [Restriction](../EffectiveDomainTheory/Restriction.lean): `restrictToDomain`, `restriction`; [Lifting](../EffectiveDomainTheory/Lifting.lean): `classify_reindex`; [SetModel](../EffectiveDomainTheory/SetModel.lean): `sigma_eq_top`, `liftIsoOption`, `overt`. The option description is specific to Set. |
+| 2.12–2.14 | [Overtness](../EffectiveDomainTheory/Overtness.lean): `Overt`, `RelativelyOvert`, `overtExists`, closure under products, sums, covers and classified subobjects, substitution, Frobenius and Fubini. [PositiveRelations](../EffectiveDomainTheory/PositiveRelations.lean): `positiveCompose_substitute`, `positiveCompose_assoc`. |
+
+The [EffectiveTopos model](../EffectiveDomainTheory/EffectiveToposModel.lean) reuses
+the native stream observation and numerical search. Its `native_bind` identifies
+generic bind for the native classifier with EffectiveTopos's bind. `native_composite`
+then computes the pullback-composite domain and value in any parameter context.
+
+## M2 declaration ledger
+
+The enrichment base is indexed: a value in context `T` is a subobject of `T`.
+The single internal hom arrow of an Ω-category induces Mathlib enriched
+categories in each context. Regular covers supply local witnesses for joins;
+they are not replaced by witnesses on global points.
+
+| Part I items | Lean declarations |
+| --- | --- |
+| 3.1 | [OmegaEnrichment](../EffectiveDomainTheory/OmegaEnrichment.lean): `OmegaCat`, `OmegaFunctor`, `fiberEnriched`, `atContext`. [OmegaObjects](../EffectiveDomainTheory/OmegaObjects.lean): `functorLocus`, `pointwise`, `functorObject`. [Separation](../EffectiveDomainTheory/Separation.lean): `separation_kernel`, `separation_universal` (the image of enriched Yoneda). [SeparationWeights](../EffectiveDomainTheory/SeparationWeights.lean): `separatedLower`, `separatedUpper`, `separatedIdeals`. |
+| 3.2 | [Distributors](../EffectiveDomainTheory/Distributors.lean): `Distributor`, convolution, companion and conjoint, `rightExtension_adj`. [DistributorJoins](../EffectiveDomainTheory/DistributorJoins.lean): internal joins and meets, with convolution preserving joins on both sides. [IdealPairing](../EffectiveDomainTheory/IdealPairing.lean): `pairs_convolution`, `flat_of_ideal`, `ideal_of_flat`. |
+| 3.3 | [InternalFrames](../EffectiveDomainTheory/InternalFrames.lean): the internal frame of truth values and the frame of upper presheaves. [Characters](../EffectiveDomainTheory/Characters.lean): the locus of frame characters inside the exponential. |
+| 3.4 | [CharacterDuality](../EffectiveDomainTheory/CharacterDuality.lean): `upperCharacterEquiv` by transposition. [UpperCharacterAdjunction](../EffectiveDomainTheory/UpperCharacterAdjunction.lean): `upperFunctor`, `characterFunctor`, `upperCharacterAdjunction`. |
+| 3.5 | [IdealCharacters](../EffectiveDomainTheory/IdealCharacters.lean): `idealCharacterFamilyEquiv`, `idealCharacterNatIso`, `upperCharacterMonadIso`. The two directions are flat pairing and evaluation at principal upper predicates. |
+| 3.6 | [Ideals](../EffectiveDomainTheory/Ideals.lean): the ideal locus and enriched Yoneda. [IdealCompletion](../EffectiveDomainTheory/IdealCompletion.lean): `kleisliMatrix_comp`, `mem_lowerImage`, `mem_union`, `completionMonad`, `map_monotone`, `kockZoeberlein`. |
+| 3.7–3.8 | [Dcpo](../EffectiveDomainTheory/Dcpo.lean): `algebra_sup_adjoint`, `algebraOfSup`, `algebra_sup_le`, `freeHomOrderIso`. |
+| 3.9 | [DcpoProducts](../EffectiveDomainTheory/DcpoProducts.lean): ideal suprema in products and `projected_pair` (diagonal cofinality). [ScottFunctionObjects](../EffectiveDomainTheory/ScottFunctionObjects.lean): `locus`, `functionDcpo`, `value_functionSup`. [ScottExponentials](../EffectiveDomainTheory/ScottExponentials.lean): joint Scott evaluation, currying, `exponentialAdjunction`, `dcpoMonoidalClosed`. |
+| 3.10 | [ScottTrace](../EffectiveDomainTheory/ScottTrace.lean): `traceOrderIso`, natural under substitution. [ScottTruth](../EffectiveDomainTheory/ScottTruth.lean): `open_truth_iff`, `extension_character` (finite meets and arbitrary internal joins). |
+| 3.11–3.12 | [Approximation](../EffectiveDomainTheory/Approximation.lean): the way-below distributor is a right extension, `continuous_iff_adjoint`, `approximationScott`. |
+| 3.13 | [Interpolation](../EffectiveDomainTheory/Interpolation.lean): local interpolation of way-below and Scott openness of the basic predicates. |
+| 3.14 | [Interpolation](../EffectiveDomainTheory/Interpolation.lean): compact elements of free completions are exactly the principals. [AlgebraicCompletion](../EffectiveDomainTheory/AlgebraicCompletion.lean): `isAlgebraic_iff_isIso`, `compactCompletionIso`. |
+| 3.15 | [KleisliCompletion](../EffectiveDomainTheory/KleisliCompletion.lean): the fully faithful, locally ordered functor from Kleisli arrows to Scott maps of free completions. [FixedAlgebras](../EffectiveDomainTheory/FixedAlgebras.lean): splitting by the fixed subobject. |
+| 3.16 | [ContinuousRetracts](../EffectiveDomainTheory/ContinuousRetracts.lean): the deflationary approximation retraction and continuity of any retract of a free completion. [KaroubiCompletion](../EffectiveDomainTheory/KaroubiCompletion.lean): `continuousCompletionEquiv`, `karoubiToContinuous_order`. |
