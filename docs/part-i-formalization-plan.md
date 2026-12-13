@@ -198,3 +198,33 @@ they are not replaced by witnesses on global points.
 | 3.14 | [Interpolation](../EffectiveDomainTheory/Interpolation.lean): compact elements of free completions are exactly the principals. [AlgebraicCompletion](../EffectiveDomainTheory/AlgebraicCompletion.lean): `isAlgebraic_iff_isIso`, `compactCompletionIso`. |
 | 3.15 | [KleisliCompletion](../EffectiveDomainTheory/KleisliCompletion.lean): the fully faithful, locally ordered functor from Kleisli arrows to Scott maps of free completions. [FixedAlgebras](../EffectiveDomainTheory/FixedAlgebras.lean): splitting by the fixed subobject. |
 | 3.16 | [ContinuousRetracts](../EffectiveDomainTheory/ContinuousRetracts.lean): the deflationary approximation retraction and continuity of any retract of a free completion. [KaroubiCompletion](../EffectiveDomainTheory/KaroubiCompletion.lean): `continuousCompletionEquiv`, `karoubiToContinuous_order`. |
+
+## M3 declaration ledger
+
+The §4 results are proved for an arbitrary `IdealDoctrine`: an internal,
+parameter-stable submonad of ordinary ideal completion, given by its locus and
+the closure of that locus under principal ideals, lower images, slices and
+unions. They are then instantiated at `JΣ = Admitted.doctrine`. Dependence on
+parameters is carried by closure under slices, not by global points. Cartesian
+closure assumes `HasProducts`, which Lemma 4.8 discharges for `JΣ`. Nothing
+asserts that admitted membership is positive or that `JΣ P` is overt.
+
+| Part I items | Lean declarations |
+| --- | --- |
+| 4.1 | [AdmittedIdeals](../EffectiveDomainTheory/AdmittedIdeals.lean): `Positive.obj` (the object `UΣ P`), `Positive.pairing` (χ), `Admitted.chi`, `Admitted.locus` (the defining pullback), `Admitted.factors_iff`. |
+| 4.2 | [IdealDoctrine](../EffectiveDomainTheory/IdealDoctrine.lean): `IdealDoctrine`, `monad`, `inclusion` (the monad morphism `j`), `mem_map`, `mem_mult`, `map_monotone`, `kockZoeberlein`. [AdmittedIdeals](../EffectiveDomainTheory/AdmittedIdeals.lean): `pairing_principal`, `pairing_lowerImage`, `pairing_slice`, `pairing_union` (equation 4.1, via `hat`), `Admitted.doctrine`, `Admitted.monad`, `Admitted.inclusion`, `Admitted.kockZoeberlein`. |
+| 4.3 | [PreorderPresentations](../EffectiveDomainTheory/PreorderPresentations.lean): `Ideal.separationIso`, `Admitted.separationIso` (`JΣ P ≅ JΣ P_sep`), `IdealDoctrine.posMonad`, `posAlgebraEquiv`. [DoctrineAlgebras](../EffectiveDomainTheory/DoctrineAlgebras.lean): `algebra_separated`. |
+| 4.4 | [AdmittedUniversal](../EffectiveDomainTheory/AdmittedUniversal.lean): `Positive.omegaSup`, `omegaSup_le`, `Admitted.sigmaSup_spec`, `Admitted.sigmaAlgebra`, `AdmitsSigmaSups`, `admitted_admitsSigmaSups`, `locus_le_admitted`, `admitsSigmaSups_iff` (largest), `toAdmitted`, `toAdmitted_unique` (terminal). |
+| 4.5 | [DoctrineAlgebras](../EffectiveDomainTheory/DoctrineAlgebras.lean): `Algebra`, `algebra_sup_adjoint` (`a ⊣ η`), `algebraOfSup`, `PreservesSup`, `freeHomOrderIso`. [SplitAlgebras](../EffectiveDomainTheory/SplitAlgebras.lean): `IsSplit` (section in `Alg(JΣ)`). [CompactAlgebras](../EffectiveDomainTheory/CompactAlgebras.lean): `IsAlgebraic`. |
+| 4.6 | [SplitAlgebras](../EffectiveDomainTheory/SplitAlgebras.lean): `isSplit_iff_adjoint`, `adjoint_triple`, `isSplit_iff_free_retract`. [SplitKaroubi](../EffectiveDomainTheory/SplitKaroubi.lean): `splitFixed`, `splitCompletionEquiv` (`Spl(AΣ) ≃ Kar Kl(JΣ)`), `karoubiToSplit_order`. |
+| §4.2.1 | [SplitAlgebras](../EffectiveDomainTheory/SplitAlgebras.lean): `wayBelow` (the right extension of equation 4.2), `wayBelow_universal`, `wayBelow_iff`, `wayBelow_iff_mem` (`b ≪Σ x ⇔ b ∈ t_A(x)`). |
+| 4.7 | [CompactAlgebras](../EffectiveDomainTheory/CompactAlgebras.lean): `compactLocus` (the equalizer of `t_A` and `η_A`), `compactJoin` (`c_A`), `factors_compactLocus_iff_wayBelow`, `compactLocus_unique`, `freeCompactLocus`, `freeCompactsIso` (`K(JΣ B) ≅ B`), `isAlgebraic_iff_isIso`. |
+| 4.8 | [AdmittedProducts](../EffectiveDomainTheory/AdmittedProducts.lean): `Ideal.productIdeal_projections`, `IdealDoctrine.HasProducts`, `productIso`, `unit_productIso`, `locus_unit`, `unitIso`, `Admitted.pairing_product`, `Admitted.hasProducts`, `Admitted.productIso`, `Admitted.unitIso`. |
+| 4.9 | [DoctrineProducts](../EffectiveDomainTheory/DoctrineProducts.lean): `productAlgebra`, `productIsLimit`, `terminalIsTerminal`, `algebraCartesian`, `productIdeal_sup`. [DoctrineFunctionObjects](../EffectiveDomainTheory/DoctrineFunctionObjects.lean): `functionLocus`, `pointwiseValue_sup_le`, `functionAlgebra`, `value_functionSup` (pointwise admitted suprema). [DoctrineExponentials](../EffectiveDomainTheory/DoctrineExponentials.lean): `projected_pair`, `eval`, `curry`, `uncurry`, `exponentialAdjunction`, `algebraMonoidalClosed`, `Admitted.algebraMonoidalClosed`. |
+
+[EffectiveAlgebras](../EffectiveDomainTheory/EffectiveAlgebras.lean) instantiates
+these results in EffectiveTopos with `Σ` the semidecidable truth values. It defines
+`admittedDoctrine`, `ComputationalAlgebra` (that is, `AΣ`), its cartesian monoidal
+and monoidal closed instances, and `sigmaAlgebra`. The principal declarations
+depend only on `propext`, `Classical.choice` and `Quot.sound`, Lean's standard
+metatheoretic axioms, as in M2.
