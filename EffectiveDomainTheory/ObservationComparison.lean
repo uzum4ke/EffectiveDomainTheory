@@ -9,9 +9,10 @@ For `D ∈ CΣ` an observation of `D` is the same thing as a `JΣ`-algebra map `
   `O_D ≅ Alg(JΣ)(PtΣ D, Σ)`        `(D ∈ CΣ)`.
 
 The manuscript reads this off Theorem 4.33 through the semantic Sierpiński domain `FΣ 2`.
-Here the bijection is constructed directly as restriction to effective points,
-`U ↦ U|PtΣ D`, and the argument is the idempotent-completion step of Theorem 4.33 carried out
-for this one representable.
+Theorem 4.33 is locally ordered, so the identification is an order isomorphism: `O_D` is
+ordered by inclusion and algebra maps by the pointwise order. Here it is constructed directly
+as restriction to effective points, `U ↦ U|PtΣ D`, and the argument is the
+idempotent-completion step of Theorem 4.33 carried out for this one representable.
 
 * An observation is `Σ`-valued on effective points (Definition 4.16), so its restriction is a
   monotone map `PtΣ D → Σ`. It is a `JΣ`-algebra map. Observations are Scott open
@@ -28,6 +29,9 @@ for this one representable.
 * Naturality carries bijectivity to retracts. If `s : D → FΣ B` and `q : FΣ B → D` satisfy
   `q s = 1`, then `U = s*(q*U)`. An algebra map `φ` is the restriction of `s*W`, where `W`
   restricts to `φ ∘ K q`.
+* Restriction is monotone, since an inclusion of observations restricts to a pointwise
+  implication. It reflects the order on `FΣ P`, because `u ↦ u†` is monotone, and then on
+  retracts: `q*` and `s*` are monotone and `U = s*(q*U)`.
 
 Observations are global elements of `O_D`, and algebra maps are global as in Theorem 4.33.
 -/
@@ -124,6 +128,73 @@ theorem obsRestrict_comap {X Y : ObservedPreorder ρ σ} (f : X ⟶ Y) (V : 𝟙
   have h := observe_map f (toUnit _ ≫ V) (𝟙 _)
   rw [Category.id_comp] at h
   rw [h, Category.assoc]
+
+/-! ## The order of observations -/
+
+/-- `O_X`: the global observations of `X`, ordered by inclusion. -/
+abbrev Observation (X : ObservedPreorder ρ σ) : Type v := 𝟙_ C ⟶ (X.obs : C)
+
+instance (X : ObservedPreorder ρ σ) : PartialOrder (Observation X) where
+  le U V := (Upper.obj X.carrier).relates ((U : 𝟙_ C ⟶ (X.obs : C)) ≫ X.obs.arrow)
+    ((V : 𝟙_ C ⟶ (X.obs : C)) ≫ X.obs.arrow)
+  le_refl U := (Upper.obj X.carrier).refl _
+  le_trans _ _ _ h k := (Upper.obj X.carrier).trans h k
+  le_antisymm _ _ h k := (cancel_mono X.obs.arrow).mp (Upper.separated _ h k)
+
+/-- `U ⊆ V` tested at generalized points. -/
+theorem Observation.le_iff {X : ObservedPreorder ρ σ} (U V : Observation X) :
+    U ≤ V ↔ ∀ ⦃T : C⦄ (x : T ⟶ X.carrier.carrier),
+      Upper.Mem X.carrier x (toUnit T ≫ (U : 𝟙_ C ⟶ (X.obs : C)) ≫ X.obs.arrow) →
+        Upper.Mem X.carrier x (toUnit T ≫ (V : 𝟙_ C ⟶ (X.obs : C)) ≫ X.obs.arrow) := by
+  refine (Upper.relates_iff _ _ _).trans ⟨fun h T x => h (toUnit T) x, fun h T e x => ?_⟩
+  rw [toUnit_unique e (toUnit T)]
+  exact h x
+
+theorem mem_obsComap {X Y : ObservedPreorder ρ σ} (f : X ⟶ Y) (V : 𝟙_ C ⟶ (Y.obs : C))
+    (x : Γ ⟶ X.carrier.carrier) :
+    Upper.Mem X.carrier x (toUnit Γ ≫ (V ≫ obsComap f) ≫ X.obs.arrow) ↔
+      Upper.Mem Y.carrier (x ≫ f.map.arrow) (toUnit Γ ≫ V ≫ Y.obs.arrow) := by
+  have h : toUnit Γ ≫ (V ≫ obsComap f) ≫ X.obs.arrow =
+      (toUnit Γ ≫ V ≫ Y.obs.arrow) ≫ Upper.comap f.map := by
+    simp only [Category.assoc, obsComap_arrow]
+  rw [h, Upper.mem_comap]
+
+/-- Proposition 4.17: inverse image `f* : O_Y → O_X` is monotone. -/
+def Observation.comap {X Y : ObservedPreorder ρ σ} (f : X ⟶ Y) :
+    Observation Y →o Observation X where
+  toFun V := (V : 𝟙_ C ⟶ (Y.obs : C)) ≫ obsComap f
+  monotone' V V' h := by
+    refine (Observation.le_iff _ _).mpr fun T x hx => ?_
+    rw [mem_obsComap] at hx ⊢
+    exact (Observation.le_iff V V').mp h _ hx
+
+theorem Observation.comap_apply {X Y : ObservedPreorder ρ σ} (f : X ⟶ Y) (V : Observation Y) :
+    Observation.comap f V = (V : 𝟙_ C ⟶ (Y.obs : C)) ≫ obsComap f := rfl
+
+/-- `U|PtΣ X ≤ V|PtΣ X` iff every effective point of `U` lies in `V`. -/
+theorem obsRestrict_le_iff (X : ObservedPreorder ρ σ) (U V : 𝟙_ C ⟶ (X.obs : C)) :
+    obsRestrict X U ≤ obsRestrict X V ↔ ∀ ⦃T : C⦄ (x : T ⟶ (ptCat X).carrier),
+      Upper.Mem X.carrier (x ≫ (ptIncl X).arrow) (toUnit T ≫ U ≫ X.obs.arrow) →
+        Upper.Mem X.carrier (x ≫ (ptIncl X).arrow) (toUnit T ≫ V ≫ X.obs.arrow) := by
+  constructor
+  · intro h T x hx
+    have hr := (Truth.relates_iff ρ _ _).mp ((OmegaCat.induced_relates _ _ _ _).mp (h x)) (𝟙 T)
+      (by simpa only [Category.id_comp, Category.assoc] using (holds_obsRestrict X U x).mpr hx)
+    exact (holds_obsRestrict X V x).mp (by simpa only [Category.id_comp, Category.assoc] using hr)
+  · intro h T x'
+    apply (OmegaCat.induced_relates _ _ _ _).mpr
+    apply (Truth.relates_iff ρ _ _).mpr
+    intro T' e hx
+    have hx' : Truth.Holds ρ ((e ≫ x') ≫ (obsRestrict X U).arrow ≫ σ.arrow) := by
+      simpa only [Category.assoc] using hx
+    have hy := (holds_obsRestrict X V (e ≫ x')).mpr
+      (h (e ≫ x') ((holds_obsRestrict X U (e ≫ x')).mp hx'))
+    simpa only [Category.assoc] using hy
+
+/-- Restriction to effective points is monotone. -/
+theorem obsRestrict_mono (X : ObservedPreorder ρ σ) {U V : Observation X} (h : U ≤ V) :
+    obsRestrict X U ≤ obsRestrict X V :=
+  (obsRestrict_le_iff X U V).mpr fun _ _ hx => (Observation.le_iff U V).mp h _ hx
 
 end ObservedPreorder
 
@@ -382,16 +453,85 @@ theorem observationRestrict_surjective (hD : IsDominance ρ σ) {D : EffectiveDc
   rw [observationRestrict_comap, hW, ← Category.assoc, ← CategoryTheory.Functor.map_comp, hsq,
     CategoryTheory.Functor.map_id, Category.id_comp]
 
-/-- **Observation comparison** (the display after Proposition 4.34): for `D ∈ CΣ`,
-restriction to effective points is a bijection `O_D ≅ Alg(JΣ)(PtΣ D, Σ)`. -/
-def observationEquiv (hD : IsDominance ρ σ) {D : EffectiveDcpo ρ σ}
-    (hDr : IsCanonicalRetract ρ σ D) :
-    (𝟙_ C ⟶ (D.A.obs : C)) ≃ ((pointComparison hD).obj D ⟶ Admitted.sigmaAlgebra σ ρ) :=
-  Equiv.ofBijective (observationRestrict hD D)
-    ⟨observationRestrict_injective hD hDr, observationRestrict_surjective hD hDr⟩
+/-! ## The order -/
 
-@[simp] theorem observationEquiv_apply (hD : IsDominance ρ σ) {D : EffectiveDcpo ρ σ}
-    (hDr : IsCanonicalRetract ρ σ D) (U : 𝟙_ C ⟶ (D.A.obs : C)) :
-    observationEquiv hD hDr U = observationRestrict hD D U := rfl
+open ObservedPreorder in
+/-- On `FΣ P` restriction reflects the order: `W ≤ W'` follows from `W|Pt ≤ W'|Pt`, since
+`W = u†` for its trace `u` on principal ideals, which are effective points. -/
+theorem le_of_observationRestrict_le_free (hD : IsDominance ρ σ) (P : OmegaCat ρ)
+    {U U' : Observation ((semanticFree ρ σ).obj P).A}
+    (h : observationRestrict hD _ U ≤ observationRestrict hD _ U') : U ≤ U' := by
+  have h' := (obsRestrict_le_iff _ U U').mp h
+  have hU : (Upper.daggerObs P (canonical (σ := σ) P).obs).Factors
+      ((U : 𝟙_ C ⟶ _) ≫ ((semanticFree ρ σ).obj P).A.obs.arrow) := Subobject.factors_comp_arrow _
+  have hU' : (Upper.daggerObs P (canonical (σ := σ) P).obs).Factors
+      ((U' : 𝟙_ C ⟶ _) ≫ ((semanticFree ρ σ).obj P).A.obs.arrow) :=
+    Subobject.factors_comp_arrow _
+  -- The traces on principal ideals are ordered, since principal ideals are effective points.
+  have key : (Upper.obj P).relates
+      (((U : 𝟙_ C ⟶ _) ≫ ((semanticFree ρ σ).obj P).A.obs.arrow) ≫ Upper.comap (Ideal.yoneda P))
+      (((U' : 𝟙_ C ⟶ _) ≫ ((semanticFree ρ σ).obj P).A.obs.arrow) ≫
+        Upper.comap (Ideal.yoneda P)) := by
+    apply (Upper.relates_iff _ _ _).mpr
+    intro T e p hp
+    rw [toUnit_unique e (toUnit T), ← Category.assoc (toUnit T), Upper.mem_comap] at hp ⊢
+    have hy : (p ≫ ((effectivePointAdj hD).unit.app P).arrow) ≫
+        (ptIncl ((semanticFree ρ σ).obj P).A).arrow = p ≫ (Ideal.yoneda P).arrow := by
+      rw [Category.assoc]
+      exact congrArg (p ≫ ·) (congrArg OmegaFunctor.arrow (unit_ptIncl hD P))
+    rw [← hy] at hp ⊢
+    exact h' _ hp
+  -- Extension `u ↦ u†` is monotone.
+  change (Upper.obj _).relates _ _
+  rw [← Upper.daggerObs_fixed hU, ← Upper.daggerObs_fixed hU']
+  apply (Upper.relates_iff _ _ _).mpr
+  intro T e I hI
+  simp only [← Category.assoc] at hI ⊢
+  refine (Upper.mem_dagger P I _).mpr (((Upper.mem_dagger P I _).mp hI).map
+    fun T' e' ⟨p, hp, hpU⟩ => ⟨p, hp, ?_⟩)
+  have := (Upper.relates_iff _ _ _).mp key (e' ≫ e) p (by simpa only [Category.assoc] using hpU)
+  simpa only [Category.assoc] using this
+
+open ObservedPreorder in
+/-- For `D ∈ CΣ`, restriction to effective points preserves and reflects the order. -/
+theorem observationRestrict_le_iff (hD : IsDominance ρ σ) {D : EffectiveDcpo ρ σ}
+    (hDr : IsCanonicalRetract ρ σ D) (U U' : Observation D.A) :
+    observationRestrict hD D U ≤ observationRestrict hD D U' ↔ U ≤ U' := by
+  refine ⟨fun h => ?_, obsRestrict_mono D.A⟩
+  obtain ⟨P, s, q, hsq⟩ := hDr
+  have hq : Observation.comap q.f U ≤ Observation.comap q.f U' := by
+    apply le_of_observationRestrict_le_free hD P
+    change observationRestrict hD _ ((U : 𝟙_ C ⟶ _) ≫ obsComap q.f) ≤
+      observationRestrict hD _ ((U' : 𝟙_ C ⟶ _) ≫ obsComap q.f)
+    rw [observationRestrict_comap, observationRestrict_comap]
+    exact OmegaFunctor.comp_mono (le_refl _) h
+  have hs := (Observation.comap s.f).monotone hq
+  have e (W : Observation D.A) : Observation.comap s.f (Observation.comap q.f W) = W := by
+    change ((W : 𝟙_ C ⟶ _) ≫ obsComap q.f) ≫ obsComap s.f = W
+    rw [Category.assoc, obsComap_retract hsq, Category.comp_id]
+  rwa [e, e] at hs
+
+/-- **Observation comparison** (the display after Proposition 4.34): for `D ∈ CΣ`,
+restriction to effective points is an order isomorphism `O_D ≅ Alg(JΣ)(PtΣ D, Σ)`, with
+`O_D` ordered by inclusion and algebra maps by the pointwise order. -/
+def observationOrderIso (hD : IsDominance ρ σ) {D : EffectiveDcpo ρ σ}
+    (hDr : IsCanonicalRetract ρ σ D) :
+    ObservedPreorder.Observation D.A ≃o
+      ((pointComparison hD).obj D ⟶ Admitted.sigmaAlgebra σ ρ) where
+  toEquiv := Equiv.ofBijective (observationRestrict hD D)
+    ⟨observationRestrict_injective hD hDr, observationRestrict_surjective hD hDr⟩
+  map_rel_iff' := observationRestrict_le_iff hD hDr _ _
+
+@[simp] theorem observationOrderIso_apply (hD : IsDominance ρ σ) {D : EffectiveDcpo ρ σ}
+    (hDr : IsCanonicalRetract ρ σ D) (U : ObservedPreorder.Observation D.A) :
+    observationOrderIso hD hDr U = observationRestrict hD D U := rfl
+
+/-- The observation comparison is natural in effective maps between objects of `CΣ`. -/
+theorem observationOrderIso_comap (hD : IsDominance ρ σ) {D E : EffectiveDcpo ρ σ}
+    (hDr : IsCanonicalRetract ρ σ D) (hEr : IsCanonicalRetract ρ σ E) (f : D ⟶ E)
+    (V : ObservedPreorder.Observation E.A) :
+    observationOrderIso hD hDr (ObservedPreorder.Observation.comap f.f V) =
+      (pointComparison hD).map f ≫ observationOrderIso hD hEr V :=
+  observationRestrict_comap hD f V
 
 end EffectiveDomainTheory
