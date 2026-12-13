@@ -2,6 +2,10 @@ name = "EffectiveDomainTheory"
 version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["EffectiveDomainTheory"]
+# Mathlib requires the module system; this project uses non-module files. Without this opt-out
+# Lake logs a warning per import and replays it through every downstream trace, so `.trace`
+# files grow exponentially with import depth (hundreds of MB by M4).
+allowNonModules = true
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`

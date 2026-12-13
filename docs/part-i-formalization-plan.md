@@ -228,3 +228,43 @@ these results in EffectiveTopos with `Σ` the semidecidable truth values. It def
 and monoidal closed instances, and `sigmaAlgebra`. The principal declarations
 depend only on `propext`, `Classical.choice` and `Quot.sound`, Lean's standard
 metatheoretic axioms, as in M2.
+
+## M4 declaration ledger
+
+Observation structures are subobjects of `Up(P)`. Their closure clauses are tested
+in every context, and the slice argument of C.6 is substitution of the parameter.
+Effective dcpos are algebras for the lifted completion `T̂` on observed preorders. By
+Theorem 4.14 they are equivalently `ObservedDcpo`s, which most constructions use.
+Results from Lemma 4.18 onwards that test effective points assume that `Σ` is a
+dominance (`IsDominance ρ σ`). Theorems 4.33 and 4.34 assume a retract of a
+canonical completion (`IsCanonicalRetract`). The Set examples instantiate the generic
+statements with `Σ = Ω`.
+
+| Part I items | Lean declarations |
+| --- | --- |
+| 4.10–4.11, C.6 | [OvertFamilies](../EffectiveDomainTheory/OvertFamilies.lean): `overtLocus`, `factors_overtLocus_iff` (the formula `OvertΣ`). [ObservationStructures](../EffectiveDomainTheory/ObservationStructures.lean): `IsObservation`, `IsObservationStructure`, `factors_observationLocus_iff`, `closure`, `closure_le`, `closure_substitute` (the slice argument), `generated`, `generated_le`, `homOfGenerators`. |
+| 4.12–4.13 | [LiftedCompletion](../EffectiveDomainTheory/LiftedCompletion.lean): `daggerObs_isObservation` (4.3), `dagger_comap_yoneda`, `dagger_lowerImage`, `dagger_union` (4.4), `ObservedPreorder.completion`, `completionFunctor`, `completionMonad`, `EffectiveDcpo`. |
+| 4.14–4.15 | [EffectiveDcpos](../EffectiveDomainTheory/EffectiveDcpos.lean): `IsScott`, `isScott_iff_isOpen` (4.5), `scott`, `ofObservedDcpo`, `equivObservedDcpo`, `freeExtension`, `observation_freeExtension`. |
+| 4.16–4.18 | [EffectivePoints](../EffectiveDomainTheory/EffectivePoints.lean): `points`, `points_isPullback`, `pointsFunctor`, `observe_map`, `sigmaLocus_isObservation`, `factors_points_generated_iff`. |
+| 4.19 | [DcpoLimits](../EffectiveDomainTheory/DcpoLimits.lean): `terminalDcpoIsTerminal`, `equalizerIsLimit`. [EffectiveLimits](../EffectiveDomainTheory/EffectiveLimits.lean): `prodIsLimit`, `eqIsLimit`, the `HasFiniteLimits` instances, `preservesFiniteLimits_pointsFunctor`. |
+| 4.20–4.21 | [ObservedAlgebraic](../EffectiveDomainTheory/ObservedAlgebraic.lean): `isAlgebraic_free`, `algebraicIso`, `isAlgebraic_iff_free`, `kleisli_preserves_iff` (4.6), `kleisliToAlgebraicFullyFaithful`, `algebraicEquiv` (`Kl(T̂) ≃ AlgED_Σ`), `kleisliToAlgebraic_order`. |
+| 4.22 | [ObservationInformation](../EffectiveDomainTheory/ObservationInformation.lean): `ObservedDcpo.least` (`clΣ(∅)`), `ObservedDcpo.allScott` (`Sc(D)`), `scottToLeast`, `least_obs_fixed` (via `fixedLocus_isObservation`), `isIso_pointComparison_scottToLeast` (when `Σ = Ω`), `holdsPredicate_not_least`. In Set: `chain_points`, `isIso_pointComparison_chainIdentity`, `not_isIso_chainIdentity`. |
+| 4.23–4.24 | [Interpolation](../EffectiveDomainTheory/Interpolation.lean): `interpolate` (M2). [ObservedContinuous](../EffectiveDomainTheory/ObservedContinuous.lean): `dagger_approximation` (4.7), `approximationHom`, `continuous_tfae`. |
+| 4.25 | [SetDcpos](../EffectiveDomainTheory/SetDcpos.lean): `factors_iff_points`, `ofOrder`, `toDcpo` (a Set dcpo as an internal dcpo), `setWayBelow_of_wayBelow`, `le_of_isContinuous`, `TwoChain`, `setWayBelow_top`, `not_isContinuous_twoChainDcpo`, `twoChain`, `not_isContinuous_twoChain`. |
+| 4.26 | [ObservedContinuous](../EffectiveDomainTheory/ObservedContinuous.lean): `continuousEquiv` (`Kar Kl(T̂) ≃ Cont_Σ(E)`), `karoubiToContinuous_order`. |
+| 4.27–4.28 | [DirectedCovers](../EffectiveDomainTheory/DirectedCovers.lean): `CoverPresentation`, `dcpo`. [CoverExtension](../EffectiveDomainTheory/CoverExtension.lean): `restrictIso`. [CoverTrace](../EffectiveDomainTheory/CoverTrace.lean): `compatible` (4.8), `trace_compatible`, `traceEquiv` (4.9). |
+| 4.29–4.30 | [ObservedCovers](../EffectiveDomainTheory/ObservedCovers.lean): `ObservedPresentation`, `dcObs_isObservation`, `completion`, `restrictIso`, `completionFullyFaithful`, `canonical`, `canonicalIso`, `covEquiv`, `covEquivEffective`, `covEquivEffective_order`. |
+| 4.31 | [AlgebraCoequalizers](../EffectiveDomainTheory/AlgebraCoequalizers.lean): `canonicalCoequalizer`, `canonicalCoequalizer_algebraic`, and the `JΣ`-algebra version. |
+| 4.32 | [EffectivePointAdjunction](../EffectiveDomainTheory/EffectivePointAdjunction.lean): `ptFunctor`, `canonical_points`, `pointsEquiv`, `effectivePointAdj` (`FΣ ⊣ PtΣ`), `effectivePointHomIso`. [PointMonad](../EffectiveDomainTheory/PointMonad.lean): `points_semanticFree`, `pointFreeIso` (`PtΣ FΣ P ≅ JΣ P`), `pointMonadIso`, `pointComparison` (`K`). |
+| 4.33 | [ContinuousComparison](../EffectiveDomainTheory/ContinuousComparison.lean): `IsCanonicalRetract`, `canonicalComparisonFullyFaithful`, `canonicalComparison_essSurj`, `canonicalEquiv` (`CΣ ≃ Spl(Alg(JΣ))`), `canonicalKaroubiEquiv` (`CΣ ≃ Kar Kl(JΣ)`), `canonicalComparison_order`, `existsUnique_extension_iff`. |
+| 4.34 | [ApproximationComparison](../EffectiveDomainTheory/ApproximationComparison.lean): `pointComparison_wayBelow_iff`. [ObservationComparison](../EffectiveDomainTheory/ObservationComparison.lean): `observationRestrict`, `observationEquiv` (`O_D ≅ Alg(JΣ)(PtΣ D, Σ)` on global observations). |
+
+Example 4.22 is proved for any model, then instantiated in Set. The least observation
+structure is fixed by inverse image along every monotone endomap. The constant map to a
+false truth value does not fix `{p | p}`. When `Σ = Ω`, every point is effective, so `K`
+inverts the identity `(Ω, Sc(Ω)) → (Ω, clΣ(∅))`, although that identity is not an isomorphism.
+Example 4.25 reads a Set poset with directed suprema as an internal dcpo, because
+subobjects of Set hold pointwise. Internal way-below at global points implies way-below
+in Set. The two chains together with `0` are ideals with supremum `1`, so only `0` is way
+below `1`. The 21 M4 modules depend only on `propext`, `Classical.choice` and
+`Quot.sound`.
