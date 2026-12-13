@@ -59,3 +59,8 @@ import EffectiveDomainTheory.ApproximationComparison
 import EffectiveDomainTheory.ObservationComparison
 import EffectiveDomainTheory.ObservationInformation
 import EffectiveDomainTheory.SetDcpos
+import EffectiveDomainTheory.PowerDcpos
+import EffectiveDomainTheory.HomObjects
+import EffectiveDomainTheory.FreeHomObjects
+import EffectiveDomainTheory.CoverHomObjects
+import EffectiveDomainTheory.PointHomObjects
