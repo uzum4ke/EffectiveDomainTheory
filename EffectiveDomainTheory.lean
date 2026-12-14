@@ -85,3 +85,4 @@ import EffectiveDomainTheory.LiftedDcpo
 import EffectiveDomainTheory.LiftedMonad
 import EffectiveDomainTheory.LiftedObservations
 import EffectiveDomainTheory.LiftedPoints
+import EffectiveDomainTheory.LiftedKleisli
