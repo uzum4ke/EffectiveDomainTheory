@@ -114,7 +114,8 @@ theorem eq_of_obsComap {hD : IsDominance ρ σ} (hS : S.IsSearchable σ)
   have hc : (S.obs σ).arrow ≫ Upper.comap (scottMap f).f =
       (S.obs σ).arrow ≫ Upper.comap (scottMap g).f := by
     rw [← hfa, ← hga, h]
-  have hd : S.coordinate ≫ Upper.comap (scottMap f).f = S.coordinate ≫ Upper.comap (scottMap g).f := by
+  have hd : S.coordinate ≫ Upper.comap (scottMap f).f =
+      S.coordinate ≫ Upper.comap (scottMap g).f := by
     have e := (S.obs σ).factorThru_arrow S.coordinate (S.coordinate_mem_obs hS)
     rw [← e, Category.assoc, Category.assoc, hc]
   change (scottMap f).f.arrow = (scottMap g).f.arrow
@@ -229,7 +230,8 @@ theorem mem_transposeBasic (hR : R.IsSearchable σ) (hS : S.IsSearchable σ)
     S.Mem c (b ≫ transposeBasic f hR) ↔
       Upper.Mem R.B b (c ≫ (coordinateObs hS ≫ g ≫ (R.obs σ).arrow) ≫ R.traceMap.arrow) := by
   rw [← Category.assoc c, R.mem_traceMap]
-  have hx : b ≫ R.basic.arrow = (b ≫ basicPt hD hR) ≫ (Points.points σ R.rounded (R.obs σ)).arrow := by
+  have hx : b ≫ R.basic.arrow =
+      (b ≫ basicPt hD hR) ≫ (Points.points σ R.rounded (R.obs σ)).arrow := by
     rw [Category.assoc, basicPt_arrow]
   have hV : c ≫ coordinateObs hS ≫ g ≫ (R.obs σ).arrow =
       ((c ≫ coordinateObs hS) ≫ g) ≫ (R.obs σ).arrow := by

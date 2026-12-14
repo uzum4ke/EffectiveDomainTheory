@@ -1,6 +1,3 @@
-/-
-Copyright (c) 2026 Conor Sheridan. All rights reserved.
--/
 import EffectiveDomainTheory.RoundedComparison
 
 /-!
