@@ -301,6 +301,7 @@ results that test effective points assume `IsDominance ρ σ`.
 | §4.9.1, (4.15), 4.44 | [ScottBases](../EffectiveDomainTheory/ScottBases.lean): `wayAbove`, `isScott_wayAbove` (the basic predicates are Scott open), `IsScottBasis`, `presentation`, `approx_le_yoneda`, `approx_idempotent`, `toRounded` (`x ↦ W_x`), `ofRounded` (`I ↦ ⋁ κb`), `omegaIso`, `iso`, `obs`, `observedIso`, `effectiveIso`, `presentation_isSearchable`, `searchableIso`. `κ` need not be injective. |
 | 4.45 | [RationalCuts](../EffectiveDomainTheory/RationalCuts.lean): `RationalOrder`, `presentation`, `isSearchable`, `IsCut`, `exists_member_iff_isCut`, `whole`, `reconstruct`, `compactLocus_eq_falsum`, `not_isAlgebraic`, `continuous_isSearchable_compactLocus`, `exists_point_iff_isCut`, `coordinate_obs`, `SetModel.rationalOrder`, `SetModel.rationalCuts_not_isAlgebraic`. |
 | 4.46, (4.16), (4.17) | [RoundedMaps](../EffectiveDomainTheory/RoundedMaps.lean): `mapKleisli` (`m_F`), `IsRoundedArrow` (4.16), `isRoundedArrow_iff`, `mapOf` (`F_m(I) = m♯ I`), `mapOf_incl`, `extend_eq_proj_mapOf_incl` (the square with both splittings), `mapKleisli_mapOf`, `mapOf_mapKleisli`, `trace_comap` (4.17), `IsEffectiveMap`, `effective_tfae` (1 ⇔ 2 ⇔ 3), `effectiveEquiv`, `effectiveEquiv_id`, `effectiveEquiv_comp`, `SearchablePresentation`, `toEffective`, `toEffectiveFullyFaithful`. Algebraic specialization: `algebraic`, `algebraic_isSearchable_iff`, `algebraicIso`, `algebraic_points`, `algebraicObsIso`. |
+| After 4.46 | [UnpresentedAlgebraic](../EffectiveDomainTheory/UnpresentedAlgebraic.lean): `factors_obs_of_top`, `factors_obs_of_iso` (with `σ = ⊤`, anything isomorphic to `D_r` is observed by all its Scott opens), `Two.truthFreeIso` (`Idl(2) ≅ Ω` as dcpos), `Truth.isAlgebraic`, `SetModel.chainConstant_isAlgebraic`, `SetModel.chainConstant_free`, `SetModel.chainConstant_not_presented`, `SetModel.algebraic_not_presented` (general effective algebraic objects need not have the presentation `r = y_B`). |
 | 4.47 | [RoundedCompletion](../EffectiveDomainTheory/RoundedCompletion.lean): `basic_wayBelow`. [RoundedMaps](../EffectiveDomainTheory/RoundedMaps.lean): `IsExact`, `mem_iff_wayBelow`, `mem_mapKleisli_iff_wayBelow`. [RedundantBases](../EffectiveDomainTheory/RedundantBases.lean): `SetModel.Redundant.converse_fails`, `SetModel.Redundant.not_isExact`. |
 | 4.48 | [RoundedSeparation](../EffectiveDomainTheory/RoundedSeparation.lean): `relates_iff_obs`, `effectivePoints_map_injective`, `eq_of_basic`, `eq_of_obsComap`. |
 | Remark after 4.34 | [RoundedSeparation](../EffectiveDomainTheory/RoundedSeparation.lean): `IsObsTranspose`, `obsTranspose`, `transposeExtension`, `extension_tfae`, `extension_unique`. |
@@ -329,6 +330,12 @@ These are the representation choices.
 * The projections of the product presentation in C.4 are the effective maps that Theorem
   4.46 assigns to the matrices `(b, c) ↦ r(b)` and `(b, c) ↦ s(c)`. Their roundedness
   uses inhabitation of the other factor's rows.
+* The sentence after Theorem 4.46 says only that general effective algebraic objects need
+  not have the presentation `r = y_B`. The witness is in Set: the chain `Ω` of Example 4.22,
+  observed only by `clΣ(∅)`. It is algebraic and a free `T̂`-algebra (Theorem 4.20), but its
+  Scott open `{p | p}` is not an observation. In Set every Scott open of a rounded completion
+  is an observation, so the chain is not isomorphic to the completion of any approximation
+  presentation.
 * Remark 4.47 says only that the converse need not hold. The counterexample is in Set. Its
   basis is the two-element order. Every row is `{false}`. The only rounded ideal is
   `{false}`, and `r(true) ≪ {false}` although `true ∉ {false}`.
@@ -340,11 +347,12 @@ of global points in Eff as lower semicomputable extended reals. They move to M7,
 constructs those models. `EffectiveToposModel.nat_overt` already gives overtness of `N`
 in Eff.
 
-The 13 M5 modules depend only on `propext`, `Classical.choice` and `Quot.sound`. This was
+The 14 M5 modules depend only on `propext`, `Classical.choice` and `Quot.sound`. This was
 checked for `continuousIso`, `roundedTraceIso`, `effectiveContinuous`, `splitting`,
 `pointsIso`, `fixedAlgebraIso`, `fixedEquiv_comm`, `roundedKleisliEquiv`,
 `effectiveEquiv`, `effective_tfae`, `mapKleisli_mapOf`, `trace_comap`, `mem_iff_wayBelow`,
 `extension_tfae`, `relates_iff_obs`, `continuous_isSearchable_compactLocus`,
 `searchableIso`, `semidecidableIso`, `hasPositiveBasis_iff`, `specIso`, `sigmaSpecIso_comm`,
 `positiveDuality`, `positiveDuality_matrix`, `positiveDuality_comp`, `matrix_comp`,
-`prodIso`, `obs_iff`, `effectiveProdIsLimit`, `converse_fails` and `not_isExact`.
+`prodIso`, `obs_iff`, `effectiveProdIsLimit`, `converse_fails`, `not_isExact`,
+`factors_obs_of_iso`, `Truth.isAlgebraic` and `algebraic_not_presented`.
