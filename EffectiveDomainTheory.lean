@@ -66,3 +66,4 @@ import EffectiveDomainTheory.CoverHomObjects
 import EffectiveDomainTheory.PointHomObjects
 import EffectiveDomainTheory.SierpinskiDomain
 import EffectiveDomainTheory.FreeAlgebras
+import EffectiveDomainTheory.RoundedCompletion
