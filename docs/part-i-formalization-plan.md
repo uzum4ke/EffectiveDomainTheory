@@ -356,3 +356,75 @@ checked for `continuousIso`, `roundedTraceIso`, `effectiveContinuous`, `splittin
 `positiveDuality`, `positiveDuality_matrix`, `positiveDuality_comp`, `matrix_comp`,
 `prodIso`, `obs_iff`, `effectiveProdIsLimit`, `converse_fails`, `not_isExact`,
 `factors_obs_of_iso`, `Truth.isAlgebraic` and `algebraic_not_presented`.
+
+## M6 declaration ledger
+
+A partial element of `Y` is a map into the partial map classifier `L Y` of Section 2. By
+its universal property it is a dependent extent: an admissible subobject of the context
+and a value on it. So `L Y = Σ_{p : Σ} Y^p`, read internally, and no option type is used.
+Domain lifting `D⊥ = Σ_{p : Ω} D^p` uses the classifier `omegaLift ρ` of Ω-extents, for
+the dominance `⊤`. `LΣ` uses a classifier `L` for `Σ`. The test `a = y ≫ η` says that
+`a` is defined with value `y`, so every statement is checked at generalized elements and
+holds uniformly in the parameter context. Results that test effective points assume
+`IsDominance ρ σ`.
+
+| Part I items | Lean declarations |
+| --- | --- |
+| §4.12, §4.13 (`LΣ P` on posets) | [LiftOrder](../EffectiveDomainTheory/LiftOrder.lean): `Partial.extent`, `factors_extent`, `extent_admissible`, `value_unique`, `exists_value_of_locally`, `omegaLift`, `Partial.obj` (extension order), `relates_iff` (`(p, x) ≤ (q, y) ⇔ (p ⇒ q) ∧ ∀a : p. x(a) ≤ y(a)`), `separated`, `eta`, `eta_relates_iff`, `bot`, `bot_relates`, `defMap`, `defMap_factors`, `defHom` (`def` is monotone), `map`, `mult`, `monad`, `toOmega`, `exists_toOmega_iff`, `toOmega_relates_iff`, `toOmegaHom`. |
+| 4.52 | [LiftedDcpo](../EffectiveDomainTheory/LiftedDcpo.lean): `supExtent` (`p_J ⇔ ∃z ∈ J. dom z`), `factors_supExtent`, `values_isIdeal`, `supArrow`, `supArrow_eq_iff`, `supArrow_defined_iff`, `supArrow_relates_iff`, `sup_adjoint`, `dcpo` (`D⊥`), `bot_isBottom`, `etaHom`, `Truth.disj`, `extArrow` (`f⊥(p, x) = sup({⊥} ∪ {f(x(a)) \| a : p})`), `ext_isIdeal`, `bot_extArrow`, `eta_extArrow`, `ext_preservesSup`, `approx_eq_id`, `extArrow_unique`, `PointedDcpo`, `freePointed`, `freePointedEquiv`, `freePointedAdjunction`. |
+| 4.53: the monad | [LiftedObservations](../EffectiveDomainTheory/LiftedObservations.lean): `positive` (`U⁺(p, x) ⇔ ∃a : p. U(x(a))`), `mem_positive`, `eta_mem_positive`, `mem_top_positive` (`⊤⁺` is definedness), `isScott_positive`, `positiveObs`, `observed`, `positive_comap_map`, `positive_comap_eta`, `positive_comap_mult` (`(f⊥)*(U⁺) = (f*U)⁺`, `η*(U⁺) = U`, `μ*(U⁺) = (U⁺)⁺`), `etaObs`, `mapObs`, `multObs`, `observedMonad`, `observedMonad_dcpo`. [LiftedMonad](../EffectiveDomainTheory/LiftedMonad.lean): `liftMonad`, `liftMonad_η_arrow`, `liftMonad_map_arrow`, `liftMonad_μ_arrow`, `mapHom`, `multHom`. |
+| 4.53, (4.21) | [LiftedPoints](../EffectiveDomainTheory/LiftedPoints.lean): `factors_points_observed_iff` (`(p, x) ∈ PtΣ(D⊥) ⇔ p ∈ Σ ∧ x : p → PtΣ D`), `lambda` (`λ_D`), `lambda_value`, `lambdaInv`, `lambdaInv_value`, `lambdaIso`, `lambda_natural` (the naturality square), `lambda_eta`, `lambda_mult`. |
+| 4.53: `1 + B` | [LiftedPresentation](../EffectiveDomainTheory/LiftedPresentation.lean): `OnePlus.obj`, `OnePlus.star`, `OnePlus.bar`, `OnePlus.cases`, `ApproximationPresentation.onePlus` (`ρ̃`), `onePlus_approx_star`, `onePlus_approx_bar_star`, `onePlus_approx_bar_bar`, `onePlus_overt`, `onePlus_classified`, `IsSearchable.onePlus`, `toLift` (`J ↦ (∃b J(b̄), {b \| J(b̄)})`), `toLift_value`, `ofLift` (`J(∗) = ⊤`, `J(b̄) = ∃a : p. x(a)(b)`), `bar_mem_ofLift`, `roundedIso`, `completionIso` (`D_r̃ ≅ (D_r)⊥`), `positive_comap_toLift_mem`, `comap_ofLift_extension`, `ofLift_preserves`, `observedIso`. |
+| After 4.53, §4.12.1 | [LiftedKleisli](../EffectiveDomainTheory/LiftedKleisli.lean): `interpret` (`λ_E ∘ PtΣ(f)`), `interpret_value`, `extent_interpret` (extent and value are kept; no Boolean decision), `interpret_comp`, `interpret_eta`, `kleisliComparison` (the functor `Kl(⊥) → ParΣ(E)`), `factors_extent_interpret_comp`, `RepresentsRestriction`, `kleisliComparison_restriction`. |
+| §4.12.1: coordinates | [LiftedPresentation](../EffectiveDomainTheory/LiftedPresentation.lean): `onePlus_star_mem` (`J` contains `∗`). [LiftedCoordinates](../EffectiveDomainTheory/LiftedCoordinates.lean): `toLift_defined_iff` (definedness `∃b J(b̄)`), `mem_positive_toLift` (an observation after definition is `∃b [J(b̄) ∧ S(b)]`), `toLift_mem_points`, `admissible_extent_toLift`, `admissible_value_toLift` (semidecidable membership semidecides both), `admissible_memberFamily_ofLift` (the converse). |
+| 4.54 | [LiftedStrength](../EffectiveDomainTheory/LiftedStrength.lean): `strength_value` (`st(d, (p, x)) = (p, λa.(d, x(a)))`), `strengthFun`, `cofinal_defined`, `strength_preservesSup`, `strengthHom`, `IsObservation.positive`, `strength_comap_rectangle`, `strength_comap_top`, `strengthObs`. [LiftedStrengthLaws](../EffectiveDomainTheory/LiftedStrengthLaws.lean): `observedCartesian`, `observedStrength`, `IsCommutativeStrength`, `leftDouble_value`, `rightDouble_value`, `observedStrength_isCommutative`, `lambda_strength`. |
+| 4.55 | [PartialDistributive](../EffectiveDomainTheory/PartialDistributive.lean): `defPositive`, `extentSub` (`p_I = χ_I(def)`), `factors_extentSub`, `admissible_extentSub`, `positiveExt` (`ũ(z) = ∃d : def(z). u(z(d))`), `holds_positiveExt`, `valueIdeal` (`η*I`, the ideal generated by the defined values), `pairing_valueIdeal` (`χ_{η*I}(u) = χ_I(ũ)`), `idealLambda` (`λ`), `idealLambda_value`, `idealLambda_natural`, `idealLambda_unit_left`, `idealLambda_unit_right`, `idealLambda_mult_left`, `idealLambda_mult_right`, `MonadDistributiveLaw`, `distributiveLaw`. |
+| 4.56 | [LiftedAlgebras](../EffectiveDomainTheory/LiftedAlgebras.lean): `MonadDistributiveLaw.liftObj`, `MonadDistributiveLaw.liftedMonad`, `Partial.algebraMonad` (partiality on `AΣ`), `algebraMonad_obj_a` (`JΣ LΣ A → LΣ JΣ A → LΣ A`), `algebraMonad_a_value`, `pointAlgebra` (`K`), `lambda_monotone`, `lambdaInv_monotone`, `lambdaOrderIso`, `comparisonIso` (`K(D⊥) ≅ L̃Σ(K D)` as `JΣ`-algebras), `comparison_sup`, `comparison_sup_value`, `comparisonIso_natural`, `comparisonIso_eta`, `comparisonIso_mult`, `comparisonNatIso`. Strength: `lambda_strength`. |
+| §4.14 | `Alg(T)`: [Dcpo](../EffectiveDomainTheory/Dcpo.lean) `Ideal.Algebra`, `Ideal.algebra_sup_adjoint` (suprema of all ideals; algebra maps preserve them). `EDcpoΣ(E) = Alg(T̂)`: [LiftedCompletion](../EffectiveDomainTheory/LiftedCompletion.lean) `EffectiveDcpo`, [EffectiveDcpos](../EffectiveDomainTheory/EffectiveDcpos.lean) `equivObservedDcpo` (observations of Scott opens; Scott maps preserving them). `AΣ = Alg(JΣ)`: [DoctrineAlgebras](../EffectiveDomainTheory/DoctrineAlgebras.lean) `Algebra`, `algebra_sup_adjoint`, `algebraOfSup`, `PreservesSup` (suprema of admitted ideals only). `CΣ`: [ContinuousComparison](../EffectiveDomainTheory/ContinuousComparison.lean) `IsCanonicalRetract`, `canonicalEquiv`. The comparison `K`: [PointMonad](../EffectiveDomainTheory/PointMonad.lean) `pointComparison`. Searchable subcategories: [RoundedPoints](../EffectiveDomainTheory/RoundedPoints.lean) `fixedAlgebraIso` (4.42), [RoundedComparison](../EffectiveDomainTheory/RoundedComparison.lean) `fixedEquiv`, `fixedEquiv_comm` (4.43). |
+
+The exit criterion is met as follows. For an arbitrary observed dcpo `D`, `lambdaIso` gives
+`PtΣ(D⊥) ≅ LΣ PtΣ D` with the same extent and value on both sides (`lambda_value`). Under
+it the unit is `lambda_eta`, bind is `lambda_mult` with `kleisliComparison`, and strength
+is `lambda_strength`. On algebras the same three facts are `comparisonIso_eta`,
+`comparisonIso_mult` and `comparisonIso`. On a searchable presentation, `observedIso` gives
+the lift the rounded presentation `ρ̃` on `1 + B`.
+
+These are the representation choices.
+
+* `1 + B` is built inside `B⊥` as the partial elements with a decidable extent, the
+  dependent sum `Σ_{p : 2} B^p`, because the ambient category has no coproducts in general.
+  Its overtness assumes that `2` is overt (`hover`). `Two.overt_two` discharges this when
+  `C` has binary coproducts and `Σ` is closed under binary joins. The relation `ρ̃` is
+  `Σ`-classified when `⊥ ∈ Σ` (`hbot`), since `ρ̃(ā, ∗) = ⊥`.
+* In `f⊥(p, x) = sup({⊥} ∪ {f(x(a)) | a : p})` the union is the impredicative disjunction
+  `Truth.disj`.
+* The value of `λ_P(I)` is `η*(I) = {a | η a ∈ I}`. This is the ideal generated by the
+  values of the defined members, because `I` is a lower set and `η` is monotone.
+* `Partial.lambda` is the comparison `λ_D` of (4.21). `Partial.idealLambda` is the
+  distributive law of Theorem 4.55; both are written `λ` in Part I.
+* The `JΣ`-algebra isomorphism of Corollary 4.56 comes from the order isomorphism of
+  points: on algebras of a KZ doctrine, an isomorphism of carriers preserves the selected
+  suprema (`IdealDoctrine.algebraIsoOfIso`). `comparison_sup_value` records the
+  manuscript's calculation: extent `χ_I(def)` and the supremum of the same value ideal.
+* The observation comparison for `1 + B` uses rounded traces: a `Σ`-valued trace on `B̃`
+  gives an overt union of the opens `δ_z ∘ ψ` (`comap_ofLift_extension`). The manuscript
+  routes the same step through `W(p, x) ⇔ W(⊥) ∨ ∃a : p W(η x(a))`, which comes from the
+  directed decomposition `approx_eq_id`.
+
+The Iteration paragraph after Corollary 4.56 moves to M10. It is stated for the relative
+realizability models, where Theorem 5.5 (M7) makes `N` overt. Its content is the
+least-fixed-point construction and its Elgot iteration from Section 6.5, which are M10's
+scope. Its first step, that an overt union of principal admitted ideals is admitted with
+pairing `∃n u(x_n)`, is the union clause of Theorem 4.2 (`pairing_union`).
+
+The 12 M6 modules depend only on `propext`, `Classical.choice` and `Quot.sound`. This was
+checked for `relates_iff`, `Partial.monad`, `toOmega_relates_iff`, `supArrow_eq_iff`,
+`dcpo`, `freePointedAdjunction`, `extArrow_unique`, `liftMonad_μ_arrow`, `observedMonad`,
+`isScott_positive`, `lambdaIso`, `lambda_natural`, `lambda_eta`, `lambda_mult`,
+`factors_points_observed_iff`, `kleisliComparison`, `kleisliComparison_restriction`,
+`factors_extent_interpret_comp`, `strength_preservesSup`, `strengthObs`,
+`observedStrength`, `observedStrength_isCommutative`, `lambda_strength`,
+`IsSearchable.onePlus`, `completionIso`, `observedIso`, `distributiveLaw`,
+`idealLambda_value`, `algebraMonad`, `algebraMonad_a_value`, `comparisonIso`,
+`comparisonNatIso`, `comparisonIso_mult`, `comparison_sup_value`, `toLift_defined_iff`,
+`mem_positive_toLift`, `admissible_value_toLift` and `admissible_memberFamily_ofLift`.
