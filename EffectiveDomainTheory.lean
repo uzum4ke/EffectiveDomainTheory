@@ -82,3 +82,4 @@ import EffectiveDomainTheory.RedundantBases
 import EffectiveDomainTheory.UnpresentedAlgebraic
 import EffectiveDomainTheory.LiftOrder
 import EffectiveDomainTheory.LiftedDcpo
+import EffectiveDomainTheory.LiftedMonad
