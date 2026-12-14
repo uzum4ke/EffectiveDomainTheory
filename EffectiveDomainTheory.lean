@@ -70,3 +70,4 @@ import EffectiveDomainTheory.RoundedCompletion
 import EffectiveDomainTheory.RoundedTraces
 import EffectiveDomainTheory.RoundedSplitting
 import EffectiveDomainTheory.RoundedPoints
+import EffectiveDomainTheory.RoundedMaps
