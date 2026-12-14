@@ -75,3 +75,4 @@ import EffectiveDomainTheory.RoundedComparison
 import EffectiveDomainTheory.RoundedSeparation
 import EffectiveDomainTheory.ScottBases
 import EffectiveDomainTheory.RationalCuts
+import EffectiveDomainTheory.SearchableBases
