@@ -72,3 +72,4 @@ import EffectiveDomainTheory.RoundedSplitting
 import EffectiveDomainTheory.RoundedPoints
 import EffectiveDomainTheory.RoundedMaps
 import EffectiveDomainTheory.RoundedComparison
+import EffectiveDomainTheory.RoundedSeparation
