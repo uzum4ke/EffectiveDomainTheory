@@ -16,22 +16,28 @@ it is built inside the lift `B⊥` as the partial elements with a *decidable* ex
 generalized element of `B̃` is `∗` or some `b̄` by case analysis on the decidable extent
 (`OnePlus.cases`), as for the two-element chain `2` (§4.8).
 
-* The rows `r̃(z) = {u | ∀a. u = ā ⇒ ∃b. z = b̄ ∧ ρ(a, b)}` are the displayed relation
-  (`OnePlus.mem_rows`). Every row is an ideal, and interpolation follows by cases and (4.11)
-  (`OnePlus.presentation`).
-* The carrier is overt when `2` and `B` are (Lemma 2.13), and the relation is
-  `Σ`-classified when `⊥ ∈ Σ`, by cases (`OnePlus.isSearchable`). The finite-hit dominance
-  contains `⊥` and is closed under binary joins (Lemma 2.4), which makes `2` overt
-  (`Two.overt_two`).
+* `Partial.liftRel` lifts a relation `M ⊆ Y × Z` to `L Y × L Z`. Restricted to `B̃`, the
+  rows `r̃(z) = {u | ∀a. u = ā ⇒ ∃b. z = b̄ ∧ ρ(a, b)}` are the displayed relation
+  (`mem_onePlusRows`, `onePlus_approx_star`, `onePlus_approx_bar_star`,
+  `onePlus_approx_bar_bar`). Every row is an ideal, and interpolation follows by cases and
+  (4.11) (`ApproximationPresentation.onePlus`).
+* The carrier is overt when `2` and `B` are (Lemma 2.13, `onePlus_overt`), and the relation
+  is `Σ`-classified when `⊥ ∈ Σ`, by cases (`onePlus_classified`); together
+  `IsSearchable.onePlus`. With binary coproducts in `C` and `Σ` closed under binary joins
+  (Lemma 2.4), `2` is overt (`Two.overt_two`).
 * A rounded ideal `J` of `B̃` determines the extent `p = ∃b J(b̄)` and, under `p`, the value
-  `{b | J(b̄)} ∈ D_r` (`OnePlus.toLift`). Conversely a partial ideal `(p, x)` gives
-  `J(∗) = ⊤` and `J(b̄) = ∃a : p. x(a)(b)` (`OnePlus.ofLift`). These are inverse order maps,
-  hence an isomorphism of dcpos `D_r̃ ≅ (D_r)⊥` (`OnePlus.completionIso`).
-* The observation structures agree (`OnePlus.observedIso`). A `Σ`-valued trace `S` on `B̃`
-  gives the open `(p, x) ↦ ∃z [z ∈ J(p, x) ∧ S(z)]`, an overt union of the opens
-  `{(p, x) | z ∈ J(p, x)}`. These are `⊤` for `z = ∗` and the positive extension of the
-  coordinate open of `b` for `z = b̄`. Conversely the generators `U⁺` have the traces
-  `∗ ↦ ⊥`, `b̄ ↦ U(r(b))`, which are `Σ`-valued.
+  `{b | J(b̄)} ∈ D_r` (`toLift`, `toLift_value`). Conversely a partial ideal `(p, x)` gives
+  `J(∗) = ⊤` and `J(b̄) = ∃a : p. x(a)(b)` (`ofLift`, `bar_mem_ofLift`). These are inverse
+  order maps (`roundedIso`), hence an isomorphism of dcpos `D_r̃ ≅ (D_r)⊥`
+  (`completionIso`): an order isomorphism preserves directed unions
+  (`Ideal.algebraIsoOfIso`).
+* The observation structures agree (`observedIso`). The generators `U⁺` have the traces
+  `∗ ↦ ⊥`, `b̄ ↦ U(↓b)` under `toLift` (`star_basic_toLift`, `bar_basic_toLift`), which are
+  `Σ`-valued (`positive_comap_toLift_mem`). Conversely a `Σ`-valued trace `S` on `B̃` gives
+  the open `(p, x) ↦ ∃z [z ∈ J(p, x) ∧ S(z)]`, an overt union of the opens
+  `{(p, x) | z ∈ J(p, x)}` (`comap_ofLift_extension`). These are `⊤` for `z = ∗` and the
+  positive extension of the coordinate open of `b` for `z = b̄` (`star_liftCoordinate`,
+  `bar_liftCoordinate`), so they are observations of the lift (`ofLift_preserves`).
 -/
 
 noncomputable section
@@ -876,7 +882,8 @@ theorem ofLift_monotone ⦃T : C⦄ {s s' : T ⟶ (omegaLift ρ R.rounded.carrie
   obtain ⟨I', hI', hII'⟩ := (Partial.relates_iff _ _).mp h (d ≫ e) I
     (by simpa only [Mem, Category.assoc] using hI)
   refine ⟨I', by simpa only [Mem, Category.assoc] using hI', ?_⟩
-  have k := (R.rounded_relates I I').mp hII' (𝟙 W) b (by simpa only [Mem, Category.id_comp] using hbI)
+  have k := (R.rounded_relates I I').mp hII' (𝟙 W) b
+    (by simpa only [Mem, Category.id_comp] using hbI)
   simpa only [Mem, Category.id_comp] using k
 
 /-! ### From rounded ideals to partial elements -/
@@ -931,7 +938,8 @@ theorem valueFamily_isIdeal : Ideal.IsIdeal R.B R.valueFamily where
     intro T j a b ha hb
     rw [holds_valueFamily] at ha hb
     refine (Ideal.directed _ ha hb).map fun V e ⟨w, hw, haw, hbw⟩ => ?_
-    obtain ⟨d, rfl, had⟩ := (bar_le_iff (e ≫ a) w).mp (by simpa only [Mem, Category.assoc] using haw)
+    obtain ⟨d, rfl, had⟩ := (bar_le_iff (e ≫ a) w).mp
+      (by simpa only [Mem, Category.assoc] using haw)
     refine ⟨d, (holds_valueFamily ..).mpr (by simpa only [Mem, Category.assoc] using hw), had, ?_⟩
     exact (bar_le_bar _ _).mp (by simpa only [Mem, Category.assoc] using hbw)
 
@@ -1127,6 +1135,275 @@ def completionIso : R.onePlus.completion ≅ Partial.dcpo R.completion :=
 @[simp] theorem completionIso_hom_f_arrow : R.completionIso.hom.f.arrow = R.toLift := rfl
 
 @[simp] theorem completionIso_inv_f_arrow : R.completionIso.inv.f.arrow = R.ofLift := rfl
+
+/-! ## Observations -/
+
+section Observations
+
+open OnePlus
+
+variable {R}
+
+/-- Degeneracy of a context is local. -/
+theorem degenerate_of_locally {T : C} (h : Locally T (fun S _ => Truth.Degenerate ρ S)) :
+    Truth.Degenerate ρ T := by
+  obtain ⟨S, d, hd, hS⟩ := h
+  have := hd
+  have k : (Truth.falsum ρ T).Factors (d ≫ 𝟙 T) := (Truth.holds_falsum ρ _).mpr hS
+  exact (Truth.holds_falsum ρ (𝟙 T)).mp (holds_of_cover d k)
+
+theorem onePlus_mem_basic (z w : Γ ⟶ (OnePlus.obj R.B).carrier) :
+    R.onePlus.Mem z (w ≫ R.onePlus.basic.arrow) ↔ R.onePlus.Approx z w :=
+  mem_basic (R := R.onePlus) z w
+
+/-! ### The basis of `1 + B` in `(D_r)⊥` -/
+
+/-- `φ(↓b̄) = η(↓b)`. -/
+theorem bar_basic_toLift (b : Γ ⟶ R.B.carrier) :
+    b ≫ bar R.B ≫ R.onePlus.basic.arrow ≫ R.toLift =
+      b ≫ R.basic.arrow ≫ (omegaLift ρ R.rounded.carrier).defined := by
+  have hm : ∀ ⦃T : C⦄ (e : T ⟶ Γ) (c : T ⟶ R.B.carrier), R.Mem c (e ≫ b ≫ R.basic.arrow) ↔
+      R.onePlus.Mem (c ≫ bar R.B) (e ≫ b ≫ bar R.B ≫ R.onePlus.basic.arrow) := by
+    intro T e c
+    have e1 : e ≫ b ≫ R.basic.arrow = (e ≫ b) ≫ R.basic.arrow := (Category.assoc _ _ _).symm
+    have e2 : e ≫ b ≫ bar R.B ≫ R.onePlus.basic.arrow =
+        ((e ≫ b) ≫ bar R.B) ≫ R.onePlus.basic.arrow := by simp only [Category.assoc]
+    rw [e1, e2, mem_basic, onePlus_mem_basic, onePlus_approx_bar_bar]
+  have k := (toLift_value (b ≫ bar R.B ≫ R.onePlus.basic.arrow) (b ≫ R.basic.arrow)).mpr
+    ⟨(factors_extentSub _).mpr ((R.rounded_inhabited (b ≫ R.basic.arrow)).map
+      fun T e ⟨c, hc⟩ => ⟨c, (hm e c).mp hc⟩), hm⟩
+  simpa only [Category.assoc] using k
+
+/-- `φ(↓∗) = ⊥`: the new least basis point is the undefined element. -/
+theorem star_basic_toLift :
+    star R.B ≫ R.onePlus.basic.arrow ≫ R.toLift = Partial.bot ρ R.rounded.carrier := by
+  apply (omegaLift ρ R.rounded.carrier).hom_ext
+  intro T x I
+  rw [Partial.bot_value]
+  have e1 : x ≫ star R.B ≫ R.onePlus.basic.arrow ≫ R.toLift =
+      ((x ≫ star R.B) ≫ R.onePlus.basic.arrow) ≫ R.toLift := by simp only [Category.assoc]
+  rw [e1, toLift_value]
+  constructor
+  · rintro ⟨hJ, -⟩
+    refine degenerate_of_locally (((factors_extentSub _).mp hJ).map fun S d ⟨c, hc⟩ => ?_)
+    have e2 : d ≫ (x ≫ star R.B) ≫ R.onePlus.basic.arrow =
+        (toUnit S ≫ star R.B) ≫ R.onePlus.basic.arrow := by
+      rw [← Category.assoc, ← Category.assoc, toUnit_unique (d ≫ x) (toUnit S)]
+    rw [e2, onePlus_mem_basic, onePlus_approx_bar_star] at hc
+    exact hc
+  · intro hT
+    exact ⟨hT.factors _ _, fun S e c =>
+      ⟨fun _ => (hT.comp e).factors _ _, fun _ => (hT.comp e).factors _ _⟩⟩
+
+/-! ### `φ` is effective -/
+
+/-- The trace of `U⁺ ∘ φ` at `b̄` is the trace of `U` at `b`. -/
+theorem mem_trace_toLift_bar (b : Γ ⟶ R.B.carrier) (U : Γ ⟶ (Upper.obj R.rounded).carrier) :
+    Upper.Mem (OnePlus.obj R.B) (b ≫ bar R.B)
+        (((U ≫ Partial.positive R.rounded) ≫ Upper.comap R.roundedIso.hom) ≫
+          R.onePlus.traceMap.arrow) ↔
+      Upper.Mem R.B b (U ≫ R.traceMap.arrow) := by
+  refine (mem_traceMap (R := R.onePlus) _ _).trans ((Upper.mem_comap _ _ _).trans ?_)
+  have e1 : ((b ≫ bar R.B) ≫ R.onePlus.basic.arrow) ≫ R.roundedIso.hom.arrow =
+      (b ≫ R.basic.arrow) ≫ (omegaLift ρ R.rounded.carrier).defined := by
+    simp only [roundedIso_hom_arrow, Category.assoc]
+    exact bar_basic_toLift b
+  rw [e1, Partial.eta_mem_positive, mem_traceMap]
+
+/-- The trace of `U⁺ ∘ φ` at `∗` is false: `U⁺(⊥) = ⊥`. -/
+theorem mem_trace_toLift_star (U : Γ ⟶ (Upper.obj R.rounded).carrier) :
+    Upper.Mem (OnePlus.obj R.B) (toUnit Γ ≫ star R.B)
+        (((U ≫ Partial.positive R.rounded) ≫ Upper.comap R.roundedIso.hom) ≫
+          R.onePlus.traceMap.arrow) ↔
+      Truth.Degenerate ρ Γ := by
+  refine ⟨fun h => ?_, fun hΓ => hΓ.factors _ _⟩
+  have h' := ((mem_traceMap (R := R.onePlus) _ _).trans (Upper.mem_comap _ _ _)).mp h
+  have e1 : ((toUnit Γ ≫ star R.B) ≫ R.onePlus.basic.arrow) ≫ R.roundedIso.hom.arrow =
+      toUnit Γ ≫ Partial.bot ρ R.rounded.carrier := by
+    simp only [roundedIso_hom_arrow, Category.assoc]
+    rw [star_basic_toLift]
+  rw [e1, Partial.mem_positive] at h'
+  refine degenerate_of_locally (h'.map fun S d ⟨x, hx, _⟩ => ?_)
+  rw [← Category.assoc, Partial.bot_value] at hx
+  exact hx
+
+/-- **Theorem 4.53**, observations: each generator `U⁺` of the lift pulls back along `φ` to
+an observation of `1 + B`. It is Scott open, and its trace is `Σ`-valued: `⊥` at `∗` and the
+trace of `U` at `b̄`. -/
+theorem positive_comap_toLift_mem (hbot : σ.Factors (Truth.bot ρ)) {T : C}
+    (U : T ⟶ (Upper.obj R.rounded).carrier) (hU : (R.obs σ).Factors U) :
+    (R.onePlus.obs σ).Factors
+      ((U ≫ Partial.positive R.rounded) ≫ Upper.comap R.roundedIso.hom) := by
+  obtain ⟨hUs, hUt⟩ := (R.factors_obs_iff U).mp hU
+  refine (R.onePlus.factors_obs_iff _).mpr
+    ⟨Upper.IsScott.invImage R.completionIso.hom (Partial.isScott_positive hUs), ?_⟩
+  rw [Positive.factors_uppers_iff]
+  intro S e z
+  refine OnePlus.admissible_cases z _ (fun S' d b hb => ?_) (fun S' d hd => ?_)
+  · refine (congrArg (Admissible ρ σ) (eq_of_holds fun V k => ?_)).mpr
+      ((Positive.factors_uppers_iff _).mp hUt (d ≫ e) b)
+    rw [holds_pull, Points.factors_value, Points.factors_value]
+    have e1 : (k ≫ d) ≫ z = (k ≫ b) ≫ bar R.B := by rw [Category.assoc, hb, Category.assoc]
+    have e2 : (k ≫ d) ≫ e ≫ ((U ≫ Partial.positive R.rounded) ≫
+        Upper.comap R.roundedIso.hom) ≫ R.onePlus.traceMap.arrow =
+        ((((k ≫ d ≫ e) ≫ U) ≫ Partial.positive R.rounded) ≫ Upper.comap R.roundedIso.hom) ≫
+          R.onePlus.traceMap.arrow := by simp only [Category.assoc]
+    rw [e1, e2, mem_trace_toLift_bar]
+    simp only [Category.assoc]
+  · refine (congrArg (Admissible ρ σ) (eq_of_holds fun V k => ?_)).mpr
+      (Truth.admissible_falsum hbot S')
+    rw [holds_pull, Points.factors_value, Truth.holds_falsum]
+    have e1 : (k ≫ d) ≫ z = toUnit V ≫ star R.B := by
+      rw [Category.assoc, hd, comp_toUnit_assoc]
+    have e2 : (k ≫ d) ≫ e ≫ ((U ≫ Partial.positive R.rounded) ≫
+        Upper.comap R.roundedIso.hom) ≫ R.onePlus.traceMap.arrow =
+        ((((k ≫ d ≫ e) ≫ U) ≫ Partial.positive R.rounded) ≫ Upper.comap R.roundedIso.hom) ≫
+          R.onePlus.traceMap.arrow := by simp only [Category.assoc]
+    rw [e1, e2, mem_trace_toLift_star]
+
+/-! ### `ψ` is effective -/
+
+variable (R) in
+/-- The coordinate opens of `1 + B`, read on `(D_r)⊥` through `ψ`. -/
+def liftCoordinate :
+    (OnePlus.obj R.B).carrier ⟶ (Upper.obj (Partial.obj (omegaLift ρ) R.rounded)).carrier :=
+  R.onePlus.coordinate ≫ Upper.comap R.roundedIso.inv
+
+theorem mem_liftCoordinate (z : Γ ⟶ (OnePlus.obj R.B).carrier)
+    (s : Γ ⟶ (omegaLift ρ R.rounded.carrier).obj) :
+    Upper.Mem (Partial.obj (omegaLift ρ) R.rounded) s (z ≫ R.liftCoordinate) ↔
+      R.onePlus.Mem z (s ≫ R.ofLift) := by
+  rw [liftCoordinate, ← Category.assoc, Upper.mem_comap, mem_coordinate]
+  rfl
+
+/-- `δ_{b̄} ∘ ψ = (δ_b)⁺`. -/
+theorem bar_liftCoordinate (b : Γ ⟶ R.B.carrier) :
+    b ≫ bar R.B ≫ R.liftCoordinate = (b ≫ R.coordinate) ≫ Partial.positive R.rounded := by
+  apply Upper.ext
+  intro T e s
+  have e1 : e ≫ b ≫ bar R.B ≫ R.liftCoordinate = ((e ≫ b) ≫ bar R.B) ≫ R.liftCoordinate := by
+    simp only [Category.assoc]
+  have e2 : e ≫ (b ≫ R.coordinate) ≫ Partial.positive R.rounded =
+      (e ≫ b ≫ R.coordinate) ≫ Partial.positive R.rounded := by simp only [Category.assoc]
+  rw [e1, e2, mem_liftCoordinate, bar_mem_ofLift, Partial.mem_positive]
+  constructor
+  · rintro ⟨I, rfl, hI⟩
+    refine Locally.here ⟨I, Category.id_comp _, ?_⟩
+    rw [Category.id_comp, ← Category.assoc, mem_coordinate]
+    exact hI
+  · intro h
+    obtain ⟨I, rfl⟩ := Partial.exists_value_of_locally (h.map fun _ d ⟨x, hx, _⟩ => ⟨x, hx⟩)
+    refine ⟨I, rfl, Mem.of_locally (h.map fun V d ⟨x, hx, hxU⟩ => ?_)⟩
+    obtain rfl : x = d ≫ I := Partial.value_unique (L := omegaLift ρ) hx (Category.assoc _ _ _).symm
+    have k := (mem_coordinate R (d ≫ e ≫ b) (d ≫ I)).mp
+      (by simpa only [Category.assoc] using hxU)
+    exact k
+
+/-- `δ_∗ ∘ ψ = ⊤`. -/
+theorem star_liftCoordinate :
+    star R.B ≫ R.liftCoordinate = Upper.top (Partial.obj (omegaLift ρ) R.rounded) := by
+  apply Upper.ext
+  intro T e s
+  have e1 : e ≫ star R.B ≫ R.liftCoordinate = (toUnit T ≫ star R.B) ≫ R.liftCoordinate := by
+    rw [← Category.assoc, toUnit_unique e (toUnit T)]
+  rw [e1, mem_liftCoordinate]
+  exact ⟨fun _ => Upper.mem_top .., fun _ => onePlus_star_mem (s ≫ R.ofLift)⟩
+
+/-- The coordinate opens of `1 + B`, read through `ψ`, are observations of the lift,
+uniformly: `⊤` at `∗` and the generator `(δ_b)⁺` at `b̄`. -/
+theorem liftCoordinate_mem (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
+    (Partial.observed (R.observed hD)).obs.Factors R.liftCoordinate := by
+  have k := OnePlus.cases (𝟙 _) (pull R.liftCoordinate (Partial.observed (R.observed hD)).obs)
+    (fun S d b hb => ?_) (fun S d hd => ?_)
+  · rw [holds_pull, Category.id_comp] at k
+    exact k
+  · rw [Category.comp_id] at hb
+    rw [holds_pull, hb, Category.assoc, bar_liftCoordinate]
+    exact Partial.positive_mem_observed (R.observed hD) (R.coordinate_mem_obs_at hR b)
+  · rw [Category.comp_id] at hd
+    rw [holds_pull, hd, Category.assoc, star_liftCoordinate]
+    exact ObservedDcpo.obs_top _ S
+
+/-- The open of a `Σ`-valued rounded trace `S` on `1 + B`, read on `(D_r)⊥`, is the union of
+the opens `δ_z ∘ ψ` over the subfamily `{z | S(z)}`. -/
+theorem comap_ofLift_extension {T : C} (t : T ⟶ (Upper.obj (OnePlus.obj R.B)).carrier) :
+    (t ≫ R.onePlus.extensionMap.arrow) ≫ Upper.comap R.roundedIso.inv =
+      Upper.union (Partial.obj (omegaLift ρ) R.rounded)
+        (Family.image R.liftCoordinate (R.onePlus.familyOf t)) := by
+  apply Upper.ext
+  intro T' e s
+  rw [Upper.mem_union_image, ← Category.assoc, Upper.mem_comap, ← Category.assoc,
+    mem_extensionMap (R := R.onePlus)]
+  simp only [familyOf, Family.holds_changeParam]
+  constructor
+  · refine fun h => h.map fun _ d ⟨z, hz, hzt⟩ => ⟨z, ?_, ?_⟩
+    · simpa only [Category.assoc] using hzt
+    · rw [mem_liftCoordinate]
+      simpa only [Mem, roundedIso_inv_arrow, Category.assoc] using hz
+  · refine fun h => h.map fun _ d ⟨z, hzt, hz⟩ => ⟨z, ?_, ?_⟩
+    · rw [mem_liftCoordinate] at hz
+      simpa only [Mem, roundedIso_inv_arrow, Category.assoc] using hz
+    · simpa only [Category.assoc] using hzt
+
+/-- **Theorem 4.53**, observations: every observation of `1 + B` pulls back along `ψ` to an
+observation of the lift. Its trace `S` is `Σ`-valued, so `{z | S(z)}` is an overt subfamily
+of the overt basis `1 + B`, and the pulled-back open is the union of the observations
+`δ_z ∘ ψ` over it. -/
+theorem ofLift_preserves (hD : IsDominance ρ σ) (hover : Overt ρ σ (Two.obj ρ).carrier)
+    (hR : R.IsSearchable σ) {T : C} (V : T ⟶ (Upper.obj R.onePlus.rounded).carrier)
+    (hV : (R.onePlus.obs σ).Factors V) :
+    (Partial.observed (R.observed hD)).obs.Factors (V ≫ Upper.comap R.roundedIso.inv) := by
+  obtain ⟨hVs, hVt⟩ := (R.onePlus.factors_obs_iff V).mp hV
+  have hVe : (V ≫ R.onePlus.traceMap.arrow) ≫ R.onePlus.extensionMap.arrow = V := by
+    simpa only [Category.assoc] using
+      R.onePlus.traceMap_extensionMap ((Upper.factors_scottLocus _).mpr hVs)
+  have hF : Admissible ρ σ (R.onePlus.familyOf (V ≫ R.onePlus.traceMap.arrow)) :=
+    (Positive.admissible_changeParam_iff _).mpr hVt
+  have hFo := OvertFamily.of_admissible hD (onePlus_overt hover hR.overt) hF
+  have e : V ≫ Upper.comap R.roundedIso.inv = Upper.union (Partial.obj (omegaLift ρ) R.rounded)
+      (Family.image R.liftCoordinate (R.onePlus.familyOf (V ≫ R.onePlus.traceMap.arrow))) := by
+    conv_lhs => rw [← hVe]
+    exact comap_ofLift_extension _
+  have hg := liftCoordinate_mem hD hR
+  have hu := ObservationAlgebra.union_arrow (Partial.observed (R.observed hD)).isObservation
+    (Family.image (Subobject.factorThru _ _ hg)
+      (R.onePlus.familyOf (V ≫ R.onePlus.traceMap.arrow))) (hFo.image _)
+  rw [← Family.image_comp, Subobject.factorThru_arrow] at hu
+  have h := Subobject.factors_comp_arrow (P := (Partial.observed (R.observed hD)).obs)
+    (ObservationAlgebra.union (Partial.observed (R.observed hD)).isObservation
+      (Family.image (Subobject.factorThru _ _ hg)
+        (R.onePlus.familyOf (V ≫ R.onePlus.traceMap.arrow))) (hFo.image _))
+  rw [hu] at h
+  rw [e]
+  exact h
+
+/-! ### The observed isomorphism -/
+
+variable (R) in
+/-- **Theorem 4.53**, last assertion: for a searchable presentation `(B, r)`, the observed
+lift `((D_r)⊥, ⟨O_r⁺⟩)` is the rounded completion of `1 + B` with its observations. On
+carriers the isomorphism is `J ↦ (∃b J(b̄), {b | J(b̄)})`, with inverse
+`(p, x) ↦ {∗} ∪ {b̄ | ∃a : p. x(a)(b)}`. -/
+def observedIso (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ))
+    (hover : Overt ρ σ (Two.obj ρ).carrier) (hR : R.IsSearchable σ) :
+    R.onePlus.observed hD ≅ Partial.observed (R.observed hD) where
+  hom := ObservedDcpo.homOfGenerators (R.onePlus.observed hD) R.completionIso.hom
+    fun _ V hV => by
+      obtain ⟨U, hU, rfl⟩ := (Partial.factors_positiveObs V).mp hV
+      exact positive_comap_toLift_mem hbot U hU
+  inv := ⟨R.completionIso.inv, fun _ V hV => ofLift_preserves hD hover hR V hV⟩
+  hom_inv_id := ObservedDcpo.Hom.ext R.completionIso.hom_inv_id
+  inv_hom_id := ObservedDcpo.Hom.ext R.completionIso.inv_hom_id
+
+@[simp] theorem observedIso_hom_arrow (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ))
+    (hover : Overt ρ σ (Two.obj ρ).carrier) (hR : R.IsSearchable σ) :
+    (R.observedIso hD hbot hover hR).hom.map.f.arrow = R.toLift := rfl
+
+@[simp] theorem observedIso_inv_arrow (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ))
+    (hover : Overt ρ σ (Two.obj ρ).carrier) (hR : R.IsSearchable σ) :
+    (R.observedIso hD hbot hover hR).inv.map.f.arrow = R.ofLift := rfl
+
+end Observations
 
 end ApproximationPresentation
 
