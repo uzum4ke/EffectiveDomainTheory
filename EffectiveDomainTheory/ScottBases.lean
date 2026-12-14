@@ -135,9 +135,11 @@ theorem wayBelow₂ (hb : IsScottBasis D κ) (h : Ideal.IsContinuous D) {d d' x 
     (hdx : (Ideal.wayBelow D).Holds d x) (hdx' : (Ideal.wayBelow D).Holds d' x) :
     Locally Γ (fun V e => ∃ b : V ⟶ B, (Ideal.wayBelow D).Holds (e ≫ d) (b ≫ κ) ∧
       (Ideal.wayBelow D).Holds (e ≫ d') (b ≫ κ) ∧ (Ideal.wayBelow D).Holds (b ≫ κ) (e ≫ x)) := by
-  have hU : Upper.IsScott D (lift (d ≫ Ideal.wayAbove D) (d' ≫ Ideal.wayAbove D) ≫ Upper.meet D.A) :=
+  have hU : Upper.IsScott D
+      (lift (d ≫ Ideal.wayAbove D) (d' ≫ Ideal.wayAbove D) ≫ Upper.meet D.A) :=
     (Ideal.isScott_wayAbove_at D h d).meet (Ideal.isScott_wayAbove_at D h d')
-  have hx : Upper.Mem D.A x (lift (d ≫ Ideal.wayAbove D) (d' ≫ Ideal.wayAbove D) ≫ Upper.meet D.A) :=
+  have hx : Upper.Mem D.A x
+      (lift (d ≫ Ideal.wayAbove D) (d' ≫ Ideal.wayAbove D) ≫ Upper.meet D.A) :=
     (Upper.mem_meet ..).mpr ⟨(Ideal.mem_wayAbove ..).mpr hdx, (Ideal.mem_wayAbove ..).mpr hdx'⟩
   refine ((hb _ hU x).mp hx).map fun _ e ⟨b, hbU, hbx⟩ => ?_
   rw [← Category.assoc, comp_lift, Upper.mem_meet, ← Category.assoc, Ideal.mem_wayAbove,
@@ -367,7 +369,8 @@ theorem ofRounded_toRounded : ofRounded h hb ≫ toRounded h hb = 𝟙 _ := by
     obtain ⟨V, d, hd, c, hc, hbc⟩ := (Ideal.mem_lowerImage ..).mp hm
     apply Ideal.mem_reflect (basis D κ) d
     have hbc' : (basis D κ).relates (d ≫ b) c :=
-      (OmegaCat.induced_relates ..).mpr (by simpa only [Category.assoc, inductionMap_arrow] using hbc)
+      (OmegaCat.induced_relates ..).mpr
+        (by simpa only [Category.assoc, inductionMap_arrow] using hbc)
     exact Ideal.lower (basis D κ) hbc' (by simpa only [Category.assoc] using hc)
   · intro hI
     obtain ⟨V, d, hd, c, hc, hbc⟩ := ((presentation h hb).mem_iff_rounded I b).mp hI
@@ -396,7 +399,8 @@ def iso : D ≅ (presentation h hb).completion :=
 @[simp] theorem iso_inv_f : (iso h hb).inv.f = ofRounded h hb := rfl
 
 /-- Proof of Theorem 4.44: the isomorphism sends `κb` to `r(b)`. -/
-theorem inductionMap_toRounded : D.A.inductionMap κ ≫ toRounded h hb = (presentation h hb).basic := by
+theorem inductionMap_toRounded :
+    D.A.inductionMap κ ≫ toRounded h hb = (presentation h hb).basic := by
   apply OmegaCat.inductionMap_cancel
   rw [Category.assoc, toRounded_incl, ApproximationPresentation.basic_incl]
   rfl
