@@ -87,3 +87,4 @@ import EffectiveDomainTheory.LiftedObservations
 import EffectiveDomainTheory.LiftedPoints
 import EffectiveDomainTheory.LiftedKleisli
 import EffectiveDomainTheory.LiftedStrength
+import EffectiveDomainTheory.LiftedStrengthLaws
