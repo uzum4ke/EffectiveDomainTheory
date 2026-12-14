@@ -89,3 +89,4 @@ import EffectiveDomainTheory.LiftedKleisli
 import EffectiveDomainTheory.LiftedStrength
 import EffectiveDomainTheory.LiftedStrengthLaws
 import EffectiveDomainTheory.LiftedPresentation
+import EffectiveDomainTheory.PartialDistributive
