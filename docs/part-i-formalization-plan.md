@@ -275,3 +275,76 @@ subobjects of Set hold pointwise. Internal way-below at global points implies wa
 in Set. The two chains together with `0` are ideals with supremum `1`, so only `0` is way
 below `1`. The 28 M4 modules depend only on `propext`, `Classical.choice` and
 `Quot.sound`.
+
+## M5 declaration ledger
+
+An approximation presentation is an `ApproximationPresentation`. It has a Kleisli
+endomorphism `r : B → Idl(B)` of the ordinary ideal completion with `r ≤ y_B` and
+`r ⋆ r = r`, and `ρ(a, b)` is `Approx`. `IsSearchable` asks that `B` be `Σ`-overt and `ρ`
+be `Σ`-classified. The order of `B` stays Ω-valued throughout. No statement assumes that
+inclusion of rounded ideals is semidecidable. The rounded completion `D_r` is the fixed
+subobject of `r♯` inside `Idl(B)`, and membership in a rounded ideal is read through that
+subobject. Every statement therefore holds uniformly in the parameter context. As in M4,
+results that test effective points assume `IsDominance ρ σ`.
+
+| Part I items | Lean declarations |
+| --- | --- |
+| §4.9, (4.10) | [IdealCompletion](../EffectiveDomainTheory/IdealCompletion.lean) (M2): extension and the Kleisli composite `⋆`. [RoundedCompletion](../EffectiveDomainTheory/RoundedCompletion.lean): `mem_extend_iff`. [RoundedMaps](../EffectiveDomainTheory/RoundedMaps.lean): `admissible_convolve` (`⋆` of `Σ`-classified matrices over an overt middle). |
+| 4.35, (4.11) | [RoundedCompletion](../EffectiveDomainTheory/RoundedCompletion.lean): `ApproximationPresentation` (fields `B`, `r`, `le_yoneda`, `idempotent`), `Approx` (`ρ`), `relation`, `Approx.le` (refinement), `Approx.interpolate`, `approx_iff_interpolate` (interpolation), `row_inhabited`, `row_directed`, `IsSearchable`, `IsSearchable.admissible`. |
+| 4.36, (4.12) | [RoundedCompletion](../EffectiveDomainTheory/RoundedCompletion.lean): `locus`, `rounded` (`D_r`), `incl`, `proj`, `inclScott_projScott` and `projScott_inclScott` (the splitting `j_r q_r = r♯`, `q_r j_r = id`), `sup` and `mem_sup` (directed suprema are unions), `continuous`, `basic` (`κ(b) = r(b)`), `reconstruct` (`I = ⋁_{b∈I} r(b)`), `basic_wayBelow` (`I(b) ⇒ r(b) ≪ I`), `ofContinuous` and `continuousIso` (every continuous dcpo, with `B = D` and `r(x) = ⇓x`). Upward rounding: `roundUp` (`ρ↑`), `IsRounded`, `IsRounded.upper` (fixed points are upper), `isRounded_roundUp`, `IsSearchable.admissible_roundUp` (restriction to `Σ^B`). |
+| 4.37, (4.13) | [RoundedTraces](../EffectiveDomainTheory/RoundedTraces.lean): `trace`, `extension`, `trace_extension`, `extension_trace`, `trace_isRounded`, `roundedTraceOrderIso`, `traceMap`, `extensionMap`, `roundedTraceIso` (Scott opens of `D_r` and rounded predicates, as objects). |
+| 4.38–4.39 | [RoundedTraces](../EffectiveDomainTheory/RoundedTraces.lean): `obs` (`O_r`), `factors_obs_iff`, `obsTraceIso`, `obs_isObservation`, `observed`, `effective`, `effectiveContinuous`, `coordinate` (`δ_a`), `coordinate_mem_obs` (uniformly in `a`), `coordinate_mem_obs_at`. |
+| 4.40 | [RoundedSplitting](../EffectiveDomainTheory/RoundedSplitting.lean): `sigmaBasis` (`(B, O^Σ_B)`), `freeAlgebra`, `kleisliArrow`, `kleisliArrow_le_id`, `kleisliArrow_idempotent`, `freeIdempotent`, `inclEff`, `projEff`, `inclEff_projEff`, `projEff_inclEff`, `splitting`, `obs_eq_restriction` (the splitting carries exactly `O_r`), `isCanonicalRetract`. |
+| 4.41, (4.14) | [RoundedPoints](../EffectiveDomainTheory/RoundedPoints.lean): `sigmaRounded`, `points_eq`, `pointsIso` (`PtΣ(D_r) ≅ D_r ×_{Ω^B} Σ^B` over `D_r`), `observe_eq` (`Obs_r(I, S) = ∃b [I(b) ∧ S(b)]`), `basicPoint`, `basic_mem_points`. |
+| 4.42 | [RoundedPoints](../EffectiveDomainTheory/RoundedPoints.lean): `admitted_iff`, `r_admitted`, `rJ`, `rJ_idempotent`, `fixedSplitting`, `fixedLocus`, `fixed_eq_points`, `fixedAlgebraIso` (the fixed subalgebra of `r♯` on `JΣ B` is `PtΣ(D_r)`, as `JΣ`-algebras). |
+| 4.43 | [RoundedComparison](../EffectiveDomainTheory/RoundedComparison.lean): `isRoundedJ_iff`, `admitted_iff_classified`, `roundedKleisliEquiv` (rounded `JΣ`-Kleisli arrows are the rounded `Σ`-classified matrices), `karoubi`, `karoubiHomEquiv`, `fixedEquiv` (effective maps and algebra maps of the fixed algebras), `fixedEquiv_comm` (that algebra map is `PtΣ(F)`), `pointComparison_map_bijective` (fullness and faithfulness on morphisms). |
+| §4.9.1, (4.15), 4.44 | [ScottBases](../EffectiveDomainTheory/ScottBases.lean): `wayAbove`, `isScott_wayAbove` (the basic predicates are Scott open), `IsScottBasis`, `presentation`, `approx_le_yoneda`, `approx_idempotent`, `toRounded` (`x ↦ W_x`), `ofRounded` (`I ↦ ⋁ κb`), `omegaIso`, `iso`, `obs`, `observedIso`, `effectiveIso`, `presentation_isSearchable`, `searchableIso`. `κ` need not be injective. |
+| 4.45 | [RationalCuts](../EffectiveDomainTheory/RationalCuts.lean): `RationalOrder`, `presentation`, `isSearchable`, `IsCut`, `exists_member_iff_isCut`, `whole`, `reconstruct`, `compactLocus_eq_falsum`, `not_isAlgebraic`, `continuous_isSearchable_compactLocus`, `exists_point_iff_isCut`, `coordinate_obs`, `SetModel.rationalOrder`, `SetModel.rationalCuts_not_isAlgebraic`. |
+| 4.46, (4.16), (4.17) | [RoundedMaps](../EffectiveDomainTheory/RoundedMaps.lean): `mapKleisli` (`m_F`), `IsRoundedArrow` (4.16), `isRoundedArrow_iff`, `mapOf` (`F_m(I) = m♯ I`), `mapOf_incl`, `extend_eq_proj_mapOf_incl` (the square with both splittings), `mapKleisli_mapOf`, `mapOf_mapKleisli`, `trace_comap` (4.17), `IsEffectiveMap`, `effective_tfae` (1 ⇔ 2 ⇔ 3), `effectiveEquiv`, `effectiveEquiv_id`, `effectiveEquiv_comp`, `SearchablePresentation`, `toEffective`, `toEffectiveFullyFaithful`. Algebraic specialization: `algebraic`, `algebraic_isSearchable_iff`, `algebraicIso`, `algebraic_points`, `algebraicObsIso`. |
+| 4.47 | [RoundedCompletion](../EffectiveDomainTheory/RoundedCompletion.lean): `basic_wayBelow`. [RoundedMaps](../EffectiveDomainTheory/RoundedMaps.lean): `IsExact`, `mem_iff_wayBelow`, `mem_mapKleisli_iff_wayBelow`. [RedundantBases](../EffectiveDomainTheory/RedundantBases.lean): `SetModel.Redundant.converse_fails`, `SetModel.Redundant.not_isExact`. |
+| 4.48 | [RoundedSeparation](../EffectiveDomainTheory/RoundedSeparation.lean): `relates_iff_obs`, `effectivePoints_map_injective`, `eq_of_basic`, `eq_of_obsComap`. |
+| Remark after 4.34 | [RoundedSeparation](../EffectiveDomainTheory/RoundedSeparation.lean): `IsObsTranspose`, `obsTranspose`, `transposeExtension`, `extension_tfae`, `extension_unique`. |
+| 4.49 | [SearchableBases](../EffectiveDomainTheory/SearchableBases.lean): `IsPositiveBasis`, `factors_locus_iff`, `locus_eq_semidecidable`, `isPullback`, `semidecidableIso` (`JΣ B ≅ Idl(B) ×_{Ω^B} Σ^B`). The criterion after it: `HasPositiveBasis`, `hasPositiveBasis_iff`, `canonicalPresentation`, `separation_isPositive`, `freeSeparationIso`, `hasPositiveBasis_iff_preorder`. |
+| §4.11.1, 4.50, (4.18)–(4.20) | [PositiveSpectra](../EffectiveDomainTheory/PositiveSpectra.lean): `traceLocus` (`Γ_r`), `traceLocus_rounded`, `traceLocus_isObservation` (closure under `Σ`-constants, finite meets and overt joins), `delta` (`δ_a`), `IsSpectral`, `spec` (`Spec_Ω`), `sigmaSpec` (`Spec_Σ`), `deltaJoin_top` (4.18), `deltaJoin_approx` (4.19), `deltaJoin_pair` (4.20), `deltaJoin_expand` (`u = ⋁ u(b) ∧ δ_b`), `specIso`, `sigmaSpecIso`, `sigmaSpecIso_comm`. |
+| 4.51 | [PositiveSpectra](../EffectiveDomainTheory/PositiveSpectra.lean): `IsHom`, `inverseImage`, `isHom_inverseImage`, `matrix` (`m(b, c) = h(δ_c)(b)`), `matrix_isRoundedArrow`, `matrix_admissible`, `positiveDuality`, `positiveDuality_matrix`, `inverseImage_matrix`, `positiveDuality_id`, `positiveDuality_comp`, `matrix_comp` (convolution). |
+| C.4 | [SearchableProducts](../EffectiveDomainTheory/SearchableProducts.lean): `prodR` (`ρ × σ`), `prod`, `prod_approx`, `IsSearchable.prod`, `fstHom`, `sndHom`, `projPair_pairArrow` (an ideal is the product of its lower projections), `roundedProdIso` (`D_{r×s} ≅ D_r × D_s`), `completionProdIso`, `obs_iff` (`O_{r×s}` is the structure of Proposition 4.19), `prodIso`, `prodIsLimit` and `effectiveProdIsLimit` (Proposition C.4.1). |
+
+The exit criterion is met as follows. `effectiveEquiv` sends a positive rounded matrix to
+an effective map `D_r → D_s` of semantic completions, and `mapKleisli_mapOf` recovers the
+matrix. `fixedEquiv` sends the same matrix to an algebra map of computational completions,
+and `fixedEquiv_comm` shows that this map is `PtΣ` of the effective map. `trace_comap`
+shows that both act on observations by (4.17). `positiveDuality_matrix` and
+`matrix_inverseImage` recover the matrix from the trace homomorphism `F*`. The rational-cut
+check is `RationalOrder.continuous_isSearchable_compactLocus`.
+
+These are the representation choices.
+
+* A weighted join `⋁_c φ(c) ∧ δ_c` in `Γ_r` is the union of an overt subfamily of `Γ_r`,
+  the subfamily cut out by `φ`. Product traces in C.4 use the same encoding.
+* `Spec_Σ(Γ_r)` is the pullback of `Spec_Ω(Γ_r)` along postcomposition with `i : Σ → Ω`.
+  So a `Σ`-valued map is spectral when its composite with `i` is, as in "interpreted
+  through `i`".
+* The closure of `Γ_r` is a hypothesis `hO` of the spectral results.
+  `traceLocus_isObservation` discharges it.
+* The projections of the product presentation in C.4 are the effective maps that Theorem
+  4.46 assigns to the matrices `(b, c) ↦ r(b)` and `(b, c) ↦ s(c)`. Their roundedness
+  uses inhabitation of the other factor's rows.
+* Remark 4.47 says only that the converse need not hold. The counterexample is in Set. Its
+  basis is the two-element order. Every row is `{false}`. The only rounded ideal is
+  `{false}`, and `r(true) ≪ {false}` although `true ∉ {false}`.
+
+Example 4.45 is proved for any `RationalOrder`, that is, the rationals with overt carrier
+and `Σ`-classified `<`, read internally. It is instantiated in Set. Two clauses need a
+realizability model: the instance in a relative realizability topos, and the description
+of global points in Eff as lower semicomputable extended reals. They move to M7, which
+constructs those models. `EffectiveToposModel.nat_overt` already gives overtness of `N`
+in Eff.
+
+The 13 M5 modules depend only on `propext`, `Classical.choice` and `Quot.sound`. This was
+checked for `continuousIso`, `roundedTraceIso`, `effectiveContinuous`, `splitting`,
+`pointsIso`, `fixedAlgebraIso`, `fixedEquiv_comm`, `roundedKleisliEquiv`,
+`effectiveEquiv`, `effective_tfae`, `mapKleisli_mapOf`, `trace_comap`, `mem_iff_wayBelow`,
+`extension_tfae`, `relates_iff_obs`, `continuous_isSearchable_compactLocus`,
+`searchableIso`, `semidecidableIso`, `hasPositiveBasis_iff`, `specIso`, `sigmaSpecIso_comm`,
+`positiveDuality`, `positiveDuality_matrix`, `positiveDuality_comp`, `matrix_comp`,
+`prodIso`, `obs_iff`, `effectiveProdIsLimit`, `converse_fails` and `not_isExact`.
