@@ -64,3 +64,5 @@ import EffectiveDomainTheory.HomObjects
 import EffectiveDomainTheory.FreeHomObjects
 import EffectiveDomainTheory.CoverHomObjects
 import EffectiveDomainTheory.PointHomObjects
+import EffectiveDomainTheory.SierpinskiDomain
+import EffectiveDomainTheory.FreeAlgebras

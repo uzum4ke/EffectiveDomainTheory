@@ -34,6 +34,8 @@ idempotent-completion step of Theorem 4.33 carried out for this one representabl
   retracts: `q*` and `s*` are monotone and `U = s*(q*U)`.
 
 Observations are global elements of `O_D`, and algebra maps are global as in Theorem 4.33.
+The two-element chain, `Σ ≅ JΣ 2`, and the carrier `Ω` and effective points `Σ` of `FΣ 2` are
+in `SierpinskiDomain`.
 -/
 
 noncomputable section
