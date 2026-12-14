@@ -90,3 +90,4 @@ import EffectiveDomainTheory.LiftedStrength
 import EffectiveDomainTheory.LiftedStrengthLaws
 import EffectiveDomainTheory.LiftedPresentation
 import EffectiveDomainTheory.PartialDistributive
+import EffectiveDomainTheory.LiftedAlgebras
