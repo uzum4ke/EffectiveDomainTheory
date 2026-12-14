@@ -287,10 +287,18 @@ theorem yoneda_sup : Ideal.yoneda R.rounded ≫ R.sup = 𝟙 R.rounded := by
   rw [Category.assoc, sup_incl, ← Category.assoc, ← Ideal.yoneda_naturality, Category.assoc,
     Ideal.yoneda_flatten, Category.comp_id, Category.id_comp]
 
-/-- **Theorem 4.36.** The rounded completion `D_r` as an internal dcpo. -/
-def completion : Ideal.Algebra ρ :=
+/-- The algebra laws for the union supremum. -/
+def completionLaws : Ideal.Algebra ρ :=
   Ideal.algebraOfSup R.sup (Ideal.retract_yoneda_recognition R.sup R.yoneda_sup).1
     (Ideal.retract_yoneda_recognition R.sup R.yoneda_sup).2
+
+/-- **Theorem 4.36.** The rounded completion `D_r` as an internal dcpo. Its carrier and
+supremum are definitionally `rounded` and `sup`. -/
+abbrev completion : Ideal.Algebra ρ where
+  A := R.rounded
+  a := R.sup
+  unit := R.completionLaws.unit
+  assoc := R.completionLaws.assoc
 
 @[simp] theorem completion_A : R.completion.A = R.rounded := rfl
 
