@@ -78,3 +78,4 @@ import EffectiveDomainTheory.RationalCuts
 import EffectiveDomainTheory.SearchableBases
 import EffectiveDomainTheory.PositiveSpectra
 import EffectiveDomainTheory.SearchableProducts
+import EffectiveDomainTheory.RedundantBases
