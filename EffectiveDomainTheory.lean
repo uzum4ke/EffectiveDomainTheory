@@ -69,3 +69,4 @@ import EffectiveDomainTheory.FreeAlgebras
 import EffectiveDomainTheory.RoundedCompletion
 import EffectiveDomainTheory.RoundedTraces
 import EffectiveDomainTheory.RoundedSplitting
+import EffectiveDomainTheory.RoundedPoints
