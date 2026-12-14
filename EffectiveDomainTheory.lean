@@ -84,3 +84,4 @@ import EffectiveDomainTheory.LiftOrder
 import EffectiveDomainTheory.LiftedDcpo
 import EffectiveDomainTheory.LiftedMonad
 import EffectiveDomainTheory.LiftedObservations
+import EffectiveDomainTheory.LiftedPoints
