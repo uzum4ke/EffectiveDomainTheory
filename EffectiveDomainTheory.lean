@@ -80,3 +80,4 @@ import EffectiveDomainTheory.PositiveSpectra
 import EffectiveDomainTheory.SearchableProducts
 import EffectiveDomainTheory.RedundantBases
 import EffectiveDomainTheory.UnpresentedAlgebraic
+import EffectiveDomainTheory.LiftOrder
