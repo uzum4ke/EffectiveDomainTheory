@@ -68,3 +68,4 @@ import EffectiveDomainTheory.SierpinskiDomain
 import EffectiveDomainTheory.FreeAlgebras
 import EffectiveDomainTheory.RoundedCompletion
 import EffectiveDomainTheory.RoundedTraces
+import EffectiveDomainTheory.RoundedSplitting

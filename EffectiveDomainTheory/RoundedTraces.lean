@@ -55,7 +55,7 @@ namespace OmegaCat
 
 /-- Maps that send one locus into another and are mutually inverse there induce an
 isomorphism of the induced Ω-categories. -/
-def inducedIso {P Q : OmegaCat ρ} (S : Subobject P.carrier) (S' : Subobject Q.carrier)
+def inducedIsoOfInverse {P Q : OmegaCat ρ} (S : Subobject P.carrier) (S' : Subobject Q.carrier)
     (f : P ⟶ Q) (g : Q ⟶ P) (hf : S'.Factors (S.arrow ≫ f.arrow))
     (hg : S.Factors (S'.arrow ≫ g.arrow))
     (hfg : S.arrow ≫ f.arrow ≫ g.arrow = S.arrow) (hgf : S'.arrow ≫ g.arrow ≫ f.arrow = S'.arrow) :
@@ -74,19 +74,19 @@ def inducedIso {P Q : OmegaCat ρ} (S : Subobject P.carrier) (S' : Subobject Q.c
     exact (Category.assoc _ _ _).trans (hgf.trans (Category.id_comp _).symm)
 
 omit [MonoidalClosed C] in
-@[simp] theorem inducedIso_hom_arrow {P Q : OmegaCat ρ} (S : Subobject P.carrier)
+@[simp] theorem inducedIsoOfInverse_hom_arrow {P Q : OmegaCat ρ} (S : Subobject P.carrier)
     (S' : Subobject Q.carrier) (f : P ⟶ Q) (g : Q ⟶ P) (hf : S'.Factors (S.arrow ≫ f.arrow))
     (hg : S.Factors (S'.arrow ≫ g.arrow))
     (hfg : S.arrow ≫ f.arrow ≫ g.arrow = S.arrow) (hgf : S'.arrow ≫ g.arrow ≫ f.arrow = S'.arrow) :
-    (inducedIso S S' f g hf hg hfg hgf).hom.arrow ≫ S'.arrow = S.arrow ≫ f.arrow :=
+    (inducedIsoOfInverse S S' f g hf hg hfg hgf).hom.arrow ≫ S'.arrow = S.arrow ≫ f.arrow :=
   Subobject.factorThru_arrow _ _ hf
 
 omit [MonoidalClosed C] in
-@[simp] theorem inducedIso_inv_arrow {P Q : OmegaCat ρ} (S : Subobject P.carrier)
+@[simp] theorem inducedIsoOfInverse_inv_arrow {P Q : OmegaCat ρ} (S : Subobject P.carrier)
     (S' : Subobject Q.carrier) (f : P ⟶ Q) (g : Q ⟶ P) (hf : S'.Factors (S.arrow ≫ f.arrow))
     (hg : S.Factors (S'.arrow ≫ g.arrow))
     (hfg : S.arrow ≫ f.arrow ≫ g.arrow = S.arrow) (hgf : S'.arrow ≫ g.arrow ≫ f.arrow = S'.arrow) :
-    (inducedIso S S' f g hf hg hfg hgf).inv.arrow ≫ S.arrow = S'.arrow ≫ g.arrow :=
+    (inducedIsoOfInverse S S' f g hf hg hfg hgf).inv.arrow ≫ S.arrow = S'.arrow ≫ g.arrow :=
   Subobject.factorThru_arrow _ _ hg
 
 end OmegaCat
@@ -527,7 +527,7 @@ predicates, the fixed points of `ρ↑`. -/
 def roundedTraceIso :
     (Upper.obj R.rounded).induced R.scottLocus.arrow ≅
       (Upper.obj R.B).induced R.roundedLocus.arrow :=
-  OmegaCat.inducedIso R.scottLocus R.roundedLocus R.traceMap R.extensionMap
+  OmegaCat.inducedIsoOfInverse R.scottLocus R.roundedLocus R.traceMap R.extensionMap
     (R.roundedLocus_traceMap (Subobject.factors_self _))
     (R.scottLocus_extensionMap _)
     (R.traceMap_extensionMap (Subobject.factors_self _))
@@ -549,7 +549,7 @@ through (4.13). -/
 def obsTraceIso :
     (Upper.obj R.rounded).induced (R.obs σ).arrow ≅
       (Upper.obj R.B).induced (R.roundedLocus ⊓ Positive.uppers σ R.B).arrow := by
-  refine OmegaCat.inducedIso (R.obs σ) (R.roundedLocus ⊓ Positive.uppers σ R.B)
+  refine OmegaCat.inducedIsoOfInverse (R.obs σ) (R.roundedLocus ⊓ Positive.uppers σ R.B)
     R.traceMap R.extensionMap ?_ ?_ ?_ ?_
   · have h := (R.factors_obs_iff _).mp (Subobject.factors_self (R.obs σ))
     exact (holds_inf ..).mpr ⟨R.roundedLocus_traceMap ((Upper.factors_scottLocus _).mpr h.1), h.2⟩
