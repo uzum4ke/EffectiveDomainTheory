@@ -123,5 +123,6 @@ import EffectiveDomainTheory.SearchableSquare
 import EffectiveDomainTheory.SearchableSquareProducts
 import EffectiveDomainTheory.SearchableSquareCompat
 import EffectiveDomainTheory.SearchableRecognition
+import EffectiveDomainTheory.SearchableHomObjects
 import EffectiveDomainTheory.RelativeAdequacy
 import EffectiveDomainTheory.TheoremB

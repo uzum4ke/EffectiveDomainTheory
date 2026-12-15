@@ -4,6 +4,7 @@ import EffectiveDomainTheory.ContinuousComparison
 import EffectiveDomainTheory.PointHomObjects
 import EffectiveDomainTheory.SearchableSquareCompat
 import EffectiveDomainTheory.SearchableRecognition
+import EffectiveDomainTheory.SearchableHomObjects
 import EffectiveDomainTheory.RelativeAdequacy
 import EffectiveDomainTheory.RelativeObservedCovers
 import EffectiveDomainTheory.RelativePartialMaps
@@ -35,6 +36,9 @@ new is constructed here.
     `Σ`-characters (Theorem 4.50).
   * When `⊥ ∈ Σ` and `2` is overt, the splitting of `1 + B` is the lifted algebra, compatibly
     with the unit.
+  * On arrows the comparison is an isomorphism of internal Ω-categories
+    `EDcpoΣ(D_P, D_Q) ≅ Rnd_P(B, PtΣ D_Q)`. So it holds for families over every parameter and
+    commutes with substitution (`SearchableHomObjects`).
 * `theoremB_realizability`. This is the `RT(B, A)` part.
   * Tracked observed directed-cover presentations characterize all effective dcpos and their
     maps (Theorem 5.17). Tracked partial maps are the modest part of `ParΣ(R)` (Theorem 5.20).
@@ -101,7 +105,7 @@ bases.
 * The edges of the square are equivalences.
 * Kleisli splitting reflects equality of maps and preserves finite products.
 * Positive observations are trace homomorphisms on arrows and `Σ`-characters on points.
-* The comparison is compatible with domain lifting. -/
+* The comparison is compatible with domain lifting and with substitution in parameters. -/
 theorem theoremB_searchable (hD : IsDominance ρ σ) (M : ObjectProperty C) :
     Nonempty (kleisliSplitting hD ≅ toEffective hD ⋙ pointComparison hD) ∧
     (kleisliSplitting hD).Full ∧ (kleisliSplitting hD).Faithful ∧
@@ -123,13 +127,20 @@ theorem theoremB_searchable (hD : IsDominance ρ σ) (M : ObjectProperty C) :
     (∀ (hbot : σ.Factors (Truth.bot ρ)) (hover : Overt ρ σ (Two.obj ρ).carrier)
       (L : ∀ A : C, PartialMapClassifier ρ σ A) (P : SearchablePresentation hD),
       Nonempty ((kleisliSplitting hD).obj (onePlus hD hbot hover P) ≅
-        (Partial.algebraMonad hD L).obj ((kleisliSplitting hD).obj P))) :=
+        (Partial.algebraMonad hD L).obj ((kleisliSplitting hD).obj P))) ∧
+    (∀ P Q : SearchablePresentation hD,
+      Nonempty (ObservedDcpo.homObject (observedOf P) (observedOf Q) ≅
+        P.pres.roundedMapObject hD P.searchable (observedOf Q)) ∧
+      ∀ {Γ Δ : C} (s : Δ ⟶ Γ)
+        (φ : Γ ⟶ (ObservedDcpo.homObject (observedOf P) (observedOf Q)).carrier),
+        familyEquiv P Q Δ (s ≫ φ) = s ≫ familyEquiv P Q Γ φ) :=
   ⟨⟨splittingComparison hD⟩, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, ⟨squareComparison hD M⟩, inferInstance, inferInstance,
     fun hM => ⟨ApOf.hasFiniteProducts hD hM, ApOf.preservesFiniteProducts_semantic hD hM,
       ApOf.preservesFiniteProducts_splitting hD hM⟩,
     fun _ _ => ⟨observationEquiv hD⟩, fun P => ⟨splittingSpecIso hD P⟩,
-    fun hbot hover L P => ⟨onePlusSplittingIso hD hbot hover P L⟩⟩
+    fun hbot hover L P => ⟨onePlusSplittingIso hD hbot hover P L⟩,
+    fun P Q => ⟨⟨homObjectIso P Q⟩, fun s φ => familyEquiv_subst P Q s φ⟩⟩
 
 end SearchablePresentation
 
