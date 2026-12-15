@@ -15,6 +15,34 @@ regular image (`EqualityCover.image`, `EqualityCover.rel`), and exactness suppli
 (`EqualityCover.quotient`, `EqualityCover.projection`). The quotient is effective: two names
 are identified exactly when tracked equality evidence joins them
 (`EqualityCover.projection_eq_iff`).
+
+Presented sorts (`GenSort`) and contexts (`genNames`, `genEq`, `genCover`) inherit
+effectiveness (`genCover_eq_iff`). On them:
+
+* equality of terms has the proof cover of equality evidence joining the evaluated names
+  (`ProofCover.genEquality`);
+* Proposition 5.9 holds with tracked transport along context evidence
+  (`imageSubobject_eq_of_genTransport`);
+* Theorem 5.4 holds for streams saturated along context evidence
+  (`pullback_exists_streamClassifier_gen`);
+* tracked extensional operations descend (`exists_genDesc`).
+
+**Lemma 5.15** is packaged as witnessed-search data (`WitnessedSearch`, with `.overt` and
+`nonempty_of_overt`).
+
+**Theorem 5.16** consists of the following parts.
+
+* `GenData` and `GenModel` are the general external models. `GenData.proofCover` builds the
+  formula proof covers by recursion on syntax, and `GenModel.toModel` internalizes a model.
+* `GenArrow` gives the arrows, modulo equality of interpreted carrier maps; with
+  `GenModel.category` they form a category.
+* `internalizeGen` is the internalization functor into *all* internal models.
+* `internalizeGen_faithful` and `internalizeGen_full` (`exists_genArrow_of_hom`) give
+  faithfulness and fullness.
+* `internalizeGen_essSurj` gives essential surjectivity. It uses `exists_kernelCover` (a
+  projective cover of the kernel pair with tracked reflexivity, symmetry and transitivity),
+  `EqualityCover.nonempty_iso` and `exists_genModel`.
+* `internalizeGen_isEquivalence` assembles these into the equivalence.
 -/
 
 noncomputable section
@@ -30,6 +58,7 @@ open EffectiveTopos EffectiveTopos.Computability EffectiveTopos.Realizability
 open EffectiveTopos.RealizabilityObject
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CategoryTheory.CartesianMonoidalCategory
+open IndexedLogic InternalLogic
 open PositiveGeometric (Signature Theory Var ctx ctxMap tuple Structure Model)
 
 variable {A : Type u} {p : RelativePCA A}
@@ -531,8 +560,8 @@ theorem top_le_equalizerSubobject_iff {C : Type*} [Category C] [HasEqualizers C]
 
 /-- Equality of two terms on arbitrary carriers: name tuples together with equality evidence
 joining the two evaluated names. -/
-def ProofCover.genEquality {Γ : List S} {s : S} (a b : ctx (genCarrier sorts) Γ ⟶ genCarrier sorts s)
-    (f g : genNames sorts Γ ⟶ (sorts s).names)
+def ProofCover.genEquality {Γ : List S} {s : S}
+    (a b : ctx (genCarrier sorts) Γ ⟶ genCarrier sorts s) (f g : genNames sorts Γ ⟶ (sorts s).names)
     (hf : genCover sorts Γ ≫ a = Assembly.quotientMap f ≫ (sorts s).eq.projection)
     (hg : genCover sorts Γ ≫ b = Assembly.quotientMap g ≫ (sorts s).eq.projection) :
     ProofCover (genCover sorts Γ) (equalizerSubobject a b) where
@@ -1144,5 +1173,296 @@ def internalizeGen : GenModel.{u, v} p T ⥤ InternalModel.{u, v} p T where
     exact PositiveGeometric.Structure.hom_ext fun s => GenArrow.comp_map f g s
 
 end GenArrows
+
+/-! ### Faithfulness and fullness -/
+
+section GenEquivalence
+
+variable {T : Theory}
+
+instance internalizeGen_faithful : (internalizeGen p T).Faithful where
+  map_injective {M N} := by
+    rintro ⟨f⟩ ⟨g⟩ h
+    exact Quotient.sound (funext fun s =>
+      congrArg (fun k => PositiveGeometric.Structure.Hom.map k s) h)
+
+/-- The two endpoints of context evidence are identified by the context cover. -/
+theorem genCover_left_right {S : Type} (sorts : S → GenSort.{u, v} p) (Γ : List S) :
+    Assembly.quotientMap (genLeft sorts Γ) ≫ genCover sorts Γ =
+      Assembly.quotientMap (genRight sorts Γ) ≫ genCover sorts Γ :=
+  (genCover_eq_iff sorts Γ _ _).mpr ⟨𝟙 _, Category.id_comp _, Category.id_comp _⟩
+
+/-- Fullness: an internal homomorphism lifts on the carrier covers. Extensionality and
+operation preservation are effectiveness of the quotients, relation preservation lifts on the
+premise proof covers (Corollary 5.12), and positive preservation is support inclusion
+(Lemma 5.3). -/
+theorem exists_genArrow_of_hom {M N : GenModel.{u, v} p T}
+    (h : Structure.Hom M.toModel.toStructure N.toModel.toStructure) :
+    ∃ f : GenArrow M N, ∀ s, f.map s = h.map s := by
+  have hlift : ∀ s, ∃ n : (M.sorts s).names ⟶ (N.sorts s).names,
+      (M.sorts s).eq.projection ≫ h.map s =
+        Assembly.quotientMap n ≫ (N.sorts s).eq.projection := by
+    intro s
+    obtain ⟨l, hl⟩ := regularProjective_quotientObject (M.sorts s).names
+      (N.sorts s).eq.projection ((M.sorts s).eq.projection ≫ h.map s)
+    obtain ⟨n, rfl⟩ := Assembly.embedding_full l
+    exact ⟨n, hl.symm⟩
+  choose name hname using hlift
+  have hcov := fun Γ => genCover_ctxMap name h.map hname Γ
+  have hext : ∀ s, ∃ t : (M.sorts s).eq.obj ⟶ (N.sorts s).eq.obj,
+      t ≫ (N.sorts s).eq.left = (M.sorts s).eq.left ≫ name s ∧
+        t ≫ (N.sorts s).eq.right = (M.sorts s).eq.right ≫ name s := by
+    intro s
+    refine ((N.sorts s).eq.projection_eq_iff _ _).mp ?_
+    rw [quotientMap_comp, quotientMap_comp, Category.assoc, Category.assoc, ← hname,
+      ← Category.assoc, ← Category.assoc, (M.sorts s).eq.left_projection]
+  have hop : ∀ ω, ∃ t : genNames M.sorts (T.opArity ω) ⟶ (N.sorts (T.opSort ω)).eq.obj,
+      t ≫ (N.sorts (T.opSort ω)).eq.left = M.opName ω ≫ name (T.opSort ω) ∧
+        t ≫ (N.sorts (T.opSort ω)).eq.right = genNameMap name (T.opArity ω) ≫ N.opName ω := by
+    intro ω
+    have hop : M.op ω ≫ h.map _ = ctxMap h.map _ ≫ N.op ω := h.op ω
+    refine ((N.sorts _).eq.projection_eq_iff _ _).mp ?_
+    rw [quotientMap_comp, quotientMap_comp, Category.assoc, Category.assoc, ← hname,
+      ← N.cover_op, ← Category.assoc, ← M.cover_op, Category.assoc, hop, ← Category.assoc,
+      hcov, Category.assoc]
+  have hrel : ∀ R, ∃ t : M.relNames R ⟶ N.relNames R,
+      t ≫ N.relEndpoint R = M.relEndpoint R ≫ genNameMap name _ := by
+    intro R
+    obtain ⟨t, ht⟩ := ((M.relCover R).le_iff ((N.relCover R).substitute (ctxMap h.map _)
+      (genNameMap name _) (hcov _).symm)).mp (h.rel R)
+    refine ⟨t ≫ Assembly.fiberSnd _ _, ?_⟩
+    change t ≫ Assembly.fiberSnd (genNameMap name _) (N.relEndpoint R) ≫ N.relEndpoint R = _
+    rw [← Assembly.fiber_condition, ← Category.assoc]
+    exact congrArg (· ≫ genNameMap name _) ht
+  choose relProof hrelProof using hrel
+  refine ⟨⟨name, hext, hop, relProof, hrelProof, fun R w hw => ?_⟩, fun s => ?_⟩
+  · have hle : streamClassifier (M.posStream R) ≤
+        streamClassifier (genNameMap name _ ≫ N.posStream R) := by
+      rw [← M.pullback_pos, streamClassifier_comp, ← N.pullback_pos, ← Subobject.pullback_comp,
+        ← hcov, Subobject.pullback_comp]
+      exact (Subobject.pullback _).monotone (h.pos R)
+    exact (support_order _ _).mp hle hw
+  · rw [← cancel_epi (M.sorts s).eq.projection, GenArrow.quotient_map, hname]
+
+instance internalizeGen_full : (internalizeGen p T).Full where
+  map_surjective {M N} h := by
+    obtain ⟨f, hf⟩ := exists_genArrow_of_hom h
+    exact ⟨⟦f⟧, PositiveGeometric.Structure.hom_ext hf⟩
+
+end GenEquivalence
+
+/-! ### Essential surjectivity -/
+
+section GenExternalize
+
+/-- §5.4.2: a projective carrier cover has a partitioned equality proof cover presenting its
+kernel pair. Reflexivity, symmetry and transitivity are tracked lifts of the kernel-pair
+operations through the projective cover of the kernel pair. -/
+theorem exists_kernelCover {X : RealizabilityObject.{u, max u v} p} (c : CoverOf X) :
+    ∃ E : EqualityCover c.names,
+      Assembly.quotientMap E.left ≫ c.cover = Assembly.quotientMap E.right ≫ c.cover ∧
+      ∀ {W : Assembly.{u, max u v} p} [Assembly.IsPartitioned W] (a b : W ⟶ c.names),
+        Assembly.quotientMap a ≫ c.cover = Assembly.quotientMap b ≫ c.cover →
+          ∃ t : W ⟶ E.obj, t ≫ E.left = a ∧ t ≫ E.right = b := by
+  obtain ⟨d⟩ := CoverOf.nonempty (pullback c.cover c.cover)
+  obtain ⟨l, hl⟩ := Assembly.embedding_full (d.cover ≫ pullback.fst c.cover c.cover)
+  obtain ⟨r, hr⟩ := Assembly.embedding_full (d.cover ≫ pullback.snd c.cover c.cover)
+  have lift : ∀ {W : Assembly.{u, max u v} p} [Assembly.IsPartitioned W] (a b : W ⟶ c.names),
+      Assembly.quotientMap a ≫ c.cover = Assembly.quotientMap b ≫ c.cover →
+        ∃ t : W ⟶ d.names, t ≫ l = a ∧ t ≫ r = b := by
+    intro W _ a b h
+    obtain ⟨g, hg⟩ := regularProjective_quotientObject W d.cover (pullback.lift _ _ h)
+    obtain ⟨t, rfl⟩ := Assembly.embedding_full g
+    refine ⟨t, Assembly.embedding.map_injective ?_, Assembly.embedding.map_injective ?_⟩
+    · change Assembly.quotientMap (t ≫ l) = Assembly.quotientMap a
+      rw [quotientMap_comp, hl, ← Category.assoc, hg, pullback.lift_fst]
+    · change Assembly.quotientMap (t ≫ r) = Assembly.quotientMap b
+      rw [quotientMap_comp, hr, ← Category.assoc, hg, pullback.lift_snd]
+  have hlr : Assembly.quotientMap l ≫ c.cover = Assembly.quotientMap r ≫ c.cover := by
+    rw [hl, hr, Category.assoc, Category.assoc, pullback.condition]
+  obtain ⟨refl, hrefl₁, hrefl₂⟩ := lift (𝟙 c.names) (𝟙 c.names) rfl
+  obtain ⟨symm, hsymm₁, hsymm₂⟩ := lift r l hlr.symm
+  have htrans : Assembly.quotientMap (Assembly.fiberFst r l ≫ l) ≫ c.cover =
+      Assembly.quotientMap (Assembly.fiberSnd r l ≫ r) ≫ c.cover := by
+    rw [quotientMap_comp, quotientMap_comp, Category.assoc, Category.assoc, hlr,
+      ← Category.assoc, ← quotientMap_comp, Assembly.fiber_condition, quotientMap_comp,
+      Category.assoc, hlr]
+  obtain ⟨trans, htrans₁, htrans₂⟩ := lift _ _ htrans
+  exact ⟨⟨d.names, l, r, refl, hrefl₁, hrefl₂, symm, hsymm₁, hsymm₂, trans, htrans₁, htrans₂⟩,
+    hlr, lift⟩
+
+/-- An equality proof cover presenting the kernel pair of a carrier cover has the carrier as
+its effective quotient. -/
+theorem EqualityCover.nonempty_iso {X : RealizabilityObject.{u, max u v} p} (c : CoverOf X)
+    (E : EqualityCover c.names)
+    (h₁ : Assembly.quotientMap E.left ≫ c.cover = Assembly.quotientMap E.right ≫ c.cover)
+    (h₂ : ∀ {W : Assembly.{u, max u v} p} [Assembly.IsPartitioned W] (a b : W ⟶ c.names),
+        Assembly.quotientMap a ≫ c.cover = Assembly.quotientMap b ≫ c.cover →
+          ∃ t : W ⟶ E.obj, t ≫ E.left = a ∧ t ≫ E.right = b) :
+    Nonempty (E.quotient ≅ X) := by
+  obtain ⟨d, hd⟩ := E.exists_desc c.cover h₁
+  have : IsRegularEpi (E.projection ≫ d) := by rw [hd]; infer_instance
+  have : IsRegularEpi d := isRegularEpi_of_comp E.projection d
+  have : Mono d := ⟨fun {K} a b hab => by
+    obtain ⟨c'⟩ := CoverOf.nonempty K
+    obtain ⟨ga, hga⟩ := regularProjective_quotientObject c'.names E.projection (c'.cover ≫ a)
+    obtain ⟨gb, hgb⟩ := regularProjective_quotientObject c'.names E.projection (c'.cover ≫ b)
+    obtain ⟨a', rfl⟩ := Assembly.embedding_full ga
+    obtain ⟨b', rfl⟩ := Assembly.embedding_full gb
+    obtain ⟨t, rfl, rfl⟩ := h₂ a' b' (by
+      rw [← hd, ← Category.assoc, hga, ← Category.assoc, hgb, Category.assoc, Category.assoc,
+        hab])
+    rw [← cancel_epi c'.cover, ← hga, ← hgb]
+    exact (E.projection_eq_iff _ _).mpr ⟨t, rfl, rfl⟩⟩
+  have := isIso_of_mono_of_strongEpi d
+  exact ⟨asIso d⟩
+
+/-- Every carrier is presented: a partitioned carrier cover with a partitioned equality proof
+cover of its kernel pair. -/
+theorem exists_genSort (X : RealizabilityObject.{u, max u v} p) :
+    ∃ σ : GenSort.{u, v} p, Nonempty (σ.eq.quotient ≅ X) := by
+  obtain ⟨c⟩ := CoverOf.nonempty X
+  obtain ⟨E, h₁, h₂⟩ := exists_kernelCover c
+  exact ⟨⟨c.names, E⟩, E.nonempty_iso c h₁ @h₂⟩
+
+/-- Proof covers over a presented context have tracked equality transport. -/
+theorem ProofCover.exists_genTransport {S : Type} (sorts : S → GenSort.{u, v} p) {Γ : List S}
+    {R : Subobject (ctx (genCarrier sorts) Γ)} (N : ProofCover (genCover sorts Γ) R) :
+    ∃ tr : Assembly.fiber N.endpoint (genLeft sorts Γ) ⟶ N.obj,
+      tr ≫ N.endpoint = Assembly.fiberSnd _ _ ≫ genRight sorts Γ := by
+  have := N.partitioned
+  have key : Assembly.quotientMap (Assembly.fiberSnd N.endpoint (genLeft sorts Γ) ≫
+      genRight sorts Γ) ≫ genCover sorts Γ =
+        Assembly.quotientMap (Assembly.fiberFst N.endpoint (genLeft sorts Γ)) ≫
+          Assembly.quotientMap N.endpoint ≫ genCover sorts Γ := by
+    rw [quotientMap_comp, Category.assoc, ← genCover_left_right, ← Category.assoc,
+      ← quotientMap_comp, ← Assembly.fiber_condition, quotientMap_comp, Category.assoc]
+  refine (image_le_iff_exists_map _ _).mp ?_
+  rw [N.image_eq, imageSubobject_le_iff_top_le, ← Subobject.pullback_comp, key,
+    Subobject.pullback_comp, Subobject.pullback_comp, ← N.image_eq,
+    ← Subobject.pullback_top (Assembly.quotientMap (Assembly.fiberFst _ _))]
+  exact (Subobject.pullback _).monotone (top_le_pullback_imageSubobject _)
+
+/-- A stream classifying a pulled-back relation is saturated along context evidence. -/
+theorem hit_saturated_gen {S : Type} (sorts : S → GenSort.{u, v} p) {Γ : List S}
+    (θ : genNames sorts Γ ⟶ streams.{u, v} p) (R : Subobject (ctx (genCarrier sorts) Γ))
+    (h : streamClassifier θ = (Subobject.pullback (genCover sorts Γ)).obj R)
+    (w : genEq sorts Γ) (hw : genLeft sorts Γ w ∈ Hit θ) : genRight sorts Γ w ∈ Hit θ := by
+  have hle : streamClassifier (genLeft sorts Γ ≫ θ) ≤
+      streamClassifier (genRight sorts Γ ≫ θ) := by
+    rw [streamClassifier_comp, streamClassifier_comp, h, ← Subobject.pullback_comp,
+      ← Subobject.pullback_comp, genCover_left_right]
+  exact (support_order _ _).mp hle (show w ∈ Hit (genLeft sorts Γ ≫ θ) from hw)
+
+variable {T : Theory} (sorts : T.Sorts → GenSort.{u, v} p) (K : InternalModel.{u, v} p T)
+  (e : ∀ s, genCarrier sorts s ≅ K.carrier s)
+
+theorem exists_genOpName (ω : T.Op) :
+    ∃ n : genNames sorts (T.opArity ω) ⟶ (sorts (T.opSort ω)).names,
+      Assembly.quotientMap n ≫ (sorts (T.opSort ω)).eq.projection =
+        genCover sorts _ ≫ (K.transport e).op ω := by
+  obtain ⟨l, hl⟩ := regularProjective_quotientObject (genNames sorts _)
+    (sorts (T.opSort ω)).eq.projection (genCover sorts _ ≫ (K.transport e).op ω)
+  obtain ⟨n, rfl⟩ := Assembly.embedding_full l
+  exact ⟨n, hl⟩
+
+theorem genOp_ext (ω : T.Op) :
+    ∃ t : genEq sorts (T.opArity ω) ⟶ (sorts (T.opSort ω)).eq.obj,
+      t ≫ (sorts (T.opSort ω)).eq.left =
+          genLeft sorts _ ≫ (exists_genOpName sorts K e ω).choose ∧
+        t ≫ (sorts (T.opSort ω)).eq.right =
+          genRight sorts _ ≫ (exists_genOpName sorts K e ω).choose := by
+  refine ((sorts _).eq.projection_eq_iff _ _).mp ?_
+  rw [quotientMap_comp, quotientMap_comp, Category.assoc, Category.assoc,
+    (exists_genOpName sorts K e ω).choose_spec, ← Category.assoc, ← Category.assoc,
+    genCover_left_right]
+
+/-- The selected proof cover of a pulled-back ordinary relation. -/
+def genRelCoverOf (R : T.Rel) :
+    ProofCover (genCover sorts (T.relArity R)) ((K.transport e).rel R) :=
+  (ProofCover.nonempty _ _).some
+
+theorem exists_genPosStream (R : T.PosRel) :
+    ∃ θ : genNames sorts (T.posArity R) ⟶ streams.{u, v} p,
+      streamClassifier θ = (Subobject.pullback (genCover sorts _)).obj ((K.transport e).pos R) :=
+  exists_stream_of_semidecidable _ (semidecidable_pullback _ ((K.transport e).pos_admissible R))
+
+/-- The general external data of an internal model on presented carriers: operations lifted
+on the projective product of the source covers, projective proof covers of the ordinary
+relations with their equality transport, classifiers lifted to streams, and witnessed search
+(Lemma 5.15) for the overt sorts. -/
+def genData : GenData.{u, v} p T where
+  sorts := sorts
+  opName ω := (exists_genOpName sorts K e ω).choose
+  op_ext ω := genOp_ext sorts K e ω
+  relNames R := (genRelCoverOf sorts K e R).obj
+  relNames_partitioned R := (genRelCoverOf sorts K e R).partitioned
+  relEndpoint R := (genRelCoverOf sorts K e R).endpoint
+  relTransport R := (ProofCover.exists_genTransport sorts (genRelCoverOf sorts K e R)).choose
+  relTransport_endpoint R :=
+    (ProofCover.exists_genTransport sorts (genRelCoverOf sorts K e R)).choose_spec
+  posStream R := (exists_genPosStream sorts K e R).choose
+  pos_saturated R := hit_saturated_gen sorts _ _ (exists_genPosStream sorts K e R).choose_spec
+  search s hs := (WitnessedSearch.nonempty_of_overt (sorts s) ((K.transport e).overt s hs)).some
+
+theorem genData_toStructure : (genData sorts K e).toStructure = (K.transport e).toStructure := by
+  have hop : (genData sorts K e).op = (K.transport e).op := funext fun ω => by
+    rw [← cancel_epi (genCover sorts _)]
+    exact ((genData sorts K e).cover_op ω).trans (exists_genOpName sorts K e ω).choose_spec
+  have hrel : (genData sorts K e).rel = (K.transport e).rel := funext fun R => by
+    change imageSubobject (Assembly.quotientMap (genRelCoverOf sorts K e R).endpoint ≫
+      genCover sorts _) = _
+    rw [← exists_imageSubobject, (genRelCoverOf sorts K e R).image_eq, exists_pullback_cover]
+  have hpos : (genData sorts K e).pos = (K.transport e).pos := funext fun R => by
+    change (Subobject.«exists» (genCover sorts _)).obj
+      (streamClassifier (exists_genPosStream sorts K e R).choose) = _
+    rw [(exists_genPosStream sorts K e R).choose_spec, exists_pullback_cover]
+  change Structure.mk _ (genData sorts K e).op (genData sorts K e).rel (genData sorts K e).pos =
+    Structure.mk _ (K.transport e).op (K.transport e).rel (K.transport e).pos
+  rw [hop, hrel, hpos]
+  rfl
+
+theorem exists_genAxiomProof (a : T.Axiom) :
+    ∃ t : ((genData sorts K e).proofCover (T.premise a)).obj ⟶
+        ((genData sorts K e).proofCover (T.conclusion a)).obj,
+      t ≫ ((genData sorts K e).proofCover (T.conclusion a)).endpoint =
+        ((genData sorts K e).proofCover (T.premise a)).endpoint := by
+  refine (((genData sorts K e).proofCover (T.premise a)).le_iff
+    ((genData sorts K e).proofCover (T.conclusion a))).mp ?_
+  have hv := (K.transport e).valid a
+  rw [← genData_toStructure] at hv
+  exact hv
+
+/-- The general external model of an internal model on presented carriers. The axiom
+transformations are extracted from validity by Corollary 5.12. -/
+def genModel : GenModel.{u, v} p T where
+  toGenData := genData sorts K e
+  axiomProof a := (exists_genAxiomProof sorts K e a).choose
+  axiomProof_endpoint a := (exists_genAxiomProof sorts K e a).choose_spec
+
+/-- The externalized model internalizes back to the given model. -/
+def genModelIso : (genModel sorts K e).toModel ≅ K :=
+  modelIsoOfEq (genData_toStructure sorts K e) ≪≫ K.transportIso e
+
+/-- Every internal model is the internalization of a general external model: present every
+carrier by a partitioned cover and an equality proof cover of its kernel pair. -/
+theorem exists_genModel (K : InternalModel.{u, v} p T) :
+    ∃ M : GenModel.{u, v} p T, Nonempty (M.toModel ≅ K) := by
+  choose σ hσ using fun s => exists_genSort (K.carrier s)
+  exact ⟨genModel σ K (fun s => (hσ s).some), ⟨genModelIso σ K _⟩⟩
+
+end GenExternalize
+
+instance internalizeGen_essSurj {T : Theory} : (internalizeGen p T).EssSurj where
+  mem_essImage K := by
+    obtain ⟨M, ⟨i⟩⟩ := exists_genModel K
+    exact ⟨M, ⟨i⟩⟩
+
+/-- **Theorem 5.16** (General relative presentation theorem). Internalization is an
+equivalence between general external models (partitioned carrier presentations with
+equality proof covers, relation proof covers with equality transport, tracked operations,
+saturated finite-hit streams, witnessed search and tracked axiom transformations, modulo
+equality of interpreted carrier maps) and all internal models. -/
+instance internalizeGen_isEquivalence {T : Theory} : (internalizeGen p T).IsEquivalence where
 
 end EffectiveDomainTheory.Relative

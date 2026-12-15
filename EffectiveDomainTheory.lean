@@ -114,3 +114,4 @@ import EffectiveDomainTheory.RelativeNative
 import EffectiveDomainTheory.RelativeCountable
 import EffectiveDomainTheory.Signatures
 import EffectiveDomainTheory.RelativePresentationTheorem
+import EffectiveDomainTheory.RelativeGeneralPresentation
