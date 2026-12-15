@@ -165,9 +165,123 @@ completion maps are equivalent to the effective dcpos and effective Scott maps. 
 def trackedCovEquiv : TrackedCov.{u, v} p ≌ RTEffectiveDcpo.{u, v} p :=
   (trackedCompletion.{u, v} p).asEquivalence
 
+variable {p} in
 /-- The equivalence is locally ordered. -/
 theorem trackedCompletion_order {X Y : TrackedCov.{u, v} p} (f g : X ⟶ Y) :
     (trackedCompletion p).map f ≤ (trackedCompletion p).map g ↔ f.hom ≤ g.hom :=
   ObservedPresentation.covEquivEffective_order f.hom g.hom
+
+/-! ## Empty-cover presentations -/
+
+section EmptyCovers
+
+variable {p}
+
+/-- An assembly whose quotient object maps to an initial object is empty: the composite into
+the empty assembly is an assembly map. -/
+theorem isEmpty_of_quotientObject {E : Assembly.{u, max u v} p}
+    {I : RealizabilityObject.{u, max u v} p} (f : Assembly.quotientObject E ⟶ I)
+    (hI : IsInitial I) : IsEmpty E := by
+  obtain ⟨g, -⟩ := Assembly.embedding_full
+    (f ≫ hI.to (Assembly.quotientObject (emptyAssembly.{u, v} p)))
+  exact ⟨fun x => (g.toFun x).property⟩
+
+variable (p) in
+/-- **Empty-cover tracked presentations**: presentations without cover-index names. -/
+def TrackedIsEmptyCover (X : TrackedCovPresentation.{u, v} p) : Prop :=
+  IsEmpty (X.sorts OCSort.idx).names
+
+/-- A tracked presentation has no cover-index names exactly when its interpreted presentation
+has no covers. -/
+theorem trackedIsEmptyCover_iff (X : TrackedCovPresentation.{u, v} p) :
+    TrackedIsEmptyCover p X ↔ (interpretCov p X).IsEmptyCover := by
+  constructor
+  · intro h
+    have : IsEmpty (X.sorts OCSort.idx).names := h
+    have hI : IsInitial (X.sorts OCSort.idx).eq.quotient :=
+      isInitial_of_regularEpi (X.sorts OCSort.idx).eq.projection
+        (isInitial_quotientObject_of_isEmpty (X.sorts OCSort.idx).names)
+    exact ⟨hI⟩
+  · rintro ⟨hI⟩
+    exact isEmpty_of_quotientObject (X.sorts OCSort.idx).eq.projection hI
+
+/-- A model isomorphism restricts to isomorphisms of carriers. -/
+def modelCarrierIso {M N : InternalModel.{u, v} p ocTheory} (e : M ≅ N) (s : OCSort) :
+    M.carrier s ≅ N.carrier s where
+  hom := e.hom.map s
+  inv := e.inv.map s
+  hom_inv_id := OCModel.map_hom_inv e s
+  inv_hom_id := OCModel.map_inv_hom e s
+
+variable (p) in
+/-- Empty-cover tracked presentations with their interpreted completion maps, a full
+subcategory of tracked presentations. -/
+abbrev EmptyCoverTrackedCov :=
+  ObjectProperty.FullSubcategory fun X : TrackedCov.{u, v} p => TrackedIsEmptyCover p X
+
+variable (p) in
+/-- `AlgED_Σ` in `RT(B, A)`. -/
+abbrev RTAlgebraicEffectiveDcpo :=
+  AlgebraicEffectiveDcpo (C := RealizabilityObject.{u, max u v} p) truthRepresentation
+    (sigmaTruth.{u, v} p)
+
+variable (p) in
+/-- Completion of empty-cover presentations: algebraic by Theorem 4.20. -/
+def emptyCoverCompletion : EmptyCoverTrackedCov.{u, v} p ⥤ RTAlgebraicEffectiveDcpo.{u, v} p :=
+  ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ trackedCompletion.{u, v} p) fun X =>
+    ObservedPresentation.isAlgebraic_of_isEmptyCover
+      ((trackedIsEmptyCover_iff (p := p) X.obj).mp X.property)
+
+instance : (emptyCoverCompletion.{u, v} p).Full := by
+  have h₁ : (ObjectProperty.ι fun X : TrackedCov.{u, v} p => TrackedIsEmptyCover p X).Full :=
+    inferInstance
+  have h₂ : (trackedCompletion.{u, v} p).Full := inferInstance
+  have h₃ : ((ObjectProperty.ι fun X : TrackedCov.{u, v} p => TrackedIsEmptyCover p X) ⋙
+    trackedCompletion.{u, v} p).Full := inferInstance
+  exact ObjectProperty.instFullFullSubcategoryLift _ _ _
+
+/-- The comparison preserves and reflects equality of maps. -/
+instance : (emptyCoverCompletion.{u, v} p).Faithful := by
+  have h₃ : ((ObjectProperty.ι fun X : TrackedCov.{u, v} p => TrackedIsEmptyCover p X) ⋙
+    trackedCompletion.{u, v} p).Faithful := inferInstance
+  exact ObjectProperty.instFaithfulFullSubcategoryLift _ _ _
+
+/-- Every algebraic effective dcpo is the completion of an empty-cover tracked presentation:
+present it without covers (Theorem 4.20), present that model externally (Theorem 5.16), and
+transport initiality of the index carrier along the model isomorphism. -/
+instance : (emptyCoverCompletion.{u, v} p).EssSurj where
+  mem_essImage D := by
+    obtain ⟨X, ⟨hX⟩, ⟨φ⟩⟩ :=
+      ObservedPresentation.exists_emptyCover (isInitialEmpty.{u, v} p) D.obj D.property
+    let F := internalizeGen.{u, v} p ocTheory
+    let e := F.objObjPreimageIso (ofPresentation X)
+    have hG : TrackedIsEmptyCover p (F.objPreimage (ofPresentation X)) :=
+      (trackedIsEmptyCover_iff _).mpr ⟨hX.ofIso (modelCarrierIso e OCSort.idx).symm⟩
+    exact ⟨⟨F.objPreimage (ofPresentation X), hG⟩, ⟨ObjectProperty.isoMk _
+      (ObservedPresentation.covEquivEffective.functor.mapIso
+        (OCModel.isoOfIso e ≪≫ ofPresentationIso X) ≪≫ φ)⟩⟩
+
+instance : (emptyCoverCompletion.{u, v} p).IsEquivalence where
+
+variable (p) in
+/-- **Theorem 5.17**, algebraic clause: empty-cover tracked presentations are equivalent to the
+algebraic effective dcpos. -/
+def emptyCoverEquiv : EmptyCoverTrackedCov.{u, v} p ≌ RTAlgebraicEffectiveDcpo.{u, v} p :=
+  (emptyCoverCompletion.{u, v} p).asEquivalence
+
+/-- The algebraic equivalence is locally ordered. -/
+theorem emptyCoverCompletion_order {X Y : EmptyCoverTrackedCov.{u, v} p} (f g : X ⟶ Y) :
+    (emptyCoverCompletion p).map f ≤ (emptyCoverCompletion p).map g ↔ f.hom.hom ≤ g.hom.hom :=
+  trackedCompletion_order f.hom g.hom
+
+variable (p) in
+/-- **Theorem 5.17** with Theorem 4.21: empty-cover tracked presentations are equivalent to the
+Kleisli category of the observed ideal completion, whose arrows are the maps of (4.6). -/
+def emptyCoverKleisliEquiv : EmptyCoverTrackedCov.{u, v} p ≌
+    ObservedKleisli (C := RealizabilityObject.{u, max u v} p) truthRepresentation
+      (sigmaTruth.{u, v} p) :=
+  (emptyCoverEquiv.{u, v} p).trans algebraicEquiv.symm
+
+end EmptyCovers
 
 end EffectiveDomainTheory.Relative
