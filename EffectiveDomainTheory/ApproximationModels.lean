@@ -1128,6 +1128,57 @@ def edgeHom (hD : IsDominance ρ σ) (h : IsSearchable ρ σ M) (EL : EdgeLaws M
     (EL : EdgeLaws M) (e : E) : relation (edgeHom hD h EL e) = edgeMatrix M e :=
   relation_homOfRelation _ _
 
+/-! ### Homomorphisms -/
+
+section Homs
+
+variable {N : Structure (apSignature src tgt) C}
+
+omit [Regular C] [MonoidalClosed C] in
+theorem nil_ctxMap (h : ∀ s, M.carrier s ⟶ N.carrier s) (T : C) :
+    nil M T ≫ ctxMap h [] = nil N T :=
+  toUnit_unique _ _
+
+omit [Regular C] [MonoidalClosed C] in
+theorem cons_ctxMap (h : ∀ s, M.carrier s ⟶ N.carrier s) {Γ : List S} {s : S} {T : C}
+    (w : T ⟶ ctx M.carrier Γ) (x : T ⟶ M.carrier s) :
+    cons M w x ≫ ctxMap h (s :: Γ) = cons N (w ≫ ctxMap h Γ) (x ≫ h s) := by
+  refine ctx_hom_ext fun t v => ?_
+  rw [Category.assoc, ctxMap_proj]
+  cases v with
+  | zero => rw [cons_proj_zero_assoc, cons_proj_zero]
+  | succ v => rw [cons_proj_succ_assoc, cons_proj_succ, Category.assoc, ctxMap_proj]
+
+omit [MonoidalClosed C] in
+theorem le_map (f : M ⟶ N) {s : S} {T : C} {a b : T ⟶ M.carrier s} (h : Le M s a b) :
+    Le N s (a ≫ f.map s) (b ≫ f.map s) := by
+  have h' : (N.rel (ApRel.le s)).Factors
+      (cons M (cons M (nil M T) a) b ≫ ctxMap f.map [s, s]) :=
+    (holds_pull _ _ _).mp (Subobject.factors_of_le _ (f.rel (ApRel.le s)) h)
+  rw [cons_ctxMap, cons_ctxMap, nil_ctxMap] at h'
+  exact h'
+
+omit [MonoidalClosed C] in
+theorem ap_map (f : M ⟶ N) {s : S} {T : C} {a b : T ⟶ M.carrier s} (h : Ap M s a b) :
+    Ap N s (a ≫ f.map s) (b ≫ f.map s) := by
+  have h' : (N.pos (ApPos.approx s)).Factors
+      (cons M (cons M (nil M T) a) b ≫ ctxMap f.map [s, s]) :=
+    (holds_pull _ _ _).mp (Subobject.factors_of_le _ (f.pos (ApPos.approx s)) h)
+  rw [cons_ctxMap, cons_ctxMap, nil_ctxMap] at h'
+  exact h'
+
+omit [MonoidalClosed C] in
+theorem edge_map (f : M ⟶ N) {e : E} {T : C} {b : T ⟶ M.carrier (src e)}
+    {c : T ⟶ M.carrier (tgt e)} (h : Edge M e b c) :
+    Edge N e (b ≫ f.map (src e)) (c ≫ f.map (tgt e)) := by
+  have h' : (N.pos (ApPos.edge e)).Factors
+      (cons M (cons M (nil M T) b) c ≫ ctxMap f.map [tgt e, src e]) :=
+    (holds_pull _ _ _).mp (Subobject.factors_of_le _ (f.pos (ApPos.edge e)) h)
+  rw [cons_ctxMap, cons_ctxMap, nil_ctxMap] at h'
+  exact h'
+
+end Homs
+
 end ApStructure
 
 variable [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)]
@@ -1155,7 +1206,184 @@ theorem isSearchable : IsSearchable ρ σ M.toStructure where
 def edgeHom (hD : IsDominance ρ σ) (e : E) : toSearchable M hD (src e) ⟶ toSearchable M hD (tgt e) :=
   ApStructure.edgeHom hD (isSearchable M) (laws M).edge e
 
+
+/-! ### Isomorphisms of models -/
+
+section Isos
+
+variable {M N : Model (C := C) ρ σ (apTheory src tgt)}
+
+omit [MonoidalClosed C] in
+@[reassoc (attr := simp)] theorem map_hom_inv (φ : M ≅ N) (s : S) :
+    φ.hom.map s ≫ φ.inv.map s = 𝟙 _ :=
+  congrArg (fun f : M.toStructure ⟶ M.toStructure => f.map s) φ.hom_inv_id
+
+omit [MonoidalClosed C] in
+@[reassoc (attr := simp)] theorem map_inv_hom (φ : M ≅ N) (s : S) :
+    φ.inv.map s ≫ φ.hom.map s = 𝟙 _ :=
+  congrArg (fun f : N.toStructure ⟶ N.toStructure => f.map s) φ.inv_hom_id
+
+/-- The carrier isomorphism of a sort. -/
+@[simps] def carrierIso (φ : M ≅ N) (s : S) : M.carrier s ≅ N.carrier s where
+  hom := φ.hom.map s
+  inv := φ.inv.map s
+  hom_inv_id := map_hom_inv φ s
+  inv_hom_id := map_inv_hom φ s
+
+omit [MonoidalClosed C] in
+theorem le_iff_of_iso (φ : M ≅ N) {s : S} {T : C} (a b : T ⟶ M.carrier s) :
+    Le M.toStructure s a b ↔ Le N.toStructure s (a ≫ φ.hom.map s) (b ≫ φ.hom.map s) := by
+  refine ⟨le_map φ.hom, fun h => ?_⟩
+  simpa only [Category.assoc, map_hom_inv, Category.comp_id] using le_map φ.inv h
+
+omit [MonoidalClosed C] in
+theorem ap_iff_of_iso (φ : M ≅ N) {s : S} {T : C} (a b : T ⟶ M.carrier s) :
+    Ap M.toStructure s a b ↔ Ap N.toStructure s (a ≫ φ.hom.map s) (b ≫ φ.hom.map s) := by
+  refine ⟨ap_map φ.hom, fun h => ?_⟩
+  simpa only [Category.assoc, map_hom_inv, Category.comp_id] using ap_map φ.inv h
+
+/-- Isomorphic models give isomorphic searchable presentations. -/
+def presentationIso (hD : IsDominance ρ σ) (φ : M ≅ N) (s : S) :
+    toSearchable M hD s ≅ toSearchable N hD s :=
+  SearchablePresentation.isoOfCarrierIso (φ := carrierIso φ s)
+    (fun _ a b => ((relates_base (isSearchable M).sortLaws s a b).trans
+      ((le_iff_of_iso φ a b).trans (relates_base (isSearchable N).sortLaws s _ _).symm)))
+    (fun _ a b => ((approx_toPresentation (isSearchable M).sortLaws s a b).trans
+      ((ap_iff_of_iso φ a b).trans (approx_toPresentation (isSearchable N).sortLaws s _ _).symm)))
+
+end Isos
+
 end ApModel
+
+/-! ## The model of a diagram of searchable presentations -/
+
+section Diagrams
+
+variable {hD : IsDominance ρ σ} (R : S → SearchablePresentation hD)
+  (m : ∀ e, R (src e) ⟶ R (tgt e))
+
+namespace ApStructure
+
+open ApproximationPresentation SearchablePresentation
+
+/-- The structure of a diagram of searchable presentations and arrows: the orders and
+approximation relations of the presentations, and the relations `m_e(b, c)` of the arrows. -/
+def ofDiagram : Structure (apSignature src tgt) C where
+  carrier s := (R s).pres.B.carrier
+  op ω := ω.elim
+  rel
+    | .le s => pull (lift (fst _ _ ≫ snd _ _) (snd _ _) :
+        (𝟙_ C ⊗ (R s).pres.B.carrier) ⊗ (R s).pres.B.carrier ⟶ _) (R s).pres.B.matrix
+  pos
+    | .approx s => pull (lift (fst _ _ ≫ snd _ _) (snd _ _) :
+        (𝟙_ C ⊗ (R s).pres.B.carrier) ⊗ (R s).pres.B.carrier ⟶ _) (R s).pres.relation
+    | .edge e => pull (lift (snd _ _) (fst _ _ ≫ snd _ _) :
+        (𝟙_ C ⊗ (R (src e)).pres.B.carrier) ⊗ (R (tgt e)).pres.B.carrier ⟶ _) (relation (m e))
+
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+theorem le_ofDiagram {s : S} {T : C} (a b : T ⟶ (R s).pres.B.carrier) :
+    Le (ofDiagram R m) s a b ↔ (R s).pres.B.relates a b := by
+  have e : (lift (lift (toUnit T) a) b ≫ (lift (fst _ _ ≫ snd _ _) (snd _ _) :
+      (𝟙_ C ⊗ (R s).pres.B.carrier) ⊗ (R s).pres.B.carrier ⟶ _)) = lift a b := by
+    simp
+  exact (holds_pull _ _ _).trans (Iff.of_eq (congrArg (R s).pres.B.matrix.Factors e))
+
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+theorem ap_ofDiagram {s : S} {T : C} (a b : T ⟶ (R s).pres.B.carrier) :
+    Ap (ofDiagram R m) s a b ↔ (R s).pres.Approx a b := by
+  have e : (lift (lift (toUnit T) a) b ≫ (lift (fst _ _ ≫ snd _ _) (snd _ _) :
+      (𝟙_ C ⊗ (R s).pres.B.carrier) ⊗ (R s).pres.B.carrier ⟶ _)) = lift a b := by
+    simp
+  exact (holds_pull _ _ _).trans ((Iff.of_eq (congrArg (R s).pres.relation.Factors e)).trans
+    ((R s).pres.relation_holds a b))
+
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+theorem edge_ofDiagram {e : E} {T : C} (b : T ⟶ (R (src e)).pres.B.carrier)
+    (c : T ⟶ (R (tgt e)).pres.B.carrier) :
+    Edge (ofDiagram R m) e b c ↔ Family.Holds (relation (m e)) c b := by
+  have e' : (lift (lift (toUnit T) b) c ≫ (lift (snd _ _) (fst _ _ ≫ snd _ _) :
+      (𝟙_ C ⊗ (R (src e)).pres.B.carrier) ⊗ (R (tgt e)).pres.B.carrier ⟶ _)) = lift c b := by
+    simp
+  exact (holds_pull _ _ _).trans (Iff.of_eq (congrArg (relation (m e)).Factors e'))
+
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+/-- The presentations satisfy the sequents of §5.4.4 by (4.11). -/
+theorem sortLaws_ofDiagram : SortLaws (ofDiagram R m) where
+  refl s _ a := (le_ofDiagram R m a a).mpr ((R s).pres.B.refl a)
+  trans s _ _ _ _ h₁ h₂ := (le_ofDiagram R m _ _).mpr
+    ((R s).pres.B.trans ((le_ofDiagram R m _ _).mp h₁) ((le_ofDiagram R m _ _).mp h₂))
+  lower _ _ _ _ _ h₁ h₂ := (ap_ofDiagram R m _ _).mpr
+    (Approx.lower ((le_ofDiagram R m _ _).mp h₁) ((ap_ofDiagram R m _ _).mp h₂))
+  upper _ _ _ _ _ h₁ h₂ := (ap_ofDiagram R m _ _).mpr
+    (Approx.upper ((ap_ofDiagram R m _ _).mp h₁) ((le_ofDiagram R m _ _).mp h₂))
+  inhabited s _ b := ((R s).pres.row_inhabited b).map fun _ _ ⟨a, ha⟩ =>
+    ⟨a, (ap_ofDiagram R m _ _).mpr ha⟩
+  directed _ _ _ _ _ h h' := (row_directed ((ap_ofDiagram R m _ _).mp h)
+    ((ap_ofDiagram R m _ _).mp h')).map fun _ _ ⟨c, hc, h₁, h₂⟩ =>
+      ⟨c, (ap_ofDiagram R m _ _).mpr hc, (le_ofDiagram R m _ _).mpr h₁,
+        (le_ofDiagram R m _ _).mpr h₂⟩
+  refine _ _ _ _ h := (le_ofDiagram R m _ _).mpr (Approx.le ((ap_ofDiagram R m _ _).mp h))
+  interpolate _ _ _ _ h := (Approx.interpolate ((ap_ofDiagram R m _ _).mp h)).map
+    fun _ _ ⟨c, h₁, h₂⟩ => ⟨c, (ap_ofDiagram R m _ _).mpr h₁, (ap_ofDiagram R m _ _).mpr h₂⟩
+  compose _ _ _ _ _ h₁ h₂ := (ap_ofDiagram R m _ _).mpr
+    (Approx.trans ((ap_ofDiagram R m _ _).mp h₁) ((ap_ofDiagram R m _ _).mp h₂))
+
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+/-- The arrows satisfy the sequents of §5.4.5: their relations are rounded (4.16). -/
+theorem edgeLaws_ofDiagram : EdgeLaws (ofDiagram R m) where
+  inhabited e _ b := ((isRoundedRelation_relation (m e)).inhabited b).map fun _ _ ⟨c, hc⟩ =>
+    ⟨c, (edge_ofDiagram R m _ _).mpr hc⟩
+  lower e _ _ _ _ hc hcc := (edge_ofDiagram R m _ _).mpr
+    ((isRoundedRelation_relation (m e)).lower ((edge_ofDiagram R m _ _).mp hc)
+      ((le_ofDiagram R m _ _).mp hcc))
+  directed e _ _ _ _ hc hc' := ((isRoundedRelation_relation (m e)).directed
+    ((edge_ofDiagram R m _ _).mp hc) ((edge_ofDiagram R m _ _).mp hc')).map
+      fun _ _ ⟨d, hd, h₁, h₂⟩ => ⟨d, (edge_ofDiagram R m _ _).mpr hd,
+        (le_ofDiagram R m _ _).mpr h₁, (le_ofDiagram R m _ _).mpr h₂⟩
+  mono e _ _ _ _ hbb hc := (edge_ofDiagram R m _ _).mpr
+    ((isRoundedRelation_relation (m e)).mono ((le_ofDiagram R m _ _).mp hbb)
+      ((edge_ofDiagram R m _ _).mp hc))
+  round e _ _ _ hc := ((isRoundedRelation_relation (m e)).round
+    ((edge_ofDiagram R m _ _).mp hc)).map fun _ _ ⟨a, d, hab, hda, hcd⟩ =>
+      ⟨a, d, (ap_ofDiagram R m _ _).mpr hab, (edge_ofDiagram R m _ _).mpr hda,
+        (ap_ofDiagram R m _ _).mpr hcd⟩
+  unround e _ _ _ _ _ hab had hcd := (edge_ofDiagram R m _ _).mpr
+    ((isRoundedRelation_relation (m e)).lower
+      ((isRoundedRelation_relation (m e)).mono (Approx.le ((ap_ofDiagram R m _ _).mp hab))
+        ((edge_ofDiagram R m _ _).mp had))
+      (Approx.le ((ap_ofDiagram R m _ _).mp hcd)))
+
+end ApStructure
+
+namespace ApModel
+
+open ApStructure SearchablePresentation
+
+/-- **The model of a diagram** of searchable presentations and arrows. -/
+def ofDiagram : Model (C := C) ρ σ (apTheory src tgt) where
+  toStructure := ApStructure.ofDiagram R m
+  pos_admissible
+    | .approx s => admissible_pullback ρ σ _ (R s).searchable.classified
+    | .edge e => admissible_pullback ρ σ _ (m e).2.2
+  overt s _ := (R s).searchable.overt
+  valid := (valid_iff (M := ApStructure.ofDiagram R m)).mpr
+    ⟨sortLaws_ofDiagram R m, edgeLaws_ofDiagram R m⟩
+
+/-- The presentations of the model of a diagram are the given ones. -/
+def ofDiagramIso (s : S) : toSearchable (ofDiagram R m) hD s ≅ R s :=
+  isoOfCarrierIso (φ := Iso.refl _)
+    (fun _ a b => by
+      erw [Category.comp_id, Category.comp_id]
+      exact (relates_base (isSearchable (ofDiagram R m)).sortLaws s a b).trans
+        (le_ofDiagram R m a b))
+    (fun _ a b => by
+      erw [Category.comp_id, Category.comp_id]
+      exact (approx_toPresentation (isSearchable (ofDiagram R m)).sortLaws s a b).trans
+        (ap_ofDiagram R m a b))
+
+end ApModel
+
+end Diagrams
 
 end Presentations
 
