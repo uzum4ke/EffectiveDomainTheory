@@ -93,3 +93,5 @@ import EffectiveDomainTheory.PartialDistributive
 import EffectiveDomainTheory.LiftedAlgebras
 import EffectiveDomainTheory.LiftedCoordinates
 import EffectiveDomainTheory.RelativePrograms
+import EffectiveDomainTheory.RelativeStreams
+import EffectiveDomainTheory.RelativeFiniteHits
