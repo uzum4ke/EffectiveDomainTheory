@@ -102,3 +102,4 @@ import EffectiveDomainTheory.RelativeModel
 import EffectiveDomainTheory.ProjectiveExtraction
 import EffectiveDomainTheory.RelativeExtraction
 import EffectiveDomainTheory.RelativeSearch
+import EffectiveDomainTheory.RelativeRoundedPoints
