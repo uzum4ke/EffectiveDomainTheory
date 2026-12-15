@@ -233,6 +233,85 @@ theorem nameTuple_ctxCover {W : Assembly.{u, max u v} p} {Δ : List S}
 
 end Contexts
 
+/-! ### Maps of presented contexts -/
+
+section NameMaps
+
+variable {p}
+
+/-- Descent of an extensional name map along `P_ρ ↠ X_ρ`. -/
+def perDesc {ρ : PER A} {Y : Assembly.{u, max u v} p} (f : perCover.{u, v} (p := p) ρ ⟶ Y)
+    (hf : ∀ a b, perQuotient ρ a = perQuotient ρ b → f a = f b) :
+    perAssembly.{u, v} (p := p) ρ ⟶ Y where
+  toFun x := Quotient.lift (s := ρ.setoid) (fun a => f (ULift.up a))
+    (fun a b h => hf _ _ ((perQuotient_eq_iff ρ (ULift.up a) (ULift.up b)).mpr h)) x.down
+  tracked := by
+    obtain ⟨r, hr, H⟩ := f.tracked
+    refine ⟨r, hr, ?_⟩
+    rintro a ⟨x⟩ ⟨ha, rfl⟩
+    exact H a (ULift.up ⟨a, ha⟩) rfl
+
+@[simp] theorem perQuotient_perDesc {ρ : PER A} {Y : Assembly.{u, max u v} p}
+    (f : perCover.{u, v} (p := p) ρ ⟶ Y)
+    (hf : ∀ a b, perQuotient ρ a = perQuotient ρ b → f a = f b) :
+    perQuotient ρ ≫ perDesc f hf = f :=
+  Assembly.Hom.ext fun _ => rfl
+
+variable {S : Type} {per₁ per₂ per₃ : S → PER A}
+
+variable (p) in
+/-- The map of name tuples induced by name maps of the sorts. -/
+def ctxNameMap (name : ∀ s, perCover.{u, v} (p := p) (per₁ s) ⟶ perCover (per₂ s)) :
+    (Γ : List S) → ctxNames p per₁ Γ ⟶ ctxNames p per₂ Γ
+  | [] => 𝟙 _
+  | s :: Γ => prodMap (ctxNameMap name Γ) (name s)
+
+theorem ctxNameMap_var (name : ∀ s, perCover.{u, v} (p := p) (per₁ s) ⟶ perCover (per₂ s)) :
+    {Γ : List S} → {t : S} → (v : Var Γ t) →
+      ctxNameMap p name Γ ≫ ctxVar p per₂ v = ctxVar p per₁ v ≫ name t
+  | _, _, .zero => Assembly.pairLift_snd _ _
+  | s :: Γ, _, .succ v => by
+    change prodMap (ctxNameMap p name Γ) (name s) ≫ Assembly.fst (ctxNames p per₂ Γ)
+      (perCover (per₂ s)) ≫ ctxVar p per₂ v =
+        (Assembly.fst (ctxNames p per₁ Γ) (perCover (per₁ s)) ≫ ctxVar p per₁ v) ≫ _
+    rw [← Category.assoc, prodMap, Assembly.pairLift_fst, Category.assoc, Category.assoc,
+      ctxNameMap_var name v]
+
+theorem ctxNameMap_id_apply : (Γ : List S) → (x : ctxNames.{u, v} p per₁ Γ) →
+    ctxNameMap p (fun s => 𝟙 (perCover.{u, v} (p := p) (per₁ s))) Γ x = x
+  | [], _ => rfl
+  | _ :: Γ, x => Prod.ext (ctxNameMap_id_apply Γ x.1) rfl
+
+theorem ctxNameMap_id (Γ : List S) :
+    ctxNameMap p (fun s => 𝟙 (perCover.{u, v} (p := p) (per₁ s))) Γ = 𝟙 _ :=
+  Assembly.Hom.ext (ctxNameMap_id_apply Γ)
+
+theorem ctxNameMap_comp_apply (f : ∀ s, perCover.{u, v} (p := p) (per₁ s) ⟶ perCover (per₂ s))
+    (g : ∀ s, perCover.{u, v} (p := p) (per₂ s) ⟶ perCover (per₃ s)) :
+    (Γ : List S) → (x : ctxNames.{u, v} p per₁ Γ) →
+      ctxNameMap p (fun s => f s ≫ g s) Γ x = ctxNameMap p g Γ (ctxNameMap p f Γ x)
+  | [], _ => rfl
+  | _ :: Γ, x => Prod.ext (ctxNameMap_comp_apply f g Γ x.1) rfl
+
+theorem ctxNameMap_comp (f : ∀ s, perCover.{u, v} (p := p) (per₁ s) ⟶ perCover (per₂ s))
+    (g : ∀ s, perCover.{u, v} (p := p) (per₂ s) ⟶ perCover (per₃ s)) (Γ : List S) :
+    ctxNameMap p (fun s => f s ≫ g s) Γ = ctxNameMap p f Γ ≫ ctxNameMap p g Γ :=
+  Assembly.Hom.ext (ctxNameMap_comp_apply f g Γ)
+
+/-- Carrier maps presented by name maps commute with the context covers. -/
+theorem ctxCover_ctxMap (name : ∀ s, perCover.{u, v} (p := p) (per₁ s) ⟶ perCover (per₂ s))
+    (g : ∀ s, perCarrier p per₁ s ⟶ perCarrier p per₂ s)
+    (hg : ∀ s, Assembly.quotientMap (perQuotient (per₁ s)) ≫ g s =
+      Assembly.quotientMap (name s ≫ perQuotient (per₂ s))) (Γ : List S) :
+    ctxCover p per₁ Γ ≫ ctxMap g Γ = Assembly.quotientMap (ctxNameMap p name Γ) ≫ ctxCover p per₂ Γ :=
+  PositiveGeometric.ctx_hom_ext fun t v => by
+    rw [Category.assoc, PositiveGeometric.ctxMap_proj, ← Category.assoc, ctxCover_var,
+      quotientMap_comp, Category.assoc, hg, Category.assoc, ctxCover_var, ← quotientMap_comp,
+      ← quotientMap_comp, ← Category.assoc (ctxNameMap p name Γ), ctxNameMap_var,
+      Category.assoc]
+
+end NameMaps
+
 /-! ### Images, transport and isomorphisms -/
 
 theorem pullback_exists_comp_iso {C : Type*} [Category C] [HasPullbacks C] [HasImages C]
@@ -458,6 +537,179 @@ def ExtModel.toModel (M : ExtModel.{u, v} p T) : InternalModel.{u, v} p T where
   valid a := by
     rw [← M.interp_translate, ← M.interp_translate]
     exact (Formula.sequent_valid_iff _ _).mpr ⟨M.axiomProof a, M.axiomProof_endpoint a⟩
+
+/-! ### Arrows of split external models (§5.4.1) -/
+
+section Arrows
+
+variable {p T}
+
+/-- The tracked data of an arrow of split external models: tracked extensional carrier maps on
+names, preserving the operations up to the target PERs, with proof transformations for the
+ordinary relations and support inclusion for the positive relations. -/
+structure ExtArrow (M N : ExtModel.{u, v} p T) where
+  /-- The tracked carrier maps on names. -/
+  name : ∀ s, perCover.{u, v} (p := p) (M.per s) ⟶ perCover (N.per s)
+  name_ext : ∀ s a b, perQuotient (M.per s) a = perQuotient (M.per s) b →
+    perQuotient (N.per s) (name s a) = perQuotient (N.per s) (name s b)
+  op : ∀ ω a, perQuotient (N.per (T.opSort ω)) (name _ (M.opName ω a)) =
+    perQuotient (N.per (T.opSort ω)) (N.opName ω (ctxNameMap p name _ a))
+  /-- The proof transformations of the ordinary relations. -/
+  relProof : ∀ R, M.relNames R ⟶ N.relNames R
+  relProof_endpoint : ∀ R,
+    relProof R ≫ N.relEndpoint R = M.relEndpoint R ≫ ctxNameMap p name _
+  pos : ∀ R a, a ∈ Hit (M.posStream R) → ctxNameMap p name _ a ∈ Hit (N.posStream R)
+
+namespace ExtArrow
+
+variable {M N K : ExtModel.{u, v} p T}
+
+/-- The interpreted carrier maps `X_{ρ_s} → X_{τ_s}`. -/
+def map (f : ExtArrow M N) (s : T.Sorts) : M.carrier s ⟶ N.carrier s :=
+  Assembly.quotientMap (perDesc (f.name s ≫ perQuotient _) (f.name_ext s))
+
+theorem quotient_map (f : ExtArrow M N) (s : T.Sorts) :
+    Assembly.quotientMap (perQuotient (M.per s)) ≫ f.map s =
+      Assembly.quotientMap (f.name s ≫ perQuotient (N.per s)) := by
+  rw [map, ← quotientMap_comp, perQuotient_perDesc]
+
+theorem map_eq_iff (f g : ExtArrow M N) (s : T.Sorts) :
+    f.map s = g.map s ↔ ∀ a, perQuotient (N.per s) (f.name s a) =
+      perQuotient (N.per s) (g.name s a) := by
+  rw [← cancel_epi (Assembly.quotientMap (perQuotient (M.per s))), quotient_map, quotient_map]
+  constructor
+  · intro h a
+    exact congrArg (fun k => k a) (Assembly.embedding.map_injective h)
+  · intro h
+    exact congrArg _ (Assembly.Hom.ext h)
+
+/-- **Theorem 5.14**, arrows: the internal homomorphism of an arrow. -/
+def toHom (f : ExtArrow M N) : Structure.Hom M.toModel.toStructure N.toModel.toStructure where
+  map := f.map
+  op ω := by
+    rw [← cancel_epi (ctxCover p M.per _)]
+    change ctxCover p M.per _ ≫ M.op ω ≫ f.map _ = ctxCover p M.per _ ≫ ctxMap f.map _ ≫ N.op ω
+    rw [← Category.assoc, M.cover_op, ← Category.assoc,
+      ctxCover_ctxMap f.name f.map f.quotient_map, Category.assoc, N.cover_op, quotientMap_comp,
+      Category.assoc, quotient_map, ← quotientMap_comp, ← quotientMap_comp]
+    exact congrArg _ (Assembly.Hom.ext fun a => f.op ω a)
+  rel R := by
+    change imageSubobject (Assembly.quotientMap (M.relEndpoint R) ≫ ctxCover p M.per _) ≤
+      (Subobject.pullback (ctxMap f.map _)).obj
+        (imageSubobject (Assembly.quotientMap (N.relEndpoint R) ≫ ctxCover p N.per _))
+    rw [imageSubobject_le_iff_top_le, ← Subobject.pullback_comp, Category.assoc,
+      ctxCover_ctxMap f.name f.map f.quotient_map, ← Category.assoc, ← quotientMap_comp,
+      ← f.relProof_endpoint R, quotientMap_comp, Category.assoc, Subobject.pullback_comp,
+      ← Subobject.pullback_top (Assembly.quotientMap (f.relProof R))]
+    exact (Subobject.pullback _).monotone (top_le_pullback_imageSubobject _)
+  pos R := by
+    change (Subobject.«exists» (ctxCover p M.per _)).obj (streamClassifier (M.posStream R)) ≤
+      (Subobject.pullback (ctxMap f.map _)).obj (N.pos R)
+    refine ((Subobject.existsPullbackAdj _).gc _ _).mpr ?_
+    rw [← Subobject.pullback_comp, ctxCover_ctxMap f.name f.map f.quotient_map,
+      Subobject.pullback_comp, N.pullback_pos, ← streamClassifier_comp, support_order]
+    exact f.pos R
+
+/-- The identity arrow. -/
+def id (M : ExtModel.{u, v} p T) : ExtArrow M M where
+  name s := 𝟙 _
+  name_ext _ _ _ h := h
+  op ω a := by
+    change _ = perQuotient _ (M.opName ω (ctxNameMap p (fun s => 𝟙 _) _ a))
+    rw [ctxNameMap_id_apply]
+    rfl
+  relProof R := 𝟙 _
+  relProof_endpoint R := by
+    rw [ctxNameMap_id, Category.id_comp, Category.comp_id]
+  pos R a ha := by
+    change ctxNameMap p (fun s => 𝟙 _) _ a ∈ _
+    rwa [ctxNameMap_id_apply]
+
+/-- Composition of arrows. -/
+def comp (f : ExtArrow M N) (g : ExtArrow N K) : ExtArrow M K where
+  name s := f.name s ≫ g.name s
+  name_ext s a b h := g.name_ext s _ _ (f.name_ext s a b h)
+  op ω a := by
+    change perQuotient _ (g.name _ (f.name _ (M.opName ω a))) = perQuotient _
+      (K.opName ω (ctxNameMap p (fun s => f.name s ≫ g.name s) _ a))
+    rw [g.name_ext _ _ _ (f.op ω a), g.op ω, ctxNameMap_comp_apply]
+  relProof R := f.relProof R ≫ g.relProof R
+  relProof_endpoint R := by
+    rw [Category.assoc, g.relProof_endpoint, ← Category.assoc, f.relProof_endpoint,
+      Category.assoc, ctxNameMap_comp]
+  pos R a ha := by
+    change ctxNameMap p (fun s => f.name s ≫ g.name s) _ a ∈ _
+    rw [ctxNameMap_comp_apply]
+    exact g.pos R _ (f.pos R a ha)
+
+theorem id_map (M : ExtModel.{u, v} p T) (s : T.Sorts) : (ExtArrow.id M).map s = 𝟙 _ := by
+  rw [← cancel_epi (Assembly.quotientMap (perQuotient (M.per s))), quotient_map,
+    Category.comp_id]
+  rfl
+
+theorem comp_map (f : ExtArrow M N) (g : ExtArrow N K) (s : T.Sorts) :
+    (f.comp g).map s = f.map s ≫ g.map s := by
+  rw [← cancel_epi (Assembly.quotientMap (perQuotient (M.per s))), quotient_map,
+    ← Category.assoc, quotient_map, quotientMap_comp (f.name s), Category.assoc, quotient_map,
+    ← quotientMap_comp]
+  rfl
+
+/-- Equality of arrows is equality of the interpreted carrier maps. -/
+instance setoid (M N : ExtModel.{u, v} p T) : Setoid (ExtArrow M N) :=
+  Setoid.ker fun f => f.map
+
+end ExtArrow
+
+/-- The category of split external models: arrows are tracked data modulo equality of the
+interpreted carrier maps. -/
+instance ExtModel.category : Category (ExtModel.{u, v} p T) where
+  Hom M N := Quotient (ExtArrow.setoid M N)
+  id M := ⟦ExtArrow.id M⟧
+  comp := Quotient.map₂ ExtArrow.comp fun f f' hf g g' hg => funext fun s => by
+    have hf' : f.map = f'.map := hf
+    have hg' : g.map = g'.map := hg
+    change (f.comp g).map s = (f'.comp g').map s
+    rw [ExtArrow.comp_map, ExtArrow.comp_map, hf', hg']
+  id_comp := by
+    rintro M N ⟨f⟩
+    exact Quotient.sound (funext fun s => by
+      change ((ExtArrow.id M).comp f).map s = f.map s
+      rw [ExtArrow.comp_map, ExtArrow.id_map, Category.id_comp])
+  comp_id := by
+    rintro M N ⟨f⟩
+    exact Quotient.sound (funext fun s => by
+      change (f.comp (ExtArrow.id N)).map s = f.map s
+      rw [ExtArrow.comp_map, ExtArrow.id_map, Category.comp_id])
+  assoc := by
+    rintro M N K L ⟨f⟩ ⟨g⟩ ⟨h⟩
+    exact Quotient.sound (funext fun s => by
+      change ((f.comp g).comp h).map s = (f.comp (g.comp h)).map s
+      rw [ExtArrow.comp_map, ExtArrow.comp_map, ExtArrow.comp_map, ExtArrow.comp_map,
+        Category.assoc])
+
+variable (p T) in
+/-- The internal models on modest carriers. -/
+abbrev modestModels : ObjectProperty (InternalModel.{u, v} p T) :=
+  fun K => ∀ s, IsModestObject (K.carrier s)
+
+theorem perCarrier_modest {S : Type} (per : S → PER A) (s : S) :
+    IsModestObject (perCarrier.{u, v} p per s) :=
+  ⟨perAssembly (per s), inferInstance, ⟨Iso.refl _⟩⟩
+
+variable (p T) in
+/-- **Theorem 5.14**, the internalization functor. -/
+def internalize : ExtModel.{u, v} p T ⥤ (modestModels p T).FullSubcategory where
+  obj M := ⟨M.toModel, perCarrier_modest M.per⟩
+  map {M N} := Quotient.lift (fun f => ObjectProperty.homMk f.toHom) fun f g h =>
+    ObjectProperty.hom_ext _ (PositiveGeometric.Structure.hom_ext fun s => congrFun h s)
+  map_id M := ObjectProperty.hom_ext _
+    (PositiveGeometric.Structure.hom_ext fun s => ExtArrow.id_map M s)
+  map_comp := by
+    rintro M N K ⟨f⟩ ⟨g⟩
+    exact ObjectProperty.hom_ext _
+      (PositiveGeometric.Structure.hom_ext fun s => ExtArrow.comp_map f g s)
+
+end Arrows
 
 end External
 
