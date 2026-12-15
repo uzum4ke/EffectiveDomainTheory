@@ -949,4 +949,200 @@ def GenModel.toModel (M : GenModel.{u, v} p T) : InternalModel.{u, v} p T where
 
 end GenExternal
 
+/-! ### Arrows of general external models -/
+
+theorem fiberLift_fst_eq {X Y Z W : Assembly.{u, max u v} p} {f : X ⟶ Z} {g : Y ⟶ Z}
+    (a : W ⟶ X) (b : W ⟶ Y) (h : a ≫ f = b ≫ g) :
+    Assembly.fiberLift a b h ≫ Assembly.fiberFst f g = a :=
+  Assembly.Hom.ext fun _ => rfl
+
+theorem fiberLift_snd_eq {X Y Z W : Assembly.{u, max u v} p} {f : X ⟶ Z} {g : Y ⟶ Z}
+    (a : W ⟶ X) (b : W ⟶ Y) (h : a ≫ f = b ≫ g) :
+    Assembly.fiberLift a b h ≫ Assembly.fiberSnd f g = b :=
+  Assembly.Hom.ext fun _ => rfl
+
+section GenArrows
+
+variable {T : Theory}
+
+/-- The tracked data of an arrow of general external models: tracked carrier maps on names
+carrying equality evidence to equality evidence, operation preservation witnessed by tracked
+equality evidence, proof transformations for the ordinary relations, and support inclusion
+for the positive relations. -/
+structure GenArrow (M N : GenModel.{u, v} p T) where
+  /-- The tracked carrier maps on names. -/
+  name : ∀ s, (M.sorts s).names ⟶ (N.sorts s).names
+  name_ext : ∀ s, ∃ t : (M.sorts s).eq.obj ⟶ (N.sorts s).eq.obj,
+    t ≫ (N.sorts s).eq.left = (M.sorts s).eq.left ≫ name s ∧
+      t ≫ (N.sorts s).eq.right = (M.sorts s).eq.right ≫ name s
+  op : ∀ ω, ∃ t : genNames M.sorts (T.opArity ω) ⟶ (N.sorts (T.opSort ω)).eq.obj,
+    t ≫ (N.sorts (T.opSort ω)).eq.left = M.opName ω ≫ name (T.opSort ω) ∧
+      t ≫ (N.sorts (T.opSort ω)).eq.right = genNameMap name (T.opArity ω) ≫ N.opName ω
+  /-- The proof transformations of the ordinary relations. -/
+  relProof : ∀ R, M.relNames R ⟶ N.relNames R
+  relProof_endpoint : ∀ R,
+    relProof R ≫ N.relEndpoint R = M.relEndpoint R ≫ genNameMap name (T.relArity R)
+  pos : ∀ R w, w ∈ Hit (M.posStream R) →
+    genNameMap name (T.posArity R) w ∈ Hit (N.posStream R)
+
+namespace GenArrow
+
+variable {M N K : GenModel.{u, v} p T}
+
+theorem exists_map (f : GenArrow M N) (s : T.Sorts) :
+    ∃ g : M.carrier s ⟶ N.carrier s, (M.sorts s).eq.projection ≫ g =
+      Assembly.quotientMap (f.name s) ≫ (N.sorts s).eq.projection := by
+  obtain ⟨t, hl, hr⟩ := f.name_ext s
+  refine (M.sorts s).eq.exists_desc _ ?_
+  rw [← Category.assoc, ← Category.assoc, ← quotientMap_comp, ← quotientMap_comp, ← hl, ← hr]
+  exact ((N.sorts s).eq.projection_eq_iff _ _).mpr ⟨t, rfl, rfl⟩
+
+/-- The interpreted carrier maps, by descent along the effective quotients. -/
+def map (f : GenArrow M N) (s : T.Sorts) : M.carrier s ⟶ N.carrier s :=
+  (f.exists_map s).choose
+
+theorem quotient_map (f : GenArrow M N) (s : T.Sorts) :
+    (M.sorts s).eq.projection ≫ f.map s =
+      Assembly.quotientMap (f.name s) ≫ (N.sorts s).eq.projection :=
+  (f.exists_map s).choose_spec
+
+theorem cover_ctxMap (f : GenArrow M N) (Γ : List T.Sorts) :
+    genCover M.sorts Γ ≫ ctxMap f.map Γ =
+      Assembly.quotientMap (genNameMap f.name Γ) ≫ genCover N.sorts Γ :=
+  genCover_ctxMap f.name f.map f.quotient_map Γ
+
+/-- **Theorem 5.16**, arrows: the internal homomorphism of an arrow. -/
+def toHom (f : GenArrow M N) : Structure.Hom M.toModel.toStructure N.toModel.toStructure where
+  map := f.map
+  op ω := by
+    rw [← cancel_epi (genCover M.sorts _)]
+    change genCover M.sorts _ ≫ M.op ω ≫ f.map _ =
+      genCover M.sorts _ ≫ ctxMap f.map _ ≫ N.op ω
+    obtain ⟨t, hl, hr⟩ := f.op ω
+    rw [← Category.assoc, M.cover_op, Category.assoc, f.quotient_map, ← Category.assoc,
+      ← quotientMap_comp, ← Category.assoc, f.cover_ctxMap, Category.assoc, N.cover_op,
+      ← Category.assoc, ← quotientMap_comp, ← hl, ← hr]
+    exact ((N.sorts _).eq.projection_eq_iff _ _).mpr ⟨t, rfl, rfl⟩
+  rel R := by
+    change imageSubobject (Assembly.quotientMap (M.relEndpoint R) ≫ genCover M.sorts _) ≤
+      (Subobject.pullback (ctxMap f.map _)).obj
+        (imageSubobject (Assembly.quotientMap (N.relEndpoint R) ≫ genCover N.sorts _))
+    rw [imageSubobject_le_iff_top_le, ← Subobject.pullback_comp, Category.assoc,
+      f.cover_ctxMap, ← Category.assoc, ← quotientMap_comp, ← f.relProof_endpoint R,
+      quotientMap_comp, Category.assoc, Subobject.pullback_comp,
+      ← Subobject.pullback_top (Assembly.quotientMap (f.relProof R))]
+    exact (Subobject.pullback _).monotone (top_le_pullback_imageSubobject _)
+  pos R := by
+    change (Subobject.«exists» (genCover M.sorts _)).obj (streamClassifier (M.posStream R)) ≤
+      (Subobject.pullback (ctxMap f.map _)).obj (N.pos R)
+    refine ((Subobject.existsPullbackAdj _).gc _ _).mpr ?_
+    rw [← Subobject.pullback_comp, f.cover_ctxMap, Subobject.pullback_comp, N.pullback_pos,
+      ← streamClassifier_comp, support_order]
+    exact f.pos R
+
+/-- The identity arrow: identity trackers, reflexivity evidence for the operations. -/
+def id (M : GenModel.{u, v} p T) : GenArrow M M where
+  name s := 𝟙 _
+  name_ext s := ⟨𝟙 _, by rw [Category.id_comp, Category.comp_id],
+    by rw [Category.id_comp, Category.comp_id]⟩
+  op ω := ⟨M.opName ω ≫ (M.sorts (T.opSort ω)).eq.refl,
+    by rw [Category.assoc, (M.sorts _).eq.refl_left], by
+      rw [Category.assoc, (M.sorts _).eq.refl_right, Category.comp_id, genNameMap_id,
+        Category.id_comp]⟩
+  relProof R := 𝟙 _
+  relProof_endpoint R := by
+    rw [genNameMap_id, Category.id_comp, Category.comp_id]
+  pos R w hw := by
+    change genNameMap (fun s => 𝟙 (M.sorts s).names) _ w ∈ _
+    rwa [genNameMap_id_apply]
+
+/-- Composition of arrows; operation evidence composes by transitivity. -/
+def comp (f : GenArrow M N) (g : GenArrow N K) : GenArrow M K where
+  name s := f.name s ≫ g.name s
+  name_ext s := by
+    obtain ⟨t, hl, hr⟩ := f.name_ext s
+    obtain ⟨t', hl', hr'⟩ := g.name_ext s
+    exact ⟨t ≫ t', by rw [Category.assoc, hl', ← Category.assoc, hl, Category.assoc],
+      by rw [Category.assoc, hr', ← Category.assoc, hr, Category.assoc]⟩
+  op ω := by
+    obtain ⟨t, hl, hr⟩ := f.op ω
+    obtain ⟨t', hl', hr'⟩ := g.op ω
+    obtain ⟨e, el, er⟩ := g.name_ext (T.opSort ω)
+    have hc : (t ≫ e) ≫ (K.sorts (T.opSort ω)).eq.right =
+        (genNameMap f.name _ ≫ t') ≫ (K.sorts (T.opSort ω)).eq.left := by
+      rw [Category.assoc, er, ← Category.assoc, hr, Category.assoc, Category.assoc, hl']
+    refine ⟨Assembly.fiberLift _ _ hc ≫ (K.sorts (T.opSort ω)).eq.trans, ?_, ?_⟩
+    · rw [Category.assoc, (K.sorts _).eq.trans_left, ← Category.assoc, fiberLift_fst_eq,
+        Category.assoc, el, ← Category.assoc, hl, Category.assoc]
+    · change _ = genNameMap (fun s => f.name s ≫ g.name s) _ ≫ _
+      rw [Category.assoc, (K.sorts _).eq.trans_right, ← Category.assoc, fiberLift_snd_eq,
+        Category.assoc, hr', ← Category.assoc, genNameMap_comp]
+  relProof R := f.relProof R ≫ g.relProof R
+  relProof_endpoint R := by
+    change _ = _ ≫ genNameMap (fun s => f.name s ≫ g.name s) _
+    rw [Category.assoc, g.relProof_endpoint, ← Category.assoc, f.relProof_endpoint,
+      Category.assoc, genNameMap_comp]
+  pos R w hw := by
+    change genNameMap (fun s => f.name s ≫ g.name s) _ w ∈ _
+    rw [genNameMap_comp_apply]
+    exact g.pos R _ (f.pos R w hw)
+
+theorem id_map (M : GenModel.{u, v} p T) (s : T.Sorts) : (GenArrow.id M).map s = 𝟙 _ := by
+  rw [← cancel_epi (M.sorts s).eq.projection, quotient_map, Category.comp_id]
+  change Assembly.quotientMap (𝟙 _) ≫ _ = _
+  rw [show Assembly.quotientMap (𝟙 (M.sorts s).names) = 𝟙 _ from
+    Assembly.embedding.map_id _, Category.id_comp]
+
+theorem comp_map (f : GenArrow M N) (g : GenArrow N K) (s : T.Sorts) :
+    (f.comp g).map s = f.map s ≫ g.map s := by
+  rw [← cancel_epi (M.sorts s).eq.projection, quotient_map, ← Category.assoc, quotient_map,
+    Category.assoc, quotient_map, ← Category.assoc, ← quotientMap_comp (f.name s)]
+  rfl
+
+/-- Equality of arrows is equality of the interpreted carrier maps. -/
+instance setoid (M N : GenModel.{u, v} p T) : Setoid (GenArrow M N) :=
+  Setoid.ker fun f => f.map
+
+end GenArrow
+
+/-- The category of general external models: arrows are tracked data modulo equality of the
+interpreted carrier maps. -/
+instance GenModel.category : Category (GenModel.{u, v} p T) where
+  Hom M N := Quotient (GenArrow.setoid M N)
+  id M := ⟦GenArrow.id M⟧
+  comp := Quotient.map₂ GenArrow.comp fun f f' hf g g' hg => funext fun s => by
+    have hf' : f.map = f'.map := hf
+    have hg' : g.map = g'.map := hg
+    change (f.comp g).map s = (f'.comp g').map s
+    rw [GenArrow.comp_map, GenArrow.comp_map, hf', hg']
+  id_comp := by
+    rintro M N ⟨f⟩
+    exact Quotient.sound (funext fun s => by
+      change ((GenArrow.id M).comp f).map s = f.map s
+      rw [GenArrow.comp_map, GenArrow.id_map, Category.id_comp])
+  comp_id := by
+    rintro M N ⟨f⟩
+    exact Quotient.sound (funext fun s => by
+      change (f.comp (GenArrow.id N)).map s = f.map s
+      rw [GenArrow.comp_map, GenArrow.id_map, Category.comp_id])
+  assoc := by
+    rintro M N K L ⟨f⟩ ⟨g⟩ ⟨h⟩
+    exact Quotient.sound (funext fun s => by
+      change ((f.comp g).comp h).map s = (f.comp (g.comp h)).map s
+      rw [GenArrow.comp_map, GenArrow.comp_map, GenArrow.comp_map, GenArrow.comp_map,
+        Category.assoc])
+
+variable (p T) in
+/-- **Theorem 5.16**, the internalization functor into all internal models. -/
+def internalizeGen : GenModel.{u, v} p T ⥤ InternalModel.{u, v} p T where
+  obj M := M.toModel
+  map {M N} := Quotient.lift (fun f => f.toHom) fun f g h =>
+    PositiveGeometric.Structure.hom_ext fun s => congrFun h s
+  map_id M := PositiveGeometric.Structure.hom_ext fun s => GenArrow.id_map M s
+  map_comp := by
+    rintro M N K ⟨f⟩ ⟨g⟩
+    exact PositiveGeometric.Structure.hom_ext fun s => GenArrow.comp_map f g s
+
+end GenArrows
+
 end EffectiveDomainTheory.Relative
