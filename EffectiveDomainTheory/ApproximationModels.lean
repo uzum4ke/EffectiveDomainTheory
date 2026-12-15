@@ -278,100 +278,108 @@ abbrev v₃ {s t t' t'' : S} {Γ : List S} :
     Term (apSignature src tgt) (t'' :: t' :: t :: s :: Γ) s :=
   .var (.succ (.succ (.succ .zero)))
 
+/-- The sequents of §5.4.4 on one sort. -/
+inductive SortAxiom
+  /-- `⊤ ⊢_a a ≤ a`. -/
+  | refl
+  /-- `a ≤ b ∧ b ≤ c ⊢ a ≤ c`. -/
+  | trans
+  /-- Lower closure, `a' ≤ a ∧ ρ(a, b) ⊢ ρ(a', b)`. -/
+  | lower
+  /-- Source monotonicity, `ρ(a, b) ∧ b ≤ b' ⊢ ρ(a, b')`. -/
+  | upper
+  /-- Inhabitedness, `⊤ ⊢_b ∃a ρ(a, b)`. -/
+  | inhabited
+  /-- Directedness, `ρ(a, b) ∧ ρ(a', b) ⊢ ∃c [ρ(c, b) ∧ a ≤ c ∧ a' ≤ c]`. -/
+  | directed
+  /-- Refinement, `ρ(a, b) ⊢ a ≤ b`. -/
+  | refine
+  /-- Interpolation, `ρ(a, b) ⊢ ∃c [ρ(a, c) ∧ ρ(c, b)]`. -/
+  | interpolate
+  /-- Interpolation, converse, `∃c [ρ(a, c) ∧ ρ(c, b)] ⊢ ρ(a, b)`. -/
+  | compose
+
+/-- The sequents of §5.4.5 on one edge. -/
+inductive EdgeAxiom
+  /-- `⊤ ⊢_b ∃c m(b, c)`. -/
+  | inhabited
+  /-- `m(b, c) ∧ c' ≤ c ⊢ m(b, c')`. -/
+  | lower
+  /-- `m(b, c) ∧ m(b, c') ⊢ ∃d [m(b, d) ∧ c ≤ d ∧ c' ≤ d]`. -/
+  | directed
+  /-- `b ≤ b' ∧ m(b, c) ⊢ m(b', c)`. -/
+  | mono
+  /-- `m(b, c) ⊢ ∃a, d [ρ(a, b) ∧ m(a, d) ∧ σ(c, d)]`. -/
+  | round
+  /-- `∃a, d [ρ(a, b) ∧ m(a, d) ∧ σ(c, d)] ⊢ m(b, c)`. -/
+  | unround
+
 /-- The axiom sequents: those of §5.4.4 on every sort, and those of §5.4.5 on every edge. -/
 inductive ApAxiom (S E : Type)
-  /-- `⊤ ⊢_a a ≤ a`. -/
-  | refl (s : S)
-  /-- `a ≤ b ∧ b ≤ c ⊢ a ≤ c`. -/
-  | trans (s : S)
-  /-- Lower closure, `a' ≤ a ∧ ρ(a, b) ⊢ ρ(a', b)`. -/
-  | lower (s : S)
-  /-- Source monotonicity, `ρ(a, b) ∧ b ≤ b' ⊢ ρ(a, b')`. -/
-  | upper (s : S)
-  /-- Inhabitedness, `⊤ ⊢_b ∃a ρ(a, b)`. -/
-  | inhabited (s : S)
-  /-- Directedness, `ρ(a, b) ∧ ρ(a', b) ⊢ ∃c [ρ(c, b) ∧ a ≤ c ∧ a' ≤ c]`. -/
-  | directed (s : S)
-  /-- Refinement, `ρ(a, b) ⊢ a ≤ b`. -/
-  | refine (s : S)
-  /-- Interpolation, `ρ(a, b) ⊢ ∃c [ρ(a, c) ∧ ρ(c, b)]`. -/
-  | interpolate (s : S)
-  /-- Interpolation, converse, `∃c [ρ(a, c) ∧ ρ(c, b)] ⊢ ρ(a, b)`. -/
-  | compose (s : S)
-  /-- `⊤ ⊢_b ∃c m(b, c)`. -/
-  | edgeInhabited (e : E)
-  /-- `m(b, c) ∧ c' ≤ c ⊢ m(b, c')`. -/
-  | edgeLower (e : E)
-  /-- `m(b, c) ∧ m(b, c') ⊢ ∃d [m(b, d) ∧ c ≤ d ∧ c' ≤ d]`. -/
-  | edgeDirected (e : E)
-  /-- `b ≤ b' ∧ m(b, c) ⊢ m(b', c)`. -/
-  | edgeMono (e : E)
-  /-- `m(b, c) ⊢ ∃a, d [ρ(a, b) ∧ m(a, d) ∧ σ(c, d)]`. -/
-  | edgeRound (e : E)
-  /-- `∃a, d [ρ(a, b) ∧ m(a, d) ∧ σ(c, d)] ⊢ m(b, c)`. -/
-  | edgeUnround (e : E)
+  | sort (a : SortAxiom) (s : S)
+  | edge (a : EdgeAxiom) (e : E)
 
 variable (src tgt)
 
 /-- The contexts of the axioms, head first. -/
 def apCtx : ApAxiom S E → List S
-  | .refl s => [s]
-  | .trans s => [s, s, s]
-  | .lower s => [s, s, s]
-  | .upper s => [s, s, s]
-  | .inhabited s => [s]
-  | .directed s => [s, s, s]
-  | .refine s => [s, s]
-  | .interpolate s => [s, s]
-  | .compose s => [s, s]
-  | .edgeInhabited e => [src e]
-  | .edgeLower e => [tgt e, tgt e, src e]
-  | .edgeDirected e => [tgt e, tgt e, src e]
-  | .edgeMono e => [tgt e, src e, src e]
-  | .edgeRound e => [tgt e, src e]
-  | .edgeUnround e => [tgt e, src e]
+  | .sort .refl s => [s]
+  | .sort .trans s => [s, s, s]
+  | .sort .lower s => [s, s, s]
+  | .sort .upper s => [s, s, s]
+  | .sort .inhabited s => [s]
+  | .sort .directed s => [s, s, s]
+  | .sort .refine s => [s, s]
+  | .sort .interpolate s => [s, s]
+  | .sort .compose s => [s, s]
+  | .edge .inhabited e => [src e]
+  | .edge .lower e => [tgt e, tgt e, src e]
+  | .edge .directed e => [tgt e, tgt e, src e]
+  | .edge .mono e => [tgt e, src e, src e]
+  | .edge .round e => [tgt e, src e]
+  | .edge .unround e => [tgt e, src e]
 
 /-- The premises. In `trans`, `a, b, c` are `v₂, v₁, v₀`; in `lower`, `a', a, b`; in `upper`,
 `a, b, b'`; in `directed`, `b, a, a'`; in `refine`, `interpolate` and `compose`, `a, b` are
-`v₁, v₀`. On an edge, `b, c, c'` in `edgeLower` and `edgeDirected`, `b, b', c` in `edgeMono`,
-and `b, c` in `edgeRound` and `edgeUnround`. -/
+`v₁, v₀`. On an edge, `b, c, c'` in `lower` and `directed`, `b, b', c` in `mono`,
+and `b, c` in `round` and `unround`. -/
 def apPremise : (a : ApAxiom S E) → Formula (apSignature src tgt) (apCtx src tgt a)
-  | .refl _ => .top
-  | .trans s => .conj (leF s v₂ v₁) (leF s v₁ v₀)
-  | .lower s => .conj (leF s v₂ v₁) (apF s v₁ v₀)
-  | .upper s => .conj (apF s v₂ v₁) (leF s v₁ v₀)
-  | .inhabited _ => .top
-  | .directed s => .conj (apF s v₁ v₂) (apF s v₀ v₂)
-  | .refine s => apF s v₁ v₀
-  | .interpolate s => apF s v₁ v₀
-  | .compose s => .ex s (.conj (apF s v₂ v₀) (apF s v₀ v₁))
-  | .edgeInhabited _ => .top
-  | .edgeLower e => .conj (edgeF e v₂ v₁) (leF (tgt e) v₀ v₁)
-  | .edgeDirected e => .conj (edgeF e v₂ v₁) (edgeF e v₂ v₀)
-  | .edgeMono e => .conj (leF (src e) v₂ v₁) (edgeF e v₂ v₀)
-  | .edgeRound e => edgeF e v₁ v₀
-  | .edgeUnround e => .ex (src e) (.ex (tgt e)
+  | .sort .refl _ => .top
+  | .sort .trans s => .conj (leF s v₂ v₁) (leF s v₁ v₀)
+  | .sort .lower s => .conj (leF s v₂ v₁) (apF s v₁ v₀)
+  | .sort .upper s => .conj (apF s v₂ v₁) (leF s v₁ v₀)
+  | .sort .inhabited _ => .top
+  | .sort .directed s => .conj (apF s v₁ v₂) (apF s v₀ v₂)
+  | .sort .refine s => apF s v₁ v₀
+  | .sort .interpolate s => apF s v₁ v₀
+  | .sort .compose s => .ex s (.conj (apF s v₂ v₀) (apF s v₀ v₁))
+  | .edge .inhabited _ => .top
+  | .edge .lower e => .conj (edgeF e v₂ v₁) (leF (tgt e) v₀ v₁)
+  | .edge .directed e => .conj (edgeF e v₂ v₁) (edgeF e v₂ v₀)
+  | .edge .mono e => .conj (leF (src e) v₂ v₁) (edgeF e v₂ v₀)
+  | .edge .round e => edgeF e v₁ v₀
+  | .edge .unround e => .ex (src e) (.ex (tgt e)
       (.conj (apF (src e) v₁ v₃) (.conj (edgeF e v₁ v₀) (apF (tgt e) v₂ v₀))))
 
 /-- The conclusions. Under `∃`, the bound variable is `v₀` and the others shift by one. -/
 def apConclusion : (a : ApAxiom S E) → Formula (apSignature src tgt) (apCtx src tgt a)
-  | .refl s => leF s v₀ v₀
-  | .trans s => leF s v₂ v₀
-  | .lower s => apF s v₂ v₀
-  | .upper s => apF s v₂ v₀
-  | .inhabited s => .ex s (apF s v₀ v₁)
-  | .directed s => .ex s (.conj (apF s v₀ v₃) (.conj (leF s v₂ v₀) (leF s v₁ v₀)))
-  | .refine s => leF s v₁ v₀
-  | .interpolate s => .ex s (.conj (apF s v₂ v₀) (apF s v₀ v₁))
-  | .compose s => apF s v₁ v₀
-  | .edgeInhabited e => .ex (tgt e) (edgeF e v₁ v₀)
-  | .edgeLower e => edgeF e v₂ v₀
-  | .edgeDirected e => .ex (tgt e)
+  | .sort .refl s => leF s v₀ v₀
+  | .sort .trans s => leF s v₂ v₀
+  | .sort .lower s => apF s v₂ v₀
+  | .sort .upper s => apF s v₂ v₀
+  | .sort .inhabited s => .ex s (apF s v₀ v₁)
+  | .sort .directed s => .ex s (.conj (apF s v₀ v₃) (.conj (leF s v₂ v₀) (leF s v₁ v₀)))
+  | .sort .refine s => leF s v₁ v₀
+  | .sort .interpolate s => .ex s (.conj (apF s v₂ v₀) (apF s v₀ v₁))
+  | .sort .compose s => apF s v₁ v₀
+  | .edge .inhabited e => .ex (tgt e) (edgeF e v₁ v₀)
+  | .edge .lower e => edgeF e v₂ v₀
+  | .edge .directed e => .ex (tgt e)
       (.conj (edgeF e v₃ v₀) (.conj (leF (tgt e) v₂ v₀) (leF (tgt e) v₁ v₀)))
-  | .edgeMono e => edgeF e v₁ v₀
-  | .edgeRound e => .ex (src e) (.ex (tgt e)
+  | .edge .mono e => edgeF e v₁ v₀
+  | .edge .round e => .ex (src e) (.ex (tgt e)
       (.conj (apF (src e) v₁ v₃) (.conj (edgeF e v₁ v₀) (apF (tgt e) v₂ v₀))))
-  | .edgeUnround e => edgeF e v₁ v₀
+  | .edge .unround e => edgeF e v₁ v₀
 
 /-- The approximation diagram theory. With one sort and no edges it is the approximation
 signature of §5.4.4; with two sorts and one edge it is the rounded-map signature of §5.4.5. -/
@@ -488,9 +496,9 @@ theorem factors_ex {Γ : List S} {s : S} (φ : Formula (apSignature src tgt) (s 
   · intro h
     exact h.map fun S e ⟨r, hr⟩ => ⟨lift (e ≫ w) r, lift_fst .., hr⟩
 
-/-- The axioms of `apTheory` at generalized elements. The converse sequents of interpolation
-and roundedness are read without the existential premise. -/
-structure Laws : Prop where
+/-- The sequents of §5.4.4 at generalized elements. The converse sequent of interpolation is
+read without its existential premise. -/
+structure SortLaws : Prop where
   refl : ∀ (s : S) ⦃T : C⦄ (a : T ⟶ M.carrier s), Le M s a a
   trans : ∀ (s : S) ⦃T : C⦄ {a b c : T ⟶ M.carrier s}, Le M s a b → Le M s b c → Le M s a c
   lower : ∀ (s : S) ⦃T : C⦄ {a' a b : T ⟶ M.carrier s}, Le M s a' a → Ap M s a b → Ap M s a' b
@@ -503,58 +511,66 @@ structure Laws : Prop where
   interpolate : ∀ (s : S) ⦃T : C⦄ {a b : T ⟶ M.carrier s}, Ap M s a b →
     Locally T (fun _ x => ∃ c, Ap M s (x ≫ a) c ∧ Ap M s c (x ≫ b))
   compose : ∀ (s : S) ⦃T : C⦄ {a b c : T ⟶ M.carrier s}, Ap M s a c → Ap M s c b → Ap M s a b
-  edgeInhabited : ∀ (e : E) ⦃T : C⦄ (b : T ⟶ M.carrier (src e)),
+
+/-- The sequents of §5.4.5 at generalized elements. The converse sequent of roundedness is
+read without its existential premise. -/
+structure EdgeLaws : Prop where
+  inhabited : ∀ (e : E) ⦃T : C⦄ (b : T ⟶ M.carrier (src e)),
     Locally T (fun _ x => ∃ c, Edge M e (x ≫ b) c)
-  edgeLower : ∀ (e : E) ⦃T : C⦄ {b : T ⟶ M.carrier (src e)} {c c' : T ⟶ M.carrier (tgt e)},
+  lower : ∀ (e : E) ⦃T : C⦄ {b : T ⟶ M.carrier (src e)} {c c' : T ⟶ M.carrier (tgt e)},
     Edge M e b c → Le M (tgt e) c' c → Edge M e b c'
-  edgeDirected : ∀ (e : E) ⦃T : C⦄ {b : T ⟶ M.carrier (src e)} {c c' : T ⟶ M.carrier (tgt e)},
+  directed : ∀ (e : E) ⦃T : C⦄ {b : T ⟶ M.carrier (src e)} {c c' : T ⟶ M.carrier (tgt e)},
     Edge M e b c → Edge M e b c' → Locally T (fun _ x => ∃ d, Edge M e (x ≫ b) d ∧
       Le M (tgt e) (x ≫ c) d ∧ Le M (tgt e) (x ≫ c') d)
-  edgeMono : ∀ (e : E) ⦃T : C⦄ {b b' : T ⟶ M.carrier (src e)} {c : T ⟶ M.carrier (tgt e)},
+  mono : ∀ (e : E) ⦃T : C⦄ {b b' : T ⟶ M.carrier (src e)} {c : T ⟶ M.carrier (tgt e)},
     Le M (src e) b b' → Edge M e b c → Edge M e b' c
-  edgeRound : ∀ (e : E) ⦃T : C⦄ {b : T ⟶ M.carrier (src e)} {c : T ⟶ M.carrier (tgt e)},
+  round : ∀ (e : E) ⦃T : C⦄ {b : T ⟶ M.carrier (src e)} {c : T ⟶ M.carrier (tgt e)},
     Edge M e b c → Locally T (fun _ x => ∃ a d, Ap M (src e) a (x ≫ b) ∧ Edge M e a d ∧
       Ap M (tgt e) (x ≫ c) d)
-  edgeUnround : ∀ (e : E) ⦃T : C⦄ {b a : T ⟶ M.carrier (src e)} {c d : T ⟶ M.carrier (tgt e)},
+  unround : ∀ (e : E) ⦃T : C⦄ {b a : T ⟶ M.carrier (src e)} {c d : T ⟶ M.carrier (tgt e)},
     Ap M (src e) a b → Edge M e a d → Ap M (tgt e) c d → Edge M e b c
+
+/-- The axioms of `apTheory` at generalized elements. -/
+structure Laws : Prop where
+  sort : SortLaws M
+  edge : EdgeLaws M
 
 variable {M}
 
-theorem laws_of_valid
-    (h : ∀ a, (apPremise src tgt a).interp M ≤ (apConclusion src tgt a).interp M) :
-    Laws M := by
+theorem sortLaws_of_valid
+    (h : ∀ a s, (apPremise src tgt (.sort a s)).interp M ≤
+      (apConclusion src tgt (.sort a s)).interp M) :
+    SortLaws M := by
   refine ⟨fun s T a => ?_, fun s T a b c hab hbc => ?_, fun s T a' a b ha'a hab => ?_,
     fun s T a b b' hab hbb' => ?_, fun s T b => ?_, fun s T a a' b ha ha' => ?_,
-    fun s T a b hab => ?_, fun s T a b hab => ?_, fun s T a b c hac hcb => ?_,
-    fun e T b => ?_, fun e T b c c' hbc hc'c => ?_, fun e T b c c' hbc hbc' => ?_,
-    fun e T b b' c hbb' hbc => ?_, fun e T b c hbc => ?_, fun e T b a c d hab had hcd => ?_⟩
+    fun s T a b hab => ?_, fun s T a b hab => ?_, fun s T a b c hac hcb => ?_⟩
   · have H : (Formula.top : Formula (apSignature src tgt) [s]).interp M ≤
-        (leF s v₀ v₀).interp M := h (.refl s)
+        (leF s v₀ v₀).interp M := h .refl s
     have := le_iff_holds.mp H (cons M (nil M T) a) (holds_top _)
     simpa only [factors_leF, interp_var, cons_proj_zero] using this
   · have H : (Formula.conj (leF s v₂ v₁) (leF s v₁ v₀) :
         Formula (apSignature src tgt) [s, s, s]).interp M ≤ (leF s v₂ v₀).interp M :=
-      h (.trans s)
+      h .trans s
     have := le_iff_holds.mp H (cons M (cons M (cons M (nil M T) a) b) c)
       (by simpa only [factors_conj, factors_leF, interp_var, cons_proj_zero, cons_proj_succ]
         using And.intro hab hbc)
     simpa only [factors_leF, interp_var, cons_proj_zero, cons_proj_succ] using this
   · have H : (Formula.conj (leF s v₂ v₁) (apF s v₁ v₀) :
         Formula (apSignature src tgt) [s, s, s]).interp M ≤ (apF s v₂ v₀).interp M :=
-      h (.lower s)
+      h .lower s
     have := le_iff_holds.mp H (cons M (cons M (cons M (nil M T) a') a) b)
       (by simpa only [factors_conj, factors_leF, factors_apF, interp_var, cons_proj_zero,
         cons_proj_succ] using And.intro ha'a hab)
     simpa only [factors_apF, interp_var, cons_proj_zero, cons_proj_succ] using this
   · have H : (Formula.conj (apF s v₂ v₁) (leF s v₁ v₀) :
         Formula (apSignature src tgt) [s, s, s]).interp M ≤ (apF s v₂ v₀).interp M :=
-      h (.upper s)
+      h .upper s
     have := le_iff_holds.mp H (cons M (cons M (cons M (nil M T) a) b) b')
       (by simpa only [factors_conj, factors_leF, factors_apF, interp_var, cons_proj_zero,
         cons_proj_succ] using And.intro hab hbb')
     simpa only [factors_apF, interp_var, cons_proj_zero, cons_proj_succ] using this
   · have H : (Formula.top : Formula (apSignature src tgt) [s]).interp M ≤
-        (Formula.ex s (apF s v₀ v₁)).interp M := h (.inhabited s)
+        (Formula.ex s (apF s v₀ v₁)).interp M := h .inhabited s
     have := le_iff_holds.mp H (cons M (nil M T) b) (holds_top _)
     rw [factors_ex] at this
     refine this.map fun S x ⟨r, hr⟩ => ⟨r, ?_⟩
@@ -563,7 +579,7 @@ theorem laws_of_valid
   · have H : (Formula.conj (apF s v₁ v₂) (apF s v₀ v₂) :
         Formula (apSignature src tgt) [s, s, s]).interp M ≤
         (Formula.ex s (.conj (apF s v₀ v₃) (.conj (leF s v₂ v₀) (leF s v₁ v₀)))).interp M :=
-      h (.directed s)
+      h .directed s
     have := le_iff_holds.mp H (cons M (cons M (cons M (nil M T) b) a) a')
       (by simpa only [factors_conj, factors_apF, interp_var, cons_proj_zero, cons_proj_succ]
         using And.intro ha ha')
@@ -572,12 +588,12 @@ theorem laws_of_valid
     simpa only [factors_conj, factors_leF, factors_apF, interp_var, cons_proj_zero,
       cons_proj_succ, Category.assoc] using hr
   · have H : (apF s v₁ v₀ : Formula (apSignature src tgt) [s, s]).interp M ≤
-        (leF s v₁ v₀).interp M := h (.refine s)
+        (leF s v₁ v₀).interp M := h .refine s
     have := le_iff_holds.mp H (cons M (cons M (nil M T) a) b)
       (by simpa only [factors_apF, interp_var, cons_proj_zero, cons_proj_succ] using hab)
     simpa only [factors_leF, interp_var, cons_proj_zero, cons_proj_succ] using this
   · have H : (apF s v₁ v₀ : Formula (apSignature src tgt) [s, s]).interp M ≤
-        (Formula.ex s (.conj (apF s v₂ v₀) (apF s v₀ v₁))).interp M := h (.interpolate s)
+        (Formula.ex s (.conj (apF s v₂ v₀) (apF s v₀ v₁))).interp M := h .interpolate s
     have := le_iff_holds.mp H (cons M (cons M (nil M T) a) b)
       (by simpa only [factors_apF, interp_var, cons_proj_zero, cons_proj_succ] using hab)
     rw [factors_ex] at this
@@ -586,15 +602,22 @@ theorem laws_of_valid
       Category.assoc] using hr
   · have H : (Formula.ex s (.conj (apF s v₂ v₀) (apF s v₀ v₁)) :
         Formula (apSignature src tgt) [s, s]).interp M ≤ (apF s v₁ v₀).interp M :=
-      h (.compose s)
+      h .compose s
     have := le_iff_holds.mp H (cons M (cons M (nil M T) a) b) (by
       rw [factors_ex]
       refine Locally.here ⟨c, ?_⟩
       simpa only [factors_conj, factors_apF, interp_var, cons_proj_zero, cons_proj_succ,
         Category.id_comp] using And.intro hac hcb)
     simpa only [factors_apF, interp_var, cons_proj_zero, cons_proj_succ] using this
+
+theorem edgeLaws_of_valid
+    (h : ∀ a e, (apPremise src tgt (.edge a e)).interp M ≤
+      (apConclusion src tgt (.edge a e)).interp M) :
+    EdgeLaws M := by
+  refine ⟨fun e T b => ?_, fun e T b c c' hbc hc'c => ?_, fun e T b c c' hbc hbc' => ?_,
+    fun e T b b' c hbb' hbc => ?_, fun e T b c hbc => ?_, fun e T b a c d hab had hcd => ?_⟩
   · have H : (Formula.top : Formula (apSignature src tgt) [src e]).interp M ≤
-        (Formula.ex (tgt e) (edgeF e v₁ v₀)).interp M := h (.edgeInhabited e)
+        (Formula.ex (tgt e) (edgeF e v₁ v₀)).interp M := h .inhabited e
     have := le_iff_holds.mp H (cons M (nil M T) b) (holds_top _)
     rw [factors_ex] at this
     refine this.map fun S x ⟨r, hr⟩ => ⟨r, ?_⟩
@@ -602,7 +625,7 @@ theorem laws_of_valid
       using hr
   · have H : (Formula.conj (edgeF e v₂ v₁) (leF (tgt e) v₀ v₁) :
         Formula (apSignature src tgt) [tgt e, tgt e, src e]).interp M ≤
-        (edgeF e v₂ v₀).interp M := h (.edgeLower e)
+        (edgeF e v₂ v₀).interp M := h .lower e
     have := le_iff_holds.mp H (cons M (cons M (cons M (nil M T) b) c) c')
       (by simpa only [factors_conj, factors_leF, factors_edgeF, interp_var, cons_proj_zero,
         cons_proj_succ] using And.intro hbc hc'c)
@@ -611,7 +634,7 @@ theorem laws_of_valid
         Formula (apSignature src tgt) [tgt e, tgt e, src e]).interp M ≤
         (Formula.ex (tgt e)
           (.conj (edgeF e v₃ v₀) (.conj (leF (tgt e) v₂ v₀) (leF (tgt e) v₁ v₀)))).interp M :=
-      h (.edgeDirected e)
+      h .directed e
     have := le_iff_holds.mp H (cons M (cons M (cons M (nil M T) b) c) c')
       (by simpa only [factors_conj, factors_edgeF, interp_var, cons_proj_zero, cons_proj_succ]
         using And.intro hbc hbc')
@@ -621,14 +644,14 @@ theorem laws_of_valid
       cons_proj_succ, Category.assoc] using hr
   · have H : (Formula.conj (leF (src e) v₂ v₁) (edgeF e v₂ v₀) :
         Formula (apSignature src tgt) [tgt e, src e, src e]).interp M ≤
-        (edgeF e v₁ v₀).interp M := h (.edgeMono e)
+        (edgeF e v₁ v₀).interp M := h .mono e
     have := le_iff_holds.mp H (cons M (cons M (cons M (nil M T) b) b') c)
       (by simpa only [factors_conj, factors_leF, factors_edgeF, interp_var, cons_proj_zero,
         cons_proj_succ] using And.intro hbb' hbc)
     simpa only [factors_edgeF, interp_var, cons_proj_zero, cons_proj_succ] using this
   · have H : (edgeF e v₁ v₀ : Formula (apSignature src tgt) [tgt e, src e]).interp M ≤
         (Formula.ex (src e) (.ex (tgt e) (.conj (apF (src e) v₁ v₃)
-          (.conj (edgeF e v₁ v₀) (apF (tgt e) v₂ v₀))))).interp M := h (.edgeRound e)
+          (.conj (edgeF e v₁ v₀) (apF (tgt e) v₂ v₀))))).interp M := h .round e
     have := le_iff_holds.mp H (cons M (cons M (nil M T) b) c)
       (by simpa only [factors_edgeF, interp_var, cons_proj_zero, cons_proj_succ] using hbc)
     rw [factors_ex] at this
@@ -640,7 +663,7 @@ theorem laws_of_valid
   · have H : (Formula.ex (src e) (.ex (tgt e) (.conj (apF (src e) v₁ v₃)
           (.conj (edgeF e v₁ v₀) (apF (tgt e) v₂ v₀)))) :
         Formula (apSignature src tgt) [tgt e, src e]).interp M ≤
-        (edgeF e v₁ v₀).interp M := h (.edgeUnround e)
+        (edgeF e v₁ v₀).interp M := h .unround e
     have := le_iff_holds.mp H (cons M (cons M (nil M T) b) c) (by
       rw [factors_ex]
       refine Locally.here ⟨a, ?_⟩
@@ -650,33 +673,32 @@ theorem laws_of_valid
         cons_proj_succ, Category.id_comp] using And.intro hab (And.intro had hcd))
     simpa only [factors_edgeF, interp_var, cons_proj_zero, cons_proj_succ] using this
 
-theorem valid_of_laws (L : Laws M) :
-    ∀ a, (apPremise src tgt a).interp M ≤ (apConclusion src tgt a).interp M := by
-  intro a
+theorem valid_of_sortLaws (L : SortLaws M) (a : SortAxiom) (s : S) :
+    (apPremise src tgt (.sort a s)).interp M ≤ (apConclusion src tgt (.sort a s)).interp M := by
   cases a with
-  | refl s =>
+  | refl =>
     change (Formula.top : Formula (apSignature src tgt) [s]).interp M ≤ (leF s v₀ v₀).interp M
     refine le_iff_holds.mpr fun T w _ => ?_
     simpa only [factors_leF, interp_var] using L.refl s (w ≫ Var.zero.proj)
-  | trans s =>
+  | trans =>
     change (Formula.conj (leF s v₂ v₁) (leF s v₁ v₀) :
         Formula (apSignature src tgt) [s, s, s]).interp M ≤ (leF s v₂ v₀).interp M
     refine le_iff_holds.mpr fun T w hw => ?_
     simp only [factors_conj, factors_leF, interp_var] at hw ⊢
     exact L.trans s hw.1 hw.2
-  | lower s =>
+  | lower =>
     change (Formula.conj (leF s v₂ v₁) (apF s v₁ v₀) :
         Formula (apSignature src tgt) [s, s, s]).interp M ≤ (apF s v₂ v₀).interp M
     refine le_iff_holds.mpr fun T w hw => ?_
     simp only [factors_conj, factors_leF, factors_apF, interp_var] at hw ⊢
     exact L.lower s hw.1 hw.2
-  | upper s =>
+  | upper =>
     change (Formula.conj (apF s v₂ v₁) (leF s v₁ v₀) :
         Formula (apSignature src tgt) [s, s, s]).interp M ≤ (apF s v₂ v₀).interp M
     refine le_iff_holds.mpr fun T w hw => ?_
     simp only [factors_conj, factors_leF, factors_apF, interp_var] at hw ⊢
     exact L.upper s hw.1 hw.2
-  | inhabited s =>
+  | inhabited =>
     change (Formula.top : Formula (apSignature src tgt) [s]).interp M ≤
         (Formula.ex s (apF s v₀ v₁)).interp M
     refine le_iff_holds.mpr fun T w _ => ?_
@@ -684,7 +706,7 @@ theorem valid_of_laws (L : Laws M) :
     refine (L.inhabited s (w ≫ Var.zero.proj)).map fun S x ⟨r, hr⟩ => ⟨r, ?_⟩
     simpa only [factors_apF, interp_var, cons_proj_zero, cons_proj_succ, Category.assoc]
       using hr
-  | directed s =>
+  | directed =>
     change (Formula.conj (apF s v₁ v₂) (apF s v₀ v₂) :
         Formula (apSignature src tgt) [s, s, s]).interp M ≤
         (Formula.ex s (.conj (apF s v₀ v₃) (.conj (leF s v₂ v₀) (leF s v₁ v₀)))).interp M
@@ -694,13 +716,13 @@ theorem valid_of_laws (L : Laws M) :
     refine (L.directed s hw.1 hw.2).map fun S x ⟨r, hr⟩ => ⟨r, ?_⟩
     simpa only [factors_conj, factors_leF, factors_apF, interp_var, cons_proj_zero,
       cons_proj_succ, Category.assoc] using hr
-  | refine s =>
+  | refine =>
     change (apF s v₁ v₀ : Formula (apSignature src tgt) [s, s]).interp M ≤
         (leF s v₁ v₀).interp M
     refine le_iff_holds.mpr fun T w hw => ?_
     simp only [factors_leF, factors_apF, interp_var] at hw ⊢
     exact L.refine s hw
-  | interpolate s =>
+  | interpolate =>
     change (apF s v₁ v₀ : Formula (apSignature src tgt) [s, s]).interp M ≤
         (Formula.ex s (.conj (apF s v₂ v₀) (apF s v₀ v₁))).interp M
     refine le_iff_holds.mpr fun T w hw => ?_
@@ -709,7 +731,7 @@ theorem valid_of_laws (L : Laws M) :
     refine (L.interpolate s hw).map fun S x ⟨r, hr⟩ => ⟨r, ?_⟩
     simpa only [factors_conj, factors_apF, interp_var, cons_proj_zero, cons_proj_succ,
       Category.assoc] using hr
-  | compose s =>
+  | compose =>
     change (Formula.ex s (.conj (apF s v₂ v₀) (apF s v₀ v₁)) :
         Formula (apSignature src tgt) [s, s]).interp M ≤ (apF s v₁ v₀).interp M
     refine le_iff_holds.mpr fun T w hw => ?_
@@ -719,22 +741,26 @@ theorem valid_of_laws (L : Laws M) :
     simp only [factors_conj, factors_apF, interp_var, cons_proj_zero, cons_proj_succ,
       Category.assoc] at hr ⊢
     exact L.compose s hr.1 hr.2
-  | edgeInhabited e =>
+
+theorem valid_of_edgeLaws (L : EdgeLaws M) (a : EdgeAxiom) (e : E) :
+    (apPremise src tgt (.edge a e)).interp M ≤ (apConclusion src tgt (.edge a e)).interp M := by
+  cases a with
+  | inhabited =>
     change (Formula.top : Formula (apSignature src tgt) [src e]).interp M ≤
         (Formula.ex (tgt e) (edgeF e v₁ v₀)).interp M
     refine le_iff_holds.mpr fun T w _ => ?_
     rw [factors_ex]
-    refine (L.edgeInhabited e (w ≫ Var.zero.proj)).map fun S x ⟨r, hr⟩ => ⟨r, ?_⟩
+    refine (L.inhabited e (w ≫ Var.zero.proj)).map fun S x ⟨r, hr⟩ => ⟨r, ?_⟩
     simpa only [factors_edgeF, interp_var, cons_proj_zero, cons_proj_succ, Category.assoc]
       using hr
-  | edgeLower e =>
+  | lower =>
     change (Formula.conj (edgeF e v₂ v₁) (leF (tgt e) v₀ v₁) :
         Formula (apSignature src tgt) [tgt e, tgt e, src e]).interp M ≤
         (edgeF e v₂ v₀).interp M
     refine le_iff_holds.mpr fun T w hw => ?_
     simp only [factors_conj, factors_leF, factors_edgeF, interp_var] at hw ⊢
-    exact L.edgeLower e hw.1 hw.2
-  | edgeDirected e =>
+    exact L.lower e hw.1 hw.2
+  | directed =>
     change (Formula.conj (edgeF e v₂ v₁) (edgeF e v₂ v₀) :
         Formula (apSignature src tgt) [tgt e, tgt e, src e]).interp M ≤
         (Formula.ex (tgt e)
@@ -742,29 +768,29 @@ theorem valid_of_laws (L : Laws M) :
     refine le_iff_holds.mpr fun T w hw => ?_
     simp only [factors_conj, factors_edgeF, interp_var] at hw
     rw [factors_ex]
-    refine (L.edgeDirected e hw.1 hw.2).map fun S x ⟨r, hr⟩ => ⟨r, ?_⟩
+    refine (L.directed e hw.1 hw.2).map fun S x ⟨r, hr⟩ => ⟨r, ?_⟩
     simpa only [factors_conj, factors_leF, factors_edgeF, interp_var, cons_proj_zero,
       cons_proj_succ, Category.assoc] using hr
-  | edgeMono e =>
+  | mono =>
     change (Formula.conj (leF (src e) v₂ v₁) (edgeF e v₂ v₀) :
         Formula (apSignature src tgt) [tgt e, src e, src e]).interp M ≤
         (edgeF e v₁ v₀).interp M
     refine le_iff_holds.mpr fun T w hw => ?_
     simp only [factors_conj, factors_leF, factors_edgeF, interp_var] at hw ⊢
-    exact L.edgeMono e hw.1 hw.2
-  | edgeRound e =>
+    exact L.mono e hw.1 hw.2
+  | round =>
     change (edgeF e v₁ v₀ : Formula (apSignature src tgt) [tgt e, src e]).interp M ≤
         (Formula.ex (src e) (.ex (tgt e) (.conj (apF (src e) v₁ v₃)
           (.conj (edgeF e v₁ v₀) (apF (tgt e) v₂ v₀))))).interp M
     refine le_iff_holds.mpr fun T w hw => ?_
     simp only [factors_edgeF, interp_var] at hw
     rw [factors_ex]
-    refine (L.edgeRound e hw).map fun S x ⟨a, d, ha, had, hcd⟩ => ⟨a, ?_⟩
+    refine (L.round e hw).map fun S x ⟨a, d, ha, had, hcd⟩ => ⟨a, ?_⟩
     rw [factors_ex]
     refine Locally.here ⟨d, ?_⟩
     simpa only [factors_conj, factors_apF, factors_edgeF, interp_var, cons_proj_zero,
       cons_proj_succ, Category.assoc, Category.id_comp] using And.intro ha (And.intro had hcd)
-  | edgeUnround e =>
+  | unround =>
     change (Formula.ex (src e) (.ex (tgt e) (.conj (apF (src e) v₁ v₃)
           (.conj (edgeF e v₁ v₀) (apF (tgt e) v₂ v₀)))) :
         Formula (apSignature src tgt) [tgt e, src e]).interp M ≤
@@ -778,13 +804,17 @@ theorem valid_of_laws (L : Laws M) :
     refine ha.map fun V y ⟨d, hd⟩ => ?_
     simp only [factors_conj, factors_apF, factors_edgeF, interp_var, cons_proj_zero,
       cons_proj_succ, Category.assoc] at hd ⊢
-    exact L.edgeUnround e hd.1 hd.2.1 hd.2.2
+    exact L.unround e hd.1 hd.2.1 hd.2.2
 
 /-- The axioms of `apTheory` are valid exactly when their readings at generalized elements
 hold. -/
 theorem valid_iff :
-    (∀ a, (apPremise src tgt a).interp M ≤ (apConclusion src tgt a).interp M) ↔ Laws M :=
-  ⟨laws_of_valid, valid_of_laws⟩
+    (∀ a, (apPremise src tgt a).interp M ≤ (apConclusion src tgt a).interp M) ↔ Laws M := by
+  refine ⟨fun h => ⟨sortLaws_of_valid fun a s => h _, edgeLaws_of_valid fun a e => h _⟩,
+    fun L a => ?_⟩
+  cases a with
+  | sort a s => exact valid_of_sortLaws L.sort a s
+  | edge a e => exact valid_of_edgeLaws L.edge a e
 
 end ApStructure
 
