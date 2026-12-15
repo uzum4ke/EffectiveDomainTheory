@@ -1,4 +1,5 @@
 import EffectiveDomainTheory.ObservedCovers
+import EffectiveDomainTheory.ObservedAlgebraic
 import EffectiveDomainTheory.Signatures
 
 /-!
@@ -174,6 +175,151 @@ def isoOfPresMaps {X Y : ObservedPresentation ρ σ} (φ : X.pres.base ⟶ Y.pre
   inv_hom_id := Subtype.ext (by
     change (ψ ≫ X.pres.unitHom) ≫ (X.extend hX).map.f = Y.pres.unitHom
     rw [Category.assoc, unit_extend, ← Category.assoc, hψφ, Category.id_comp])
+
+/-! ## Empty covers: the algebraic case -/
+
+section EmptyCovers
+
+variable (X : ObservedPresentation ρ σ)
+
+/-- A presentation without covers: its object of cover indices is initial. -/
+def IsEmptyCover : Prop := Nonempty (IsInitial X.pres.index)
+
+/-- The observed preorder `(P, O_P)` of generators. -/
+abbrev toObservedPreorder : ObservedPreorder ρ σ := ⟨X.pres.base, X.obs, X.isObservation⟩
+
+/-- Over a context with a cover index, everything holds when there are no cover indices: an
+initial object of a cartesian closed category is strict. -/
+theorem factors_of_isEmptyCover {X : ObservedPresentation ρ σ} (h : X.IsEmptyCover) {T Y : C}
+    (c : T ⟶ X.pres.index) (S : Subobject Y) (y : T ⟶ Y) : S.Factors y := by
+  obtain ⟨hI⟩ := h
+  have : IsIso c := strict_initial hI c
+  have hT : IsInitial T := hI.ofIso (asIso c).symm
+  have := S.factors_comp_arrow (hT.to (S : C))
+  rwa [hT.hom_ext (hT.to _ ≫ S.arrow) y] at this
+
+variable {X}
+
+/-- With no covers, the unit `P → Idl P` of the free algebra has the observation property. -/
+theorem isObsMap_yoneda (h : X.IsEmptyCover) :
+    X.IsObsMap (EffectiveDcpo.toObservedDcpo.obj
+      (ObservedPreorder.completionMonad.free.obj X.toObservedPreorder))
+      (ObservedPreorder.completionMonad.η.app X.toObservedPreorder).map where
+  respects _ c := factors_of_isEmptyCover h c _ _
+  preserves := (ObservedPreorder.completionMonad.η.app X.toObservedPreorder).preserves
+
+/-- The unit `η_C : P → D_C(P)` as a map of observed preorders. -/
+def unitPreorderHom :
+    X.toObservedPreorder ⟶ (EffectiveDcpo.ofObservedDcpo.obj X.completion).A :=
+  ⟨X.pres.unitHom, fun _ V hV => ((X.factors_dcObs V).mp hV).1⟩
+
+theorem covEquivEffective_obj :
+    covEquivEffective.functor.obj X = EffectiveDcpo.ofObservedDcpo.obj X.completion := rfl
+
+/-- With no covers, the extension `D_C(P) → Idl P` of the unit of the free algebra. -/
+def emptyCoverHom (h : X.IsEmptyCover) : EffectiveDcpo.ofObservedDcpo.obj X.completion ⟶
+    ObservedPreorder.completionMonad.free.obj X.toObservedPreorder :=
+  EffectiveDcpo.ofObservedDcpo.map (X.extend (isObsMap_yoneda h))
+
+/-- The free extension `Idl P → D_C(P)` of `η_C`. -/
+def emptyCoverInv : ObservedPreorder.completionMonad.free.obj X.toObservedPreorder ⟶
+    EffectiveDcpo.ofObservedDcpo.obj X.completion :=
+  (EffectiveDcpo.freeExtension X.toObservedPreorder _).symm unitPreorderHom
+
+theorem yoneda_emptyCoverInv :
+    Ideal.yoneda X.pres.base ≫ (emptyCoverInv (X := X)).f.map = X.pres.unitHom := by
+  have := congrArg ObservedPreorder.Hom.map
+    ((EffectiveDcpo.freeExtension X.toObservedPreorder
+      (EffectiveDcpo.ofObservedDcpo.obj X.completion)).apply_symm_apply unitPreorderHom)
+  rw [EffectiveDcpo.freeExtension_map] at this
+  exact this
+
+theorem unit_emptyCoverHom (h : X.IsEmptyCover) :
+    X.pres.unitHom ≫ (emptyCoverHom h).f.map = Ideal.yoneda X.pres.base :=
+  unit_extend (isObsMap_yoneda h)
+
+theorem emptyCover_hom_inv (h : X.IsEmptyCover) :
+    emptyCoverHom h ≫ emptyCoverInv = 𝟙 _ := by
+  have e : X.pres.unitHom ≫ (emptyCoverHom h).f.map ≫ (emptyCoverInv (X := X)).f.map =
+      X.pres.unitHom ≫ 𝟙 X.pres.dcCat :=
+    (Category.assoc _ _ _).symm.trans
+      ((congrArg (· ≫ (emptyCoverInv (X := X)).f.map) (unit_emptyCoverHom h)).trans
+        (yoneda_emptyCoverInv.trans (Category.comp_id _).symm))
+  have key := X.hom_ext_unit (E := X.completion)
+    (g := EffectiveDcpo.toObservedDcpo.map (emptyCoverHom h ≫ emptyCoverInv)) (h := 𝟙 _) e
+  exact Monad.Algebra.Hom.ext (ObservedPreorder.hom_ext (congrArg (fun g => g.map.f) key))
+
+theorem emptyCover_inv_hom (h : X.IsEmptyCover) :
+    emptyCoverInv ≫ emptyCoverHom h = 𝟙 _ := by
+  apply (EffectiveDcpo.freeExtension X.toObservedPreorder
+    (ObservedPreorder.completionMonad.free.obj X.toObservedPreorder)).injective
+  apply ObservedPreorder.hom_ext
+  rw [EffectiveDcpo.freeExtension_map, EffectiveDcpo.freeExtension_map]
+  have e : Ideal.yoneda X.pres.base ≫ (emptyCoverInv (X := X)).f.map ≫
+      (emptyCoverHom h).f.map = Ideal.yoneda X.pres.base :=
+    (Category.assoc _ _ _).symm.trans
+      ((congrArg (· ≫ (emptyCoverHom h).f.map) yoneda_emptyCoverInv).trans
+        (unit_emptyCoverHom h))
+  rw [Monad.Algebra.id_f, ObservedPreorder.id_map, Category.comp_id, Monad.Algebra.comp_f,
+    ObservedPreorder.comp_map]
+  exact e
+
+/-- **Empty covers present free algebras**: with no covers, `D_C(P)` with its observations is
+the free effective dcpo `T̂(P, O_P)`. -/
+def emptyCoverIso (h : X.IsEmptyCover) :
+    covEquivEffective.functor.obj X ≅
+      ObservedPreorder.completionMonad.free.obj X.toObservedPreorder where
+  hom := emptyCoverHom h
+  inv := emptyCoverInv
+  hom_inv_id := emptyCover_hom_inv h
+  inv_hom_id := emptyCover_inv_hom h
+
+/-- With no covers the completion is algebraic (Theorem 4.20). -/
+theorem isAlgebraic_of_isEmptyCover (h : X.IsEmptyCover) :
+    Ideal.IsAlgebraic (EffectiveDcpo.dcpo (covEquivEffective.functor.obj X)) :=
+  (EffectiveDcpo.isAlgebraic_iff_free _).mpr ⟨_, ⟨(emptyCoverIso h).symm⟩⟩
+
+omit [Regular C] [CartesianMonoidalCategory C] [MonoidalClosed C] in
+theorem factors_of_initial {T Y : C} (hT : IsInitial T) (S : Subobject Y) (y : T ⟶ Y) :
+    S.Factors y := by
+  have := S.factors_comp_arrow (hT.to (S : C))
+  rwa [hT.hom_ext (hT.to _ ≫ S.arrow) y] at this
+
+/-- The cover presentation of a preorder with an initial object of cover indices. -/
+abbrev emptyCoverPres (P : OmegaCat ρ) {I : C} (hI : IsInitial I) : CoverPresentation ρ :=
+  ⟨P, I, hI.to _, hI.to _⟩
+
+/-- Without covers every upper predicate is compatible. -/
+theorem emptyCoverPres_compatible (P : OmegaCat ρ) {I : C} (hI : IsInitial I)
+    (U : Γ ⟶ (Upper.obj P).carrier) : (emptyCoverPres P hI).compatible.Factors U := by
+  rw [CoverPresentation.factors_compatible]
+  intro T _ c _
+  have : IsIso c := strict_initial hI c
+  have hT : IsInitial T := hI.ofIso (asIso c).symm
+  exact Locally.here ⟨hT.to _, factors_of_initial hT _ _, factors_of_initial hT _ _⟩
+
+/-- The empty-cover presentation of an observed preorder on an initial index object. -/
+def emptyCoverOf (K : ObservedPreorder ρ σ) {I : C} (hI : IsInitial I) :
+    ObservedPresentation ρ σ where
+  pres := emptyCoverPres K.carrier hI
+  obs := K.obs
+  isObservation := K.isObservation
+  obs_compatible := le_iff_holds.mpr fun _ U _ => emptyCoverPres_compatible K.carrier hI U
+
+theorem emptyCoverOf_isEmptyCover (K : ObservedPreorder ρ σ) {I : C} (hI : IsInitial I) :
+    (emptyCoverOf K hI).IsEmptyCover := ⟨hI⟩
+
+/-- **Every algebraic effective dcpo is presented without covers** (Theorems 4.20 and 4.21),
+given an initial object. -/
+theorem exists_emptyCover {I : C} (hI : IsInitial I) (D : EffectiveDcpo ρ σ)
+    (hD : Ideal.IsAlgebraic (EffectiveDcpo.dcpo D)) :
+    ∃ X : ObservedPresentation ρ σ, X.IsEmptyCover ∧
+      Nonempty (covEquivEffective.functor.obj X ≅ D) := by
+  obtain ⟨K, ⟨φ⟩⟩ := (EffectiveDcpo.isAlgebraic_iff_free D).mp hD
+  exact ⟨emptyCoverOf K hI, emptyCoverOf_isEmptyCover K hI,
+    ⟨emptyCoverIso (emptyCoverOf_isEmptyCover K hI) ≪≫ φ⟩⟩
+
+end EmptyCovers
 
 end ObservedPresentation
 
