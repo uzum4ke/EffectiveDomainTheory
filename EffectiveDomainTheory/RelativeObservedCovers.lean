@@ -1,5 +1,6 @@
 import EffectiveDomainTheory.ObservedCoverModels
 import EffectiveDomainTheory.RelativeGeneralPresentation
+import EffectiveDomainTheory.CoverHomObjects
 
 /-!
 # Tracked observed directed-cover presentations (Part I, Theorem 5.17)
@@ -23,10 +24,11 @@ and essentially surjective by the canonical presentation of Theorem 4.30
 *Arrows* (`TrackedCovArrow`). An arrow is presented by its map from the source generators into
 the completed target, on projective covers (`TrackedLift`, Proposition 5.19). It comes with
 tracked proof-name transformations (`TrackedLE`, Corollary 5.12) for monotonicity, cover
-preservation and observation preservation. Their regular images give exactly the conditions of
-the universal property (Theorem 4.29). Conversely every arrow restricts to such a map on
-generators and lifts with these proofs by projectivity. Extension and restriction are inverse
-on arrows modulo equality of interpretations (`TrackedCovArrow.interpretEquiv`).
+preservation and observation preservation (`monoRel`, `respectsRel`, `preservesRel`). Their
+regular images give exactly the conditions of the universal property (Theorem 4.29).
+Conversely every arrow restricts to such a map on generators and lifts with these proofs by
+projectivity. Extension and restriction are inverse on arrows modulo equality of
+interpretations (`TrackedCovArrow.interpretEquiv`).
 
 *Empty covers* (`TrackedIsEmptyCover`). Without cover indices the completion is the free
 algebra `T̂(P, O_P)`, so it is algebraic (Theorem 4.20). Conversely every algebraic effective
@@ -35,9 +37,10 @@ to `AlgED_Σ` (`emptyCoverEquiv`), and by Theorem 4.21 to the Kleisli category w
 the maps of (4.6) (`emptyCoverKleisliEquiv`).
 
 *Parameters and refinement.* The comparison on arrows is Theorem 4.29 on internal hom-objects
-(`trackedHomObjectIso`), so it holds for families over every parameter and commutes with
-substitution. Refinements of a presentation, tracked isomorphisms of external models, preserve
-the interpreted presentation up to isomorphism in `Cov_Σ` (`refinementIso`). The chosen covers
+(`trackedHomObjectIso`), natural in the target. It therefore holds for families over every
+parameter and commutes with substitution (`trackedFamilyEquiv`, `trackedFamilyEquiv_subst`).
+Refinements of a presentation, tracked isomorphisms of external models, preserve the
+interpreted presentation up to isomorphism in `Cov_Σ` (`refinementIso`). The chosen covers
 of the completed target do not matter (`TrackedCovArrow.coverIndependence`).
 -/
 
@@ -134,6 +137,10 @@ def interpretCov (X : TrackedCovPresentation.{u, v} p) : RTObservedPresentation.
 `X → Y` is an arrow of `Cov_Σ` between the interpretations, a monotone map from the generators
 of `X` into the completion of `Y` respecting the covers and pulling observations back. -/
 abbrev TrackedCov := InducedCategory (RTObservedPresentation.{u, v} p) (interpretCov.{u, v} p)
+
+/-- The interpreted completion maps `X → Y`, the arrows of `TrackedCov`. -/
+abbrev TrackedCovHom (X Y : TrackedCovPresentation.{u, v} p) : Type _ :=
+  @Quiver.Hom (TrackedCov.{u, v} p) _ X Y
 
 /-- The completion of tracked presentations. -/
 def trackedCompletion : TrackedCov.{u, v} p ⥤ RTEffectiveDcpo.{u, v} p :=
@@ -233,9 +240,6 @@ def emptyCoverCompletion : EmptyCoverTrackedCov.{u, v} p ⥤ RTAlgebraicEffectiv
       ((trackedIsEmptyCover_iff (p := p) X.obj).mp X.property)
 
 instance : (emptyCoverCompletion.{u, v} p).Full := by
-  have h₁ : (ObjectProperty.ι fun X : TrackedCov.{u, v} p => TrackedIsEmptyCover p X).Full :=
-    inferInstance
-  have h₂ : (trackedCompletion.{u, v} p).Full := inferInstance
   have h₃ : ((ObjectProperty.ι fun X : TrackedCov.{u, v} p => TrackedIsEmptyCover p X) ⋙
     trackedCompletion.{u, v} p).Full := inferInstance
   exact ObjectProperty.instFullFullSubcategoryLift _ _ _
@@ -283,5 +287,338 @@ def emptyCoverKleisliEquiv : EmptyCoverTrackedCov.{u, v} p ≌
   (emptyCoverEquiv.{u, v} p).trans algebraicEquiv.symm
 
 end EmptyCovers
+
+/-! ## Tracked inclusions (Corollary 5.12) -/
+
+section TrackedInclusions
+
+variable {p}
+
+/-- A tracked inclusion of a proof-covered relation `R` into a relation `S` over the same
+names: proof names for `S` and a tracked proof-name transformation commuting with the
+endpoints (Corollary 5.12). -/
+structure TrackedLE {P : Assembly.{u, max u v} p} {Z : RealizabilityObject.{u, max u v} p}
+    {q : Assembly.quotientObject P ⟶ Z} {R : Subobject Z} (N : ProofCover q R)
+    (S : Subobject Z) where
+  /-- The proof names of `S`. -/
+  proofs : ProofCover q S
+  /-- The proof-name transformation. -/
+  transform : N.obj ⟶ proofs.obj
+  transform_endpoint : transform ≫ proofs.endpoint = N.endpoint
+
+namespace TrackedLE
+
+variable {P : Assembly.{u, max u v} p} {Z : RealizabilityObject.{u, max u v} p}
+  {q : Assembly.quotientObject P ⟶ Z} [IsRegularEpi q] {R : Subobject Z} {N : ProofCover q R}
+  {S : Subobject Z}
+
+/-- The regular image of a tracked inclusion is the inclusion (Corollary 5.12). -/
+theorem le (t : TrackedLE N S) : R ≤ S :=
+  (N.le_iff t.proofs).mpr ⟨t.transform, t.transform_endpoint⟩
+
+variable (N S) in
+/-- Every inclusion is tracked, with any proof names (Corollary 5.12). -/
+theorem nonempty_iff : Nonempty (TrackedLE N S) ↔ R ≤ S := by
+  refine ⟨fun ⟨t⟩ => t.le, fun h => ?_⟩
+  obtain ⟨M⟩ := ProofCover.nonempty q S
+  obtain ⟨t, ht⟩ := (N.le_iff M).mp h
+  exact ⟨⟨M, t, ht⟩⟩
+
+end TrackedLE
+
+end TrackedInclusions
+
+/-! ## Tracked arrows -/
+
+section Arrows
+
+variable {p}
+
+/-- The generator names of a tracked presentation, covering its interpreted generators. -/
+def genCoverOf (X : TrackedCovPresentation.{u, v} p) :
+    CoverOf (interpretCov p X).pres.base.carrier where
+  names := (X.sorts OCSort.gen).names
+  cover := (X.sorts OCSort.gen).eq.projection
+  regularEpi := (inferInstance : IsRegularEpi (X.sorts OCSort.gen).eq.projection)
+
+/-- The completed target `D_C(P)` of a tracked presentation. -/
+abbrev completedDcpo (Y : TrackedCovPresentation.{u, v} p) := (interpretCov p Y).completion
+
+variable (X Y : TrackedCovPresentation.{u, v} p)
+
+/-- Monotonicity, as a relation on the order context: the pairs `(a, b)` of generators with
+`f(a) ≤ f(b)` in the completed target. -/
+def monoRel (f : (interpretCov p X).pres.base.carrier ⟶ (completedDcpo Y).dcpo.A.carrier) :
+    Subobject ((𝟙_ _ ⊗ (interpretCov p X).pres.base.carrier) ⊗
+      (interpretCov p X).pres.base.carrier) :=
+  pull (lift (fst _ _ ≫ snd _ _ ≫ f) (snd _ _ ≫ f)) (completedDcpo Y).dcpo.A.matrix
+
+/-- Cover preservation, as a relation on cover indices: `f(ℓ(c)) ≤ ⊔ f(I_c)`. -/
+def respectsRel (f : (interpretCov p X).pres.base ⟶ (completedDcpo Y).dcpo.A) :
+    Subobject (interpretCov p X).pres.index :=
+  pull (lift ((interpretCov p X).pres.endpoint ≫ f.arrow)
+      ((interpretCov p X).pres.cover ≫
+        (Ideal.completionFunctor.map f ≫ (completedDcpo Y).dcpo.a).arrow))
+    (completedDcpo Y).dcpo.A.matrix
+
+/-- Observation preservation, as a relation on observations of the completed target: those
+whose pullback `V f` lies in the source observation closure. -/
+def preservesRel (f : (interpretCov p X).pres.base ⟶ (completedDcpo Y).dcpo.A) :
+    Subobject ((completedDcpo Y).obs : RealizabilityObject.{u, max u v} p) :=
+  pull ((completedDcpo Y).obs.arrow ≫ Upper.comap f) (interpretCov p X).obs
+
+variable {X Y}
+
+/-- The order proofs of the source map into `monoRel` exactly when `f` is monotone. -/
+theorem le_monoRel_iff
+    (f : (interpretCov p X).pres.base.carrier ⟶ (completedDcpo Y).dcpo.A.carrier) :
+    X.rel OCRel.le ≤ monoRel X Y f ↔
+      ∀ ⦃T : RealizabilityObject.{u, max u v} p⦄ {x y : T ⟶ (interpretCov p X).pres.base.carrier},
+        (interpretCov p X).pres.base.relates x y →
+          (completedDcpo Y).dcpo.A.relates (x ≫ f) (y ≫ f) := by
+  constructor
+  · intro h T x y hxy
+    have h₁ : (X.rel OCRel.le).Factors (lift (lift (toUnit T) x) y) :=
+      (OCModel.relates_base ((internalizeGen.{u, v} p ocTheory).obj X) x y).mp hxy
+    have h₂ : (monoRel X Y f).Factors (lift (lift (toUnit T) x) y) :=
+      Subobject.factors_of_le _ h h₁
+    have h₃ := (holds_pull _ _ _).mp h₂
+    have e : (lift (lift (toUnit T) x) y ≫ lift (fst _ _ ≫ snd _ _ ≫ f) (snd _ _ ≫ f) :
+        T ⟶ _) = lift (x ≫ f) (y ≫ f) := by
+      simp
+    exact (Iff.of_eq (congrArg (completedDcpo Y).dcpo.A.matrix.Factors e)).mp h₃
+  · intro h
+    have key : ∀ ⦃T : RealizabilityObject.{u, max u v} p⦄
+        (c : T ⟶ (𝟙_ _ ⊗ (interpretCov p X).pres.base.carrier) ⊗
+          (interpretCov p X).pres.base.carrier),
+        (X.rel OCRel.le).Factors c → (monoRel X Y f).Factors c := by
+      intro T c hc
+      have eta : (lift (lift (toUnit T) (c ≫ fst _ _ ≫ snd _ _)) (c ≫ snd _ _) :
+          T ⟶ (𝟙_ _ ⊗ (interpretCov p X).pres.base.carrier) ⊗
+            (interpretCov p X).pres.base.carrier) = c := by
+        apply CartesianMonoidalCategory.hom_ext
+        · rw [lift_fst]
+          apply CartesianMonoidalCategory.hom_ext
+          · exact toUnit_unique _ _
+          · rw [lift_snd, Category.assoc]
+        · rw [lift_snd]
+      have hxy : (interpretCov p X).pres.base.relates (c ≫ fst _ _ ≫ snd _ _) (c ≫ snd _ _) :=
+        (OCModel.relates_base ((internalizeGen.{u, v} p ocTheory).obj X) _ _).mpr
+          ((Iff.of_eq (congrArg (X.rel OCRel.le).Factors eta)).mpr hc)
+      refine (holds_pull _ _ _).mpr ?_
+      rw [comp_lift]
+      simpa only [Category.assoc] using h hxy
+    exact le_iff_holds.mpr fun T c hc => key c hc
+
+/-- The cover indices all have proofs exactly when `f` respects the covers. -/
+theorem top_le_respectsRel_iff (f : (interpretCov p X).pres.base ⟶ (completedDcpo Y).dcpo.A) :
+    ⊤ ≤ respectsRel X Y f ↔ (interpretCov p X).pres.Respects (D := (completedDcpo Y).dcpo) f := by
+  constructor
+  · intro h T c
+    have h₁ := (holds_pull _ _ _).mp (Subobject.factors_of_le c h (holds_top c))
+    rw [comp_lift] at h₁
+    exact h₁
+  · intro h
+    refine le_iff_holds.mpr fun T c _ => (holds_pull _ _ _).mpr ?_
+    rw [comp_lift]
+    exact h c
+
+/-- The target observations all have proofs exactly when `f` pulls observations back into the
+source observation closure. -/
+theorem top_le_preservesRel_iff
+    (f : (interpretCov p X).pres.base ⟶ (completedDcpo Y).dcpo.A) :
+    ⊤ ≤ preservesRel X Y f ↔
+      ∀ ⦃T : RealizabilityObject.{u, max u v} p⦄
+        (V : T ⟶ (Upper.obj (completedDcpo Y).dcpo.A).carrier),
+        (completedDcpo Y).obs.Factors V → (interpretCov p X).obs.Factors (V ≫ Upper.comap f) := by
+  constructor
+  · intro h T V hV
+    have h₁ := (holds_pull _ _ _).mp
+      (Subobject.factors_of_le _ h (holds_top (Subobject.factorThru _ V hV)))
+    rw [← Category.assoc, Subobject.factorThru_arrow] at h₁
+    exact h₁
+  · intro h
+    refine le_iff_holds.mpr fun T e _ => (holds_pull _ _ _).mpr ?_
+    rw [← Category.assoc]
+    exact h _ (Subobject.factors_comp_arrow e)
+
+variable (X Y) in
+/-- **Tracked arrows** of tracked presentations (Theorem 5.17), relative to chosen covers `PD`
+of the completed target and `PO` of its observations. A tracked arrow presents its map from
+the source generators into the completed target on projective covers (`TrackedLift`,
+Proposition 5.19). It also carries tracked proof-name transformations (Corollary 5.12) for
+monotonicity, cover preservation and observation preservation. These express the actual
+relations in the completed target and its observation object. -/
+structure TrackedCovArrow (PD : CoverOf (completedDcpo Y).dcpo.A.carrier)
+    (PO : CoverOf ((completedDcpo Y).obs : RealizabilityObject.{u, max u v} p)) where
+  /-- The tracked map of source generator names into the completed target. -/
+  lift : TrackedLift (genCoverOf X) PD
+  /-- Monotonicity: source order proofs to order proofs in the completed target. -/
+  monotone : TrackedLE (X.relCover OCRel.le) (monoRel X Y lift.interpret)
+  /-- Cover preservation: cover-index names to proofs of `f(ℓ(c)) ≤ ⊔ f(I_c)`. -/
+  respects : TrackedLE (ProofCover.top (X.sorts OCSort.idx).eq.projection)
+    (respectsRel X Y (OmegaFunctor.ofArrow lift.interpret ((le_monoRel_iff _).mp monotone.le)))
+  /-- Observation preservation: target observation names to proofs that their pullbacks are
+  source observations. -/
+  preserves : TrackedLE (ProofCover.top PO.cover)
+    (preservesRel X Y (OmegaFunctor.ofArrow lift.interpret ((le_monoRel_iff _).mp monotone.le)))
+
+namespace TrackedCovArrow
+
+variable {PD : CoverOf (completedDcpo Y).dcpo.A.carrier}
+  {PO : CoverOf ((completedDcpo Y).obs : RealizabilityObject.{u, max u v} p)}
+
+/-- The monotone map of a tracked arrow, from the source generators to the completed target. -/
+def map (a : TrackedCovArrow X Y PD PO) :
+    (interpretCov p X).pres.base ⟶ (completedDcpo Y).dcpo.A :=
+  OmegaFunctor.ofArrow a.lift.interpret ((le_monoRel_iff _).mp a.monotone.le)
+
+/-- The regular images of the proof-name transformations are the conditions of the universal
+property (Theorem 4.29). -/
+theorem isObsMap (a : TrackedCovArrow X Y PD PO) :
+    (interpretCov p X).IsObsMap (completedDcpo Y) a.map :=
+  ⟨(top_le_respectsRel_iff a.map).mp a.respects.le,
+    (top_le_preservesRel_iff a.map).mp a.preserves.le⟩
+
+/-- The interpretation of a tracked arrow: its arrow of `Cov_Σ`, whose completion is the
+interpreted completion map. -/
+def interpret (a : TrackedCovArrow X Y PD PO) : TrackedCovHom p X Y :=
+  InducedCategory.homMk ⟨a.map, a.isObsMap⟩
+
+@[simp] theorem interpret_arrow (a : TrackedCovArrow X Y PD PO) :
+    a.interpret.hom.val.arrow = a.lift.interpret := rfl
+
+variable (PD PO) in
+/-- Every interpreted completion map is tracked: restrict it to the generators, lift it on
+the projective covers, and lift its three conditions to proof names by projectivity
+(Corollary 5.12). -/
+theorem exists_interpret (g : TrackedCovHom p X Y) :
+    ∃ a : TrackedCovArrow X Y PD PO, a.interpret = g := by
+  obtain ⟨l, hl⟩ := TrackedLift.exists_interpret_eq (genCoverOf X) PD g.hom.val.arrow
+  have hm : X.rel OCRel.le ≤ monoRel X Y l.interpret :=
+    (le_monoRel_iff _).mpr (by rw [hl]; exact fun _ _ _ h => g.hom.val.map_rel h)
+  obtain ⟨m⟩ := (TrackedLE.nonempty_iff (X.relCover OCRel.le) _).mpr hm
+  have hmap : (OmegaFunctor.ofArrow l.interpret ((le_monoRel_iff _).mp m.le) :
+      (interpretCov p X).pres.base ⟶ (completedDcpo Y).dcpo.A) = g.hom.val :=
+    OmegaFunctor.ext hl
+  obtain ⟨r⟩ := (TrackedLE.nonempty_iff (ProofCover.top (X.sorts OCSort.idx).eq.projection)
+    (respectsRel X Y (OmegaFunctor.ofArrow l.interpret ((le_monoRel_iff _).mp m.le)))).mpr
+    ((top_le_respectsRel_iff _).mpr (by rw [hmap]; exact g.hom.property.respects))
+  obtain ⟨o⟩ := (TrackedLE.nonempty_iff (ProofCover.top PO.cover)
+    (preservesRel X Y (OmegaFunctor.ofArrow l.interpret ((le_monoRel_iff _).mp m.le)))).mpr
+    ((top_le_preservesRel_iff _).mpr (by rw [hmap]; exact g.hom.property.preserves))
+  exact ⟨⟨l, m, r, o⟩, InducedCategory.hom_ext (Subtype.ext hmap)⟩
+
+/-- Two tracked arrows have the same interpretation iff their generator maps agree after the
+target quotient (Proposition 5.19). -/
+theorem interpret_eq_iff (a b : TrackedCovArrow X Y PD PO) :
+    a.interpret = b.interpret ↔
+      Assembly.quotientMap a.lift.val ≫ PD.cover = Assembly.quotientMap b.lift.val ≫ PD.cover := by
+  rw [← TrackedLift.interpret_eq_iff]
+  constructor
+  · intro h
+    exact congrArg (fun g : TrackedCovHom p X Y => g.hom.val.arrow) h
+  · intro h
+    exact InducedCategory.hom_ext (Subtype.ext (OmegaFunctor.ext h))
+
+/-- Equality of interpretations is witnessed by tracked proof names of the kernel pair of the
+target cover (Proposition 5.19). -/
+theorem interpret_eq_iff_proofNames (E : ProofCover (𝟙 _) (TrackedLift.kernelRelation PD))
+    (a b : TrackedCovArrow X Y PD PO) :
+    a.interpret = b.interpret ↔ ∃ t : (X.sorts OCSort.gen).names ⟶ E.obj,
+      t ≫ E.endpoint = Assembly.pairLift a.lift.val b.lift.val := by
+  rw [interpret_eq_iff, ← TrackedLift.interpret_eq_iff]
+  exact TrackedLift.interpret_eq_iff_proofNames E a.lift b.lift
+
+variable (X Y PD PO) in
+/-- Tracked arrows modulo equality of their generator maps after the target quotient. -/
+def setoid : Setoid (TrackedCovArrow X Y PD PO) where
+  r a b := Assembly.quotientMap a.lift.val ≫ PD.cover = Assembly.quotientMap b.lift.val ≫ PD.cover
+  iseqv := ⟨fun _ => rfl, Eq.symm, Eq.trans⟩
+
+variable (X Y PD PO) in
+/-- **Theorem 5.17**, arrows: extension and restriction are inverse correspondences between
+tracked arrows modulo equality and the interpreted completion maps. -/
+def interpretEquiv : Quotient (setoid X Y PD PO) ≃ (TrackedCovHom p X Y) where
+  toFun := Quotient.lift interpret fun a b h => (interpret_eq_iff a b).mpr h
+  invFun g := Quotient.mk _ (exists_interpret PD PO g).choose
+  left_inv := by
+    rintro ⟨a⟩
+    apply Quotient.sound
+    change Assembly.quotientMap _ ≫ PD.cover = _
+    exact (interpret_eq_iff _ _).mp (exists_interpret PD PO a.interpret).choose_spec
+  right_inv g := (exists_interpret PD PO g).choose_spec
+
+/-- The chosen covers of the completed target do not matter: every tracked arrow over one
+choice is equally interpreted by one over any other. -/
+theorem coverIndependence (PD' : CoverOf (completedDcpo Y).dcpo.A.carrier)
+    (PO' : CoverOf ((completedDcpo Y).obs : RealizabilityObject.{u, max u v} p))
+    (a : TrackedCovArrow X Y PD PO) :
+    ∃ a' : TrackedCovArrow X Y PD' PO', a'.interpret = a.interpret :=
+  exists_interpret PD' PO' a.interpret
+
+end TrackedCovArrow
+
+end Arrows
+
+/-! ## Parameters and refinement -/
+
+section Parameters
+
+variable {p}
+
+variable (X Y : TrackedCovPresentation.{u, v} p) in
+/-- **Theorem 5.17**, parameters: the comparison on arrows holds on internal hom-objects
+(Theorem 4.29), so it holds for families of arrows over every parameter and commutes with
+substitution. -/
+def trackedHomObjectIso :
+    ObservedDcpo.homObject (interpretCov p X).completion (interpretCov p Y).completion ≅
+      ObservedPresentation.obsCoverHomObject (interpretCov p X) (interpretCov p Y).completion :=
+  ObservedPresentation.obsCoverHomIso _ _
+
+variable (X Y : TrackedCovPresentation.{u, v} p) in
+/-- Families of interpreted completion maps over a parameter `Γ` are families of arrows of
+`Cov_Σ` over `Γ`. -/
+def trackedFamilyEquiv (Γ : RealizabilityObject.{u, max u v} p) :
+    (Γ ⟶ (ObservedDcpo.homObject (interpretCov p X).completion
+      (interpretCov p Y).completion).carrier) ≃
+    (Γ ⟶ (ObservedPresentation.obsCoverHomObject (interpretCov p X)
+      (interpretCov p Y).completion).carrier) where
+  toFun φ := φ ≫ (trackedHomObjectIso X Y).hom.arrow
+  invFun ψ := ψ ≫ (trackedHomObjectIso X Y).inv.arrow
+  left_inv φ := by
+    dsimp only
+    rw [Category.assoc, ← OmegaFunctor.arrow_comp, Iso.hom_inv_id, OmegaFunctor.arrow_id,
+      Category.comp_id]
+  right_inv ψ := by
+    dsimp only
+    rw [Category.assoc, ← OmegaFunctor.arrow_comp, Iso.inv_hom_id, OmegaFunctor.arrow_id,
+      Category.comp_id]
+
+/-- The family comparison commutes with parameter substitution. -/
+theorem trackedFamilyEquiv_subst (X Y : TrackedCovPresentation.{u, v} p)
+    {Γ Δ : RealizabilityObject.{u, max u v} p} (s : Δ ⟶ Γ)
+    (φ : Γ ⟶ (ObservedDcpo.homObject (interpretCov p X).completion
+      (interpretCov p Y).completion).carrier) :
+    trackedFamilyEquiv X Y Δ (s ≫ φ) = s ≫ trackedFamilyEquiv X Y Γ φ :=
+  Category.assoc s φ (trackedHomObjectIso X Y).hom.arrow
+
+/-- The hom-object comparison is natural in the target. -/
+theorem trackedHomObjectIso_naturality (X : TrackedCovPresentation.{u, v} p)
+    {Y Y' : TrackedCov.{u, v} p} (k : Y ⟶ Y') :
+    ObservedDcpo.homPost (interpretCov p X).completion
+        (ObservedPresentation.completionFunctor.map k.hom) ≫
+      (trackedHomObjectIso X Y').hom =
+    (trackedHomObjectIso X Y).hom ≫ ObservedPresentation.obsCoverPost (interpretCov p X)
+        (ObservedPresentation.completionFunctor.map k.hom) :=
+  ObservedPresentation.obsCoverHomIso_naturality _
+
+/-- **Theorem 5.17**, refinement: a refinement of a tracked presentation, a tracked isomorphism
+of external models, preserves the interpreted presentation up to isomorphism in `Cov_Σ`. -/
+def refinementIso {X X' : TrackedCovPresentation.{u, v} p} (e : X ≅ X') :
+    @Iso (TrackedCov.{u, v} p) _ X X' :=
+  InducedCategory.isoMk (OCModel.isoOfIso ((internalizeGen.{u, v} p ocTheory).mapIso e))
+
+end Parameters
 
 end EffectiveDomainTheory.Relative

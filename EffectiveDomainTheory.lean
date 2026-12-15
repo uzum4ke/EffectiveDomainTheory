@@ -115,3 +115,5 @@ import EffectiveDomainTheory.RelativeCountable
 import EffectiveDomainTheory.Signatures
 import EffectiveDomainTheory.RelativePresentationTheorem
 import EffectiveDomainTheory.RelativeGeneralPresentation
+import EffectiveDomainTheory.ObservedCoverModels
+import EffectiveDomainTheory.RelativeObservedCovers

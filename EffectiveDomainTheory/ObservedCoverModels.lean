@@ -17,7 +17,7 @@ endpoint `ℓ : C → P`. Its three ordinary relations are the order `≤`, row 
 * upperness `U(g, p) ∧ p ≤ q ⊢ U(g, q)`;
 * cover compatibility `U(g, ℓ(c)) ⊢ ∃p [I_c(p) ∧ U(g, p)]`.
 
-An internal model is interpreted as an observed presentation (`Model.toObservedPresentation`).
+An internal model is interpreted as an observed presentation (`OCModel.toObservedPresentation`).
 The rows become the family `I : C → Idl P`. The observation structure is the observation
 closure of the generators (Section C.6). The closure consists of compatible predicates,
 because compatible predicates form an observation structure (`compatible_isObservation`).
@@ -25,8 +25,13 @@ Neither the completed carrier nor its ideal object is a generating sort. They ar
 internally by the completion of Lemma 4.28.
 
 Every observed presentation arises this way up to isomorphism in `Cov_Σ`
-(`ObservedPresentation.toModel`, `toModel_iso`). Isomorphic models give isomorphic
-presentations (`Model.toObservedPresentationIso`).
+(`ofPresentation`, `ofPresentationIso`). Isomorphic models give isomorphic presentations
+(`OCModel.isoOfIso`).
+
+*Empty covers.* A presentation without cover indices (`ObservedPresentation.IsEmptyCover`)
+completes to the free algebra `T̂(P, O_P)` (`emptyCoverIso`), so its completion is algebraic
+(Theorem 4.20, `isAlgebraic_of_isEmptyCover`). Conversely every algebraic effective dcpo is
+the completion of an empty-cover presentation (`exists_emptyCover`, Theorem 4.21).
 -/
 
 noncomputable section
@@ -48,7 +53,8 @@ variable (X : CoverPresentation ρ)
 
 theorem mem_meet_comp {P : OmegaCat ρ} (t : Δ ⟶ Γ) (U V : Γ ⟶ (Upper.obj P).carrier)
     (r : Δ ⟶ P.carrier) :
-    Upper.Mem P r (t ≫ lift U V ≫ Upper.meet P) ↔ Upper.Mem P r (t ≫ U) ∧ Upper.Mem P r (t ≫ V) := by
+    Upper.Mem P r (t ≫ lift U V ≫ Upper.meet P) ↔
+      Upper.Mem P r (t ≫ U) ∧ Upper.Mem P r (t ≫ V) := by
   rw [← Category.assoc, comp_lift, Upper.mem_meet]
 
 theorem mem_constant_transfer {P : OmegaCat ρ} (p q : Γ ⟶ P.carrier) (t : Γ ⟶ Ω) :
@@ -545,7 +551,8 @@ def cons {Γ : List OCSort} {s : OCSort} {T : C} (w : T ⟶ ctx M.carrier Γ) (x
     T ⟶ ctx M.carrier (s :: Γ) := lift w x
 
 omit [Regular C] [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
-@[reassoc (attr := simp)] theorem cons_proj_zero {Γ : List OCSort} {s : OCSort} {T : C} (w : T ⟶ ctx M.carrier Γ)
+@[reassoc (attr := simp)] theorem cons_proj_zero {Γ : List OCSort} {s : OCSort} {T : C}
+    (w : T ⟶ ctx M.carrier Γ)
     (x : T ⟶ M.carrier s) : cons M w x ≫ (Var.zero : Var (s :: Γ) s).proj = x :=
   lift_snd _ _
 
@@ -764,8 +771,8 @@ theorem endpoint_map (f : M ⟶ N) :
     f.map OCSort.idx ≫ (cons N (nil N _) (𝟙 _) ≫ N.op ())
   have h : M.op () ≫ f.map OCSort.gen = ctxMap f.map [OCSort.idx] ≫ N.op () :=
     Structure.Hom.op f ()
-  rw [Category.assoc, h, ← Category.assoc, cons_ctxMap, nil_ctxMap, ← Category.assoc, comp_cons, comp_nil,
-    Category.id_comp, Category.comp_id]
+  rw [Category.assoc, h, ← Category.assoc, cons_ctxMap, nil_ctxMap, ← Category.assoc, comp_cons,
+    comp_nil, Category.id_comp, Category.comp_id]
 
 end Homs
 
@@ -1075,7 +1082,7 @@ theorem presBaseHom_isObsMap : (toObservedPresentation (ofPresentation X)).IsObs
   refine ObservedPresentation.isObsMap_of_presMap (X := toObservedPresentation (ofPresentation X))
     (Y := X) (presBaseHom X) (𝟙 X.pres.index) ?_ ?_ ?_
   · intro T c
-    show X.pres.base.relates (c ≫ endpoint (presStructure X) ≫ 𝟙 _) (c ≫ 𝟙 _ ≫ X.pres.endpoint)
+    change X.pres.base.relates (c ≫ endpoint (presStructure X) ≫ 𝟙 _) (c ≫ 𝟙 _ ≫ X.pres.endpoint)
     rw [presEndpoint, Category.comp_id, Category.id_comp]
     exact X.pres.base.refl _
   · intro T c q hq
@@ -1083,11 +1090,11 @@ theorem presBaseHom_isObsMap : (toObservedPresentation (ofPresentation X)).IsObs
     · rw [Category.id_comp]
       rw [Category.id_comp] at hq
       exact (mem_cover (ofPresentation X) q c).mpr ((presMem_iff (X := X) c q).mpr hq)
-    · show X.pres.base.relates (𝟙 T ≫ q) (q ≫ 𝟙 _)
+    · change X.pres.base.relates (𝟙 T ≫ q) (q ≫ 𝟙 _)
       rw [Category.id_comp, Category.comp_id]
       exact X.pres.base.refl q
   · intro T V hV
-    show (generated σ _ (generators (ofPresentation X))).Factors _
+    change (generated σ _ (generators (ofPresentation X))).Factors _
     rw [← Subobject.factorThru_arrow _ _ hV, Category.assoc, generator_ofPresentation]
     exact Subobject.factors_of_le _ (le_generated _) (imageSubobject_factors_comp_self _ _)
 
@@ -1097,7 +1104,7 @@ theorem presBaseInv_isObsMap : X.IsObsMap (toObservedPresentation (ofPresentatio
     (Y := toObservedPresentation (ofPresentation X)) (presBaseInv X) (𝟙 X.pres.index) ?_ ?_ ?_
   · intro T c
     refine (relates_base (ofPresentation X) _ _).mpr ((presLe_iff _ _).mpr ?_)
-    show X.pres.base.relates (c ≫ X.pres.endpoint ≫ 𝟙 _) (c ≫ 𝟙 _ ≫ endpoint (presStructure X))
+    change X.pres.base.relates (c ≫ X.pres.endpoint ≫ 𝟙 _) (c ≫ 𝟙 _ ≫ endpoint (presStructure X))
     rw [presEndpoint, Category.comp_id, Category.id_comp]
     exact X.pres.base.refl _
   · intro T c q hq
@@ -1105,7 +1112,7 @@ theorem presBaseInv_isObsMap : X.IsObsMap (toObservedPresentation (ofPresentatio
     · rw [Category.id_comp]
       rw [Category.id_comp] at hq
       exact (presMem_iff (X := X) c q).mp ((mem_cover (ofPresentation X) q c).mp hq)
-    · show (base (ofPresentation X)).relates (𝟙 T ≫ q) (q ≫ 𝟙 _)
+    · change (base (ofPresentation X)).relates (𝟙 T ≫ q) (q ≫ 𝟙 _)
       rw [Category.id_comp, Category.comp_id]
       exact (base (ofPresentation X)).refl q
   · intro T V hV
@@ -1174,7 +1181,7 @@ theorem isObsMap_of_iso (e : M ≅ N) :
   refine ObservedPresentation.isObsMap_of_presMap (X := toObservedPresentation M)
     (Y := toObservedPresentation N) (baseMap e.hom) (e.hom.map OCSort.idx) ?_ ?_ ?_
   · intro T c
-    show (base N).relates (c ≫ endpoint M.toStructure ≫ e.hom.map _)
+    change (base N).relates (c ≫ endpoint M.toStructure ≫ e.hom.map _)
       (c ≫ e.hom.map _ ≫ endpoint N.toStructure)
     rw [endpoint_map]
     exact (base N).refl _
@@ -1185,7 +1192,7 @@ theorem isObsMap_of_iso (e : M ≅ N) :
       have := mem_map e.inv hq'
       rw [Category.assoc, map_hom_inv, Category.comp_id] at this
       exact (mem_cover M _ c).mpr this
-    · show (base N).relates (𝟙 T ≫ q) ((q ≫ e.inv.map _) ≫ e.hom.map _)
+    · change (base N).relates (𝟙 T ≫ q) ((q ≫ e.inv.map _) ≫ e.hom.map _)
       rw [Category.id_comp, Category.assoc, map_inv_hom, Category.comp_id]
       exact (base N).refl q
   · intro T V hV
