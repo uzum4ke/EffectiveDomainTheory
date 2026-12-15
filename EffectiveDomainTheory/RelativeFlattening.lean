@@ -12,16 +12,23 @@ hits over the same parameter have equal supports and equivalent outputs
 
 * `NestedPresentation.toNested`: the presented map `P → LΣ LΣ X_τ`.
   `toNested_surjective`: every such map is presented (nested applications of §5.5.1).
-* `flattenStream`: the guarded flattening
-  `γ_p(⟨n, k⟩) = β_(p,n)(k)` if `α_p(n) = 1`, and `0` otherwise, built from `compositeCode`.
-  `mem_hit_flatten` computes its support. `flattenIso : H_γ ≅ H_β`,
-  `(p, ⟨n, k⟩) ↔ ((p, n), k)`, is a tracked isomorphism: its inverse `unflattenHits` runs the
+* `guardedFlatten α β`: the guarded flattening of a stream `α` on `P` and a stream `β` on
+  `H_α`, `γ_p(⟨n, k⟩) = β_(p,n)(k)` if `α_p(n) = 1`, and `0` otherwise, built from
+  `compositeCode`. `mem_hit_guardedFlatten` computes its support. `guardedIso : H_γ ≅ H_β`,
+  `(p, ⟨n, k⟩) ↔ ((p, n), k)`, is a tracked isomorphism: its inverse `guardedHitsInv` runs the
   pairing program `Programs.encodeCode` (`app_encodeCode_pair`), inverse to the diagonal
-  enumeration (`diagIndex_diag`, `diag_diagIndex`). `flatten` has value `w` after
-  `flattenHits`.
+  enumeration (`diagIndex_diag`, `diag_diagIndex`).
+* `NestedPresentation.flatten`: the stream `flattenStream`, with value `w` after
+  `flattenIso : H_γ ≅ H_β`.
 * `toPartial_flatten`: **guarded flattening presents the multiplication** of `LΣ`. Any two hits
   of `γ` over `p` give `τ`-equivalent values, even through different outer hits; the
   intermediate lift is not assumed modest.
+* Presentation-level monad equations. `PartialPresentation.Witness` packages tracked maps of hit
+  assemblies over the parameter, each way, that carry one value to the other;
+  `Witness.toPartial_eq` turns one into equality of represented partial elements. The unit cases
+  remove a constantly true stage (`unitOuterWitness`, `unitInnerWitness`). For a
+  `TriplePresentation`, both multiplication orders (`flattenOuter`, `flattenInner`) decode to the
+  triple hit witnesses (`assocWitness`, `toPartial_assoc`).
 -/
 
 noncomputable section
@@ -213,7 +220,195 @@ theorem kernel_lift {P : Assembly.{u, max u v} p} (θ : P ⟶ streams.{u, v} p)
     rw [← hitCover_arrow, reassoc_of% h]
   exact ⟨sq.lift a b h', sq.lift_fst _ _ _, sq.lift_snd _ _ _⟩
 
+/-! ### Guarded flattening of streams -/
+
+section Guarded
+
+variable {P : Assembly.{u, max u v} p} (α : P ⟶ streams.{u, v} p)
+  (β : hitAssembly α ⟶ streams.{u, v} p)
+
+/-- The guarded flattening `γ_p(⟨n, k⟩) = β_(p,n)(k)` if `α_p(n) = 1`, and `0` otherwise. -/
+def guardedFun (x : P) (m : ℕ) : Bool :=
+  if hi : streamBits p (α x) (Programs.diag m).1 = true then
+    streamBits p (β ⟨(x, ULift.up (Programs.diag m).1), hi⟩) (Programs.diag m).2
+  else false
+
+theorem exists_guardedFlatten :
+    ∃ γ : P ⟶ streams.{u, v} p, ∀ x, streamBits p (γ x) = guardedFun α β x := by
+  obtain ⟨tα, htα, hα⟩ := stream_family_name α
+  obtain ⟨tβ, htβ, hβ⟩ := stream_family_name β
+  have spec (a : A) (x : P) (ha : P.realizes a x) :
+      StreamName p (compositeAt p tα p.identity tβ a) (guardedFun α β x) := by
+    obtain ⟨cα, hcα, hcαs⟩ := hα a x ha
+    intro m
+    by_cases hi : streamBits p (α x) (Programs.diag m).1 = true
+    · obtain ⟨e, he, hes⟩ := hβ _ ⟨(x, ULift.up (Programs.diag m).1), hi⟩ ⟨a, rfl, ha⟩
+      rw [app_compositeAt_true p m (Part.eq_some_iff.mpr hcα) (by rw [hcαs, hi])
+        (p.app_identity _) (Part.eq_some_iff.mpr he), hes]
+      simp only [guardedFun, hi, ↓reduceDIte]
+    · have hf : streamBits p (α x) (Programs.diag m).1 = false := by simpa using hi
+      rw [app_compositeAt_false p m (Part.eq_some_iff.mpr hcα) (by rw [hcαs, hf])]
+      simp only [guardedFun, hf, Bool.false_eq_true, ↓reduceDIte]
+  exact ⟨{ toFun := fun x => mkStream (guardedFun α β x)
+             ⟨_, spec _ x (P.inhabited x).choose_spec⟩
+           tracked := ⟨compositeCode p tα p.identity tβ,
+             compositeCode_mem p htα RelativePCA.identity_mem htβ, by
+               rintro a x ha
+               exact ⟨_, by rw [app_compositeCode]; exact Part.mem_some _,
+                 (streams_realizes_iff _ _).mpr (spec a x ha)⟩⟩ }, fun _ => rfl⟩
+
+/-- The guarded flattened stream `γ`, tracked by `compositeCode`. -/
+def guardedFlatten : P ⟶ streams.{u, v} p :=
+  (exists_guardedFlatten α β).choose
+
+theorem guardedFlatten_bits (x : P) :
+    streamBits p (guardedFlatten α β x) = guardedFun α β x :=
+  (exists_guardedFlatten α β).choose_spec x
+
+theorem guarded_hit {x : P} {m : ℕ} (h : streamBits p (guardedFlatten α β x) m = true) :
+    ∃ hi : streamBits p (α x) (Programs.diag m).1 = true,
+      streamBits p (β ⟨(x, ULift.up (Programs.diag m).1), hi⟩) (Programs.diag m).2 = true := by
+  rw [guardedFlatten_bits] at h
+  by_cases hi : streamBits p (α x) (Programs.diag m).1 = true
+  · simp only [guardedFun, hi, ↓reduceDIte] at h
+    exact ⟨hi, h⟩
+  · simp [guardedFun, hi] at h
+
+/-- Every hit `((p, n), k)` of `β` gives a hit of `γ` at `⟨n, k⟩`. -/
+theorem guarded_diagIndex (h : hitAssembly β) :
+    streamBits p (guardedFlatten α β h.val.1.val.1)
+      (Programs.diagIndex (h.val.1.val.2.down, h.val.2.down)) = true := by
+  obtain ⟨⟨⟨⟨x, ⟨n⟩⟩, hn⟩, ⟨k⟩⟩, hk⟩ := h
+  rw [guardedFlatten_bits]
+  have e := Programs.diag_diagIndex (n, k)
+  have hi' : streamBits p (α x) (Programs.diag (Programs.diagIndex (n, k))).1 = true := by
+    rw [e]; exact hn
+  simp only [guardedFun, hi', ↓reduceDIte]
+  have key : ∀ q : ℕ × ℕ, q = (n, k) → ∀ hq : streamBits p (α x) q.1 = true,
+      streamBits p (β ⟨(x, ULift.up q.1), hq⟩) q.2 = true := by
+    rintro _ rfl _
+    exact hk
+  exact key _ e hi'
+
+/-- The support of the flattened stream: the parameters with a hit of `β` over a hit of `α`. -/
+theorem mem_hit_guardedFlatten {x : P} :
+    x ∈ Hit (guardedFlatten α β) ↔ ∃ h : hitAssembly α, h.val.1 = x ∧ h ∈ Hit β := by
+  constructor
+  · rintro ⟨m, hm⟩
+    obtain ⟨hi, hj⟩ := guarded_hit α β hm
+    exact ⟨⟨(x, ULift.up (Programs.diag m).1), hi⟩, rfl, _, hj⟩
+  · rintro ⟨h, rfl, j, hj⟩
+    exact ⟨_, guarded_diagIndex α β ⟨(h, ULift.up j), hj⟩⟩
+
+/-- The tracked map of hit assemblies `H_γ → H_β`, `(p, ⟨n, k⟩) ↦ ((p, n), k)`. -/
+def guardedHits : hitAssembly (guardedFlatten α β) ⟶ hitAssembly β where
+  toFun h := ⟨(⟨(h.val.1, ULift.up (Programs.diag h.val.2.down).1),
+      (guarded_hit α β h.property).1⟩, ULift.up (Programs.diag h.val.2.down).2),
+    (guarded_hit α β h.property).2⟩
+  tracked := ⟨compositeWitnessCode p p.identity p.identity,
+    compositeWitnessCode_mem p RelativePCA.identity_mem RelativePCA.identity_mem, by
+      rintro _ h ⟨a, rfl, ha⟩
+      refine ⟨_, ?_, _, rfl, a, rfl, ha⟩
+      rw [app_compositeWitnessCode p _ (p.app_identity _), p.app_identity]
+      exact Part.mem_some _⟩
+
+/-- The tracked inverse `H_β → H_γ`, `((p, n), k) ↦ (p, ⟨n, k⟩)`, computed by the pairing
+program `Programs.encodeCode`. -/
+def guardedHitsInv : hitAssembly β ⟶ hitAssembly (guardedFlatten α β) where
+  toFun h := ⟨(h.val.1.val.1, ULift.up (Programs.diagIndex (h.val.1.val.2.down, h.val.2.down))),
+    guarded_diagIndex α β h⟩
+  tracked := ⟨Programs.unflattenCode p, Programs.unflattenCode_mem p, by
+    rintro _ h ⟨_, rfl, a, rfl, ha⟩
+    exact ⟨_, by rw [Programs.app_unflattenCode]; exact Part.mem_some _, a, rfl, ha⟩⟩
+
+/-- **§5.5.1**: the tracked isomorphism of hit assemblies `H_γ ≅ H_β`,
+`(p, ⟨n, k⟩) ↔ ((p, n), k)`. -/
+def guardedIso : hitAssembly (guardedFlatten α β) ≅ hitAssembly β where
+  hom := guardedHits α β
+  inv := guardedHitsInv α β
+  hom_inv_id := Assembly.Hom.ext fun h => by
+    obtain ⟨⟨x, ⟨m⟩⟩, hm⟩ := h
+    apply Subtype.ext
+    change (x, ULift.up (Programs.diagIndex ((Programs.diag m).1, (Programs.diag m).2))) =
+      (x, ULift.up m)
+    rw [Prod.mk.eta, Programs.diagIndex_diag]
+  inv_hom_id := Assembly.Hom.ext fun h => by
+    obtain ⟨⟨⟨⟨x, ⟨n⟩⟩, hn⟩, ⟨k⟩⟩, hk⟩ := h
+    have e := Programs.diag_diagIndex (n, k)
+    apply Subtype.ext
+    apply Prod.ext
+    · apply Subtype.ext
+      change (x, ULift.up (Programs.diag (Programs.diagIndex (n, k))).1) = (x, ULift.up n)
+      rw [e]
+    · change ULift.up (Programs.diag (Programs.diagIndex (n, k))).2 = ULift.up k
+      rw [e]
+
+@[reassoc (attr := simp)]
+theorem guardedHits_guardedHitsInv : guardedHits α β ≫ guardedHitsInv α β = 𝟙 _ :=
+  (guardedIso α β).hom_inv_id
+
+@[reassoc (attr := simp)]
+theorem guardedHitsInv_guardedHits : guardedHitsInv α β ≫ guardedHits α β = 𝟙 _ :=
+  (guardedIso α β).inv_hom_id
+
+end Guarded
+
+/-- For a section `s` of `f`, the tracked map `H_θ → H_(f ≫ θ)`, `(p, k) ↦ (s p, k)`. -/
+def hitSection {P P' : Assembly.{u, max u v} p} (f : P' ⟶ P) (s : P ⟶ P')
+    (hs : ∀ x, f (s x) = x) (θ : P ⟶ streams.{u, v} p) :
+    hitAssembly θ ⟶ hitAssembly (f ≫ θ) where
+  toFun xn := ⟨(s xn.val.1, xn.val.2), by
+    change streamBits p (θ (f (s xn.val.1))) xn.val.2.down = true
+    rw [hs]
+    exact xn.property⟩
+  tracked := by
+    obtain ⟨t, ht, hts⟩ := s.tracked
+    refine ⟨p.fanout (p.compose t p.first) p.second, by permitted, ?_⟩
+    rintro _ xn ⟨a, rfl, ha⟩
+    obtain ⟨b, hb, hbx⟩ := hts a _ ha
+    refine ⟨p.pair b (Programs.numeral p xn.val.2.down), ?_, b, rfl, hbx⟩
+    rw [p.app_fanout, p.app_compose, p.first_pair, Part.bind_some, p.second_pair]
+    exact Part.mem_bind_iff.mpr ⟨b, hb, Part.mem_map _ (Part.mem_some _)⟩
+
 variable {τ : PER A} {P : Assembly.{u, max u v} p}
+
+namespace PartialPresentation
+
+/-- §5.5.1: a presentation-level witness that `R` and `R'` present the same partial element.
+It consists of tracked maps of hit assemblies over the parameter, each way, with the values of
+`R` those of `R'` after the forward map. -/
+structure Witness (R R' : PartialPresentation τ P) where
+  /-- Hit witnesses of `R` give hit witnesses of `R'`. -/
+  hom : hitAssembly R.stream ⟶ hitAssembly R'.stream
+  /-- Hit witnesses of `R'` give hit witnesses of `R`. -/
+  inv : hitAssembly R'.stream ⟶ hitAssembly R.stream
+  hom_proj : hom ≫ hitProj R'.stream = hitProj R.stream
+  inv_proj : inv ≫ hitProj R.stream = hitProj R'.stream
+  value : hom ≫ R'.value = R.value
+
+/-- A presentation-level witness gives equality of the represented partial elements. -/
+theorem Witness.toPartial_eq [Assembly.IsPartitioned P] {R R' : PartialPresentation τ P}
+    (e : Witness R R')
+    (L : PartialMapClassifier truthRepresentation (sigmaTruth.{u, v} p)
+      (Assembly.quotientObject (perAssembly.{u, v} (p := p) τ))) :
+    R.toPartial L = R'.toPartial L := by
+  rw [toPartial_eq_iff]
+  refine ⟨Set.ext fun x => ⟨?_, ?_⟩, ?_⟩
+  · rintro ⟨n, hn⟩
+    let h : hitAssembly R.stream := ⟨(x, ULift.up n), hn⟩
+    have hx : (e.hom h).val.1 = x := congrArg (fun k => Assembly.Hom.toFun k h) e.hom_proj
+    exact ⟨(e.hom h).val.2.down, by rw [← hx]; exact (e.hom h).property⟩
+  · rintro ⟨n, hn⟩
+    let h : hitAssembly R'.stream := ⟨(x, ULift.up n), hn⟩
+    have hx : (e.inv h).val.1 = x := congrArg (fun k => Assembly.Hom.toFun k h) e.inv_proj
+    exact ⟨(e.inv h).val.2.down, by rw [← hx]; exact (e.inv h).property⟩
+  · intro h h' hh
+    have hx : (e.hom h).val.1 = h.val.1 := congrArg (fun k => Assembly.Hom.toFun k h) e.hom_proj
+    have hv : R'.value (e.hom h) = R.value h := congrArg (fun k => Assembly.Hom.toFun k h) e.value
+    rw [← hv]
+    exact R'.extensional _ _ (hx.trans hh)
+
+end PartialPresentation
 
 /-- §5.5.1: a presentation of a nested partial element `P → LΣ LΣ X_τ`. It is an outer stream
 `α`, an inner presentation over the hit assembly `H_α`, and independence of the outer hit:
@@ -355,138 +550,26 @@ end Classifier
 
 /-! ### Guarded flattening -/
 
-/-- The guarded flattening `γ_p(⟨n, k⟩) = β_(p,n)(k)` if `α_p(n) = 1`, and `0` otherwise. -/
-def flattenFun (N : NestedPresentation τ P) (x : P) (m : ℕ) : Bool :=
-  if hi : streamBits p (N.outer x) (Programs.diag m).1 = true then
-    streamBits p (N.inner.stream ⟨(x, ULift.up (Programs.diag m).1), hi⟩) (Programs.diag m).2
-  else false
-
-theorem exists_flattenStream (N : NestedPresentation τ P) :
-    ∃ γ : P ⟶ streams.{u, v} p, ∀ x, streamBits p (γ x) = N.flattenFun x := by
-  obtain ⟨tα, htα, hα⟩ := stream_family_name N.outer
-  obtain ⟨tβ, htβ, hβ⟩ := stream_family_name N.inner.stream
-  have spec (a : A) (x : P) (ha : P.realizes a x) :
-      StreamName p (compositeAt p tα p.identity tβ a) (N.flattenFun x) := by
-    obtain ⟨cα, hcα, hcαs⟩ := hα a x ha
-    intro m
-    by_cases hi : streamBits p (N.outer x) (Programs.diag m).1 = true
-    · obtain ⟨e, he, hes⟩ := hβ _ ⟨(x, ULift.up (Programs.diag m).1), hi⟩ ⟨a, rfl, ha⟩
-      rw [app_compositeAt_true p m (Part.eq_some_iff.mpr hcα) (by rw [hcαs, hi])
-        (p.app_identity _) (Part.eq_some_iff.mpr he), hes]
-      simp only [flattenFun, hi, ↓reduceDIte]
-    · have hf : streamBits p (N.outer x) (Programs.diag m).1 = false := by simpa using hi
-      rw [app_compositeAt_false p m (Part.eq_some_iff.mpr hcα) (by rw [hcαs, hf])]
-      simp only [flattenFun, hf, Bool.false_eq_true, ↓reduceDIte]
-  exact ⟨{ toFun := fun x => mkStream (N.flattenFun x)
-             ⟨_, spec _ x (P.inhabited x).choose_spec⟩
-           tracked := ⟨compositeCode p tα p.identity tβ,
-             compositeCode_mem p htα RelativePCA.identity_mem htβ, by
-               rintro a x ha
-               exact ⟨_, by rw [app_compositeCode]; exact Part.mem_some _,
-                 (streams_realizes_iff _ _).mpr (spec a x ha)⟩⟩ }, fun _ => rfl⟩
-
-/-- The guarded flattened stream `γ`. -/
-def flattenStream (N : NestedPresentation τ P) : P ⟶ streams.{u, v} p :=
-  N.exists_flattenStream.choose
-
-theorem flattenStream_bits (N : NestedPresentation τ P) (x : P) :
-    streamBits p (N.flattenStream x) = N.flattenFun x :=
-  N.exists_flattenStream.choose_spec x
-
-theorem flatten_hit (N : NestedPresentation τ P) {x : P} {m : ℕ}
-    (h : streamBits p (N.flattenStream x) m = true) :
-    ∃ hi : streamBits p (N.outer x) (Programs.diag m).1 = true,
-      streamBits p (N.inner.stream ⟨(x, ULift.up (Programs.diag m).1), hi⟩)
-        (Programs.diag m).2 = true := by
-  rw [flattenStream_bits] at h
-  by_cases hi : streamBits p (N.outer x) (Programs.diag m).1 = true
-  · simp only [flattenFun, hi, ↓reduceDIte] at h
-    exact ⟨hi, h⟩
-  · simp [flattenFun, hi] at h
+/-- The guarded flattened stream `γ` of a nested presentation. -/
+abbrev flattenStream (N : NestedPresentation τ P) : P ⟶ streams.{u, v} p :=
+  guardedFlatten N.outer N.inner.stream
 
 /-- The support of the flattened stream: the parameters with an inner hit over an outer hit. -/
 theorem mem_hit_flatten (N : NestedPresentation τ P) {x : P} :
     x ∈ Hit N.flattenStream ↔
-      ∃ h : hitAssembly N.outer, h.val.1 = x ∧ h ∈ Hit N.inner.stream := by
-  constructor
-  · rintro ⟨m, hm⟩
-    obtain ⟨hi, hj⟩ := N.flatten_hit hm
-    exact ⟨⟨(x, ULift.up (Programs.diag m).1), hi⟩, rfl, _, hj⟩
-  · rintro ⟨⟨⟨y, n⟩, hn⟩, rfl, j, hj⟩
-    obtain ⟨m, hm⟩ := diag_surjective (n.down, j)
-    refine ⟨m, ?_⟩
-    rw [flattenStream_bits]
-    have hi' : streamBits p (N.outer y) (Programs.diag m).1 = true := by rw [hm]; exact hn
-    simp only [flattenFun, hi', ↓reduceDIte]
-    have key : ∀ q : ℕ × ℕ, q = (n.down, j) → ∀ hq : streamBits p (N.outer y) q.1 = true,
-        streamBits p (N.inner.stream ⟨(y, ULift.up q.1), hq⟩) q.2 = true := by
-      rintro _ rfl _
-      exact hj
-    exact key _ hm hi'
+      ∃ h : hitAssembly N.outer, h.val.1 = x ∧ h ∈ Hit N.inner.stream :=
+  mem_hit_guardedFlatten _ _
 
 /-- The tracked map of hit assemblies `H_γ → H_β`, `(p, ⟨n, k⟩) ↦ ((p, n), k)`. -/
-def flattenHits (N : NestedPresentation τ P) :
-    hitAssembly N.flattenStream ⟶ hitAssembly N.inner.stream where
-  toFun h := ⟨(⟨(h.val.1, ULift.up (Programs.diag h.val.2.down).1),
-      (N.flatten_hit h.property).1⟩, ULift.up (Programs.diag h.val.2.down).2),
-    (N.flatten_hit h.property).2⟩
-  tracked := ⟨compositeWitnessCode p p.identity p.identity,
-    compositeWitnessCode_mem p RelativePCA.identity_mem RelativePCA.identity_mem, by
-      rintro _ h ⟨a, rfl, ha⟩
-      refine ⟨_, ?_, _, rfl, a, rfl, ha⟩
-      rw [app_compositeWitnessCode p _ (p.app_identity _), p.app_identity]
-      exact Part.mem_some _⟩
-
-/-- Every inner hit `((p, n), k)` gives a hit of `γ` at `⟨n, k⟩`. -/
-theorem flatten_diagIndex (N : NestedPresentation τ P) (h : hitAssembly N.inner.stream) :
-    streamBits p (N.flattenStream h.val.1.val.1)
-      (Programs.diagIndex (h.val.1.val.2.down, h.val.2.down)) = true := by
-  obtain ⟨⟨⟨⟨x, ⟨n⟩⟩, hn⟩, ⟨k⟩⟩, hk⟩ := h
-  rw [flattenStream_bits]
-  have e := Programs.diag_diagIndex (n, k)
-  have hi' : streamBits p (N.outer x) (Programs.diag (Programs.diagIndex (n, k))).1 = true := by
-    rw [e]; exact hn
-  simp only [flattenFun, hi', ↓reduceDIte]
-  have key : ∀ q : ℕ × ℕ, q = (n, k) → ∀ hq : streamBits p (N.outer x) q.1 = true,
-      streamBits p (N.inner.stream ⟨(x, ULift.up q.1), hq⟩) q.2 = true := by
-    rintro _ rfl _
-    exact hk
-  exact key _ e hi'
-
-/-- The tracked inverse `H_β → H_γ`, `((p, n), k) ↦ (p, ⟨n, k⟩)`, computed by the pairing
-program `Programs.encodeCode`. -/
-def unflattenHits (N : NestedPresentation τ P) :
-    hitAssembly N.inner.stream ⟶ hitAssembly N.flattenStream where
-  toFun h := ⟨(h.val.1.val.1, ULift.up (Programs.diagIndex (h.val.1.val.2.down, h.val.2.down))),
-    N.flatten_diagIndex h⟩
-  tracked := ⟨Programs.unflattenCode p, Programs.unflattenCode_mem p, by
-    rintro _ h ⟨_, rfl, a, rfl, ha⟩
-    exact ⟨_, by rw [Programs.app_unflattenCode]; exact Part.mem_some _, a, rfl, ha⟩⟩
+abbrev flattenHits (N : NestedPresentation τ P) :
+    hitAssembly N.flattenStream ⟶ hitAssembly N.inner.stream :=
+  guardedHits N.outer N.inner.stream
 
 /-- **§5.5.1**: the tracked isomorphism of hit assemblies `H_γ ≅ H_β`,
 `(p, ⟨n, k⟩) ↔ ((p, n), k)`. -/
-def flattenIso (N : NestedPresentation τ P) :
-    hitAssembly N.flattenStream ≅ hitAssembly N.inner.stream where
-  hom := N.flattenHits
-  inv := N.unflattenHits
-  hom_inv_id := Assembly.Hom.ext fun h => by
-    obtain ⟨⟨x, ⟨m⟩⟩, hm⟩ := h
-    apply Subtype.ext
-    change (x, ULift.up (Programs.diagIndex ((Programs.diag m).1, (Programs.diag m).2))) =
-      (x, ULift.up m)
-    rw [Prod.mk.eta, Programs.diagIndex_diag]
-  inv_hom_id := Assembly.Hom.ext fun h => by
-    obtain ⟨⟨⟨⟨x, ⟨n⟩⟩, hn⟩, ⟨k⟩⟩, hk⟩ := h
-    have e := Programs.diag_diagIndex (n, k)
-    apply Subtype.ext
-    apply Prod.ext
-    · apply Subtype.ext
-      change (x, ULift.up (Programs.diag (Programs.diagIndex (n, k))).1) = (x, ULift.up n)
-      rw [e]
-    · change ULift.up (Programs.diag (Programs.diagIndex (n, k))).2 = ULift.up k
-      rw [e]
-
-theorem flattenIso_hom (N : NestedPresentation τ P) : N.flattenIso.hom = N.flattenHits := rfl
+abbrev flattenIso (N : NestedPresentation τ P) :
+    hitAssembly N.flattenStream ≅ hitAssembly N.inner.stream :=
+  guardedIso N.outer N.inner.stream
 
 /-- The flattened presentation: the guarded stream, with value `w` after `H_γ → H_β`. -/
 def flatten (N : NestedPresentation τ P) : PartialPresentation τ P where
@@ -550,6 +633,147 @@ theorem toPartial_flatten [Assembly.IsPartitioned P] (N : NestedPresentation τ 
     exact τ.trans ((N.independent _ _ (hq.trans (hs₁' q).symm)).2 (N.flattenHits h) k₀ rfl rfl)
       (hval k₀ q rfl)
 
+/-! ### Presentation-level monad equations -/
+
+/-- The unit at `LΣ X_τ` after a presentation `R`: a constantly true outer stage over `R`. -/
+def unitOuter (R : PartialPresentation τ P) : NestedPresentation τ P where
+  outer := trueStreams P
+  inner := R.reindex (hitProj _)
+  independent h h' hh := by
+    refine ⟨?_, ?_⟩
+    · change (∃ n, streamBits p (R.stream h.val.1) n = true) ↔
+        ∃ n, streamBits p (R.stream h'.val.1) n = true
+      rw [hh]
+    · rintro k k' rfl rfl
+      exact R.extensional _ _ hh
+
+/-- `LΣ η` after a presentation `R`: a constantly true inner stage under `R`. -/
+def unitInner (R : PartialPresentation τ P) : NestedPresentation τ P where
+  outer := R.stream
+  inner := PartialPresentation.total R.value
+  independent h h' hh := ⟨⟨fun _ => mem_hit_trueStreams h', fun _ => mem_hit_trueStreams h⟩, by
+    rintro k k' rfl rfl
+    exact R.extensional _ _ hh⟩
+
+/-- **§5.5.1, left unit**: flattening removes the constantly true outer stage. -/
+def unitOuterWitness (R : PartialPresentation τ P) :
+    PartialPresentation.Witness (unitOuter R).flatten R where
+  hom := guardedHits (trueStreams P) (hitProj (trueStreams P) ≫ R.stream) ≫
+    PartialPresentation.hitReindex (hitProj _) R.stream
+  inv := hitSection (hitProj _) (trueHit P) (fun _ => rfl) R.stream ≫
+    guardedHitsInv (trueStreams P) (hitProj (trueStreams P) ≫ R.stream)
+  hom_proj := Assembly.Hom.ext fun _ => rfl
+  inv_proj := Assembly.Hom.ext fun _ => rfl
+  value := Category.assoc _ _ _
+
+/-- **§5.5.1, right unit**: flattening removes the constantly true inner stage. -/
+def unitInnerWitness (R : PartialPresentation τ P) :
+    PartialPresentation.Witness (unitInner R).flatten R where
+  hom := guardedHits R.stream (trueStreams _) ≫ hitProj (trueStreams _)
+  inv := trueHit _ ≫ guardedHitsInv R.stream (trueStreams _)
+  hom_proj := Assembly.Hom.ext fun _ => rfl
+  inv_proj := Assembly.Hom.ext fun _ => rfl
+  value := Category.assoc _ _ _
+
+section Units
+
+variable (L : PartialMapClassifier truthRepresentation (sigmaTruth.{u, v} p)
+  (Assembly.quotientObject (perAssembly.{u, v} (p := p) τ)))
+
+theorem toPartial_flatten_unitOuter [Assembly.IsPartitioned P] (R : PartialPresentation τ P) :
+    (unitOuter R).flatten.toPartial L = R.toPartial L :=
+  (unitOuterWitness R).toPartial_eq L
+
+theorem toPartial_flatten_unitInner [Assembly.IsPartitioned P] (R : PartialPresentation τ P) :
+    (unitInner R).flatten.toPartial L = R.toPartial L :=
+  (unitInnerWitness R).toPartial_eq L
+
+end Units
+
 end NestedPresentation
+
+/-- §5.5.1: a presentation of a triply nested partial element `P → LΣ LΣ LΣ X_τ`. It is an
+outer stream `α` and a nested presentation `(β, γ, w)` over `H_α`, with independence of the
+outer hit at each later stage. -/
+structure TriplePresentation (τ : PER A) (P : Assembly.{u, max u v} p) where
+  /-- The outer stream `α`. -/
+  outer : P ⟶ streams.{u, v} p
+  /-- The nested presentation `(β, γ, w)` over `H_α`. -/
+  inner : NestedPresentation τ (hitAssembly outer)
+  independent : ∀ h h' : hitAssembly outer, h.val.1 = h'.val.1 →
+    (h ∈ Hit inner.outer ↔ h' ∈ Hit inner.outer) ∧
+      ∀ k k' : hitAssembly inner.outer, k.val.1 = h → k'.val.1 = h' →
+        (k ∈ Hit inner.inner.stream ↔ k' ∈ Hit inner.inner.stream) ∧
+          ∀ l l' : hitAssembly inner.inner.stream, l.val.1 = k → l'.val.1 = k' →
+            τ.rel (inner.inner.value l).down.val (inner.inner.value l').down.val
+
+namespace TriplePresentation
+
+variable (T : TriplePresentation τ P)
+
+theorem hit_flatten_of {h h' : hitAssembly T.outer} (hh : h.val.1 = h'.val.1)
+    (hm : h ∈ Hit T.inner.flattenStream) : h' ∈ Hit T.inner.flattenStream := by
+  obtain ⟨k, hk, hkγ⟩ := T.inner.mem_hit_flatten.mp hm
+  have hβ : h ∈ Hit T.inner.outer := ⟨k.val.2.down, by rw [← hk]; exact k.property⟩
+  obtain ⟨n, hn⟩ := (T.independent h h' hh).1.mp hβ
+  let k' : hitAssembly T.inner.outer := ⟨(h', ULift.up n), hn⟩
+  exact T.inner.mem_hit_flatten.mpr ⟨k', rfl, ((T.independent h h' hh).2 k k' hk rfl).1.mp hkγ⟩
+
+/-- `μ ∘ LΣ μ`: the inner two stages flattened first. -/
+def flattenInner : NestedPresentation τ P where
+  outer := T.outer
+  inner := T.inner.flatten
+  independent h h' hh := ⟨⟨T.hit_flatten_of hh, T.hit_flatten_of hh.symm⟩, by
+    rintro k k' rfl rfl
+    exact ((T.independent _ _ hh).2 (T.inner.flattenHits k).val.1
+      (T.inner.flattenHits k').val.1 rfl rfl).2 (T.inner.flattenHits k)
+      (T.inner.flattenHits k') rfl rfl⟩
+
+/-- `μ ∘ μ`: the outer two stages flattened first. -/
+def flattenOuter : NestedPresentation τ P where
+  outer := guardedFlatten T.outer T.inner.outer
+  inner := T.inner.inner.reindex (guardedHits T.outer T.inner.outer)
+  independent h h' hh := by
+    have key := (T.independent (guardedHits T.outer T.inner.outer h).val.1
+      (guardedHits T.outer T.inner.outer h').val.1 hh).2
+      (guardedHits T.outer T.inner.outer h) (guardedHits T.outer T.inner.outer h') rfl rfl
+    refine ⟨key.1, ?_⟩
+    rintro l l' rfl rfl
+    exact key.2 (PartialPresentation.hitReindex _ _ l) (PartialPresentation.hitReindex _ _ l')
+      rfl rfl
+
+/-- **§5.5.1, associativity**: both multiplication orders decode to the triple hit witnesses
+`H_γ` by pairing and unpairing stage codes, with the same final value `w`. -/
+def assocWitness : PartialPresentation.Witness T.flattenOuter.flatten T.flattenInner.flatten where
+  hom := guardedHits (guardedFlatten T.outer T.inner.outer)
+      (guardedHits T.outer T.inner.outer ≫ T.inner.inner.stream) ≫
+    PartialPresentation.hitReindex (guardedHits T.outer T.inner.outer) T.inner.inner.stream ≫
+    guardedHitsInv T.inner.outer T.inner.inner.stream ≫
+    guardedHitsInv T.outer T.inner.flattenStream
+  inv := guardedHits T.outer T.inner.flattenStream ≫
+    guardedHits T.inner.outer T.inner.inner.stream ≫
+    hitSection (guardedHits T.outer T.inner.outer) (guardedHitsInv T.outer T.inner.outer)
+      (fun x => congrArg (fun k => Assembly.Hom.toFun k x)
+        (guardedHitsInv_guardedHits T.outer T.inner.outer)) T.inner.inner.stream ≫
+    guardedHitsInv (guardedFlatten T.outer T.inner.outer)
+      (guardedHits T.outer T.inner.outer ≫ T.inner.inner.stream)
+  hom_proj := Assembly.Hom.ext fun _ => rfl
+  inv_proj := Assembly.Hom.ext fun _ => rfl
+  value := by
+    change (_ ≫ _ ≫ _ ≫ guardedHitsInv T.outer T.inner.flattenStream) ≫
+        guardedHits T.outer T.inner.flattenStream ≫
+          guardedHits T.inner.outer T.inner.inner.stream ≫ T.inner.inner.value =
+      guardedHits _ _ ≫ PartialPresentation.hitReindex _ _ ≫ T.inner.inner.value
+    simp only [Category.assoc, guardedHitsInv_guardedHits_assoc]
+
+variable (L : PartialMapClassifier truthRepresentation (sigmaTruth.{u, v} p)
+  (Assembly.quotientObject (perAssembly.{u, v} (p := p) τ)))
+
+/-- **§5.5.1**: the two multiplication orders present the same partial element. -/
+theorem toPartial_assoc [Assembly.IsPartitioned P] :
+    T.flattenOuter.flatten.toPartial L = T.flattenInner.flatten.toPartial L :=
+  T.assocWitness.toPartial_eq L
+
+end TriplePresentation
 
 end EffectiveDomainTheory.Relative
