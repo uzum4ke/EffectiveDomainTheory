@@ -508,14 +508,19 @@ and `Quot.sound`.
 
 ## M8 declaration ledger (in progress)
 
-M8 is **not complete**. Two of its items are formalized: Proposition 5.19, and the §5.5.1
-classification of partial elements, which is the presentation step of Theorem 5.20. Its exit
-criterion (Theorems 5.17, 5.20 and 5.22 at their stated scope) is not yet met.
+M8 is **not complete**. Formalized so far: Proposition 5.19, Theorem 5.20 (every clause of the
+statement), and all of §5.5.1. §5.5.1 covers the classification of partial elements, guarded
+flattening as the multiplication, the tracked hit isomorphism and the presentation-level monad
+equations. The exit criterion is Theorems 5.17, 5.20 and 5.22 at their stated scope. It is
+met for 5.20 only.
 
 | Part I items | Lean declarations |
 | --- | --- |
 | Proposition 5.19 | [RelativePresentations](../EffectiveDomainTheory/RelativePresentations.lean): `CoverOf` (a partitioned name assembly with a regular epic cover), `CoverOf.nonempty`, `TrackedLift` (tracked name maps that descend), `TrackedLift.interpret`, `TrackedLift.exists_interpret_eq` (every map lifts on the projective source cover), `TrackedLift.interpret_eq_iff` (equal interpretations iff equal after the target quotient), `TrackedLift.comp`, `TrackedLift.interpret_comp`, `TrackedLift.id`, `TrackedLift.interpret_id`, `TrackedLift.setoid`, `TrackedLift.interpretEquiv` (lifts modulo this equality are exactly the hom-set), `kernelRelation`, `TrackedLift.interpret_eq_iff_proofNames` (an equation holds iff the lifted pair has tracked proof names in a selected proof cover of the target kernel pair), `CoverOf.exists_comparison` (independence of the selected covers). |
-| §5.5.1 (Theorem 5.20, presentation step) | [RelativePartialElements](../EffectiveDomainTheory/RelativePartialElements.lean): `exists_desc_of_regularEpi`, `PartialPresentation` (a stream `θ` and a value `v : H_θ → P_τ`, `τ`-extensional on hits over the same parameter), `hitValue_extensional` (descent condition on `H_θ ×_P H_θ`), `domCover` (`H_θ ↠ D_θ`), `domValue`, `toPartial` (the map `P → LΣ X_τ` presented), `toPartial_test`, `pullback_toPartial` (its extent is the stream classifier), `toPartial_eq_iff` (equal supports and `τ`-equivalent values), `toPartial_surjective`, `equiv` (the bijection), `hitReindex`, `reindex`, `toPartial_reindex` (naturality in the parameter). |
+| §5.5.1, partial elements | [RelativePartialElements](../EffectiveDomainTheory/RelativePartialElements.lean): `exists_desc_of_regularEpi`, `PartialPresentation` (a stream `θ` and a value `v : H_θ → P_τ`, `τ`-extensional on hits over the same parameter), `hitValue_extensional` (descent condition on `H_θ ×_P H_θ`), `domCover` (`H_θ ↠ D_θ`), `domValue`, `toPartial` (the map `P → LΣ X_τ` presented), `toPartial_test`, `pullback_toPartial` (its extent is the stream classifier), `toPartial_eq_iff` (equal supports and `τ`-equivalent values), `toPartial_surjective`, `equiv` (the bijection), `hitReindex`, `reindex`, `toPartial_reindex` (naturality in the parameter). [RelativePartialMaps](../EffectiveDomainTheory/RelativePartialMaps.lean): `PartialPresentation.total`, `toPartial_total` (the unit: constant-one stream and the given total value name), `PartialPresentation.test_iff`. |
+| Theorem 5.20 | [RelativePartialMaps](../EffectiveDomainTheory/RelativePartialMaps.lean): `ExtPartialMap` (a saturated stream on `P_ρ` and a permitted tracker defined on its hits, with values in `\|τ\|`, extensional there), `ExtPartialMap.Equiv` and `ExtPartialMap.setoid` (equal hit supports, `τ`-equivalent outputs), `toPresentation`, `toPartial`, `pullback_domain` (the domain is the one the stream specifies, whatever else the tracker does), `toPartial_eq_iff` (equality is reflected by support equality and PER equality of outputs), `toPartial_surjective` (externalization: lift the classifier and the value, then search for a first hit with `firstHitCode`, `app_firstHitCode`), `ExtPartialMap.id` (constant-one stream, identity tracker), `restrict` (original stream, identity on names), `compStream` and `mem_hit_compStream` (the guarded stream `γ_a(⟨n, k⟩)` and its support, the sequential domain), `comp` (value tracker `g ∘ f`), `toPartial_id`, `toPartial_comp`, `toPartial_restrict` (Proposition 2.8 identifies unit, composition and restriction), `ExternalPartial` with its `Category` instance, `ExternalPartial.restriction` (**a restriction category**), `SigmaPartial` (`ParΣ(R)`), `ExternalPartial.realize`, its `Faithful` and `Full` instances, `realize_map_mk`, `realize_bar` (compatible with restriction), `modestObjects`, `realizeModest`, `isEquivalence_realizeModest` (**the equivalence with the modest part of `ParΣ(R)`**). |
+| §5.5.1, multiplication | [RelativeFlattening](../EffectiveDomainTheory/RelativeFlattening.lean): `NestedPresentation` (outer stream, inner presentation over `H_α`, independence of the outer hit), `descends` and `independent_of_descends` (independence is descent of the outer value through `D_α`), `outerValue`, `toNested`, `toNested_test`, `toNested_surjective` (nested applications present every `P → LΣ LΣ X_τ`), `guardedFlatten`, `mem_hit_guardedFlatten`, `guardedHits`, `guardedHitsInv`, `guardedIso` (**the tracked isomorphism `H_γ ≅ H_β`**), `Programs.diagIndex`, `diagIndex_diag`, `diag_diagIndex`, `Programs.encodeCode`, `app_encodeCode_pair` (the pairing program), `NestedPresentation.flatten` (value `w` after `H_γ ≅ H_β`), `toPartial_flatten` (**guarded flattening presents `μ`**; the intermediate lift is any classifier, not assumed modest). |
+| §5.5.1, monad equations | [RelativeFlattening](../EffectiveDomainTheory/RelativeFlattening.lean): `PartialPresentation.Witness` (tracked maps of hit assemblies over the parameter, each way, carrying the values), `Witness.toPartial_eq`, `hitSection`, `unitOuter`, `unitInner`, `unitOuterWitness`, `unitInnerWitness` (the unit cases remove a constantly true stage), `toPartial_flatten_unitOuter`, `toPartial_flatten_unitInner`, `TriplePresentation`, `flattenOuter` (`μ ∘ μ`), `flattenInner` (`μ ∘ LΣ μ`), `assocWitness` (both orders decode to the triple hit witnesses `H_γ`, identified by pairing and unpairing codes), `toPartial_assoc`. |
 
 These are the representation choices.
 
@@ -526,9 +531,29 @@ These are the representation choices.
   presents it, so its universal property is untouched. The instance for the `JΣ`-algebra
   structure maps of a given effective dcpo is not stated separately.
 * In §5.5.1 the lift `LΣ X_τ` is any `PartialMapClassifier` for `Σ` on `X_τ`, and the parameter
-  is any partitioned assembly. The domain of a presented element is the hit support of its
-  stream, whatever else the value tracker does (`pullback_toPartial`). `toPartial_eq_iff`
-  identifies the kernel of `toPartial` with the manuscript's equality of presentations.
+  is any partitioned assembly. The manuscript says "projective". Partitioned assemblies are
+  projective (`exists_lift_of_partitioned`), and every object is covered by one
+  (`CoverOf.nonempty`). A projective parameter is therefore a retract of a partitioned one, so
+  partitioned parameters suffice. The domain of a presented element is the hit support of its stream, whatever else
+  the value tracker does (`pullback_toPartial`). `toPartial_eq_iff` identifies the kernel of
+  `toPartial` with the manuscript's equality of presentations.
+* Theorem 5.20. `ParΣ(R)` is `SigmaPartial p`, the Kleisli category of the lifting monad of the
+  Rosolini dominance. The chosen lifts are `sigmaLift`. Its restriction structure is
+  `PartialMapClassifier.restriction` from M2. The objects of `ExternalPartial p` are PERs `ρ`,
+  standing for `X_ρ`. Hom-sets are representatives modulo the manuscript's equality. The
+  manuscript derives associativity and the restriction equations from equality of domains and
+  values. In Lean this is `toPartial_eq_iff`, which makes `realize` faithful, with
+  `toPartial_comp`, `toPartial_id` and `toPartial_restrict`. The laws are therefore transported
+  from `ParΣ(R)` along `realize`.
+* Parameters. A family over `S` of external partial maps `X_ρ ⇀ X_τ` is a partial element over
+  a partitioned cover of `S × X_ρ`. `PartialPresentation` handles any partitioned parameter;
+  `ExtPartialMap.toPresentation` is the case of the source cover alone. Compatibility with
+  reindexing is `toPartial_reindex`. Compatibility with the partial-map classifier is
+  `realize_map_mk`, `pullback_domain`, `toPartial_id`, `toPartial_comp` and `toPartial_restrict`.
+* Monad equations. Following the manuscript, these are presentation-level witnesses
+  (`Witness`), and their equality is equality of represented partial elements
+  (`Witness.toPartial_eq`). The semantic monad laws themselves are those of `liftingMonad`.
+  `toPartial_flatten` identifies `flatten` with `μ`.
 
 These M8 items are not yet formalized.
 
@@ -537,16 +562,26 @@ These M8 items are not yet formalized.
   formula covers of M7. The formula-level ingredients are already in M7: Lemma 5.11,
   Corollary 5.12, Proposition 5.13 and Lemma 5.15.
 * Theorem 5.17 and Corollary 5.18, which build on 5.16 and 5.14.
-* The rest of Theorem 5.20: the restriction category of external partial maps `X_ρ ⇀ X_τ`
-  with guarded composition, its equivalence with the modest part of `ParΣ(R)`, and guarded
-  flattening for the multiplication (second half of §5.5.1).
 * Example 5.21. Upstream `numericalPartialEquiv` (native `Eff`) is the intended c.e. bridge.
 * Theorem 5.22 (the four-corner square), Corollary 5.23, Proposition 5.24 and Theorem B.
   Proposition 5.24 refers to the presentation fibration of Section 7 (M12).
+* In §5.5.1, the semantic reading of the unit and triple presentations is not stated. That
+  reading would say that `toNested (unitOuter R)`, `toNested (unitInner R)`, `flattenOuter T`
+  and `flattenInner T` present `η ∘ z`, `LΣ η ∘ z`, `μ ∘ t` and `LΣ μ ∘ t`. The triple case
+  needs a classifier semantics for `TriplePresentation`, which is not defined.
 
-The two M8 modules depend only on `propext`, `Classical.choice` and `Quot.sound`. This was
-checked for `TrackedLift.interpretEquiv`, `TrackedLift.interpret_eq_iff`,
-`TrackedLift.interpret_comp`, `TrackedLift.interpret_eq_iff_proofNames`,
-`CoverOf.exists_comparison`, `PartialPresentation.toPartial_eq_iff`,
-`PartialPresentation.toPartial_surjective`, `PartialPresentation.equiv`,
-`PartialPresentation.pullback_toPartial` and `PartialPresentation.toPartial_reindex`.
+The M8 modules depend only on `propext`, `Classical.choice` and `Quot.sound`. This was checked
+for `TrackedLift.interpretEquiv`, `TrackedLift.interpret_eq_iff`, `TrackedLift.interpret_comp`,
+`TrackedLift.interpret_eq_iff_proofNames`, `CoverOf.exists_comparison`,
+`PartialPresentation.toPartial_eq_iff`, `PartialPresentation.toPartial_surjective`,
+`PartialPresentation.equiv`, `PartialPresentation.pullback_toPartial`,
+`PartialPresentation.toPartial_reindex` and `PartialPresentation.toPartial_total`. It was also
+checked for `ExtPartialMap.toPartial_eq_iff`, `ExtPartialMap.toPartial_surjective`,
+`ExtPartialMap.pullback_domain`, `ExtPartialMap.toPartial_id`, `ExtPartialMap.toPartial_comp`,
+`ExtPartialMap.toPartial_restrict`, `ExternalPartial.realize_map_mk`,
+`ExternalPartial.realize_bar` and `ExternalPartial.restriction`. The same holds for
+`ExternalPartial.isEquivalence_realizeModest`, `NestedPresentation.toNested_surjective`,
+`NestedPresentation.independent_of_descends`, `NestedPresentation.toPartial_flatten`,
+`guardedIso`, `Programs.app_encodeCode_pair` and `PartialPresentation.Witness.toPartial_eq`.
+Finally it holds for `NestedPresentation.toPartial_flatten_unitOuter`,
+`NestedPresentation.toPartial_flatten_unitInner` and `TriplePresentation.toPartial_assoc`.

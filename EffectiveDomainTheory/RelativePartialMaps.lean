@@ -781,7 +781,7 @@ instance : (realizeModest (p := p)).EssSurj where
 
 /-- **Theorem 5.20** (partial-map adequacy): external partial maps are equivalent to the full
 subcategory of `ParΣ(R)` on modest objects. -/
-instance : (realizeModest (p := p)).IsEquivalence where
+instance isEquivalence_realizeModest : (realizeModest (p := p)).IsEquivalence where
 
 end ExternalPartial
 
