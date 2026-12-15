@@ -208,6 +208,119 @@ theorem hom_ext_relation {m n : P ⟶ Q} (h : relation m = relation n) : m = n :
   rw [← homOfRelation_relation m, ← homOfRelation_relation n]
   congr 1
 
+/-- Composition of arrows is the relational composite `∃c [m(b, c) ∧ n(c, d)]`. -/
+theorem holds_relation_comp {R : SearchablePresentation hD} (m : P ⟶ Q) (n : Q ⟶ R)
+    (d : Γ ⟶ R.pres.B.carrier) (b : Γ ⟶ P.pres.B.carrier) :
+    Family.Holds (relation (m ≫ n)) d b ↔ Locally Γ (fun T x => ∃ c : T ⟶ Q.pres.B.carrier,
+      Family.Holds (relation m) c (x ≫ b) ∧ Family.Holds (relation n) (x ≫ d) c) := by
+  change (Ideal.kleisliMatrix (m.1 ≫ Ideal.extend n.1)).Holds d b ↔ _
+  rw [Ideal.kleisliMatrix_comp, Distributor.comp_holds]
+
+/-- The relation of an identity is the approximation relation. -/
+theorem holds_relation_id (P : SearchablePresentation hD) (a b : Γ ⟶ P.pres.B.carrier) :
+    Family.Holds (relation (𝟙 P)) a b ↔ P.pres.Approx a b :=
+  P.pres.relation_holds a b
+
+/-! ### Isomorphisms from carrier isomorphisms -/
+
+section CarrierIso
+
+variable (φ : P.pres.B.carrier ≅ Q.pres.B.carrier)
+
+/-- The relation `σ(c, φ b)` of a carrier isomorphism. -/
+def isoRelation : Subobject (Q.pres.B.carrier ⊗ P.pres.B.carrier) :=
+  pull (lift (fst _ _) (snd _ _ ≫ φ.hom)) Q.pres.relation
+
+theorem holds_isoRelation (c : Γ ⟶ Q.pres.B.carrier) (b : Γ ⟶ P.pres.B.carrier) :
+    Family.Holds (isoRelation φ) c b ↔ Q.pres.Approx c (b ≫ φ.hom) := by
+  refine (holds_pull _ _ _).trans ?_
+  rw [comp_lift, lift_fst, lift_snd_assoc]
+  exact Q.pres.relation_holds c (b ≫ φ.hom)
+
+variable {φ}
+variable (hle : ∀ ⦃T : C⦄ (a b : T ⟶ P.pres.B.carrier),
+    P.pres.B.relates a b ↔ Q.pres.B.relates (a ≫ φ.hom) (b ≫ φ.hom))
+  (hap : ∀ ⦃T : C⦄ (a b : T ⟶ P.pres.B.carrier),
+    P.pres.Approx a b ↔ Q.pres.Approx (a ≫ φ.hom) (b ≫ φ.hom))
+
+include hle hap in
+theorem isRoundedRelation_isoRelation : P.pres.IsRoundedRelation Q.pres (isoRelation φ) where
+  inhabited T b := (Q.pres.row_inhabited (b ≫ φ.hom)).map fun _ x ⟨c, hc⟩ =>
+    ⟨c, (holds_isoRelation φ _ _).mpr (by simpa only [Category.assoc] using hc)⟩
+  lower T b c c' hc hcc := (holds_isoRelation φ _ _).mpr
+    (Approx.lower hcc ((holds_isoRelation φ _ _).mp hc))
+  directed T b c c' hc hc' := (row_directed ((holds_isoRelation φ _ _).mp hc)
+    ((holds_isoRelation φ _ _).mp hc')).map fun _ x ⟨d, hd, h₁, h₂⟩ =>
+      ⟨d, (holds_isoRelation φ _ _).mpr (by simpa only [Category.assoc] using hd), h₁, h₂⟩
+  mono T b b' c hbb hc := (holds_isoRelation φ _ _).mpr
+    (Approx.upper ((holds_isoRelation φ _ _).mp hc) ((hle b b').mp hbb))
+  round T b c hc := by
+    have hc' := (holds_isoRelation φ _ _).mp hc
+    refine hc'.interpolate.bind fun V x ⟨d, hcd, hdb⟩ => ?_
+    refine hdb.interpolate.map fun W y ⟨e, hde, heb⟩ => ⟨e ≫ φ.inv, y ≫ d, ?_, ?_, ?_⟩
+    · refine (hap _ _).mpr ?_
+      simpa only [Category.assoc, Iso.inv_hom_id, Category.comp_id] using heb
+    · refine (holds_isoRelation φ _ _).mpr ?_
+      simpa only [Category.assoc, Iso.inv_hom_id, Category.comp_id] using hde
+    · simpa only [Category.assoc] using hcd.reindex y
+
+variable (φ) in
+theorem isoRelation_admissible : Admissible ρ σ (isoRelation φ) :=
+  admissible_pullback ρ σ _ Q.searchable.classified
+
+/-- The arrow `b ↦ s(φ b)` of a carrier isomorphism preserving and reflecting order and
+approximation. -/
+def isoHom : P ⟶ Q :=
+  homOfRelation (isRoundedRelation_isoRelation hle hap) (isoRelation_admissible φ)
+
+@[simp] theorem relation_isoHom : relation (isoHom hle hap) = isoRelation φ :=
+  relation_homOfRelation _ _
+
+include hle in
+theorem isoHom_relates_symm : ∀ ⦃T : C⦄ (a b : T ⟶ Q.pres.B.carrier),
+    Q.pres.B.relates a b ↔ P.pres.B.relates (a ≫ φ.symm.hom) (b ≫ φ.symm.hom) := by
+  intro T a b
+  have h := hle (a ≫ φ.inv) (b ≫ φ.inv)
+  simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id] at h
+  simpa only [Iso.symm_hom] using h.symm
+
+include hap in
+theorem isoHom_approx_symm : ∀ ⦃T : C⦄ (a b : T ⟶ Q.pres.B.carrier),
+    Q.pres.Approx a b ↔ P.pres.Approx (a ≫ φ.symm.hom) (b ≫ φ.symm.hom) := by
+  intro T a b
+  have h := hap (a ≫ φ.inv) (b ≫ φ.inv)
+  simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id] at h
+  simpa only [Iso.symm_hom] using h.symm
+
+theorem isoHom_comp_isoHom :
+    isoHom hle hap ≫ isoHom (isoHom_relates_symm hle) (isoHom_approx_symm hap) = 𝟙 P := by
+  apply hom_ext_relation
+  apply Family.eq_of_holds_iff
+  intro T a b
+  rw [holds_relation_comp, holds_relation_id, relation_isoHom, relation_isoHom, hap,
+    Q.pres.approx_iff_interpolate]
+  constructor
+  · intro h
+    refine h.map fun V x ⟨c, h₁, h₂⟩ => ⟨c, ?_, ?_⟩
+    · have h₃ := (hap _ _).mp ((holds_isoRelation φ.symm _ _).mp h₂)
+      simpa only [Iso.symm_hom, Category.assoc, Iso.inv_hom_id, Category.comp_id] using h₃
+    · simpa only [Category.assoc] using (holds_isoRelation φ _ _).mp h₁
+  · intro h
+    refine h.map fun V x ⟨c, h₁, h₂⟩ => ⟨c, ?_, ?_⟩
+    · exact (holds_isoRelation φ _ _).mpr (by simpa only [Category.assoc] using h₂)
+    · refine (holds_isoRelation φ.symm _ _).mpr ((hap _ _).mpr ?_)
+      simpa only [Iso.symm_hom, Category.assoc, Iso.inv_hom_id, Category.comp_id] using h₁
+
+/-- A carrier isomorphism preserving and reflecting order and approximation is an isomorphism
+of searchable presentations. -/
+def isoOfCarrierIso : P ≅ Q where
+  hom := isoHom hle hap
+  inv := isoHom (isoHom_relates_symm hle) (isoHom_approx_symm hap)
+  hom_inv_id := isoHom_comp_isoHom hle hap
+  inv_hom_id := isoHom_comp_isoHom (isoHom_relates_symm hle) (isoHom_approx_symm hap)
+
+end CarrierIso
+
 end SearchablePresentation
 
 /-! ## The approximation diagram theory -/
@@ -819,6 +932,232 @@ theorem valid_iff :
 end ApStructure
 
 end Semantics
+
+/-! ## The searchable presentations and arrows of a structure -/
+
+section Presentations
+
+namespace ApStructure
+
+open ApproximationPresentation SearchablePresentation
+
+variable (M : Structure (apSignature src tgt) C)
+
+/-- The order matrix `{(a, b) | a ≤ b}` of a sort. -/
+def leMatrix (s : S) : Subobject (M.carrier s ⊗ M.carrier s) :=
+  pull (lift (lift (toUnit _) (fst _ _)) (snd _ _) : _ ⟶ ctx M.carrier [s, s])
+    (M.rel (ApRel.le s))
+
+/-- The approximation matrix `{(a, b) | ρ(a, b)}` of a sort, the approximant first. -/
+def apMatrix (s : S) : Subobject (M.carrier s ⊗ M.carrier s) :=
+  pull (lift (lift (toUnit _) (fst _ _)) (snd _ _) : _ ⟶ ctx M.carrier [s, s])
+    (M.pos (ApPos.approx s))
+
+/-- The matrix `{(c, b) | m_e(b, c)}` of an edge, a family of target elements over source
+elements. -/
+def edgeMatrix (e : E) : Subobject (M.carrier (tgt e) ⊗ M.carrier (src e)) :=
+  pull (lift (lift (toUnit _) (snd _ _)) (fst _ _) : _ ⟶ ctx M.carrier [tgt e, src e])
+    (M.pos (ApPos.edge e))
+
+variable {M}
+
+omit [MonoidalClosed C] in
+theorem factors_leMatrix (s : S) {T : C} (a b : T ⟶ M.carrier s) :
+    (leMatrix M s).Factors (lift a b) ↔ Le M s a b := by
+  refine (holds_pull _ _ _).trans ?_
+  have e : (lift a b ≫ lift (lift (toUnit _) (fst _ _)) (snd _ _) :
+      T ⟶ (𝟙_ C ⊗ M.carrier s) ⊗ M.carrier s) = lift (lift (toUnit T) a) b := by
+    simp
+  exact Iff.of_eq (congrArg (M.rel (ApRel.le s)).Factors e)
+
+omit [MonoidalClosed C] in
+theorem factors_apMatrix (s : S) {T : C} (a b : T ⟶ M.carrier s) :
+    (apMatrix M s).Factors (lift a b) ↔ Ap M s a b := by
+  refine (holds_pull _ _ _).trans ?_
+  have e : (lift a b ≫ lift (lift (toUnit _) (fst _ _)) (snd _ _) :
+      T ⟶ (𝟙_ C ⊗ M.carrier s) ⊗ M.carrier s) = lift (lift (toUnit T) a) b := by
+    simp
+  exact Iff.of_eq (congrArg (M.pos (ApPos.approx s)).Factors e)
+
+omit [MonoidalClosed C] in
+theorem factors_edgeMatrix (e : E) {T : C} (c : T ⟶ M.carrier (tgt e))
+    (b : T ⟶ M.carrier (src e)) :
+    (edgeMatrix M e).Factors (lift c b) ↔ Edge M e b c := by
+  refine (holds_pull _ _ _).trans ?_
+  have e' : (lift c b ≫ lift (lift (toUnit _) (snd _ _)) (fst _ _) :
+      T ⟶ (𝟙_ C ⊗ M.carrier (src e)) ⊗ M.carrier (tgt e)) = lift (lift (toUnit T) b) c := by
+    simp
+  exact Iff.of_eq (congrArg (M.pos (ApPos.edge e)).Factors e')
+
+variable (L : SortLaws M)
+
+variable (ρ) in
+/-- The basis preorder `(B_s, ≤)` of a sort. -/
+@[reducible] def base (s : S) : OmegaCat ρ :=
+  OmegaCat.ofMatrix (leMatrix M s) (fun _ x => (factors_leMatrix s x x).mpr (L.refl s x))
+    (fun _ _ _ _ h₁ h₂ => (factors_leMatrix s _ _).mpr
+      (L.trans s ((factors_leMatrix s _ _).mp h₁) ((factors_leMatrix s _ _).mp h₂)))
+
+omit [MonoidalClosed C] in
+theorem relates_base (s : S) {T : C} (a b : T ⟶ M.carrier s) :
+    (base ρ L s).relates a b ↔ Le M s a b := by
+  simp only [base, OmegaCat.relates, OmegaCat.matrix_ofMatrix]
+  exact factors_leMatrix s a b
+
+omit [MonoidalClosed C] in
+/-- The rows `{a | ρ(a, b)}` are ideals. -/
+theorem isIdeal (s : S) : Ideal.IsIdeal (base ρ L s) (apMatrix M s) where
+  lower _ _ _ hab hb := (factors_apMatrix s _ _).mpr
+    (L.lower s ((relates_base L s _ _).mp hab) ((factors_apMatrix s _ _).mp hb))
+  inhabited j := (L.inhabited s j).map fun _ _ ⟨a, ha⟩ => ⟨a, (factors_apMatrix s _ _).mpr ha⟩
+  directed _ _ _ ha hb := (L.directed s ((factors_apMatrix s _ _).mp ha)
+    ((factors_apMatrix s _ _).mp hb)).map fun _ _ ⟨c, hc, h₁, h₂⟩ =>
+      ⟨c, (factors_apMatrix s _ _).mpr hc, (relates_base L s _ _).mpr h₁,
+        (relates_base L s _ _).mpr h₂⟩
+
+variable (ρ) in
+/-- The approximation idempotent `r_s : b ↦ {a | ρ(a, b)}` of a sort. -/
+def approxArrow (s : S) : base ρ L s ⟶ Ideal.obj (base ρ L s) :=
+  OmegaFunctor.ofArrow (Ideal.encode (base ρ L s) (apMatrix M s) (isIdeal L s)) (by
+    intro T x y h
+    apply (Ideal.relates_iff ..).mpr
+    intro V e a ha
+    rw [← Category.assoc, Ideal.mem_encode] at ha ⊢
+    exact (factors_apMatrix s _ _).mpr (L.upper s ((factors_apMatrix s _ _).mp ha)
+      ((relates_base L s _ _).mp ((base ρ L s).reindex e h))))
+
+theorem mem_approxArrow (s : S) {T : C} (a b : T ⟶ M.carrier s) :
+    Ideal.Mem (base ρ L s) a (b ≫ (approxArrow ρ L s).arrow) ↔ Ap M s a b := by
+  change Ideal.Mem _ a (b ≫ Ideal.encode (base ρ L s) (apMatrix M s) (isIdeal L s)) ↔ _
+  exact (Ideal.mem_encode (base ρ L s) (apMatrix M s) (isIdeal L s) a b).trans
+    (factors_apMatrix s a b)
+
+theorem approxArrow_le_yoneda (s : S) : approxArrow ρ L s ≤ Ideal.yoneda (base ρ L s) := by
+  intro T x
+  apply (Ideal.relates_iff ..).mpr
+  intro V e a ha
+  rw [← Category.assoc, mem_approxArrow] at ha
+  rw [← Category.assoc, Ideal.mem_yoneda, relates_base]
+  exact L.refine s ha
+
+/-- Interpolation makes `r_s` idempotent. -/
+theorem approxArrow_idempotent (s : S) :
+    approxArrow ρ L s ≫ Ideal.extend (approxArrow ρ L s) = approxArrow ρ L s := by
+  apply OmegaFunctor.ext
+  apply Ideal.ext
+  intro T b a
+  rw [OmegaFunctor.arrow_comp, ← Category.assoc, Ideal.mem_extend, mem_approxArrow]
+  constructor
+  · rintro ⟨V, d, hd, c, hc, hac⟩
+    rw [← Category.assoc, mem_approxArrow] at hc
+    rw [mem_approxArrow] at hac
+    refine (mem_approxArrow L s a b).mp (Ideal.mem_reflect _ d ?_)
+    rw [← Category.assoc, mem_approxArrow]
+    exact L.compose s hac hc
+  · intro h
+    refine (L.interpolate s h).map fun V d ⟨c, hac, hcb⟩ => ⟨c, ?_, ?_⟩
+    · rw [← Category.assoc, mem_approxArrow]
+      exact hcb
+    · rw [mem_approxArrow]
+      exact hac
+
+variable (ρ) in
+/-- The approximation presentation `(B_s, r_s)` of a sort. -/
+@[reducible] def toPresentation (s : S) : ApproximationPresentation ρ where
+  B := base ρ L s
+  r := approxArrow ρ L s
+  le_yoneda := approxArrow_le_yoneda L s
+  idempotent := approxArrow_idempotent L s
+
+theorem approx_toPresentation (s : S) {T : C} (a b : T ⟶ M.carrier s) :
+    (toPresentation ρ L s).Approx a b ↔ Ap M s a b :=
+  mem_approxArrow L s a b
+
+theorem relation_toPresentation (s : S) : (toPresentation ρ L s).relation = apMatrix M s :=
+  Family.eq_of_holds_iff fun _ a b => ((toPresentation ρ L s).relation_holds a b).trans
+    ((approx_toPresentation L s a b).trans (factors_apMatrix s a b).symm)
+
+/-- The edge relation of a structure satisfying the sequents of §5.4.5 is rounded. The converse
+roundedness sequent is not needed: it follows from monotonicity and lower closure. -/
+theorem isRoundedRelation_edgeMatrix (EL : EdgeLaws M) (e : E) :
+    (toPresentation ρ L (src e)).IsRoundedRelation (toPresentation ρ L (tgt e))
+      (edgeMatrix M e) where
+  inhabited _ b := (EL.inhabited e b).map fun _ _ ⟨c, hc⟩ =>
+    ⟨c, (factors_edgeMatrix e _ _).mpr hc⟩
+  lower _ _ _ _ hc hcc := (factors_edgeMatrix e _ _).mpr
+    (EL.lower e ((factors_edgeMatrix e _ _).mp hc) ((relates_base L _ _ _).mp hcc))
+  directed _ _ _ _ hc hc' := (EL.directed e ((factors_edgeMatrix e _ _).mp hc)
+    ((factors_edgeMatrix e _ _).mp hc')).map fun _ _ ⟨d, hd, h₁, h₂⟩ =>
+      ⟨d, (factors_edgeMatrix e _ _).mpr hd, (relates_base L _ _ _).mpr h₁,
+        (relates_base L _ _ _).mpr h₂⟩
+  mono _ _ _ _ hbb hc := (factors_edgeMatrix e _ _).mpr
+    (EL.mono e ((relates_base L _ _ _).mp hbb) ((factors_edgeMatrix e _ _).mp hc))
+  round _ _ _ hc := (EL.round e ((factors_edgeMatrix e _ _).mp hc)).map
+    fun _ _ ⟨a, d, hab, had, hcd⟩ => ⟨a, d, (approx_toPresentation L _ _ _).mpr hab,
+      (factors_edgeMatrix e _ _).mpr had, (approx_toPresentation L _ _ _).mpr hcd⟩
+
+variable (ρ σ M) in
+/-- A structure is searchable when it satisfies the sequents of §5.4.4, its carriers are
+`Σ`-overt and its positive relations are `Σ`-classified. -/
+structure IsSearchable : Prop where
+  sortLaws : SortLaws M
+  overt : ∀ s, Overt ρ σ (M.carrier s)
+  admissible : ∀ R, Admissible ρ σ (M.pos R)
+
+variable {L}
+
+theorem IsSearchable.presentation (h : IsSearchable ρ σ M) (s : S) :
+    (toPresentation ρ h.sortLaws s).IsSearchable σ where
+  overt := h.overt s
+  classified := by
+    rw [relation_toPresentation]
+    exact admissible_pullback ρ σ _ (h.admissible _)
+
+/-- The searchable presentation of a sort. -/
+@[reducible] def toSearchable (hD : IsDominance ρ σ) (h : IsSearchable ρ σ M) (s : S) :
+    SearchablePresentation hD :=
+  ⟨toPresentation ρ h.sortLaws s, h.presentation s⟩
+
+/-- The arrow `m_e` of an edge. -/
+def edgeHom (hD : IsDominance ρ σ) (h : IsSearchable ρ σ M) (EL : EdgeLaws M) (e : E) :
+    toSearchable hD h (src e) ⟶ toSearchable hD h (tgt e) :=
+  homOfRelation (isRoundedRelation_edgeMatrix h.sortLaws EL e)
+    (admissible_pullback ρ σ _ (h.admissible _))
+
+@[simp] theorem relation_edgeHom (hD : IsDominance ρ σ) (h : IsSearchable ρ σ M)
+    (EL : EdgeLaws M) (e : E) : relation (edgeHom hD h EL e) = edgeMatrix M e :=
+  relation_homOfRelation _ _
+
+end ApStructure
+
+variable [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)]
+
+namespace ApModel
+
+open ApStructure
+
+variable (M : Model (C := C) ρ σ (apTheory src tgt))
+
+omit [MonoidalClosed C] in
+theorem laws : Laws M.toStructure := (valid_iff (M := M.toStructure)).mp M.valid
+
+omit [MonoidalClosed C] in
+theorem isSearchable : IsSearchable ρ σ M.toStructure where
+  sortLaws := (laws M).sort
+  overt s := M.overt s trivial
+  admissible := M.pos_admissible
+
+/-- The searchable presentation of a sort of a model. -/
+@[reducible] def toSearchable (hD : IsDominance ρ σ) (s : S) : SearchablePresentation hD :=
+  ApStructure.toSearchable hD (isSearchable M) s
+
+/-- The arrow of an edge of a model. -/
+def edgeHom (hD : IsDominance ρ σ) (e : E) : toSearchable M hD (src e) ⟶ toSearchable M hD (tgt e) :=
+  ApStructure.edgeHom hD (isSearchable M) (laws M).edge e
+
+end ApModel
+
+end Presentations
 
 end ApproximationTheory
 
