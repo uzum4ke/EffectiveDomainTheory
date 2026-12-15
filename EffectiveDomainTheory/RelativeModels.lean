@@ -92,7 +92,8 @@ theorem prodPart_bind (x : Part α) (y : Part β) (f : α → Part γ) (g : β �
   · rintro ⟨⟨a, ha, hc₁⟩, ⟨b, hb, hc₂⟩⟩
     exact ⟨a, b, ⟨ha, hb⟩, hc₁, hc₂⟩
 
-theorem prodPart_some (a : α) (b : β) : prodPart (Part.some a) (Part.some b) = Part.some (a, b) := by
+theorem prodPart_some (a : α) (b : β) :
+    prodPart (Part.some a) (Part.some b) = Part.some (a, b) := by
   ext c
   simp only [mem_prodPart, Part.mem_some_iff]
   exact ⟨fun ⟨h₁, h₂⟩ => Prod.ext h₁ h₂, fun h => h ▸ ⟨rfl, rfl⟩⟩
