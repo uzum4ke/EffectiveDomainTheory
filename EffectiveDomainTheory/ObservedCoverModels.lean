@@ -553,6 +553,76 @@ theorem valid_iff :
       simpa only [factors_conj, factors_memF, factors_evF, interp_var, cons_proj_zero,
         cons_proj_succ, Category.assoc] using hr
 
+section Homs
+
+variable {M} {N : Structure ocSignature C}
+
+omit [Regular C] [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+theorem nil_ctxMap (h : ∀ s, M.carrier s ⟶ N.carrier s) (T : C) :
+    nil M T ≫ ctxMap h [] = nil N T :=
+  toUnit_unique _ _
+
+omit [Regular C] [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+theorem cons_ctxMap (h : ∀ s, M.carrier s ⟶ N.carrier s) {Γ : List OCSort} {s : OCSort} {T : C}
+    (w : T ⟶ ctx M.carrier Γ) (x : T ⟶ M.carrier s) :
+    cons M w x ≫ ctxMap h (s :: Γ) = cons N (w ≫ ctxMap h Γ) (x ≫ h s) := by
+  refine ctx_hom_ext fun t v => ?_
+  rw [Category.assoc, ctxMap_proj]
+  cases v with
+  | zero => rw [cons_proj_zero_assoc, cons_proj_zero]
+  | succ v => rw [cons_proj_succ_assoc, cons_proj_succ, Category.assoc, ctxMap_proj]
+
+omit [Regular C] [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+theorem comp_cons {Γ : List OCSort} {s : OCSort} {S T : C} (e : S ⟶ T)
+    (w : T ⟶ ctx M.carrier Γ) (x : T ⟶ M.carrier s) :
+    e ≫ cons M w x = cons M (e ≫ w) (e ≫ x) :=
+  comp_lift _ _ _
+
+omit [Regular C] [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+theorem comp_nil {S T : C} (e : S ⟶ T) : e ≫ nil M T = nil M S :=
+  toUnit_unique _ _
+
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+theorem le_map (f : M ⟶ N) {T : C} {p q : T ⟶ M.carrier OCSort.gen} (hpq : Le M p q) :
+    Le N (p ≫ f.map OCSort.gen) (q ≫ f.map OCSort.gen) := by
+  have h' : (N.rel OCRel.le).Factors
+      (cons M (cons M (nil M T) p) q ≫ ctxMap f.map [OCSort.gen, OCSort.gen]) :=
+    (holds_pull _ _ _).mp (Subobject.factors_of_le _ (f.rel OCRel.le) hpq)
+  rw [cons_ctxMap, cons_ctxMap, nil_ctxMap] at h'
+  exact h'
+
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+theorem mem_map (f : M ⟶ N) {T : C} {c : T ⟶ M.carrier OCSort.idx}
+    {p : T ⟶ M.carrier OCSort.gen} (h : Mem M c p) :
+    Mem N (c ≫ f.map OCSort.idx) (p ≫ f.map OCSort.gen) := by
+  have h' : (N.rel OCRel.mem).Factors
+      (cons M (cons M (nil M T) c) p ≫ ctxMap f.map [OCSort.gen, OCSort.idx]) :=
+    (holds_pull _ _ _).mp (Subobject.factors_of_le _ (f.rel OCRel.mem) h)
+  rw [cons_ctxMap, cons_ctxMap, nil_ctxMap] at h'
+  exact h'
+
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+theorem ev_map (f : M ⟶ N) {T : C} {g : T ⟶ M.carrier OCSort.obs}
+    {p : T ⟶ M.carrier OCSort.gen} (h : Ev M g p) :
+    Ev N (g ≫ f.map OCSort.obs) (p ≫ f.map OCSort.gen) := by
+  have h' : (N.rel OCRel.ev).Factors
+      (cons M (cons M (nil M T) g) p ≫ ctxMap f.map [OCSort.gen, OCSort.obs]) :=
+    (holds_pull _ _ _).mp (Subobject.factors_of_le _ (f.rel OCRel.ev) h)
+  rw [cons_ctxMap, cons_ctxMap, nil_ctxMap] at h'
+  exact h'
+
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+theorem endpoint_map (f : M ⟶ N) :
+    endpoint M ≫ f.map OCSort.gen = f.map OCSort.idx ≫ endpoint N := by
+  change (cons M (nil M _) (𝟙 _) ≫ M.op ()) ≫ f.map OCSort.gen =
+    f.map OCSort.idx ≫ (cons N (nil N _) (𝟙 _) ≫ N.op ())
+  have h : M.op () ≫ f.map OCSort.gen = ctxMap f.map [OCSort.idx] ≫ N.op () :=
+    Structure.Hom.op f ()
+  rw [Category.assoc, h, ← Category.assoc, cons_ctxMap, nil_ctxMap, ← Category.assoc, comp_cons, comp_nil,
+    Category.id_comp, Category.comp_id]
+
+end Homs
+
 end OCStructure
 
 end Semantics
@@ -914,6 +984,86 @@ def ofPresentationIso : toObservedPresentation (ofPresentation X) ≅ X :=
     (presBaseHom_isObsMap X) (presBaseInv_isObsMap X)
 
 end CanonicalIso
+
+section ModelIso
+
+variable [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)]
+
+namespace OCModel
+
+open OCStructure
+
+variable {M N : Model (C := C) ρ σ ocTheory}
+
+/-- A homomorphism of models is monotone on generators. -/
+def baseMap (f : M ⟶ N) : base M ⟶ base N :=
+  OmegaFunctor.ofArrow (f.map OCSort.gen) fun _ _ _ h =>
+    (relates_base N _ _).mpr (le_map f ((relates_base M _ _).mp h))
+
+omit [MonoidalClosed C] in
+theorem map_hom_inv (e : M ≅ N) (s : OCSort) : e.hom.map s ≫ e.inv.map s = 𝟙 _ := by
+  have := congrArg (fun f : M ⟶ M => f.map s) e.hom_inv_id
+  simpa only [Model.comp_map, Model.id_map] using this
+
+omit [MonoidalClosed C] in
+theorem map_inv_hom (e : M ≅ N) (s : OCSort) : e.inv.map s ≫ e.hom.map s = 𝟙 _ :=
+  map_hom_inv e.symm s
+
+theorem generator_comap_baseMap (e : M ≅ N) :
+    generator N ≫ Upper.comap (baseMap e.hom) = e.inv.map OCSort.obs ≫ generator M := by
+  refine Upper.ext _ fun T d p => ?_
+  rw [← Category.assoc, Upper.mem_comap, mem_generator, ← Category.assoc, mem_generator]
+  change Ev N.toStructure d (p ≫ e.hom.map _) ↔ _
+  constructor
+  · intro h
+    have := ev_map e.inv h
+    rwa [Category.assoc, map_hom_inv, Category.comp_id] at this
+  · intro h
+    have := ev_map e.hom h
+    rwa [Category.assoc, map_inv_hom, Category.comp_id] at this
+
+theorem isObsMap_of_iso (e : M ≅ N) :
+    (toObservedPresentation M).IsObsMap (toObservedPresentation N).completion
+      (baseMap e.hom ≫ (toObservedPresentation N).pres.unitHom) := by
+  refine ObservedPresentation.isObsMap_of_presMap (X := toObservedPresentation M)
+    (Y := toObservedPresentation N) (baseMap e.hom) (e.hom.map OCSort.idx) ?_ ?_ ?_
+  · intro T c
+    show (base N).relates (c ≫ endpoint M.toStructure ≫ e.hom.map _)
+      (c ≫ e.hom.map _ ≫ endpoint N.toStructure)
+    rw [endpoint_map]
+    exact (base N).refl _
+  · intro T c q hq
+    refine Locally.here ⟨q ≫ e.inv.map OCSort.gen, ?_, ?_⟩
+    · rw [Category.id_comp]
+      have hq' := (mem_cover N q (c ≫ e.hom.map _)).mp (by simpa only [Category.assoc] using hq)
+      have := mem_map e.inv hq'
+      rw [Category.assoc, map_hom_inv, Category.comp_id] at this
+      exact (mem_cover M _ c).mpr this
+    · show (base N).relates (𝟙 T ≫ q) ((q ≫ e.inv.map _) ≫ e.hom.map _)
+      rw [Category.id_comp, Category.assoc, map_inv_hom, Category.comp_id]
+      exact (base N).refl q
+  · intro T V hV
+    have hV' : Family.Holds (closure σ _ (globalFamily (generators N))) V (toUnit T) := by
+      rw [← globalFamily_generated, holds_globalFamily]
+      exact hV
+    refine (holds_globalFamily ..).mp (comap_closure (baseMap e.hom)
+      (generated_isObservation (σ := σ) (generators M)) (fun T' V' j hV' => ?_) hV')
+    rw [holds_globalFamily] at hV' ⊢
+    rw [generators, factors_imageSubobject] at hV'
+    rw [← locally_holds_iff]
+    refine hV'.map fun S d ⟨g, hg⟩ => ?_
+    rw [← Category.assoc, ← hg, Category.assoc, generator_comap_baseMap, ← Category.assoc]
+    exact Subobject.factors_of_le _ (le_generated _) (imageSubobject_factors_comp_self _ _)
+
+/-- Isomorphic models give isomorphic presentations in `Cov_Σ`. -/
+def isoOfIso (e : M ≅ N) : toObservedPresentation M ≅ toObservedPresentation N :=
+  ObservedPresentation.isoOfPresMaps (baseMap e.hom) (baseMap e.inv)
+    (OmegaFunctor.ext (map_hom_inv e _)) (OmegaFunctor.ext (map_inv_hom e _))
+    (isObsMap_of_iso e) (isObsMap_of_iso e.symm)
+
+end OCModel
+
+end ModelIso
 
 end ObservedCoverTheory
 
