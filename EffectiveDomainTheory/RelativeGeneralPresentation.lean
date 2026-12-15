@@ -625,4 +625,328 @@ theorem pullback_exists_streamClassifier_gen {Γ : List S}
 
 end GenCovers
 
+/-! ### Descent and name maps -/
+
+namespace EqualityCover
+
+variable {P : Assembly.{u, max u v} p} (E : EqualityCover P)
+
+/-- Descent along the effective quotient: a map out of the names identifying the two endpoints
+of every equality proof name factors through the quotient. -/
+theorem exists_desc {Y : RealizabilityObject.{u, max u v} p} (g : Assembly.quotientObject P ⟶ Y)
+    (hg : Assembly.quotientMap E.left ≫ g = Assembly.quotientMap E.right ≫ g) :
+    ∃ f : E.quotient ⟶ Y, E.projection ≫ f = g := by
+  refine exists_desc_of_regularEpi _ _ fun {K} a b hab => ?_
+  obtain ⟨c⟩ := CoverOf.nonempty K
+  obtain ⟨a', ha'⟩ := Assembly.embedding_full (c.cover ≫ a)
+  obtain ⟨b', hb'⟩ := Assembly.embedding_full (c.cover ≫ b)
+  obtain ⟨t, rfl, rfl⟩ := (E.projection_eq_iff a' b').mp (by
+    rw [ha', hb', Category.assoc, Category.assoc, hab])
+  rw [← cancel_epi c.cover, ← Category.assoc, ← Category.assoc, ← ha', ← hb',
+    quotientMap_comp, quotientMap_comp, Category.assoc, Category.assoc, hg]
+
+/-- The two endpoints of equality evidence are identified in the quotient. -/
+theorem left_projection :
+    Assembly.quotientMap E.left ≫ E.projection = Assembly.quotientMap E.right ≫ E.projection :=
+  (E.projection_eq_iff _ _).mpr ⟨𝟙 _, Category.id_comp _, Category.id_comp _⟩
+
+end EqualityCover
+
+section GenNameMaps
+
+variable {S : Type} {sorts₁ sorts₂ sorts₃ : S → GenSort.{u, v} p}
+
+/-- The map of name tuples induced by name maps of the sorts. -/
+def genNameMap (name : ∀ s, (sorts₁ s).names ⟶ (sorts₂ s).names) :
+    (Γ : List S) → genNames sorts₁ Γ ⟶ genNames sorts₂ Γ
+  | [] => 𝟙 _
+  | s :: Γ => prodMap (genNameMap name Γ) (name s)
+
+theorem genNameMap_var (name : ∀ s, (sorts₁ s).names ⟶ (sorts₂ s).names) :
+    {Γ : List S} → {t : S} → (v : Var Γ t) →
+      genNameMap name Γ ≫ genVar sorts₂ v = genVar sorts₁ v ≫ name t
+  | _, _, .zero => Assembly.pairLift_snd _ _
+  | s :: Γ, _, .succ v => by
+    change prodMap (genNameMap name Γ) (name s) ≫ Assembly.fst (genNames sorts₂ Γ)
+      (sorts₂ s).names ≫ genVar sorts₂ v =
+        (Assembly.fst (genNames sorts₁ Γ) (sorts₁ s).names ≫ genVar sorts₁ v) ≫ _
+    rw [← Category.assoc, prodMap, Assembly.pairLift_fst, Category.assoc, Category.assoc,
+      genNameMap_var name v]
+
+theorem genNameMap_id_apply : (Γ : List S) → (x : genNames sorts₁ Γ) →
+    genNameMap (fun s => 𝟙 (sorts₁ s).names) Γ x = x
+  | [], _ => rfl
+  | _ :: Γ, x => Prod.ext (genNameMap_id_apply Γ x.1) rfl
+
+theorem genNameMap_id (Γ : List S) : genNameMap (fun s => 𝟙 (sorts₁ s).names) Γ = 𝟙 _ :=
+  Assembly.Hom.ext (genNameMap_id_apply Γ)
+
+theorem genNameMap_comp_apply (f : ∀ s, (sorts₁ s).names ⟶ (sorts₂ s).names)
+    (g : ∀ s, (sorts₂ s).names ⟶ (sorts₃ s).names) :
+    (Γ : List S) → (x : genNames sorts₁ Γ) →
+      genNameMap (fun s => f s ≫ g s) Γ x = genNameMap g Γ (genNameMap f Γ x)
+  | [], _ => rfl
+  | _ :: Γ, x => Prod.ext (genNameMap_comp_apply f g Γ x.1) rfl
+
+theorem genNameMap_comp (f : ∀ s, (sorts₁ s).names ⟶ (sorts₂ s).names)
+    (g : ∀ s, (sorts₂ s).names ⟶ (sorts₃ s).names) (Γ : List S) :
+    genNameMap (fun s => f s ≫ g s) Γ = genNameMap f Γ ≫ genNameMap g Γ :=
+  Assembly.Hom.ext (genNameMap_comp_apply f g Γ)
+
+/-- Carrier maps presented by name maps commute with the context covers. -/
+theorem genCover_ctxMap (name : ∀ s, (sorts₁ s).names ⟶ (sorts₂ s).names)
+    (g : ∀ s, genCarrier sorts₁ s ⟶ genCarrier sorts₂ s)
+    (hg : ∀ s, (sorts₁ s).eq.projection ≫ g s =
+      Assembly.quotientMap (name s) ≫ (sorts₂ s).eq.projection) (Γ : List S) :
+    genCover sorts₁ Γ ≫ ctxMap g Γ =
+      Assembly.quotientMap (genNameMap name Γ) ≫ genCover sorts₂ Γ :=
+  PositiveGeometric.ctx_hom_ext fun t v => by
+    rw [Category.assoc, PositiveGeometric.ctxMap_proj, ← Category.assoc, genCover_var,
+      Category.assoc, hg, Category.assoc, genCover_var, ← Category.assoc, ← Category.assoc,
+      ← quotientMap_comp, ← quotientMap_comp, genNameMap_var]
+
+end GenNameMaps
+
+/-! ### Name contexts of presented contexts -/
+
+section GenNameContexts
+
+variable {S : Type} (sorts : S → GenSort.{u, v} p)
+
+/-- The name context of a presented context. -/
+def genCtx (Γ : List S) : NameContext.{u, v} p where
+  names := genNames sorts Γ
+  obj := ctx (genCarrier sorts) Γ
+  cover := genCover sorts Γ
+
+/-- The name context of a single presented sort. -/
+def genSortCtx (s : S) : NameContext.{u, v} p where
+  names := (sorts s).names
+  obj := genCarrier sorts s
+  cover := (sorts s).eq.projection
+
+end GenNameContexts
+
+/-! ### Witnessed search on a general carrier (Lemma 5.15) -/
+
+/-- The witnessed-search data of **Lemma 5.15** for a presented sort: a projective cover of
+`Σ^X`, a stream presenting the pulled-back evaluation, and a search stream on the parameter
+names with tracked maps between the witness object and the hit object over the parameters. -/
+structure WitnessedSearch (σ : GenSort.{u, v} p) where
+  /-- The parameter names `V`. -/
+  params : Assembly.{u, max u v} p
+  [params_partitioned : Assembly.IsPartitioned params]
+  /-- The projective cover `V ↠ Σ^X`. -/
+  paramCover : Assembly.quotientObject params ⟶ (ihom σ.eq.quotient).obj (sigmaObject.{u, v} p)
+  [paramCover_regularEpi : IsRegularEpi paramCover]
+  /-- The stream `α` presenting the pulled-back evaluation. -/
+  evaluation : Assembly.product σ.names params ⟶ streams.{u, v} p
+  presents : PresentsEvaluation paramCover σ.eq.projection evaluation
+  /-- The search stream `S` on `V`. -/
+  stream : params ⟶ streams.{u, v} p
+  /-- Witness to hit, over `V`. -/
+  toHits : hitAssembly evaluation ⟶ hitAssembly stream
+  toHits_proj : toHits ≫ hitProj stream = witnessProj evaluation
+  /-- Hit to witness, over `V`. -/
+  ofHits : hitAssembly stream ⟶ hitAssembly evaluation
+  ofHits_proj : ofHits ≫ witnessProj evaluation = hitProj stream
+
+attribute [instance] WitnessedSearch.params_partitioned WitnessedSearch.paramCover_regularEpi
+
+/-- **Lemma 5.15**, sufficiency: a presented sort with witnessed search is overt. -/
+theorem WitnessedSearch.overt {σ : GenSort.{u, v} p} (W : WitnessedSearch σ) :
+    Overt truthRepresentation (sigmaTruth.{u, v} p) σ.eq.quotient :=
+  (search_on_general_carrier W.paramCover σ.eq.projection W.evaluation W.presents).mpr
+    ⟨W.stream, ⟨W.toHits, W.toHits_proj⟩, W.ofHits, W.ofHits_proj⟩
+
+/-- **Lemma 5.15**, necessity: an overt presented sort has witnessed search, for a chosen
+projective cover of `Σ^X`. -/
+theorem WitnessedSearch.nonempty_of_overt (σ : GenSort.{u, v} p)
+    (h : Overt truthRepresentation (sigmaTruth.{u, v} p) σ.eq.quotient) :
+    Nonempty (WitnessedSearch σ) := by
+  obtain ⟨c⟩ := CoverOf.nonempty ((ihom σ.eq.quotient).obj (sigmaObject.{u, v} p))
+  obtain ⟨α, hα⟩ := exists_presentsEvaluation c.cover σ.eq.projection
+  obtain ⟨S, ⟨f, hf⟩, g, hg⟩ := (search_on_general_carrier c.cover σ.eq.projection α hα).mp h
+  exact ⟨⟨c.names, c.cover, α, hα, S, f, hf, g, hg⟩⟩
+
+/-! ### General external models -/
+
+section GenExternal
+
+variable (p) (T : Theory)
+
+/-- The data of a general external model of `T` (§5.4.2), apart from the axiom
+transformations: partitioned carrier presentations with equality proof covers, tracked
+extensional operations, relation proof covers with tracked equality transport, saturated
+finite-hit streams for the positive relations, and witnessed search (Lemma 5.15) for the
+designated searchable sorts. -/
+structure GenData where
+  /-- The presented sorts. -/
+  sorts : T.Sorts → GenSort.{u, v} p
+  /-- Tracked operations on names. -/
+  opName : (ω : T.Op) → genNames sorts (T.opArity ω) ⟶ (sorts (T.opSort ω)).names
+  /-- Tracked extensionality: context evidence maps to evidence of the outputs. -/
+  op_ext : ∀ ω, ∃ t : genEq sorts (T.opArity ω) ⟶ (sorts (T.opSort ω)).eq.obj,
+    t ≫ (sorts (T.opSort ω)).eq.left = genLeft sorts (T.opArity ω) ≫ opName ω ∧
+      t ≫ (sorts (T.opSort ω)).eq.right = genRight sorts (T.opArity ω) ≫ opName ω
+  /-- Proof names of an ordinary relation. -/
+  relNames : T.Rel → Assembly.{u, max u v} p
+  [relNames_partitioned : ∀ R, Assembly.IsPartitioned (relNames R)]
+  /-- The proof-name endpoint. -/
+  relEndpoint : (R : T.Rel) → relNames R ⟶ genNames sorts (T.relArity R)
+  /-- Tracked equality transport of proof names along context evidence. -/
+  relTransport : (R : T.Rel) →
+    Assembly.fiber (relEndpoint R) (genLeft sorts (T.relArity R)) ⟶ relNames R
+  relTransport_endpoint : ∀ R, relTransport R ≫ relEndpoint R =
+    Assembly.fiberSnd (relEndpoint R) (genLeft sorts (T.relArity R)) ≫
+      genRight sorts (T.relArity R)
+  /-- The stream of a positive relation. -/
+  posStream : (R : T.PosRel) → genNames sorts (T.posArity R) ⟶ streams.{u, v} p
+  /-- The streams are saturated along context evidence. -/
+  pos_saturated : ∀ R w, genLeft sorts (T.posArity R) w ∈ Hit (posStream R) →
+    genRight sorts (T.posArity R) w ∈ Hit (posStream R)
+  /-- Witnessed search for the designated searchable sorts. -/
+  search : ∀ s, T.searchable s → WitnessedSearch (sorts s)
+
+attribute [instance] GenData.relNames_partitioned
+
+namespace GenData
+
+variable {p T} (D : GenData.{u, v} p T)
+
+/-- The carriers: exact quotients of the equality proof covers. -/
+abbrev carrier (s : T.Sorts) : RealizabilityObject.{u, max u v} p := genCarrier D.sorts s
+
+theorem exists_op (ω : T.Op) :
+    ∃ f : ctx D.carrier (T.opArity ω) ⟶ D.carrier (T.opSort ω),
+      genCover D.sorts _ ≫ f =
+        Assembly.quotientMap (D.opName ω) ≫ (D.sorts (T.opSort ω)).eq.projection := by
+  obtain ⟨t, hl, hr⟩ := D.op_ext ω
+  exact exists_genDesc D.sorts (D.opName ω) t hl hr
+
+/-- The operations, internalized by descent. -/
+def op (ω : T.Op) : ctx D.carrier (T.opArity ω) ⟶ D.carrier (T.opSort ω) :=
+  (D.exists_op ω).choose
+
+theorem cover_op (ω : T.Op) : genCover D.sorts _ ≫ D.op ω =
+    Assembly.quotientMap (D.opName ω) ≫ (D.sorts (T.opSort ω)).eq.projection :=
+  (D.exists_op ω).choose_spec
+
+/-- The ordinary relations, internalized by regular images. -/
+def rel (R : T.Rel) : Subobject (ctx D.carrier (T.relArity R)) :=
+  imageSubobject (Assembly.quotientMap (D.relEndpoint R) ≫ genCover D.sorts _)
+
+/-- The positive relations, internalized as the images of the stream classifiers. -/
+def pos (R : T.PosRel) : Subobject (ctx D.carrier (T.posArity R)) :=
+  (Subobject.«exists» (genCover D.sorts _)).obj (streamClassifier (D.posStream R))
+
+/-- The internal structure. -/
+def toStructure : Structure T.toSignature (RealizabilityObject.{u, max u v} p) where
+  carrier := D.carrier
+  op := D.op
+  rel := D.rel
+  pos := D.pos
+
+/-- Equality transport makes the relation images descend (Proposition 5.9). -/
+theorem pullback_rel (R : T.Rel) :
+    (Subobject.pullback (genCover D.sorts _)).obj (D.rel R) =
+      imageSubobject (Assembly.quotientMap (D.relEndpoint R)) :=
+  (imageSubobject_eq_of_genTransport D.sorts (D.relEndpoint R) (D.relTransport R)
+    (D.relTransport_endpoint R)).symm
+
+/-- The selected proof cover of an ordinary relation. -/
+def relCover (R : T.Rel) : ProofCover (genCover D.sorts (T.relArity R)) (D.rel R) :=
+  ⟨D.relNames R, inferInstance, D.relEndpoint R, (D.pullback_rel R).symm⟩
+
+theorem pullback_pos (R : T.PosRel) :
+    (Subobject.pullback (genCover D.sorts _)).obj (D.pos R) =
+      streamClassifier (D.posStream R) :=
+  pullback_exists_streamClassifier_gen D.sorts (D.posStream R) (D.pos_saturated R)
+
+/-- **Theorem 5.4** on the selected projective carrier cover: a positive relation given by a
+saturated stream is `Σ`-classified. -/
+theorem pos_semidecidable (R : T.PosRel) : Semidecidable p (D.pos R) :=
+  semidecidable_of_cover (genCover D.sorts _) _ (by
+    rw [pullback_pos]
+    exact streamClassifier_semidecidable _)
+
+/-- **Lemma 5.15**: a sort with witnessed search is overt. -/
+theorem overt (s : T.Sorts) (hs : T.searchable s) :
+    Overt truthRepresentation (sigmaTruth.{u, v} p) (D.carrier s) :=
+  (D.search s hs).overt
+
+/-- The tracked evaluator of a term on names. -/
+def nameEval {Γ : List T.Sorts} : {s : T.Sorts} → PositiveGeometric.Term T.toSignature Γ s →
+    (genNames D.sorts Γ ⟶ (D.sorts s).names)
+  | _, .var v => genVar D.sorts v
+  | _, .op ω args => genTuple D.sorts _ (fun t v => nameEval (args t v)) ≫ D.opName ω
+
+/-- The tracked evaluator of an assignment of terms. -/
+def nameArgs {Γ Δ : List T.Sorts} (args : PositiveGeometric.Args T.toSignature Γ Δ) :
+    genNames D.sorts Γ ⟶ genNames D.sorts Δ :=
+  genTuple D.sorts Δ fun t v => D.nameEval (args t v)
+
+/-- The evaluator of a term tracks its interpretation. -/
+theorem cover_term {Γ : List T.Sorts} : {s : T.Sorts} →
+    (t : PositiveGeometric.Term T.toSignature Γ s) →
+    genCover D.sorts Γ ≫ t.interp D.toStructure =
+      Assembly.quotientMap (D.nameEval t) ≫ (D.sorts s).eq.projection
+  | _, .var v => genCover_var D.sorts v
+  | _, .op ω args => by
+    change genCover D.sorts _ ≫ tuple _ (fun t v => (args t v).interp D.toStructure) ≫
+      D.op ω = _
+    rw [← Category.assoc, PositiveGeometric.comp_tuple, ← genTuple_cover D.sorts
+      (fun t v => D.nameEval (args t v)) _ (fun t v => (cover_term (args t v)).symm),
+      Category.assoc, cover_op, ← Category.assoc, ← quotientMap_comp]
+    rfl
+
+theorem cover_args {Γ Δ : List T.Sorts} (args : PositiveGeometric.Args T.toSignature Γ Δ) :
+    Assembly.quotientMap (D.nameArgs args) ≫ genCover D.sorts Δ =
+      genCover D.sorts Γ ≫ PositiveGeometric.Args.interp D.toStructure args := by
+  rw [nameArgs, genTuple_cover D.sorts _ _ (fun t v => (D.cover_term (args t v)).symm),
+    PositiveGeometric.comp_tuple]
+
+/-- The proof-name objects of formulas over the presented contexts (§5.4.2): equality evidence
+joining the evaluated names, substituted relation covers, hit objects of the streams,
+products for conjunction, tagged sums for disjunction, and retained witness names for
+existential quantification. -/
+def proofCover : {Γ : List T.Sorts} → (φ : PositiveGeometric.Formula T.toSignature Γ) →
+    ProofCover (genCover D.sorts Γ) (φ.interp D.toStructure)
+  | _, .eq a b => ProofCover.genEquality D.sorts (a.interp D.toStructure)
+      (b.interp D.toStructure) (D.nameEval a) (D.nameEval b) (D.cover_term a) (D.cover_term b)
+  | _, .rel R args => (D.relCover R).substitute (PositiveGeometric.Args.interp D.toStructure args)
+      (D.nameArgs args) (D.cover_args args)
+  | _, .pos R args => ProofCover.ofStream (D.nameArgs args ≫ D.posStream R) (by
+      rw [streamClassifier_comp, ← D.pullback_pos, ← Subobject.pullback_comp, D.cover_args,
+        Subobject.pullback_comp]
+      rfl)
+  | Γ, .top => ProofCover.top (genCover D.sorts Γ)
+  | Γ, .bot => ProofCover.bot (genCover D.sorts Γ)
+  | _, .conj φ ψ => (proofCover φ).inf (proofCover ψ)
+  | _, .disj φ ψ => (proofCover φ).sup (proofCover ψ)
+  | Γ, .ex s φ => ProofCover.exists (Γ := genCtx D.sorts Γ) (S := genSortCtx D.sorts s)
+      (proofCover φ)
+
+end GenData
+
+/-- A general external model of `T` (§5.4.2): general external data with tracked proof
+transformations `P_φ → P_ψ` over the context names for the axioms `φ ⊢ ψ`. -/
+structure GenModel extends GenData.{u, v} p T where
+  axiomProof : ∀ a, (toGenData.proofCover (T.premise a)).obj ⟶
+    (toGenData.proofCover (T.conclusion a)).obj
+  axiomProof_endpoint : ∀ a, axiomProof a ≫ (toGenData.proofCover (T.conclusion a)).endpoint =
+    (toGenData.proofCover (T.premise a)).endpoint
+
+variable {p T} in
+/-- **Theorem 5.16**, objects: internalization of a general external model. Axiom
+transformations give validity by Corollary 5.12. -/
+def GenModel.toModel (M : GenModel.{u, v} p T) : InternalModel.{u, v} p T where
+  toStructure := M.toGenData.toStructure
+  pos_admissible R := M.pos_semidecidable R
+  overt s hs := M.overt s hs
+  valid a := ((M.proofCover (T.premise a)).le_iff (M.proofCover (T.conclusion a))).mpr
+    ⟨M.axiomProof a, M.axiomProof_endpoint a⟩
+
+end GenExternal
+
 end EffectiveDomainTheory.Relative
