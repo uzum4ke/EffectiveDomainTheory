@@ -1,4 +1,5 @@
 import EffectiveDomainTheory.RelativePresentationTheorem
+import EffectiveDomainTheory.RelativePartialMaps
 import EffectiveTopos.ExactCompletion.Exact
 
 /-!
@@ -29,6 +30,7 @@ open EffectiveTopos EffectiveTopos.Computability EffectiveTopos.Realizability
 open EffectiveTopos.RealizabilityObject
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CategoryTheory.CartesianMonoidalCategory
+open PositiveGeometric (Signature Theory Var ctx ctxMap tuple Structure Model)
 
 variable {A : Type u} {p : RelativePCA A}
 
@@ -253,5 +255,189 @@ theorem projection_eq_iff {W : Assembly.{u, max u v} p} [Assembly.IsPartitioned 
       Category.assoc, E.isKernelPair.w]
 
 end EqualityCover
+
+/-! ### Covering arguments -/
+
+/-- An inclusion of subobjects of a projective name object is checked on partitioned
+families of names. -/
+theorem le_of_partitioned {P : Assembly.{u, max u v} p}
+    (S T : Subobject (Assembly.quotientObject P))
+    (h : ∀ (W : Assembly.{u, max u v} p) [Assembly.IsPartitioned W] (x : W ⟶ P),
+      ⊤ ≤ (Subobject.pullback (Assembly.quotientMap x)).obj S →
+        ⊤ ≤ (Subobject.pullback (Assembly.quotientMap x)).obj T) : S ≤ T := by
+  obtain ⟨c⟩ := CoverOf.nonempty (S : RealizabilityObject.{u, max u v} p)
+  obtain ⟨x, hx⟩ := Assembly.embedding_full (c.cover ≫ S.arrow)
+  have hS : ⊤ ≤ (Subobject.pullback (Assembly.quotientMap x)).obj S := by
+    have h₀ : ⊤ ≤ (Subobject.pullback S.arrow).obj S :=
+      (imageSubobject_le_iff_top_le _ _).mp (by rw [imageSubobject_mono, Subobject.mk_arrow])
+    rw [hx, Subobject.pullback_comp, ← Subobject.pullback_top c.cover]
+    exact (Subobject.pullback _).monotone h₀
+  have hT := h c.names x hS
+  calc S = imageSubobject (c.cover ≫ S.arrow) := by
+        rw [imageSubobject_comp_of_strongEpi, imageSubobject_mono, Subobject.mk_arrow]
+    _ ≤ T := by rw [← hx]; exact (imageSubobject_le_iff_top_le _ _).mpr hT
+
+theorem top_le_pullback_image_iff {W P D : Assembly.{u, max u v} p} [Assembly.IsPartitioned W]
+    (x : W ⟶ P) (d : D ⟶ P) :
+    ⊤ ≤ (Subobject.pullback (Assembly.quotientMap x)).obj
+        (imageSubobject (Assembly.quotientMap d)) ↔ ∃ y : W ⟶ D, y ≫ d = x := by
+  rw [← imageSubobject_le_iff_top_le, image_le_iff_exists_map]
+
+theorem streamClassifier_trueStreams (W : Assembly.{u, max u v} p) :
+    streamClassifier (trueStreams W) = ⊤ := by
+  refine le_antisymm le_top ?_
+  rw [← hitProj_image]
+  calc (⊤ : Subobject (Assembly.quotientObject W)) =
+        imageSubobject (Assembly.quotientMap (trueHit W ≫ hitProj _)) := by
+        rw [trueHit_proj, show Assembly.quotientMap (𝟙 W) = 𝟙 _ from Assembly.embedding.map_id W,
+          imageSubobject_mono, Subobject.top_eq_id]
+    _ ≤ _ := by rw [quotientMap_comp]; exact imageSubobject_comp_le _ _
+
+theorem top_le_streamClassifier_iff {W : Assembly.{u, max u v} p} (θ : W ⟶ streams.{u, v} p) :
+    ⊤ ≤ streamClassifier θ ↔ ∀ w, w ∈ Hit θ := by
+  rw [← streamClassifier_trueStreams, support_order]
+  exact ⟨fun h w => h (mem_hit_trueStreams w), fun h w _ => h w⟩
+
+/-! ### Presented sorts on arbitrary carriers -/
+
+variable (p) in
+/-- A presented sort on an arbitrary carrier: partitioned names with a partitioned equality
+proof cover. Its carrier is the exact quotient. -/
+structure GenSort where
+  names : Assembly.{u, max u v} p
+  [partitioned : Assembly.IsPartitioned names]
+  eq : EqualityCover names
+
+attribute [instance] GenSort.partitioned
+
+section GenContexts
+
+variable {S : Type} (sorts : S → GenSort.{u, v} p)
+
+/-- The carrier of a presented sort. -/
+abbrev genCarrier (s : S) : RealizabilityObject.{u, max u v} p := (sorts s).eq.quotient
+
+/-- The names of a context. -/
+def genNames : List S → Assembly.{u, max u v} p
+  | [] => Assembly.partitionedUnit p
+  | s :: Γ => Assembly.product (genNames Γ) (sorts s).names
+
+instance genNames_partitioned : (Γ : List S) → Assembly.IsPartitioned (genNames sorts Γ)
+  | [] => inferInstanceAs (Assembly.IsPartitioned (Assembly.partitionedUnit p))
+  | _ :: Γ =>
+    have := genNames_partitioned Γ
+    inferInstanceAs (Assembly.IsPartitioned (Assembly.product _ _))
+
+/-- The equality evidence of a context: tuples of equality evidence. -/
+def genEq : List S → Assembly.{u, max u v} p
+  | [] => Assembly.partitionedUnit p
+  | s :: Γ => Assembly.product (genEq Γ) (sorts s).eq.obj
+
+instance genEq_partitioned : (Γ : List S) → Assembly.IsPartitioned (genEq sorts Γ)
+  | [] => inferInstanceAs (Assembly.IsPartitioned (Assembly.partitionedUnit p))
+  | _ :: Γ =>
+    have := genEq_partitioned Γ
+    inferInstanceAs (Assembly.IsPartitioned (Assembly.product _ _))
+
+/-- The first endpoints of context evidence. -/
+def genLeft : (Γ : List S) → genEq sorts Γ ⟶ genNames sorts Γ
+  | [] => 𝟙 _
+  | s :: Γ => prodMap (genLeft Γ) (sorts s).eq.left
+
+/-- The second endpoints of context evidence. -/
+def genRight : (Γ : List S) → genEq sorts Γ ⟶ genNames sorts Γ
+  | [] => 𝟙 _
+  | s :: Γ => prodMap (genRight Γ) (sorts s).eq.right
+
+/-- Symmetry of context evidence. -/
+def genSymm : (Γ : List S) → genEq sorts Γ ⟶ genEq sorts Γ
+  | [] => 𝟙 _
+  | s :: Γ => prodMap (genSymm Γ) (sorts s).eq.symm
+
+theorem genSymm_left : (Γ : List S) → genSymm sorts Γ ≫ genLeft sorts Γ = genRight sorts Γ
+  | [] => rfl
+  | s :: Γ => Assembly.Hom.ext fun w => Prod.ext
+      (congrArg (fun f => f w.1) (genSymm_left Γ)) ((sorts s).eq.symm_left_apply w.2)
+
+theorem genSymm_right : (Γ : List S) → genSymm sorts Γ ≫ genRight sorts Γ = genLeft sorts Γ
+  | [] => rfl
+  | s :: Γ => Assembly.Hom.ext fun w => Prod.ext
+      (congrArg (fun f => f w.1) (genSymm_right Γ)) ((sorts s).eq.symm_right_apply w.2)
+
+/-- The context cover. -/
+def genCover : (Γ : List S) →
+    Assembly.quotientObject (genNames sorts Γ) ⟶ ctx (genCarrier sorts) Γ
+  | [] => toUnit _
+  | s :: Γ => (Assembly.productComparisonIso _ _).hom ≫ (genCover Γ ⊗ₘ (sorts s).eq.projection)
+
+instance genCover_regularEpi : (Γ : List S) → IsRegularEpi (genCover sorts Γ)
+  | [] => by
+    change IsRegularEpi (toUnit _)
+    have : IsIso (toUnit (Assembly.quotientObject (genNames sorts []))) :=
+      ⟨⟨RealizabilityObject.globalOneIsTerminal.from _,
+        RealizabilityObject.globalOneIsTerminal.hom_ext _ _, toUnit_unique _ _⟩⟩
+    infer_instance
+  | s :: Γ => by
+    have := genCover_regularEpi Γ
+    change IsRegularEpi ((Assembly.productComparisonIso _ _).hom ≫ (genCover sorts Γ ⊗ₘ _))
+    rw [tensorHom_def]
+    have := isRegularEpi_comp (genCover sorts Γ ▷
+      Assembly.quotientObject (sorts s).names)
+      (ctx (genCarrier sorts) Γ ◁ (sorts s).eq.projection)
+    exact isRegularEpi_comp _ _
+
+theorem genCover_fst (s : S) (Γ : List S) :
+    genCover sorts (s :: Γ) ≫ fst _ _ =
+      Assembly.quotientMap (Assembly.fst (genNames sorts Γ) (sorts s).names) ≫
+        genCover sorts Γ := by
+  change ((Assembly.productComparisonIso _ _).hom ≫ (_ ⊗ₘ _)) ≫ fst _ _ = _
+  rw [Category.assoc, tensorHom_fst, ← Category.assoc, quotientMap_fst_eq]
+
+theorem genCover_snd (s : S) (Γ : List S) :
+    genCover sorts (s :: Γ) ≫ snd _ _ =
+      Assembly.quotientMap (Assembly.snd (genNames sorts Γ) (sorts s).names) ≫
+        (sorts s).eq.projection := by
+  change ((Assembly.productComparisonIso _ _).hom ≫ (_ ⊗ₘ _)) ≫ snd _ _ = _
+  rw [Category.assoc, tensorHom_snd, ← Category.assoc, quotientMap_snd_eq]
+
+/-- **Effectiveness on contexts**: two families of context names are identified exactly when
+tracked context evidence joins them. -/
+theorem genCover_eq_iff {W : Assembly.{u, max u v} p} [Assembly.IsPartitioned W] :
+    (Γ : List S) → (a b : W ⟶ genNames sorts Γ) →
+      (Assembly.quotientMap a ≫ genCover sorts Γ = Assembly.quotientMap b ≫ genCover sorts Γ ↔
+        ∃ t : W ⟶ genEq sorts Γ, t ≫ genLeft sorts Γ = a ∧ t ≫ genRight sorts Γ = b)
+  | [], a, b => by
+    refine ⟨fun _ => ⟨Assembly.partitionedUnitIsTerminal.from W,
+      Assembly.partitionedUnitIsTerminal.hom_ext _ _,
+      Assembly.partitionedUnitIsTerminal.hom_ext _ _⟩, fun _ => toUnit_unique _ _⟩
+  | s :: Γ, a, b => by
+    have split : (Assembly.quotientMap a ≫ genCover sorts (s :: Γ) =
+        Assembly.quotientMap b ≫ genCover sorts (s :: Γ)) ↔
+        (Assembly.quotientMap (a ≫ Assembly.fst _ _) ≫ genCover sorts Γ =
+          Assembly.quotientMap (b ≫ Assembly.fst _ _) ≫ genCover sorts Γ ∧
+        Assembly.quotientMap (a ≫ Assembly.snd _ _) ≫ (sorts s).eq.projection =
+          Assembly.quotientMap (b ≫ Assembly.snd _ _) ≫ (sorts s).eq.projection) := by
+      rw [quotientMap_comp, quotientMap_comp, quotientMap_comp, quotientMap_comp,
+        Category.assoc, Category.assoc, Category.assoc, Category.assoc, ← genCover_fst,
+        ← genCover_snd]
+      constructor
+      · intro h
+        exact ⟨by rw [← Category.assoc, h, Category.assoc],
+          by rw [← Category.assoc, h, Category.assoc]⟩
+      · rintro ⟨h₁, h₂⟩
+        apply CartesianMonoidalCategory.hom_ext
+        · simpa only [Category.assoc] using h₁
+        · simpa only [Category.assoc] using h₂
+    rw [split, genCover_eq_iff Γ, EqualityCover.projection_eq_iff]
+    constructor
+    · rintro ⟨⟨t₁, ht₁, ht₁'⟩, ⟨t₂, ht₂, ht₂'⟩⟩
+      refine ⟨Assembly.pairLift t₁ t₂, Assembly.Hom.ext fun w => Prod.ext
+        (congrArg (fun f => f w) ht₁) (congrArg (fun f => f w) ht₂),
+        Assembly.Hom.ext fun w => Prod.ext
+        (congrArg (fun f => f w) ht₁') (congrArg (fun f => f w) ht₂')⟩
+    · rintro ⟨t, rfl, rfl⟩
+      exact ⟨⟨t ≫ Assembly.fst _ _, rfl, rfl⟩, ⟨t ≫ Assembly.snd _ _, rfl, rfl⟩⟩
+
+end GenContexts
 
 end EffectiveDomainTheory.Relative
