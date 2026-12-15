@@ -562,7 +562,11 @@ These M8 items are not yet formalized.
   formula covers of M7. The formula-level ingredients are already in M7: Lemma 5.11,
   Corollary 5.12, Proposition 5.13 and Lemma 5.15.
 * Theorem 5.17 and Corollary 5.18, which build on 5.16 and 5.14.
-* Example 5.21. Upstream `numericalPartialEquiv` (native `Eff`) is the intended c.e. bridge.
+* Example 5.21. It is to be stated in native `Eff` with upstream's own c.e. notion: a
+  `Semidecidable` subobject of `naturalNumbers`, or a recognizer via
+  `recognizes_of_semidecidable`. The non-c.e. set is the diagonal co-halting set of
+  `cohalting_not_semidecidable`. Upstream `numericalPartialEquiv` is not the bridge, since its
+  target is Mathlib's `Nat.Partrec`.
 * Theorem 5.22 (the four-corner square), Corollary 5.23, Proposition 5.24 and Theorem B.
   Proposition 5.24 refers to the presentation fibration of Section 7 (M12).
 * In §5.5.1, the semantic reading of the unit and triple presentations is not stated. That
