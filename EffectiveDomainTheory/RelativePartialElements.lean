@@ -18,6 +18,9 @@ the hit support of the stream, regardless of where else a tracker happens to be 
 * `PartialPresentation.toPartial_surjective`: every map `P → LΣ X_τ` is presented.
 * `PartialPresentation.equiv`: the resulting bijection between presentation classes and maps
   `P → LΣ X_τ`.
+* `PartialPresentation.toPartial_reindex`: the bijection is natural in the parameter.
+  Reindexing along a tracked `f : P' → P` (the stream `f ; θ` and the value on reindexed hits,
+  `hitReindex`) presents the composite `P' → P → LΣ X_τ`.
 -/
 
 noncomputable section
@@ -263,6 +266,78 @@ def equiv [Assembly.IsPartitioned P] :
     Quotient (Setoid.ker (toPartial (τ := τ) (P := P) L)) ≃
       (Assembly.quotientObject P ⟶ L.obj) :=
   Setoid.quotientKerEquivOfSurjective _ (toPartial_surjective L)
+
+/-! ### Naturality in the parameter -/
+
+section Naturality
+
+variable {P' : Assembly.{u, max u v} p}
+
+/-- Reindexing of hits along a tracked map of parameters: `(x', n) ↦ (f x', n)`. -/
+def hitReindex (f : P' ⟶ P) (θ : P ⟶ streams.{u, v} p) :
+    hitAssembly (f ≫ θ) ⟶ hitAssembly θ where
+  toFun xn := ⟨(f xn.val.1, xn.val.2), xn.property⟩
+  tracked := by
+    obtain ⟨t, ht, htf⟩ := f.tracked
+    refine ⟨p.fanout (p.compose t p.first) p.second, by permitted, ?_⟩
+    rintro _ xn ⟨a, rfl, ha⟩
+    obtain ⟨b, hb, hbx⟩ := htf a _ ha
+    refine ⟨p.pair b (Programs.numeral p xn.val.2.down), ?_, b, rfl, hbx⟩
+    rw [p.app_fanout, p.app_compose, p.first_pair, Part.bind_some, p.second_pair]
+    exact Part.mem_bind_iff.mpr ⟨b, hb, Part.mem_map _ (Part.mem_some _)⟩
+
+@[reassoc]
+theorem hitReindex_proj (f : P' ⟶ P) (θ : P ⟶ streams.{u, v} p) :
+    hitReindex f θ ≫ hitProj θ = hitProj (f ≫ θ) ≫ f := Assembly.Hom.ext fun _ => rfl
+
+/-- Reindexing a presentation along a tracked map of parameters. -/
+def reindex (f : P' ⟶ P) (R : PartialPresentation τ P) : PartialPresentation τ P' where
+  stream := f ≫ R.stream
+  value := hitReindex f R.stream ≫ R.value
+  extensional _ _ hh := R.extensional _ _ (congrArg (fun x => f x) hh)
+
+/-- **§5.5.1**: the correspondence is natural in the parameter. Reindexing a presentation
+along `f : P' → P` presents the composite `P' → P → LΣ X_τ`. -/
+theorem toPartial_reindex (f : P' ⟶ P) (R : PartialPresentation τ P) :
+    (R.reindex f).toPartial L = Assembly.quotientMap f ≫ R.toPartial L := by
+  have hD : streamClassifier (R.reindex f).stream = (Subobject.pullback
+      (Assembly.quotientMap f)).obj (streamClassifier R.stream) :=
+    streamClassifier_comp f R.stream
+  let g : (streamClassifier (R.reindex f).stream : RealizabilityObject p) ⟶
+      (streamClassifier R.stream : _) :=
+    (Subobject.isoOfEq _ _ hD).hom ≫ Subobject.pullbackπ _ _
+  have hg : g ≫ (streamClassifier R.stream).arrow =
+      (streamClassifier (R.reindex f).stream).arrow ≫ Assembly.quotientMap f := by
+    simp only [g, Category.assoc, (Subobject.isPullback _ _).w]
+    simp [Subobject.isoOfEq]
+  have hcov : (R.reindex f).domCover ≫ g =
+      Assembly.quotientMap (hitReindex f R.stream) ≫ R.domCover := by
+    apply (cancel_mono (streamClassifier R.stream).arrow).mp
+    rw [Category.assoc, hg, domCover_arrow_assoc, Category.assoc, domCover_arrow,
+      ← quotientMap_comp, ← quotientMap_comp]
+    exact congrArg _ (hitReindex_proj f R.stream).symm
+  have hval : g ≫ R.domValue = (R.reindex f).domValue := by
+    apply (cancel_epi (R.reindex f).domCover).mp
+    rw [domCover_domValue, reassoc_of% hcov, domCover_domValue, hitValue, hitValue,
+      ← quotientMap_comp]
+    exact congrArg _ (Category.assoc _ _ _).symm
+  apply L.hom_ext
+  intro T x y
+  rw [toPartial_test, ← Category.assoc, toPartial_test]
+  constructor
+  · rintro ⟨w, hw₁, hw₂⟩
+    exact ⟨w ≫ g, by rw [Category.assoc, hg, ← Category.assoc, hw₁],
+      by rw [Category.assoc, hval, hw₂]⟩
+  · rintro ⟨w, hw₁, hw₂⟩
+    have hfac : (streamClassifier (R.reindex f).stream).Factors x := by
+      rw [hD]
+      exact pullback_factors _ _ _ ((Subobject.factors_iff _ _).mpr ⟨w, hw₁⟩)
+    have hw' : (streamClassifier (R.reindex f).stream).factorThru x hfac ≫ g = w := by
+      apply (cancel_mono (streamClassifier R.stream).arrow).mp
+      rw [Category.assoc, hg, Subobject.factorThru_arrow_assoc, hw₁]
+    exact ⟨_, Subobject.factorThru_arrow _ _ _, by rw [← hval, ← Category.assoc, hw', hw₂]⟩
+
+end Naturality
 
 end PartialPresentation
 
