@@ -31,6 +31,22 @@ The context of a list of sorts is presented by the product of the PER name assem
 (`ctxNames`), with the product cover `ctxCover`. The formulas of the theory are translated into
 the formulas of §5.3.2 over these covers (`translate`), so that Lemma 5.11 and Corollary 5.12
 apply to the axioms.
+
+* Contexts: `ctxNames`, `ctxAsm`, `ctxQuot`, `ctxCover`, `ctxIso`, `ctxCover_eq`,
+  `ctxCover_eq_iff`, `exists_ctxDesc` (descent of extensional name maps), `nameCtx`,
+  `nameCtx_cons` (context extension is §5.3.2's `NameContext.extend`), `ctxVar`, `nameTuple`.
+* Objects: `ExtData`, `ExtModel`; the internalization `ExtData.toStructure` (operations by
+  descent, ordinary relations by regular images, positive relations by Theorem 5.4,
+  `ExtData.pos_semidecidable`, search by Proposition 5.13, `ExtData.overt`), with the selected
+  proof covers `ExtData.relCover` (Proposition 5.9, `imageSubobject_eq_of_transport`),
+  `ExtData.translate`, `ExtData.interp_translate` and `ExtModel.toModel` (validity by
+  Corollary 5.12).
+* Arrows: `ExtArrow`, `ExtArrow.map`, `ExtArrow.toHom`, `ExtArrow.setoid` (equality of
+  interpreted carrier maps), `ExtModel.category`, `ExtArrow.exists_of_name` (§5.4.1:
+  preservation is independent of the carrier trackers).
+* The equivalence: `internalize`, `internalize_faithful`, `internalize_full`
+  (`exists_arrow_of_hom`), `internalize_essSurj` (`exists_extModel`, `extModel`,
+  `extModelIso`), `internalize_isEquivalence`.
 -/
 
 noncomputable section
@@ -125,7 +141,8 @@ instance ctxCover_regularEpi : (Γ : List S) → IsRegularEpi (ctxCover.{u, v} p
 
 instance ctxQuot_regularEpi (Γ : List S) :
     IsRegularEpi (Assembly.quotientMap (ctxQuot.{u, v} p per Γ)) := by
-  have h : Assembly.quotientMap (ctxQuot.{u, v} p per Γ) = ctxCover p per Γ ≫ (ctxIso p per Γ).inv := by
+  have h : Assembly.quotientMap (ctxQuot.{u, v} p per Γ) =
+      ctxCover p per Γ ≫ (ctxIso p per Γ).inv := by
     rw [ctxCover_eq, Category.assoc, Iso.hom_inv_id, Category.comp_id]
   rw [h]
   exact isRegularEpi_comp _ _
@@ -303,7 +320,8 @@ theorem ctxCover_ctxMap (name : ∀ s, perCover.{u, v} (p := p) (per₁ s) ⟶ p
     (g : ∀ s, perCarrier p per₁ s ⟶ perCarrier p per₂ s)
     (hg : ∀ s, Assembly.quotientMap (perQuotient (per₁ s)) ≫ g s =
       Assembly.quotientMap (name s ≫ perQuotient (per₂ s))) (Γ : List S) :
-    ctxCover p per₁ Γ ≫ ctxMap g Γ = Assembly.quotientMap (ctxNameMap p name Γ) ≫ ctxCover p per₂ Γ :=
+    ctxCover p per₁ Γ ≫ ctxMap g Γ =
+      Assembly.quotientMap (ctxNameMap p name Γ) ≫ ctxCover p per₂ Γ :=
   PositiveGeometric.ctx_hom_ext fun t v => by
     rw [Category.assoc, PositiveGeometric.ctxMap_proj, ← Category.assoc, ctxCover_var,
       quotientMap_comp, Category.assoc, hg, Category.assoc, ctxCover_var, ← quotientMap_comp,
@@ -343,7 +361,8 @@ theorem imageSubobject_eq_of_transport {PR P X : Assembly.{u, max u v} p}
 
 /-! ### Split external models -/
 
-instance subobjectJoins : PositiveGeometric.SubobjectJoins (RealizabilityObject.{u, max u v} p) where
+instance subobjectJoins :
+    PositiveGeometric.SubobjectJoins (RealizabilityObject.{u, max u v} p) where
   le_sup_left a b := le_sup_left (a := a) (b := b)
   le_sup_right a b := le_sup_right (a := a) (b := b)
   sup_le h k := sup_le h k
@@ -726,15 +745,17 @@ instance internalize_faithful : (internalize p T).Faithful where
 /-- Fullness: an internal homomorphism lifts on the carrier covers. Operation preservation is
 equality after interpretation, ordinary relation preservation splits the pulled-back target
 proof cover (Corollary 5.12), and positive preservation is support inclusion (Lemma 5.3). -/
-theorem exists_arrow_of_hom {M N : ExtModel.{u, v} p T}
-    (h : Structure.Hom M.toModel.toStructure N.toModel.toStructure) :
-    ∃ f : ExtArrow M N, ∀ s, f.map s = h.map s := by
+theorem exists_arrow_of_names {M N : ExtModel.{u, v} p T}
+    (h : Structure.Hom M.toModel.toStructure N.toModel.toStructure)
+    (name : ∀ s, perCover.{u, v} (p := p) (M.per s) ⟶ perCover (N.per s))
+    (hq : ∀ s, Assembly.quotientMap (perQuotient (M.per s)) ≫ h.map s =
+      Assembly.quotientMap (name s ≫ perQuotient (N.per s))) :
+    ∃ f : ExtArrow M N, f.name = name ∧ ∀ s, f.map s = h.map s := by
   choose g hg using fun s => Assembly.embedding_full (h.map s)
-  choose name hname using fun s => Assembly.exists_lift_of_partitioned
-    (perQuotient (N.per s)) (perQuotient_cover _) (perQuotient (M.per s) ≫ g s)
-  have hq : ∀ s, Assembly.quotientMap (perQuotient (M.per s)) ≫ h.map s =
-      Assembly.quotientMap (name s ≫ perQuotient (N.per s)) := fun s => by
-    rw [← hg s, ← quotientMap_comp, hname s]
+  have hname : ∀ s, name s ≫ perQuotient (N.per s) = perQuotient (M.per s) ≫ g s := fun s =>
+    Assembly.embedding.map_injective (by
+      change Assembly.quotientMap _ = Assembly.quotientMap _
+      rw [quotientMap_comp (perQuotient _), hg, hq])
   have hpt : ∀ s a, perQuotient (N.per s) (name s a) = g s (perQuotient (M.per s) a) :=
     fun s a => congrArg (fun k => k a) (hname s)
   have hcov := fun Γ => ctxCover_ctxMap name h.map hq Γ
@@ -749,7 +770,7 @@ theorem exists_arrow_of_hom {M N : ExtModel.{u, v} p T}
     exact congrArg (· ≫ ctxNameMap p name _) ht
   choose relProof hrelProof using hrel
   refine ⟨⟨name, fun s a b hab => by rw [hpt, hpt, hab], fun ω a => ?_, relProof, hrelProof,
-    fun R a ha => ?_⟩, fun s => ?_⟩
+    fun R a ha => ?_⟩, rfl, fun s => ?_⟩
   · have hop : M.op ω ≫ h.map _ = ctxMap h.map _ ≫ N.op ω := h.op ω
     have e : Assembly.quotientMap (M.opName ω ≫ name _ ≫ perQuotient _) =
         Assembly.quotientMap (ctxNameMap p name _ ≫ N.opName ω ≫ perQuotient _) := by
@@ -765,12 +786,193 @@ theorem exists_arrow_of_hom {M N : ExtModel.{u, v} p T}
     exact (support_order _ _).mp hle ha
   · rw [← cancel_epi (Assembly.quotientMap (perQuotient (M.per s))), ExtArrow.quotient_map, hq]
 
+theorem exists_arrow_of_hom {M N : ExtModel.{u, v} p T}
+    (h : Structure.Hom M.toModel.toStructure N.toModel.toStructure) :
+    ∃ f : ExtArrow M N, ∀ s, f.map s = h.map s := by
+  choose g hg using fun s => Assembly.embedding_full (h.map s)
+  choose name hname using fun s => Assembly.exists_lift_of_partitioned
+    (perQuotient (N.per s)) (perQuotient_cover _) (perQuotient (M.per s) ≫ g s)
+  obtain ⟨f, -, hf⟩ := exists_arrow_of_names h name fun s => by
+    rw [← hg s, ← quotientMap_comp, hname s]
+  exact ⟨f, hf⟩
+
+/-- §5.4.1: preservation is independent of the chosen carrier trackers. Tracked carrier maps
+with PER-equivalent values to those of an arrow carry the preservation witnesses of an arrow
+with the same interpreted carrier maps. -/
+theorem ExtArrow.exists_of_name {M N : ExtModel.{u, v} p T} (f : ExtArrow M N)
+    (name : ∀ s, perCover.{u, v} (p := p) (M.per s) ⟶ perCover (N.per s))
+    (h : ∀ s a, perQuotient (N.per s) (name s a) = perQuotient (N.per s) (f.name s a)) :
+    ∃ g : ExtArrow M N, g.name = name ∧ ∀ s, g.map s = f.map s :=
+  exists_arrow_of_names f.toHom name fun s => (f.quotient_map s).trans
+    (congrArg _ (Assembly.Hom.ext fun a => (h s a).symm))
+
 instance internalize_full : (internalize p T).Full where
   map_surjective {M N} h := by
     obtain ⟨f, hf⟩ := exists_arrow_of_hom h.hom
     exact ⟨⟦f⟧, ObjectProperty.hom_ext _ (PositiveGeometric.Structure.hom_ext hf)⟩
 
 end Equivalence
+
+/-! ### Essential surjectivity -/
+
+section Externalize
+
+variable {p T}
+
+/-- Every relation has a partitioned proof cover. -/
+theorem ProofCover.nonempty {P : Assembly.{u, max u v} p} {X : RealizabilityObject.{u, max u v} p}
+    (q : Assembly.quotientObject P ⟶ X) (R : Subobject X) : Nonempty (ProofCover q R) := by
+  obtain ⟨c⟩ := CoverOf.nonempty ((Subobject.pullback q).obj R : RealizabilityObject.{u, max u v} p)
+  obtain ⟨d, hd⟩ := Assembly.embedding_full (c.cover ≫ ((Subobject.pullback q).obj R).arrow)
+  exact ⟨⟨c.names, inferInstance, d, by
+    rw [hd, imageSubobject_comp_of_strongEpi, imageSubobject_mono, Subobject.mk_arrow]⟩⟩
+
+/-- Proof covers over a presented context have tracked equality transport (Lemma 5.11). -/
+theorem ProofCover.transport_ctx {S : Type} {per : S → PER A} {Γ : List S}
+    {R : Subobject (ctx (perCarrier p per) Γ)} (N : ProofCover (ctxCover.{u, v} p per Γ) R) :
+    Nonempty (EqualityTransport (ctxQuot p per Γ) N.endpoint) := by
+  let N' : ProofCover (Assembly.quotientMap (ctxQuot.{u, v} p per Γ))
+      ((Subobject.pullback (ctxIso p per Γ).hom).obj R) :=
+    ⟨N.obj, N.partitioned, N.endpoint, by
+      rw [N.image_eq, ctxCover_eq, Subobject.pullback_comp]⟩
+  exact ProofCover.transport (ctxQuot p per Γ) N'
+
+/-- A stream classifying a pulled-back relation is saturated for the cover. -/
+theorem hit_saturated_of_eq {P X : Assembly.{u, max u v} p} (q : P ⟶ X)
+    (θ : P ⟶ streams.{u, v} p) (S : Subobject (Assembly.quotientObject X))
+    (h : streamClassifier θ = (Subobject.pullback (Assembly.quotientMap q)).obj S)
+    (a b : P) (hab : q a = q b) (ha : a ∈ Hit θ) : b ∈ Hit θ := by
+  have key : ∀ π : Assembly.fiber q q ⟶ P, π ≫ q = Assembly.fiberFst q q ≫ q →
+      streamClassifier (π ≫ θ) = (Subobject.pullback
+        (Assembly.quotientMap (Assembly.fiberFst q q ≫ q))).obj S := by
+    intro π hπ
+    rw [streamClassifier_comp, h, ← Subobject.pullback_comp, ← quotientMap_comp, hπ]
+  have hle : streamClassifier (Assembly.fiberFst q q ≫ θ) ≤
+      streamClassifier (Assembly.fiberSnd q q ≫ θ) := by
+    rw [key _ rfl, key _ (Assembly.fiber_condition q q).symm]
+  exact (support_order _ _).mp hle
+    (show (⟨(a, b), hab⟩ : Assembly.fiber q q) ∈ Hit (Assembly.fiberFst q q ≫ θ) from ha)
+
+/-- A name map whose quotient factors through the context cover is PER-extensional. -/
+theorem ctxQuot_ext_of_cover {S : Type} {per : S → PER A} {Γ : List S}
+    {Y : Assembly.{u, max u v} p} (F : ctxNames.{u, v} p per Γ ⟶ Y)
+    (G : ctx (perCarrier p per) Γ ⟶ Assembly.quotientObject Y)
+    (h : Assembly.quotientMap F = ctxCover p per Γ ≫ G) (a b : ctxNames.{u, v} p per Γ)
+    (hab : ctxQuot p per Γ a = ctxQuot p per Γ b) : F a = F b := by
+  obtain ⟨g, hg⟩ := Assembly.embedding_full ((ctxIso p per Γ).hom ≫ G)
+  have : F = ctxQuot p per Γ ≫ g := Assembly.embedding.map_injective (by
+    change Assembly.quotientMap F = Assembly.quotientMap (ctxQuot p per Γ ≫ g)
+    rw [h, ctxCover_eq, quotientMap_comp, hg, Category.assoc])
+  rw [this]
+  exact congrArg g hab
+
+variable (per : T.Sorts → PER A) (K : InternalModel.{u, v} p T)
+  (e : ∀ s, perCarrier p per s ≅ K.carrier s)
+
+theorem exists_opName (ω : T.Op) :
+    ∃ n : ctxNames.{u, v} p per (T.opArity ω) ⟶ perCover (per (T.opSort ω)),
+      Assembly.quotientMap (n ≫ perQuotient _) = ctxCover p per _ ≫ (K.transport e).op ω := by
+  obtain ⟨G, hG⟩ := Assembly.embedding_full (ctxCover p per _ ≫ (K.transport e).op ω)
+  obtain ⟨n, hn⟩ := Assembly.exists_lift_of_partitioned (perQuotient (per (T.opSort ω)))
+    (perQuotient_cover _) G
+  exact ⟨n, by rw [hn]; exact hG⟩
+
+/-- The selected proof cover of a pulled-back ordinary relation. -/
+def relCoverOf (R : T.Rel) :
+    ProofCover (ctxCover.{u, v} p per (T.relArity R)) ((K.transport e).rel R) :=
+  (ProofCover.nonempty _ _).some
+
+theorem exists_posStream (R : T.PosRel) :
+    ∃ θ : ctxNames.{u, v} p per (T.posArity R) ⟶ streams.{u, v} p,
+      streamClassifier θ = (Subobject.pullback (ctxCover p per _)).obj ((K.transport e).pos R) :=
+  exists_stream_of_semidecidable _ (semidecidable_pullback _ ((K.transport e).pos_admissible R))
+
+/-- The external data of an internal model on PER carriers: operations lifted on the
+projective product of the source covers, projective proof covers of the ordinary relations
+with their equality transport, classifiers lifted to streams, and split search presentations
+(Proposition 5.13). -/
+def extData : ExtData.{u, v} p T where
+  per := per
+  opName ω := (exists_opName per K e ω).choose
+  op_ext ω a b h := ctxQuot_ext_of_cover ((exists_opName per K e ω).choose ≫ perQuotient _) _
+    (exists_opName per K e ω).choose_spec a b h
+  relNames R := (relCoverOf per K e R).obj
+  relNames_partitioned R := (relCoverOf per K e R).partitioned
+  relEndpoint R := (relCoverOf per K e R).endpoint
+  transport R := (ProofCover.transport_ctx (relCoverOf per K e R)).some
+  posStream R := (exists_posStream per K e R).choose
+  pos_saturated R := hit_saturated_of_eq (ctxQuot p per _) _ _ (by
+    rw [(exists_posStream per K e R).choose_spec, ctxCover_eq, Subobject.pullback_comp])
+  search s hs := ((overt_iff_splitSearchPresentation (per s)).mp
+    ((K.transport e).overt s hs)).some
+
+theorem extData_toStructure : (extData per K e).toStructure = (K.transport e).toStructure := by
+  have hop : (extData per K e).op = (K.transport e).op := funext fun ω => by
+    rw [← cancel_epi (ctxCover p per _)]
+    exact ((extData per K e).cover_op ω).trans (exists_opName per K e ω).choose_spec
+  have hrel : (extData per K e).rel = (K.transport e).rel := funext fun R => by
+    change imageSubobject (Assembly.quotientMap (relCoverOf per K e R).endpoint ≫
+      ctxCover p per _) = _
+    rw [← exists_imageSubobject, (relCoverOf per K e R).image_eq, exists_pullback_cover]
+  have hpos : (extData per K e).pos = (K.transport e).pos := funext fun R => by
+    change (Subobject.«exists» (ctxCover p per _)).obj
+      (streamClassifier (exists_posStream per K e R).choose) = _
+    rw [(exists_posStream per K e R).choose_spec, exists_pullback_cover]
+  change Structure.mk _ (extData per K e).op (extData per K e).rel (extData per K e).pos =
+    Structure.mk _ (K.transport e).op (K.transport e).rel (K.transport e).pos
+  rw [hop, hrel, hpos]
+  rfl
+
+theorem exists_axiomProof (a : T.Axiom) :
+    ∃ t : ((extData per K e).translate (T.premise a)).proofCover.obj ⟶
+        ((extData per K e).translate (T.conclusion a)).proofCover.obj,
+      t ≫ ((extData per K e).translate (T.conclusion a)).proofCover.endpoint =
+        ((extData per K e).translate (T.premise a)).proofCover.endpoint := by
+  rw [← Formula.sequent_valid_iff, ExtData.interp_translate, ExtData.interp_translate]
+  have hv := (K.transport e).valid a
+  rw [← extData_toStructure] at hv
+  exact hv
+
+/-- The split external model of an internal model on PER carriers. The axiom transformations
+are extracted from validity by Corollary 5.12. -/
+def extModel : ExtModel.{u, v} p T where
+  toExtData := extData per K e
+  axiomProof a := (exists_axiomProof per K e a).choose
+  axiomProof_endpoint a := (exists_axiomProof per K e a).choose_spec
+
+/-- Models with equal structures are isomorphic. -/
+def modelIsoOfEq {K₁ K₂ : InternalModel.{u, v} p T} (h : K₁.toStructure = K₂.toStructure) :
+    K₁ ≅ K₂ where
+  hom := show K₁.toStructure ⟶ K₂.toStructure from eqToHom h
+  inv := show K₂.toStructure ⟶ K₁.toStructure from eqToHom h.symm
+  hom_inv_id := (eqToHom_trans h h.symm).trans (eqToHom_refl _ _)
+  inv_hom_id := (eqToHom_trans h.symm h).trans (eqToHom_refl _ _)
+
+/-- The externalized model internalizes back to the given model. -/
+def extModelIso : (extModel per K e).toModel ≅ K :=
+  modelIsoOfEq (extData_toStructure per K e) ≪≫ K.transportIso e
+
+/-- Every internal model on modest carriers is the internalization of a split external model:
+select PER covers of the carriers (Proposition 5.1). -/
+theorem exists_extModel (K : InternalModel.{u, v} p T) (hK : ∀ s, IsModestObject (K.carrier s)) :
+    ∃ M : ExtModel.{u, v} p T, Nonempty (M.toModel ≅ K) := by
+  choose X hX e using hK
+  let per : T.Sorts → PER A := fun s => @kernelPER A p (X s) (hX s)
+  let eK : ∀ s, perCarrier p per s ≅ K.carrier s := fun s =>
+    (Assembly.embedding.mapIso (@modest_iso_perAssembly A p (X s) (hX s))).symm ≪≫ (e s).some
+  exact ⟨extModel per K eK, ⟨extModelIso per K eK⟩⟩
+
+end Externalize
+
+instance internalize_essSurj : (internalize p T).EssSurj where
+  mem_essImage K := by
+    obtain ⟨M, ⟨i⟩⟩ := exists_extModel K.obj K.property
+    exact ⟨M, ⟨ObjectProperty.isoMk _ i⟩⟩
+
+/-- **Theorem 5.14** (Relative presentation theorem). Internalization is an equivalence between
+split external models and internal models on modest carriers, with positive relations
+`Σ`-classified and designated searchable carriers overt. -/
+instance internalize_isEquivalence : (internalize p T).IsEquivalence where
 
 end External
 
