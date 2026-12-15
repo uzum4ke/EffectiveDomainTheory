@@ -525,15 +525,26 @@ checked for `search_spec`, `numeralObject_isNNO`, `support_order`,
 `pullback_exists_streamClassifier_of_invariant`. `diagonalPCA_proper` uses only `propext`
 and `Quot.sound`.
 
-## M8 declaration ledger (in progress)
+## M8 declaration ledger
 
-M8 is **not complete**. Formalized so far: the signatures and internal models of §5.4,
-Theorem 5.14 with the §5.4.1 independence check, the §5.4.2 equality proof covers with
-Theorem 5.16, Proposition 5.19, Theorem 5.20 (every clause
-of the statement), Example 5.21, and all of §5.5.1. §5.5.1 covers the classification of partial
-elements, guarded flattening as the multiplication, the tracked hit isomorphism and the
-presentation-level monad equations. The exit criterion is Theorems 5.17, 5.20 and 5.22 at
-their stated scope. It is met for 5.20 only.
+M8 is complete except for two clauses: the `RT(B, A)` instance of the lifting clause of
+Theorem 5.22, and the fibration clause of Proposition 5.24 (see the list at the end of this
+section).
+
+Formalized:
+* the signatures and internal models of §5.4;
+* Theorem 5.14 with the §5.4.1 independence check;
+* the §5.4.2 equality proof covers with Theorem 5.16;
+* the observed-cover and approximation theories of §5.4.3–§5.4.5;
+* Theorem 5.17, Corollary 5.18, Proposition 5.19, Theorem 5.20, Example 5.21, Theorem 5.22,
+  Corollary 5.23 and Proposition 5.24;
+* all of §5.5.1;
+* Theorem B.
+
+The exit criterion asks for Theorems 5.17, 5.20 and 5.22 at their stated scope. It is met, with
+these exceptions:
+* the `RT(B, A)` instance of the lifting clause of 5.22;
+* the fibration clause of 5.24, which belongs to Section 7 (M12).
 
 | Part I items | Lean declarations |
 | --- | --- |
@@ -543,9 +554,18 @@ their stated scope. It is met for 5.20 only.
 | Example 5.21 | [RelativeCountable](../EffectiveDomainTheory/RelativeCountable.lean): `subsetAssembly` (a subset of the numerals, modest and externally countable), `semidecidable_of_overt` and `exists_hit_of_overt` (overtness makes membership semidecidable, with a hit stream), `exists_rawSubsetIso`, `ce_of_overt` (in `RT(K₁, K₁)` an overt subset is recognized by a program, through `sigmaTruth_native`), `coHalting`, `rawSubobject_coHalting` (it is upstream's complement of the diagonal halting set), **`coHalting_not_overt`**. The programs `eqAt` and `eqStreamCode` decide equality of numerals. |
 | Proposition 5.19 | [RelativePresentations](../EffectiveDomainTheory/RelativePresentations.lean): `CoverOf` (a partitioned name assembly with a regular epic cover), `CoverOf.nonempty`, `TrackedLift` (tracked name maps that descend), `TrackedLift.interpret`, `TrackedLift.exists_interpret_eq` (every map lifts on the projective source cover), `TrackedLift.interpret_eq_iff` (equal interpretations iff equal after the target quotient), `TrackedLift.comp`, `TrackedLift.interpret_comp`, `TrackedLift.id`, `TrackedLift.interpret_id`, `TrackedLift.setoid`, `TrackedLift.interpretEquiv` (lifts modulo this equality are exactly the hom-set), `kernelRelation`, `TrackedLift.interpret_eq_iff_proofNames` (an equation holds iff the lifted pair has tracked proof names in a selected proof cover of the target kernel pair), `CoverOf.exists_comparison` (independence of the selected covers). |
 | §5.5.1, partial elements | [RelativePartialElements](../EffectiveDomainTheory/RelativePartialElements.lean): `exists_desc_of_regularEpi`, `PartialPresentation` (a stream `θ` and a value `v : H_θ → P_τ`, `τ`-extensional on hits over the same parameter), `hitValue_extensional` (descent condition on `H_θ ×_P H_θ`), `domCover` (`H_θ ↠ D_θ`), `domValue`, `toPartial` (the map `P → LΣ X_τ` presented), `toPartial_test`, `pullback_toPartial` (its extent is the stream classifier), `toPartial_eq_iff` (equal supports and `τ`-equivalent values), `toPartial_surjective`, `equiv` (the bijection), `hitReindex`, `reindex`, `toPartial_reindex` (naturality in the parameter). [RelativePartialMaps](../EffectiveDomainTheory/RelativePartialMaps.lean): `PartialPresentation.total`, `toPartial_total` (the unit: constant-one stream and the given total value name), `PartialPresentation.test_iff`. |
+| §5.4.3 and Theorem 5.17 | [ObservedCoverModels](../EffectiveDomainTheory/ObservedCoverModels.lean): `ocTheory` (generators, cover indices, observation generators, endpoint, order, rows, evaluation), `OCModel.toObservedPresentation`, `compatible_isObservation`, `ofPresentation`, `ofPresentationIso`, `OCModel.isoOfIso`, `IsEmptyCover`, `emptyCoverIso`, `isAlgebraic_of_isEmptyCover`, `exists_emptyCover`. [RelativeObservedCovers](../EffectiveDomainTheory/RelativeObservedCovers.lean): `TrackedCovPresentation`, `interpretCov`, `TrackedCov`, `trackedCompletion`, **`trackedCovEquiv`** (Theorem 5.17), `trackedCompletion_order`, `TrackedIsEmptyCover`, `trackedIsEmptyCover_iff`, `emptyCoverEquiv`, `emptyCoverKleisliEquiv` (empty covers and `AlgED_Σ`), `TrackedLE`, `monoRel`, `respectsRel`, `preservesRel`, `TrackedCovArrow`, `TrackedCovArrow.interpret`, `exists_interpret`, `interpret_eq_iff`, `interpret_eq_iff_proofNames`, `interpretEquiv`, `coverIndependence`, `trackedHomObjectIso`, `trackedFamilyEquiv`, `trackedFamilyEquiv_subst`, `trackedHomObjectIso_naturality` (parameters), `refinementIso` (refinement). |
+| §5.4.4, §5.4.5 | [ApproximationModels](../EffectiveDomainTheory/ApproximationModels.lean): `IsRoundedRelation`, `ofRelation`, `SearchablePresentation.homOfRelation`, `hom_ext_relation`, `ApproximationTheory.apTheory` (the diagram theory), `ApStructure.valid_iff`, `ApModel.toSearchable`, `ApModel.edgeHom`, `ApModel.presentationIso`, `ApModel.ofDiagram`, `ApModel.ofDiagramIso`. [RelativeApproximation](../EffectiveDomainTheory/RelativeApproximation.lean): `approxTheory`, `roundedMapTheory`, `ApMod` (`Ap_Σ,mod`), `TrackedApprox`, `interpretAp`, `ApTrk` (`Ap_trk`), `trackedApprox`, **`trackedApproxEquiv`** (the upper edge of the square), `pairData`, `pairRelation`, `edgeLaws_iff_isRoundedRelation`, `TrackedRoundedRel`, `TrackedRoundedRel.interpret`, `exists_interpret`, `interpret_eq_iff`, `interpretEquiv`. |
 | Theorem 5.20 | [RelativePartialMaps](../EffectiveDomainTheory/RelativePartialMaps.lean): `ExtPartialMap` (a saturated stream on `P_ρ` and a permitted tracker defined on its hits, with values in `\|τ\|`, extensional there), `ExtPartialMap.Equiv` and `ExtPartialMap.setoid` (equal hit supports, `τ`-equivalent outputs), `toPresentation`, `toPartial`, `pullback_domain` (the domain is the one the stream specifies, whatever else the tracker does), `toPartial_eq_iff` (equality is reflected by support equality and PER equality of outputs), `toPartial_surjective` (externalization: lift the classifier and the value, then search for a first hit with `firstHitCode`, `app_firstHitCode`), `ExtPartialMap.id` (constant-one stream, identity tracker), `restrict` (original stream, identity on names), `compStream` and `mem_hit_compStream` (the guarded stream `γ_a(⟨n, k⟩)` and its support, the sequential domain), `comp` (value tracker `g ∘ f`), `toPartial_id`, `toPartial_comp`, `toPartial_restrict` (Proposition 2.8 identifies unit, composition and restriction), `ExternalPartial` with its `Category` instance, `ExternalPartial.restriction` (**a restriction category**), `SigmaPartial` (`ParΣ(R)`), `ExternalPartial.realize`, its `Faithful` and `Full` instances, `realize_map_mk`, `realize_bar` (compatible with restriction), `modestObjects`, `realizeModest`, `isEquivalence_realizeModest` (**the equivalence with the modest part of `ParΣ(R)`**). |
 | §5.5.1, multiplication | [RelativeFlattening](../EffectiveDomainTheory/RelativeFlattening.lean): `NestedPresentation` (outer stream, inner presentation over `H_α`, independence of the outer hit), `descends` and `independent_of_descends` (independence is descent of the outer value through `D_α`), `outerValue`, `toNested`, `toNested_test`, `toNested_surjective` (nested applications present every `P → LΣ LΣ X_τ`), `guardedFlatten`, `mem_hit_guardedFlatten`, `guardedHits`, `guardedHitsInv`, `guardedIso` (**the tracked isomorphism `H_γ ≅ H_β`**), `Programs.diagIndex`, `diagIndex_diag`, `diag_diagIndex`, `Programs.encodeCode`, `app_encodeCode_pair` (the pairing program), `NestedPresentation.flatten` (value `w` after `H_γ ≅ H_β`), `toPartial_flatten` (**guarded flattening presents `μ`**; the intermediate lift is any classifier, not assumed modest). |
 | §5.5.1, monad equations | [RelativeFlattening](../EffectiveDomainTheory/RelativeFlattening.lean): `PartialPresentation.Witness` (tracked maps of hit assemblies over the parameter, each way, carrying the values), `Witness.toPartial_eq`, `hitSection`, `unitOuter`, `unitInner`, `unitOuterWitness`, `unitInnerWitness` (the unit cases remove a constantly true stage), `toPartial_flatten_unitOuter`, `toPartial_flatten_unitInner`, `TriplePresentation`, `flattenOuter` (`μ ∘ μ`), `flattenInner` (`μ ∘ LΣ μ`), `assocWitness` (both orders decode to the triple hit witnesses `H_γ`, identified by pairing and unpairing codes), `toPartial_assoc`. |
+| Theorem 5.22, the square | [SearchableSquare](../EffectiveDomainTheory/SearchableSquare.lean): `splitMap`, `splitMap_comm`, `kleisliSplitting` (the right edge, `P ↦ A_r`, defined before any realizers), `splittingComparison` (`A_r ≅ PtΣ D_r`, naturally), `Full`/`Faithful` instances, `ApOf`, `SearchOf`, `SplitOf`, `semanticOf`, `splittingOf`, `pointsOf`, **`squareComparison`**, `semanticEquiv`, `splittingEquiv`, `pointsEquiv`. |
+| Theorem 5.22, finite products | [SearchableSquareProducts](../EffectiveDomainTheory/SearchableSquareProducts.lean): `ApproximationPresentation.unit`, `unitEffectiveIsTerminal`, `pointComparison_preservesLimits`, `SearchablePresentation.unit`, `product`, `productFst`, `productSnd`, `productIsLimit` (Appendix C.4), `preservesFiniteProducts_toEffective`, `preservesFiniteProducts_kleisliSplitting`, `ClosedUnderFiniteProducts`, `ApOf.hasFiniteProducts`, `ApOf.preservesFiniteProducts_semantic`, `ApOf.preservesFiniteProducts_splitting`, `ApOf.preservesFiniteProducts_searchι`, `ApOf.preservesFiniteProducts_splitι`. |
+| Theorem 5.22, observations and lifting | [SearchableSquareCompat](../EffectiveDomainTheory/SearchableSquareCompat.lean): `traceHom`, `matrix_traceHom`, `observationEquiv` (arrows are trace homomorphisms), `traceHom_id`, `traceHom_comp`, `splittingSpecIso` (`A_r ≅ Spec_Σ(Γ_r)`), `splittingSpecIso_comm` (evaluation is the pairing of Theorem 4.50), `onePlus`, `onePlusEffectiveIso`, **`onePlusSplittingIso`** (the splitting of `1 + B` is `L̃Σ A_r`), `onePlusSplittingIso_eta`. |
+| Theorem 5.22, parameters | [SearchableHomObjects](../EffectiveDomainTheory/SearchableHomObjects.lean): `ObservedDcpo.homPre_retract`, `ObservedDcpo.homPre_homPost`, `inclObs`, `projObs`, `matrixOf`, `functorValue_matrixOf` (`m_F(b) = F(r(b))`), `mapOfMatrix`, `valueAt_mapOfMatrix_le` (`F_m(I) = ⊔ {m(b) \| b ∈ I}`), `matrixOf_mapOfMatrix`, `roundIdem`, `roundIdem_le`, `roundedMapLocus`, `roundedMapObject`, `factors_roundedMapLocus_iff` (internal (4.16): `m(b) = ⊔ {m(a) \| ρ(a, b)}`), **`roundedHomIso`** (Theorem 4.46 on hom-objects), `matrixOf_naturality`, `SearchablePresentation.homObjectIso`, `familyEquiv`, `familyEquiv_subst`, `familyEquiv_le_iff`, `familyEquiv_value`. |
+| Corollary 5.23, Proposition 5.24 (general) | [SearchableRecognition](../EffectiveDomainTheory/SearchableRecognition.lean): `Admitted.HasPositiveBasisIn`, `hasPositiveBasisIn_iff` (intrinsic recognition by the canonical compact part), `HasPositiveBasisIn.hasPositiveBasis`, `SearchablePresentation.algebraic`, `extendJ_algebraic`, `algebraicSplittingIso`, `canonical`, **`canonicalSplittingIso`** (`JΣ K(A) ≅ A`), `mem_splitOf_of_hasPositiveBasisIn`, `semanticIsoOfIso`, `splittingIsoOfIso`, `traceIsoOfIso`, `splittingIsoOfIso_comm`. |
+| Corollary 5.18, Theorem 5.22, Corollary 5.23, Proposition 5.24 in `RT(B, A)` | [RelativeAdequacy](../EffectiveDomainTheory/RelativeAdequacy.lean): `IsModestObject.tensorUnit`, `modest`, `modest_closedUnderFiniteProducts` (Lemma 5.6), `SearchMod` (`Search_Σ,mod`), `SplitMod` (`A_Σ,sp`), **`trackedSemanticEquiv`** (Corollary 5.18), `trackedSplittingEquiv`, **`trackedSquare`** (Theorem 5.22), `trackedSquare_hom_app`, `HasFiniteProducts` for `ApMod` and `ApTrk`, `preservesFiniteProducts_trackedSemantic`, `preservesFiniteProducts_trackedSplitting`, `modest_of_iso`, **`exists_tracked_canonical`** (Corollary 5.23), **`trackedChangeIso`** (Proposition 5.24). |
+| Theorem B | [TheoremB](../EffectiveDomainTheory/TheoremB.lean): **`theoremB_semantic`** (Theorems 4.21, 4.26, 4.30 locally ordered; Theorem 4.32 with its order and internal hom-isomorphisms; `JΣ`; Theorem 4.33), **`SearchablePresentation.theoremB_searchable`** (the square, full faithfulness, finite products, observations, lifting, parameters), **`Relative.theoremB_realizability`** (Theorems 5.17 and 5.20, Corollary 5.18, Theorem 5.22 with finite products, Corollary 5.23). |
 
 These are the representation choices.
 
@@ -591,11 +611,50 @@ These are the representation choices.
   (`Witness.toPartial_eq`). The semantic monad laws themselves are those of `liftingMonad`.
   `toPartial_flatten` identifies `flatten` with `μ`.
 
-These M8 items are not yet formalized.
+* Theorem 5.17. An arrow is an arrow of `Cov_Σ` between the interpretations, taken modulo
+  equality of interpretations (`TrackedCov`, `interpretEquiv`). Its tracked form
+  (`TrackedCovArrow`) presents it on projective covers with tracked proof-name transformations
+  for monotonicity, cover preservation and observation preservation. Parameters are handled by
+  Theorem 4.29 on internal hom-objects. Refinement is a tracked isomorphism of external
+  models.
+* Corollary 5.18 and Theorem 5.22. `Ap_trk` has the interpreted rounded matrices as arrows, as
+  an `InducedCategory`. A tracked rounded relation is a representative. Its composite is given
+  by existence (`TrackedRoundedRel.exists_interpret`), with equality modulo interpretation
+  (`interpret_eq_iff`).
+* The Kleisli splitting `A_r` (`kleisliSplitting`) is defined from `JΣ` and `r` without `D_r`,
+  as the manuscript requires. `splittingComparison` relates it to `PtΣ D_r`.
+* Finite products of `Ap_Σ,M` are reflected from `EDcpoΣ` along the fully faithful completion.
+  The terminal presentation and binary products are explicit (Appendix C.4). `M` only needs to
+  contain `1` and be closed under binary products. The modest objects satisfy this.
+* The lifting clause is proved for any dominance with `⊥ ∈ Σ` and `2` overt (the hypotheses of
+  Theorem 4.53 in M6), and any chosen lifts `L`. Multiplication is carried by
+  `Partial.comparisonIso_mult` from M6. It is not restated through `1 + (1 + B)`.
+* The parameter clause is proved on internal hom-objects, as for Theorem 5.17. The comparison
+  on arrows is the internal hom-isomorphism of `FΣ ⊣ PtΣ` (Theorem 4.32 enriched), restricted
+  along the effective splitting `D_r ⇄ FΣ B` of Proposition 4.40. The proof of Theorem 5.22
+  describes it this way. The rounded maps `Rnd_r(B, PtΣ D)` are characterized
+  presentation-wise by `factors_roundedMapLocus_iff`. For `D = D_s` these are the positive
+  rounded matrices. Their values are `Σ`-classified rounded ideals of `C`, the points of `A_s`.
+* Corollary 5.23. "Admitting a positive basis in `M`" (`HasPositiveBasisIn`) is a property of
+  the algebra. It is recognized on the canonical compact part (`hasPositiveBasisIn_iff`),
+  whatever generators are chosen.
+* Proposition 5.24 takes inverse tracked rounded relations as data. Their hypotheses are
+  equations of interpreted matrices, so the conclusion does not depend on the trackers.
 
-* Theorem 5.17 and Corollary 5.18, which build on 5.16 and 5.14.
-* Theorem 5.22 (the four-corner square), Corollary 5.23, Proposition 5.24 and Theorem B.
-  Proposition 5.24 refers to the presentation fibration of Section 7 (M12).
+These M8 items are not formalized.
+
+* The `RT(B, A)` instance of the lifting clause of Theorem 5.22. It needs three facts about
+  `RT(B, A)`:
+  * `⊥ ∈ Σ`, the never-hitting stream;
+  * overtness of the decidable truth values `Two.obj` (`{p | p ∨ ¬p}`, defined by an
+    impredicative formula over `Ω`);
+  * modesty of the `1 + B` carrier, which is built inside the `Ω`-lift of `B`.
+
+  None of these is available in this repository or upstream. Each needs new realizability
+  semantics for formulas over `Ω`. The general clause (`onePlusSplittingIso`) applies to
+  `RT(B, A)` as soon as the first two are proved.
+* The fibration clause of Proposition 5.24. It refers to the presentation fibration of
+  Section 7 (M12).
 * In §5.5.1, the semantic reading of the unit and triple presentations is not stated. That
   reading would say that `toNested (unitOuter R)`, `toNested (unitInner R)`, `flattenOuter T`
   and `flattenInner T` present `η ∘ z`, `LΣ η ∘ z`, `μ ∘ t` and `LΣ μ ∘ t`. The triple case
@@ -622,3 +681,15 @@ Finally it holds for `internalize_isEquivalence`, `ExtArrow.exists_of_name`,
 `WitnessedSearch.nonempty_of_overt` (Theorem 5.16), and for `app_eqAt`,
 `semidecidable_of_overt`, `exists_hit_of_overt`, `exists_rawSubsetIso`, `ce_of_overt`,
 `rawSubobject_coHalting` and `coHalting_not_overt` (Example 5.21).
+The same holds for the 5.17–5.24 and Theorem B declarations. The audit covered
+`trackedCovEquiv`, `TrackedCovArrow.interpretEquiv`, `trackedFamilyEquiv_subst`,
+`trackedApproxEquiv`, `TrackedRoundedRel.interpret_eq_iff`, `squareComparison`,
+`semanticEquiv`, `splittingEquiv`, `pointsEquiv`, `unitEffectiveIsTerminal`,
+`preservesFiniteProducts_toEffective`, `preservesFiniteProducts_kleisliSplitting`,
+`ApOf.preservesFiniteProducts_semantic`, `ApOf.preservesFiniteProducts_splitting`,
+`observationEquiv`, `matrix_traceHom`, `splittingSpecIso_comm`, `onePlusSplittingIso_eta`,
+`roundedHomIso`, `factors_roundedMapLocus_iff`, `matrixOf_naturality`, `familyEquiv_subst`,
+`familyEquiv_le_iff`, `familyEquiv_value`, `hasPositiveBasisIn_iff`, `canonicalSplittingIso`,
+`traceIsoOfIso`, `splittingIsoOfIso_comm`, `trackedSemanticEquiv`, `trackedSquare`,
+`modest_closedUnderFiniteProducts`, `exists_tracked_canonical`, `theoremB_semantic`,
+`SearchablePresentation.theoremB_searchable` and `Relative.theoremB_realizability`.
