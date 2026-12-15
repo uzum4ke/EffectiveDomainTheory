@@ -320,6 +320,21 @@ check is `RationalOrder.continuous_isSearchable_compactLocus`.
 
 These are the representation choices.
 
+* §5.4. Signatures are finitary: arities are lists of sorts, and axioms are sequents in a
+  context. Interpretation needs only finite products, regularity and finite joins of
+  subobjects. `RT(B, A)` has no chosen coproducts, so joins are axiomatized as least upper
+  bounds (`SubobjectJoins`); in `RT(B, A)` they are the Heyting joins of EffectiveTopos.
+* Theorem 5.14. The internal side is the full subcategory `modestModels` of `Model` on modest
+  carriers. An external model carries its data on names: a tracked operation is an assembly
+  map of name tuples that is extensional for the PERs, and equality transport is upstream's
+  `EqualityTransport` for the context quotient. An external arrow carries its name maps,
+  operation preservation, proof transformations and support inclusions. Arrows are identified
+  when their interpreted carrier maps agree, as a quotient (`ExtArrow.setoid`). Validity of an
+  axiom is Corollary 5.12 applied to the translated formulas (`ExtData.translate`), whose
+  interpretation is the internal one (`ExtData.interp_translate`).
+* Example 5.21 is stated with upstream's notions only: `Semidecidable`, `recognizes_of_semidecidable`
+  and `cohalting_not_semidecidable`, without Mathlib's computability library.
+
 * A weighted join `⋁_c φ(c) ∧ δ_c` in `Γ_r` is the union of an overt subfamily of `Γ_r`,
   the subfamily cut out by `φ`. Product traces in C.4 use the same encoding.
 * `Spec_Σ(Γ_r)` is the pullback of `Spec_Ω(Γ_r)` along postcomposition with `i : Σ → Ω`.
@@ -484,7 +499,11 @@ These are the representation choices.
 The named models of C.1–C.2 are not constructed: the oracle Kleene algebras `K₁^Z`, the
 function algebra `K₂`, and its computable sub-PCA `K₂rec ⊆ K₂`. The absolute case is
 upstream `EffectiveTopos`: its `RelativePCA` has every element permitted and recovers the
-effective topos. The proper relative example in the library is the diagonal model, with its
+effective topos. For `K₁` itself the comparison includes `Σ`:
+[RelativeNative](../EffectiveDomainTheory/RelativeNative.lean) proves that `RT(K₁, K₁)` and
+upstream's native effective topos have the same Rosolini object (`sigmaTruth_native`), so
+semidecidability agrees (`semidecidable_native_iff`). It uses the comparison isomorphisms
+`numeralIso` and `bitIso`, and the uniqueness of natural numbers objects added upstream. The proper relative example in the library is the diagonal model, with its
 global-element calculation. Constructing `K₁^Z` needs oracle-relative universal machines.
 Constructing `K₂` needs the continuous application on Baire space with its `S` and `K`
 combinators. Both are standalone computability developments outside this milestone's proofs.
@@ -508,14 +527,18 @@ and `Quot.sound`.
 
 ## M8 declaration ledger (in progress)
 
-M8 is **not complete**. Formalized so far: Proposition 5.19, Theorem 5.20 (every clause of the
-statement), and all of §5.5.1. §5.5.1 covers the classification of partial elements, guarded
-flattening as the multiplication, the tracked hit isomorphism and the presentation-level monad
-equations. The exit criterion is Theorems 5.17, 5.20 and 5.22 at their stated scope. It is
-met for 5.20 only.
+M8 is **not complete**. Formalized so far: the signatures and internal models of §5.4,
+Theorem 5.14 with the §5.4.1 independence check, Proposition 5.19, Theorem 5.20 (every clause
+of the statement), Example 5.21, and all of §5.5.1. §5.5.1 covers the classification of partial
+elements, guarded flattening as the multiplication, the tracked hit isomorphism and the
+presentation-level monad equations. The exit criterion is Theorems 5.17, 5.20 and 5.22 at
+their stated scope. It is met for 5.20 only.
 
 | Part I items | Lean declarations |
 | --- | --- |
+| §5.4, signatures | [Signatures](../EffectiveDomainTheory/Signatures.lean): `Signature` (sorts, operations, ordinary relations, positive relations, designated searchable sorts), `Var`, `Term`, `Args`, `Formula` (equality, both kinds of atoms, `⊤`, `⊥`, `∧`, `∨`, `∃`), `Theory`, `ctx`, `tuple`, `ctxMap`, `SubobjectJoins` (finite joins as least upper bounds), `Structure`, `Term.interp`, `Formula.interp`, `Model` (positive relations `Σ`-classified, searchable carriers overt, axioms valid), `Structure.Hom`, `Model.category`, `Model.transport`, `Formula.interp_transport`, `Model.transportIso`. |
+| Theorem 5.14 | [RelativePresentationTheorem](../EffectiveDomainTheory/RelativePresentationTheorem.lean): `ctxNames`, `ctxQuot`, `ctxCover`, `ctxIso`, `ctxCover_eq_iff`, `exists_ctxDesc`, `nameCtx`, `nameCtx_cons`, `ExtData` (PER carriers, tracked extensional operations, proof names with tracked equality transport, saturated streams, split search presentations), `ExtModel` (with tracked axiom transformations over the names), `ExtData.toStructure`, `imageSubobject_eq_of_transport`, `ExtData.relCover`, `ExtData.pos_semidecidable`, `ExtData.overt`, `ExtData.translate`, `ExtData.interp_translate`, `ExtModel.toModel`, `ExtArrow` (tracked carrier maps with operation preservation, proof transformations and support inclusion), `ExtArrow.map`, `ExtArrow.toHom`, `ExtArrow.setoid` (equality of interpreted carrier maps), `ExtModel.category`, `ExtArrow.exists_of_name` (§5.4.1: preservation is independent of the trackers), `modestModels`, `internalize`, `internalize_faithful`, `exists_arrow_of_hom`, `internalize_full`, `extData`, `extModel`, `extModelIso`, `exists_extModel`, `internalize_essSurj`, **`internalize_isEquivalence`**. |
+| Example 5.21 | [RelativeCountable](../EffectiveDomainTheory/RelativeCountable.lean): `subsetAssembly` (a subset of the numerals, modest and externally countable), `semidecidable_of_overt` and `exists_hit_of_overt` (overtness makes membership semidecidable, with a hit stream), `exists_rawSubsetIso`, `ce_of_overt` (in `RT(K₁, K₁)` an overt subset is recognized by a program, through `sigmaTruth_native`), `coHalting`, `rawSubobject_coHalting` (it is upstream's complement of the diagonal halting set), **`coHalting_not_overt`**. The programs `eqAt` and `eqStreamCode` decide equality of numerals. |
 | Proposition 5.19 | [RelativePresentations](../EffectiveDomainTheory/RelativePresentations.lean): `CoverOf` (a partitioned name assembly with a regular epic cover), `CoverOf.nonempty`, `TrackedLift` (tracked name maps that descend), `TrackedLift.interpret`, `TrackedLift.exists_interpret_eq` (every map lifts on the projective source cover), `TrackedLift.interpret_eq_iff` (equal interpretations iff equal after the target quotient), `TrackedLift.comp`, `TrackedLift.interpret_comp`, `TrackedLift.id`, `TrackedLift.interpret_id`, `TrackedLift.setoid`, `TrackedLift.interpretEquiv` (lifts modulo this equality are exactly the hom-set), `kernelRelation`, `TrackedLift.interpret_eq_iff_proofNames` (an equation holds iff the lifted pair has tracked proof names in a selected proof cover of the target kernel pair), `CoverOf.exists_comparison` (independence of the selected covers). |
 | §5.5.1, partial elements | [RelativePartialElements](../EffectiveDomainTheory/RelativePartialElements.lean): `exists_desc_of_regularEpi`, `PartialPresentation` (a stream `θ` and a value `v : H_θ → P_τ`, `τ`-extensional on hits over the same parameter), `hitValue_extensional` (descent condition on `H_θ ×_P H_θ`), `domCover` (`H_θ ↠ D_θ`), `domValue`, `toPartial` (the map `P → LΣ X_τ` presented), `toPartial_test`, `pullback_toPartial` (its extent is the stream classifier), `toPartial_eq_iff` (equal supports and `τ`-equivalent values), `toPartial_surjective`, `equiv` (the bijection), `hitReindex`, `reindex`, `toPartial_reindex` (naturality in the parameter). [RelativePartialMaps](../EffectiveDomainTheory/RelativePartialMaps.lean): `PartialPresentation.total`, `toPartial_total` (the unit: constant-one stream and the given total value name), `PartialPresentation.test_iff`. |
 | Theorem 5.20 | [RelativePartialMaps](../EffectiveDomainTheory/RelativePartialMaps.lean): `ExtPartialMap` (a saturated stream on `P_ρ` and a permitted tracker defined on its hits, with values in `\|τ\|`, extensional there), `ExtPartialMap.Equiv` and `ExtPartialMap.setoid` (equal hit supports, `τ`-equivalent outputs), `toPresentation`, `toPartial`, `pullback_domain` (the domain is the one the stream specifies, whatever else the tracker does), `toPartial_eq_iff` (equality is reflected by support equality and PER equality of outputs), `toPartial_surjective` (externalization: lift the classifier and the value, then search for a first hit with `firstHitCode`, `app_firstHitCode`), `ExtPartialMap.id` (constant-one stream, identity tracker), `restrict` (original stream, identity on names), `compStream` and `mem_hit_compStream` (the guarded stream `γ_a(⟨n, k⟩)` and its support, the sequential domain), `comp` (value tracker `g ∘ f`), `toPartial_id`, `toPartial_comp`, `toPartial_restrict` (Proposition 2.8 identifies unit, composition and restriction), `ExternalPartial` with its `Category` instance, `ExternalPartial.restriction` (**a restriction category**), `SigmaPartial` (`ParΣ(R)`), `ExternalPartial.realize`, its `Faithful` and `Full` instances, `realize_map_mk`, `realize_bar` (compatible with restriction), `modestObjects`, `realizeModest`, `isEquivalence_realizeModest` (**the equivalence with the modest part of `ParΣ(R)`**). |
@@ -557,16 +580,9 @@ These are the representation choices.
 
 These M8 items are not yet formalized.
 
-* Theorems 5.14 and 5.16. These are presentation theorems for finitary positive-geometric
-  signatures. They need a layer of signatures, internal models and homomorphisms on top of the
-  formula covers of M7. The formula-level ingredients are already in M7: Lemma 5.11,
-  Corollary 5.12, Proposition 5.13 and Lemma 5.15.
+* Theorem 5.16, the presentation theorem for arbitrary carriers with partitioned equality
+  proof covers.
 * Theorem 5.17 and Corollary 5.18, which build on 5.16 and 5.14.
-* Example 5.21. It is to be stated in native `Eff` with upstream's own c.e. notion: a
-  `Semidecidable` subobject of `naturalNumbers`, or a recognizer via
-  `recognizes_of_semidecidable`. The non-c.e. set is the diagonal co-halting set of
-  `cohalting_not_semidecidable`. Upstream `numericalPartialEquiv` is not the bridge, since its
-  target is Mathlib's `Nat.Partrec`.
 * Theorem 5.22 (the four-corner square), Corollary 5.23, Proposition 5.24 and Theorem B.
   Proposition 5.24 refers to the presentation fibration of Section 7 (M12).
 * In §5.5.1, the semantic reading of the unit and triple presentations is not stated. That
@@ -587,5 +603,9 @@ checked for `ExtPartialMap.toPartial_eq_iff`, `ExtPartialMap.toPartial_surjectiv
 `ExternalPartial.isEquivalence_realizeModest`, `NestedPresentation.toNested_surjective`,
 `NestedPresentation.independent_of_descends`, `NestedPresentation.toPartial_flatten`,
 `guardedIso`, `Programs.app_encodeCode_pair` and `PartialPresentation.Witness.toPartial_eq`.
-Finally it holds for `NestedPresentation.toPartial_flatten_unitOuter`,
+It holds for `NestedPresentation.toPartial_flatten_unitOuter`,
 `NestedPresentation.toPartial_flatten_unitInner` and `TriplePresentation.toPartial_assoc`.
+Finally it holds for `internalize_isEquivalence`, `ExtArrow.exists_of_name`,
+`ExtModel.toModel` and `exists_extModel` (Theorem 5.14), and for `app_eqAt`,
+`semidecidable_of_overt`, `exists_hit_of_overt`, `exists_rawSubsetIso`, `ce_of_overt`,
+`rawSubobject_coHalting` and `coHalting_not_overt` (Example 5.21).
