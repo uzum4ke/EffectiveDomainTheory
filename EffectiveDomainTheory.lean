@@ -109,3 +109,4 @@ import EffectiveDomainTheory.RelativeEvaluator
 import EffectiveDomainTheory.RelativePresentations
 import EffectiveDomainTheory.RelativePartialElements
 import EffectiveDomainTheory.RelativePartialMaps
+import EffectiveDomainTheory.RelativeFlattening
