@@ -434,8 +434,8 @@ theorem exists_stream_of_map (f : Assembly.quotientObject (perAssembly.{u, v} (p
   obtain ⟨Q, hQ, hS⟩ := rawPresentation (classifiedSubobject (f ≫ (sigmaTruth p).arrow))
   have hcl : streamClassifier θ = denoteRaw (fun c a => Q c (perQuotient ρ a)) := by
     have hS' : denoteRaw Q = classifiedSubobject (f ≫ (sigmaTruth p).arrow) := hS
-    rw [← denoteRaw_pullback, hS', ← classifiedSubobject_comp, streamClassifier, ← presentStream_arrow,
-      ← Category.assoc, hθ', hg, Category.assoc]
+    rw [← denoteRaw_pullback, hS', ← classifiedSubobject_comp, streamClassifier,
+      ← presentStream_arrow, ← Category.assoc, hθ', hg, Category.assoc]
   intro a b hab ha
   have hq : perQuotient ρ a = perQuotient ρ b := (perQuotient_eq_iff ρ a b).mpr hab
   rw [streamClassifier_eq_pred θ Q hcl] at ha ⊢
