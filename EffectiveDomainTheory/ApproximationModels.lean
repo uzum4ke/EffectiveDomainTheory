@@ -19,6 +19,20 @@ sort (reflexivity and transitivity of order, lower closure, source monotonicity,
 directedness, refinement, and the two sequents of interpolation) and the sequents of §5.4.5 on
 every edge. Every sort is searchable. With one sort and no edges it is the approximation
 signature; with two sorts and one edge it is the rounded-map signature.
+
+*The axioms at generalized elements.* A structure validates the axioms exactly when its
+relations satisfy the sequents at every generalized element (`ApStructure.valid_iff`, with
+`SortLaws` and `EdgeLaws`).
+
+*Presentations and arrows of a model.* Each sort of a model is a searchable approximation
+presentation whose approximation relation is the interpreted `ρ` (`ApModel.toSearchable`). Each
+edge is an arrow of searchable presentations whose relation is the interpreted `m_e`
+(`ApModel.edgeHom`). A homomorphism of structures preserves `≤`, `ρ` and `m_e`. An isomorphism
+of models therefore gives isomorphic presentations (`ApModel.presentationIso`).
+
+*Diagrams.* Conversely, a diagram of searchable presentations and arrows indexed by `src` and
+`tgt` is a model (`ApModel.ofDiagram`), and its presentations are the given ones
+(`ApModel.ofDiagramIso`).
 -/
 
 noncomputable section

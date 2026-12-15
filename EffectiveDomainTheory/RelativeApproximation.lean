@@ -217,7 +217,8 @@ theorem approx_target {T : RealizabilityObject.{u, max u v} p}
 
 theorem holds_pairRelation {T : RealizabilityObject.{u, max u v} p}
     (c : T ⟶ (interpretAp p Y).pres.B.carrier) (b : T ⟶ (interpretAp p X).pres.B.carrier) :
-    Family.Holds (pairRelation θ hθ) c b ↔ ApStructure.Edge (pairData X Y θ hθ).toStructure () b c :=
+    Family.Holds (pairRelation θ hθ) c b ↔
+      ApStructure.Edge (pairData X Y θ hθ).toStructure () b c :=
   ApStructure.factors_edgeMatrix (M := (pairData X Y θ hθ).toStructure) () c b
 
 /-- The sequents of §5.4.5 hold for the combined data exactly when the interpreted relation is a
@@ -269,7 +270,8 @@ theorem edgeLaws_iff_proofs :
           ((pairData X Y θ hθ).translate (roundedMapTheory.conclusion (.edge a ()))).proofCover.obj,
         t ≫ ((pairData X Y θ hθ).translate
             (roundedMapTheory.conclusion (.edge a ()))).proofCover.endpoint =
-          ((pairData X Y θ hθ).translate (roundedMapTheory.premise (.edge a ()))).proofCover.endpoint := by
+          ((pairData X Y θ hθ).translate
+            (roundedMapTheory.premise (.edge a ()))).proofCover.endpoint := by
   constructor
   · intro EL a
     rw [← Formula.sequent_valid_iff, ExtData.interp_translate, ExtData.interp_translate]
@@ -360,7 +362,8 @@ theorem TrackedRoundedRel.exists_interpret (f : ApTrkHom p X Y) :
     refine (holds_pull _ _ _).trans ((holds_pull _ _ _).trans (Iff.of_eq ?_))
     congr 1
     exact key b c
-  have hR : (interpretAp p X).pres.IsRoundedRelation (interpretAp p Y).pres (pairRelation θ hθ) := by
+  have hR :
+      (interpretAp p X).pres.IsRoundedRelation (interpretAp p Y).pres (pairRelation θ hθ) := by
     rw [hrel]
     exact SearchablePresentation.isRoundedRelation_relation f.hom
   choose pf hpf using (edgeLaws_iff_proofs θ hθ).mp ((edgeLaws_iff_isRoundedRelation θ hθ).mpr hR)
