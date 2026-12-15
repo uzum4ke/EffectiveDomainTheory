@@ -597,7 +597,7 @@ theorem factors_leMatrix {T : C} (p q : T ⟶ M.carrier OCSort.gen) :
   exact Iff.of_eq (congrArg (M.rel OCRel.le).Factors e)
 
 /-- The internal preorder of generators. -/
-def base : OmegaCat ρ :=
+@[reducible] def base : OmegaCat ρ :=
   OmegaCat.ofMatrix (leMatrix M) (fun _ x => (factors_leMatrix M x x).mpr ((laws M).refl x))
     (fun _ _ _ _ h₁ h₂ => (factors_leMatrix M _ _).mpr
       ((laws M).trans ((factors_leMatrix M _ _).mp h₁) ((factors_leMatrix M _ _).mp h₂)))
@@ -698,7 +698,7 @@ theorem generators_le_compatible : generators M ≤ (coverPresentation M).compat
 
 /-- An internal model of `ocTheory` as an observed directed-cover presentation. Its
 observation structure is the observation closure of the generators (Section C.6). -/
-def toObservedPresentation : ObservedPresentation ρ σ where
+@[reducible] def toObservedPresentation : ObservedPresentation ρ σ where
   pres := coverPresentation M
   obs := generated σ (base M) (generators M)
   isObservation := generated_isObservation _
@@ -709,6 +709,211 @@ def toObservedPresentation : ObservedPresentation ρ σ where
 end OCModel
 
 end Interpretation
+
+/-! ## Observed presentations as internal models -/
+
+section Canonical
+
+variable [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)]
+
+open OCStructure
+
+variable (X : ObservedPresentation ρ σ)
+
+/-- The carriers of the model of a presentation: `P`, `C` and the observation object `O_P`. -/
+@[reducible] def presCarrier : OCSort → C
+  | .gen => X.pres.base.carrier
+  | .idx => X.pres.index
+  | .obs => (X.obs : C)
+
+/-- The structure of a presentation: its endpoint map, order, rows and the evaluation of its
+observations. -/
+@[reducible] def presStructure : Structure ocSignature C where
+  carrier := presCarrier X
+  op _ := (snd (𝟙_ C) X.pres.index ≫ X.pres.endpoint :
+    𝟙_ C ⊗ X.pres.index ⟶ X.pres.base.carrier)
+  rel
+    | .le => (pull (lift (fst _ _ ≫ snd _ _) (snd _ _) :
+        (𝟙_ C ⊗ X.pres.base.carrier) ⊗ X.pres.base.carrier ⟶ _) X.pres.base.matrix :
+        Subobject ((𝟙_ C ⊗ X.pres.base.carrier) ⊗ X.pres.base.carrier))
+    | .mem => (pull (lift (snd _ _) (fst _ _ ≫ snd _ _ ≫ X.pres.cover) :
+        (𝟙_ C ⊗ X.pres.index) ⊗ X.pres.base.carrier ⟶ _) (Ideal.family X.pres.base) :
+        Subobject ((𝟙_ C ⊗ X.pres.index) ⊗ X.pres.base.carrier))
+    | .ev => (pull (lift (snd _ _) (fst _ _ ≫ snd _ _ ≫ X.obs.arrow) :
+        (𝟙_ C ⊗ (X.obs : C)) ⊗ X.pres.base.carrier ⟶ _) (Upper.family X.pres.base) :
+        Subobject ((𝟙_ C ⊗ (X.obs : C)) ⊗ X.pres.base.carrier))
+  pos R := Empty.elim R
+
+variable {X}
+
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+theorem presLe_iff {T : C} (p q : T ⟶ X.pres.base.carrier) :
+    Le (presStructure X) p q ↔ X.pres.base.relates p q := by
+  refine (holds_pull _ _ _).trans ?_
+  have e : (lift (lift (toUnit T) p) q ≫ lift (fst _ _ ≫ snd _ _) (snd _ _) :
+      T ⟶ X.pres.base.carrier ⊗ X.pres.base.carrier) = lift p q := by
+    simp
+  exact Iff.of_eq (congrArg X.pres.base.matrix.Factors e)
+
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+theorem presMem_iff {T : C} (c : T ⟶ X.pres.index) (p : T ⟶ X.pres.base.carrier) :
+    Mem (presStructure X) c p ↔ Ideal.Mem X.pres.base p (c ≫ X.pres.cover) := by
+  refine (holds_pull _ _ _).trans ?_
+  have e : (lift (lift (toUnit T) c) p ≫ lift (snd _ _) (fst _ _ ≫ snd _ _ ≫ X.pres.cover) :
+      T ⟶ X.pres.base.carrier ⊗ (Ideal.obj X.pres.base).carrier) =
+      lift p (c ≫ X.pres.cover) := by
+    simp
+  exact Iff.of_eq (congrArg (Ideal.family X.pres.base).Factors e)
+
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+theorem presEv_iff {T : C} (g : T ⟶ (X.obs : C)) (p : T ⟶ X.pres.base.carrier) :
+    Ev (presStructure X) g p ↔ Upper.Mem X.pres.base p (g ≫ X.obs.arrow) := by
+  refine (holds_pull _ _ _).trans ?_
+  have e : (lift (lift (toUnit T) g) p ≫ lift (snd _ _) (fst _ _ ≫ snd _ _ ≫ X.obs.arrow) :
+      T ⟶ X.pres.base.carrier ⊗ (Upper.obj X.pres.base).carrier) =
+      lift p (g ≫ X.obs.arrow) := by
+    simp
+  exact Iff.of_eq (congrArg (Upper.family X.pres.base).Factors e)
+
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+theorem presEndpoint : endpoint (presStructure X) = X.pres.endpoint := by
+  change lift (toUnit _) (𝟙 _) ≫ snd (𝟙_ C) X.pres.index ≫ X.pres.endpoint = _
+  rw [lift_snd_assoc, Category.id_comp]
+
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+/-- The structure of a presentation satisfies the axioms: its rows are ideals, its
+observations are upper and compatible. -/
+theorem presLaws : Laws (presStructure X) where
+  refl _ p := (presLe_iff p p).mpr (X.pres.base.refl p)
+  trans _ _ _ _ h₁ h₂ := (presLe_iff _ _).mpr
+    (X.pres.base.trans ((presLe_iff _ _).mp h₁) ((presLe_iff _ _).mp h₂))
+  inhabited _ c := (Ideal.inhabited X.pres.base (c ≫ X.pres.cover)).map fun _ e ⟨a, ha⟩ =>
+    ⟨a, (presMem_iff _ _).mpr (by simpa only [Category.assoc] using ha)⟩
+  lower _ _ _ _ hp hqp := (presMem_iff _ _).mpr
+    (Ideal.lower X.pres.base ((presLe_iff _ _).mp hqp) ((presMem_iff _ _).mp hp))
+  directed _ _ _ _ hp hq := (Ideal.directed X.pres.base ((presMem_iff _ _).mp hp)
+    ((presMem_iff _ _).mp hq)).map fun _ e ⟨r, hr, h₁, h₂⟩ =>
+      ⟨r, (presMem_iff _ _).mpr (by simpa only [Category.assoc] using hr),
+        (presLe_iff _ _).mpr h₁, (presLe_iff _ _).mpr h₂⟩
+  upper _ _ _ _ hp hpq := (presEv_iff _ _).mpr
+    (Upper.upper X.pres.base ((presLe_iff _ _).mp hpq) ((presEv_iff _ _).mp hp))
+  compat T g c hc := by
+    have hc' : Upper.Mem X.pres.base (c ≫ X.pres.endpoint) (g ≫ X.obs.arrow) := by
+      rw [← presEndpoint (X := X)]
+      exact (presEv_iff _ _).mp hc
+    have hcomp : X.pres.compatible.Factors (g ≫ X.obs.arrow) :=
+      Subobject.factors_of_le _ X.obs_compatible (Subobject.factors_comp_arrow g)
+    refine ((X.pres.factors_compatible _).mp hcomp (𝟙 T) c
+      (by simpa only [Category.id_comp] using hc')).map fun _ d ⟨p, hp, hpu⟩ =>
+        ⟨p, (presMem_iff _ _).mpr (by simpa only [Category.assoc] using hp),
+          (presEv_iff _ _).mpr (by simpa only [Category.assoc, Category.id_comp] using hpu)⟩
+
+variable (X)
+
+/-- An observed presentation as an internal model of `ocTheory`: its generators, cover indices
+and observation object, with the evaluation of observations. -/
+@[reducible] def ofPresentation : Model (C := C) ρ σ ocTheory where
+  toStructure := presStructure X
+  pos_admissible R := Empty.elim R
+  overt _ h := h.elim
+  valid := (valid_iff _).mpr presLaws
+
+end Canonical
+
+section CanonicalIso
+
+variable [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)]
+
+open OCStructure OCModel
+
+variable (X : ObservedPresentation ρ σ)
+
+/-- The generators of the model of `X` carry the order of `X`. -/
+def presBaseHom : base (ofPresentation X) ⟶ X.pres.base :=
+  OmegaFunctor.ofArrow (𝟙 _) fun _ x y h => by
+    rw [Category.comp_id, Category.comp_id]
+    exact (presLe_iff x y).mp ((relates_base (ofPresentation X) x y).mp h)
+
+/-- The inverse comparison of generators. -/
+def presBaseInv : X.pres.base ⟶ base (ofPresentation X) :=
+  OmegaFunctor.ofArrow (𝟙 _) fun _ x y h => by
+    rw [Category.comp_id, Category.comp_id]
+    exact (relates_base (ofPresentation X) x y).mpr ((presLe_iff x y).mpr h)
+
+theorem generator_ofPresentation :
+    X.obs.arrow ≫ Upper.comap (presBaseHom X) = generator (ofPresentation X) := by
+  refine Upper.ext _ fun T e p => ?_
+  rw [← Category.assoc, Upper.mem_comap, mem_generator (ofPresentation X), presEv_iff]
+  change Upper.Mem X.pres.base (p ≫ 𝟙 _) _ ↔ _
+  rw [Category.comp_id]
+
+theorem generator_comap_presBaseInv :
+    generator (ofPresentation X) ≫ Upper.comap (presBaseInv X) = X.obs.arrow := by
+  refine Upper.ext _ fun T e p => ?_
+  rw [← Category.assoc, Upper.mem_comap, mem_generator (ofPresentation X), presEv_iff]
+  change Upper.Mem X.pres.base (p ≫ 𝟙 _) _ ↔ _
+  rw [Category.comp_id]
+
+theorem presBaseHom_isObsMap : (toObservedPresentation (ofPresentation X)).IsObsMap
+    X.completion (presBaseHom X ≫ X.pres.unitHom) := by
+  refine ObservedPresentation.isObsMap_of_presMap (X := toObservedPresentation (ofPresentation X))
+    (Y := X) (presBaseHom X) (𝟙 X.pres.index) ?_ ?_ ?_
+  · intro T c
+    show X.pres.base.relates (c ≫ endpoint (presStructure X) ≫ 𝟙 _) (c ≫ 𝟙 _ ≫ X.pres.endpoint)
+    rw [presEndpoint, Category.comp_id, Category.id_comp]
+    exact X.pres.base.refl _
+  · intro T c q hq
+    refine Locally.here ⟨q, ?_, ?_⟩
+    · rw [Category.id_comp]
+      rw [Category.id_comp] at hq
+      exact (mem_cover (ofPresentation X) q c).mpr ((presMem_iff (X := X) c q).mpr hq)
+    · show X.pres.base.relates (𝟙 T ≫ q) (q ≫ 𝟙 _)
+      rw [Category.id_comp, Category.comp_id]
+      exact X.pres.base.refl q
+  · intro T V hV
+    show (generated σ _ (generators (ofPresentation X))).Factors _
+    rw [← Subobject.factorThru_arrow _ _ hV, Category.assoc, generator_ofPresentation]
+    exact Subobject.factors_of_le _ (le_generated _) (imageSubobject_factors_comp_self _ _)
+
+theorem presBaseInv_isObsMap : X.IsObsMap (toObservedPresentation (ofPresentation X)).completion
+    (presBaseInv X ≫ (toObservedPresentation (ofPresentation X)).pres.unitHom) := by
+  refine ObservedPresentation.isObsMap_of_presMap (X := X)
+    (Y := toObservedPresentation (ofPresentation X)) (presBaseInv X) (𝟙 X.pres.index) ?_ ?_ ?_
+  · intro T c
+    refine (relates_base (ofPresentation X) _ _).mpr ((presLe_iff _ _).mpr ?_)
+    show X.pres.base.relates (c ≫ X.pres.endpoint ≫ 𝟙 _) (c ≫ 𝟙 _ ≫ endpoint (presStructure X))
+    rw [presEndpoint, Category.comp_id, Category.id_comp]
+    exact X.pres.base.refl _
+  · intro T c q hq
+    refine Locally.here ⟨q, ?_, ?_⟩
+    · rw [Category.id_comp]
+      rw [Category.id_comp] at hq
+      exact (presMem_iff (X := X) c q).mp ((mem_cover (ofPresentation X) q c).mp hq)
+    · show (base (ofPresentation X)).relates (𝟙 T ≫ q) (q ≫ 𝟙 _)
+      rw [Category.id_comp, Category.comp_id]
+      exact (base (ofPresentation X)).refl q
+  · intro T V hV
+    have hV' : Family.Holds (closure σ _ (globalFamily (generators (ofPresentation X)))) V
+        (toUnit T) := by
+      rw [← globalFamily_generated, holds_globalFamily]
+      exact hV
+    refine (holds_globalFamily ..).mp (comap_closure (presBaseInv X) X.isObservation
+      (fun T' V' j hV' => ?_) hV')
+    rw [holds_globalFamily] at hV' ⊢
+    rw [generators, factors_imageSubobject] at hV'
+    rw [← locally_holds_iff]
+    refine hV'.map fun S d ⟨g, hg⟩ => ?_
+    rw [← Category.assoc, ← hg, Category.assoc, generator_comap_presBaseInv]
+    exact Subobject.factors_comp_arrow g
+
+/-- **Every observed presentation is the interpretation of an internal model of `ocTheory`**,
+up to isomorphism in `Cov_Σ`. -/
+def ofPresentationIso : toObservedPresentation (ofPresentation X) ≅ X :=
+  ObservedPresentation.isoOfPresMaps (presBaseHom X) (presBaseInv X)
+    (OmegaFunctor.ext (Category.id_comp _)) (OmegaFunctor.ext (Category.id_comp _))
+    (presBaseHom_isObsMap X) (presBaseInv_isObsMap X)
+
+end CanonicalIso
 
 end ObservedCoverTheory
 
