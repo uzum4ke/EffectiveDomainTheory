@@ -505,3 +505,48 @@ checked for `search_spec`, `numeralObject_isNNO`, `support_order`,
 `exists_specialize_eq`, `evaluator_presentsEvaluation` and
 `pullback_exists_streamClassifier_of_invariant`. `diagonalPCA_proper` uses only `propext`
 and `Quot.sound`.
+
+## M8 declaration ledger (in progress)
+
+M8 is **not complete**. Two of its items are formalized: Proposition 5.19, and the §5.5.1
+classification of partial elements, which is the presentation step of Theorem 5.20. Its exit
+criterion (Theorems 5.17, 5.20 and 5.22 at their stated scope) is not yet met.
+
+| Part I items | Lean declarations |
+| --- | --- |
+| Proposition 5.19 | [RelativePresentations](../EffectiveDomainTheory/RelativePresentations.lean): `CoverOf` (a partitioned name assembly with a regular epic cover), `CoverOf.nonempty`, `TrackedLift` (tracked name maps that descend), `TrackedLift.interpret`, `TrackedLift.exists_interpret_eq` (every map lifts on the projective source cover), `TrackedLift.interpret_eq_iff` (equal interpretations iff equal after the target quotient), `TrackedLift.comp`, `TrackedLift.interpret_comp`, `TrackedLift.id`, `TrackedLift.interpret_id`, `TrackedLift.setoid`, `TrackedLift.interpretEquiv` (lifts modulo this equality are exactly the hom-set), `kernelRelation`, `TrackedLift.interpret_eq_iff_proofNames` (an equation holds iff the lifted pair has tracked proof names in a selected proof cover of the target kernel pair), `CoverOf.exists_comparison` (independence of the selected covers). |
+| §5.5.1 (Theorem 5.20, presentation step) | [RelativePartialElements](../EffectiveDomainTheory/RelativePartialElements.lean): `exists_desc_of_regularEpi`, `PartialPresentation` (a stream `θ` and a value `v : H_θ → P_τ`, `τ`-extensional on hits over the same parameter), `hitValue_extensional` (descent condition on `H_θ ×_P H_θ`), `domCover` (`H_θ ↠ D_θ`), `domValue`, `toPartial` (the map `P → LΣ X_τ` presented), `toPartial_test`, `pullback_toPartial` (its extent is the stream classifier), `toPartial_eq_iff` (equal supports and `τ`-equivalent values), `toPartial_surjective`, `equiv` (the bijection), `hitReindex`, `reindex`, `toPartial_reindex` (naturality in the parameter). |
+
+These are the representation choices.
+
+* Proposition 5.19 is proved for arbitrary objects and maps of `RT(B, A)`. Each algebra law
+  (unit, multiplication, observation) is an equation between composites of structure maps. Its
+  transport is therefore `interpret_comp` together with `interpret_eq_iff` or
+  `interpret_eq_iff_proofNames`. The ideal object is not replaced by anything: a cover only
+  presents it, so its universal property is untouched. The instance for the `JΣ`-algebra
+  structure maps of a given effective dcpo is not stated separately.
+* In §5.5.1 the lift `LΣ X_τ` is any `PartialMapClassifier` for `Σ` on `X_τ`, and the parameter
+  is any partitioned assembly. The domain of a presented element is the hit support of its
+  stream, whatever else the value tracker does (`pullback_toPartial`). `toPartial_eq_iff`
+  identifies the kernel of `toPartial` with the manuscript's equality of presentations.
+
+These M8 items are not yet formalized.
+
+* Theorems 5.14 and 5.16. These are presentation theorems for finitary positive-geometric
+  signatures. They need a layer of signatures, internal models and homomorphisms on top of the
+  formula covers of M7. The formula-level ingredients are already in M7: Lemma 5.11,
+  Corollary 5.12, Proposition 5.13 and Lemma 5.15.
+* Theorem 5.17 and Corollary 5.18, which build on 5.16 and 5.14.
+* The rest of Theorem 5.20: the restriction category of external partial maps `X_ρ ⇀ X_τ`
+  with guarded composition, its equivalence with the modest part of `ParΣ(R)`, and guarded
+  flattening for the multiplication (second half of §5.5.1).
+* Example 5.21. Upstream `numericalPartialEquiv` (native `Eff`) is the intended c.e. bridge.
+* Theorem 5.22 (the four-corner square), Corollary 5.23, Proposition 5.24 and Theorem B.
+  Proposition 5.24 refers to the presentation fibration of Section 7 (M12).
+
+The two M8 modules depend only on `propext`, `Classical.choice` and `Quot.sound`. This was
+checked for `TrackedLift.interpretEquiv`, `TrackedLift.interpret_eq_iff`,
+`TrackedLift.interpret_comp`, `TrackedLift.interpret_eq_iff_proofNames`,
+`CoverOf.exists_comparison`, `PartialPresentation.toPartial_eq_iff`,
+`PartialPresentation.toPartial_surjective`, `PartialPresentation.equiv`,
+`PartialPresentation.pullback_toPartial` and `PartialPresentation.toPartial_reindex`.
