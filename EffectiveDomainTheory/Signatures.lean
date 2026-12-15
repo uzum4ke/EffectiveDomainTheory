@@ -10,8 +10,10 @@ operations, ordinary relations, and positive relations. Some carrier sorts may b
 searchable. A positive relation is interpreted by a Σ-classifier."
 
 This file gives the syntax and the internal semantics in any regular category `C` with chosen
-finite products, binary coproducts and a strict initial object. `Σ` is a subobject `σ` of an
-object `Ω` representing subobjects.
+finite products and finite joins of subobjects (`SubobjectJoins`). `Σ` is a subobject `σ` of an
+object `Ω` representing subobjects. The joins are only required to be least upper bounds for
+the order of subobjects. In `RT(B, A)` they are the Heyting joins of EffectiveTopos, and no
+coproduct structure is chosen.
 
 * `Signature`: sorts, operations with their arities, ordinary relations, positive relations,
   and the designated searchable sorts. Arities are finite lists of sorts.
@@ -183,7 +185,34 @@ instance {X Y : S → C} (h : ∀ s, X s ⟶ Y s) [∀ s, IsIso (h s)] (Γ : Lis
 
 /-! ## Structures and interpretation -/
 
-variable [Regular C] [HasBinaryCoproducts C] [HasInitial C] [InitialMonoClass C]
+/-- Finite joins of subobjects: least upper bounds for the order of subobjects. -/
+class SubobjectJoins (C : Type u) [Category.{v} C] [∀ X : C, Max (Subobject X)]
+    [∀ X : C, Bot (Subobject X)] : Prop where
+  le_sup_left : ∀ {X : C} (a b : Subobject X), a ≤ a ⊔ b
+  le_sup_right : ∀ {X : C} (a b : Subobject X), b ≤ a ⊔ b
+  sup_le : ∀ {X : C} {a b c : Subobject X}, a ≤ c → b ≤ c → a ⊔ b ≤ c
+  bot_le : ∀ {X : C} (a : Subobject X), ⊥ ≤ a
+
+variable [Regular C] [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)]
+  [SubobjectJoins C]
+
+omit [CartesianMonoidalCategory C] [Regular C] in
+/-- Order isomorphisms of subobjects preserve the joins. -/
+theorem SubobjectJoins.map_sup {X Y : C} (e : Subobject X ≃o Subobject Y) (a b : Subobject X) :
+    e (a ⊔ b) = e a ⊔ e b := by
+  refine le_antisymm ?_ (SubobjectJoins.sup_le (e.monotone (SubobjectJoins.le_sup_left a b))
+    (e.monotone (SubobjectJoins.le_sup_right a b)))
+  rw [← e.le_symm_apply]
+  exact SubobjectJoins.sup_le ((e.le_symm_apply).mpr (SubobjectJoins.le_sup_left _ _))
+    ((e.le_symm_apply).mpr (SubobjectJoins.le_sup_right _ _))
+
+omit [CartesianMonoidalCategory C] [Regular C] in
+/-- Order isomorphisms of subobjects preserve the bottom. -/
+theorem SubobjectJoins.map_bot {X Y : C} (e : Subobject X ≃o Subobject Y) :
+    e ⊥ = ⊥ := by
+  refine le_antisymm ?_ (SubobjectJoins.bot_le _)
+  rw [← e.le_symm_apply]
+  exact SubobjectJoins.bot_le _
 
 /-- An interpretation of a signature in `C`. -/
 structure Structure (Sig : Signature) (C : Type u) [Category.{v} C]
@@ -268,15 +297,15 @@ instance Structure.category : Category (Structure Sig C) where
   comp_id _ := Structure.Hom.ext (funext fun _ => Category.comp_id _)
   assoc _ _ _ := Structure.Hom.ext (funext fun _ => Category.assoc _ _ _)
 
-omit [HasBinaryCoproducts C] [HasInitial C] [InitialMonoClass C] in
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] [SubobjectJoins C] in
 @[simp] theorem Structure.id_map (M : Structure Sig C) (s : Sig.Sorts) :
     Structure.Hom.map (𝟙 M) s = 𝟙 _ := rfl
 
-omit [HasBinaryCoproducts C] [HasInitial C] [InitialMonoClass C] in
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] [SubobjectJoins C] in
 @[simp] theorem Structure.comp_map {M N K : Structure Sig C} (f : M ⟶ N) (g : N ⟶ K)
     (s : Sig.Sorts) : Structure.Hom.map (f ≫ g) s = f.map s ≫ g.map s := rfl
 
-omit [HasBinaryCoproducts C] [HasInitial C] [InitialMonoClass C] in
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] [SubobjectJoins C] in
 theorem Structure.hom_ext {M N : Structure Sig C} {f g : M ⟶ N}
     (h : ∀ s, f.map s = g.map s) : f = g :=
   Structure.Hom.ext (funext h)
@@ -292,9 +321,11 @@ instance Model.category (T : Theory) : Category (Model (C := C) ρ σ T) where
 
 variable {ρ σ}
 
+omit [SubobjectJoins C] in
 @[simp] theorem Model.id_map {T : Theory} (M : Model (C := C) ρ σ T) (s : T.Sorts) :
     Structure.Hom.map (𝟙 M) s = 𝟙 _ := rfl
 
+omit [SubobjectJoins C] in
 @[simp] theorem Model.comp_map {T : Theory} {M N K : Model (C := C) ρ σ T} (f : M ⟶ N)
     (g : N ⟶ K) (s : T.Sorts) : Structure.Hom.map (f ≫ g) s = f.map s ≫ g.map s := rfl
 
@@ -333,7 +364,7 @@ section Transport
 
 variable (M : Structure Sig C) {Y : Sig.Sorts → C} (e : ∀ s, Y s ≅ M.carrier s)
 
-omit [HasBinaryCoproducts C] [HasInitial C] [InitialMonoClass C] in
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] [SubobjectJoins C] in
 theorem Term.interp_transport {Γ : List Sig.Sorts} : {s : Sig.Sorts} → (t : Term Sig Γ s) →
     t.interp (M.transport e) = ctxMap (fun s => (e s).hom) Γ ≫ t.interp M ≫ (e s).inv
   | _, .var v => by simp [Term.interp, Structure.transport]
@@ -350,7 +381,7 @@ theorem Term.interp_transport {Γ : List Sig.Sorts} : {s : Sig.Sorts} → (t : T
         (ctxMap (fun s => (e s).hom) _ ≫ M.op ω ≫ (e _).inv) = _
     rw [← Category.assoc, h, Term.interp, Category.assoc, Category.assoc]
 
-omit [HasBinaryCoproducts C] [HasInitial C] [InitialMonoClass C] in
+omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] [SubobjectJoins C] in
 theorem Args.interp_transport {Γ Δ : List Sig.Sorts} (args : Args Sig Γ Δ) :
     Args.interp (M.transport e) args ≫ ctxMap (fun s => (e s).hom) Δ =
       ctxMap (fun s => (e s).hom) Γ ≫ Args.interp M args := by
@@ -382,7 +413,7 @@ theorem Formula.interp_transport : {Γ : List Sig.Sorts} → (φ : Formula Sig �
       (Subobject.pullback _).obj ((Subobject.pullback _).obj (M.pos R))
     rw [← Subobject.pullback_comp, ← Subobject.pullback_comp, Args.interp_transport]
   | _, .top => (Subobject.pullback_top _).symm
-  | Γ, .bot => ((pullIso (asIso (ctxMap (fun s => (e s).hom) Γ))).map_bot).symm
+  | Γ, .bot => (SubobjectJoins.map_bot (pullIso (asIso (ctxMap (fun s => (e s).hom) Γ)))).symm
   | Γ, .conj φ ψ => by
     rw [Formula.interp, Formula.interp, Formula.interp_transport φ,
       Formula.interp_transport ψ]
@@ -390,7 +421,7 @@ theorem Formula.interp_transport : {Γ : List Sig.Sorts} → (φ : Formula Sig �
   | Γ, .disj φ ψ => by
     rw [Formula.interp, Formula.interp, Formula.interp_transport φ,
       Formula.interp_transport ψ]
-    exact ((pullIso (asIso (ctxMap (fun s => (e s).hom) Γ))).map_sup _ _).symm
+    exact (SubobjectJoins.map_sup (pullIso (asIso (ctxMap (fun s => (e s).hom) Γ))) _ _).symm
   | Γ, .ex s φ => by
     rw [Formula.interp, Formula.interp, Formula.interp_transport φ]
     refine (EffectiveTopos.subobject_exists_beckChevalley

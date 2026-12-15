@@ -264,6 +264,12 @@ theorem imageSubobject_eq_of_transport {PR P X : Assembly.{u, max u v} p}
 
 /-! ### Split external models -/
 
+instance subobjectJoins : PositiveGeometric.SubobjectJoins (RealizabilityObject.{u, max u v} p) where
+  le_sup_left a b := le_sup_left (a := a) (b := b)
+  le_sup_right a b := le_sup_right (a := a) (b := b)
+  sup_le h k := sup_le h k
+  bot_le a := bot_le (a := a)
+
 section External
 
 variable (T : Theory)
@@ -357,7 +363,101 @@ theorem overt (s : T.Sorts) (hs : T.searchable s) :
     Overt truthRepresentation (sigmaTruth.{u, v} p) (D.carrier s) :=
   (overt_iff_splitSearchPresentation (D.per s)).mpr ⟨D.search s hs⟩
 
+/-! ### Translation of formulas into formula covers -/
+
+/-- The tracked evaluator of a term on names. -/
+def nameEval {Γ : List T.Sorts} : {s : T.Sorts} → PositiveGeometric.Term T.toSignature Γ s →
+    (ctxNames.{u, v} p D.per Γ ⟶ perCover (D.per s))
+  | _, .var v => ctxVar p D.per v
+  | _, .op ω args => nameTuple p D.per _ (fun t v => nameEval (args t v)) ≫ D.opName ω
+
+/-- The tracked evaluator of an assignment of terms. -/
+def nameArgs {Γ Δ : List T.Sorts} (args : PositiveGeometric.Args T.toSignature Γ Δ) :
+    ctxNames.{u, v} p D.per Γ ⟶ ctxNames p D.per Δ :=
+  nameTuple p D.per Δ fun t v => D.nameEval (args t v)
+
+/-- The evaluator of a term tracks its interpretation. -/
+theorem cover_term {Γ : List T.Sorts} : {s : T.Sorts} →
+    (t : PositiveGeometric.Term T.toSignature Γ s) →
+    ctxCover p D.per Γ ≫ t.interp D.toStructure =
+      Assembly.quotientMap (D.nameEval t ≫ perQuotient (D.per s))
+  | _, .var v => ctxCover_var v
+  | _, .op ω args => by
+    change ctxCover p D.per _ ≫ tuple _ (fun t v => (args t v).interp D.toStructure) ≫
+      D.op ω = _
+    rw [← Category.assoc, PositiveGeometric.comp_tuple, ← nameTuple_ctxCover
+      (fun t v => D.nameEval (args t v)) _ (fun t v => (cover_term (args t v)).symm),
+      Category.assoc, cover_op, ← quotientMap_comp]
+    rfl
+
+theorem cover_args {Γ Δ : List T.Sorts} (args : PositiveGeometric.Args T.toSignature Γ Δ) :
+    Assembly.quotientMap (D.nameArgs args) ≫ ctxCover p D.per Δ =
+      ctxCover p D.per Γ ≫ PositiveGeometric.Args.interp D.toStructure args := by
+  rw [nameArgs, nameTuple_ctxCover _ _ (fun t v => (D.cover_term (args t v)).symm),
+    PositiveGeometric.comp_tuple]
+
+/-- The formula over the context cover with the selected atomic covers (§5.3.2). -/
+def translate : {Γ : List T.Sorts} → PositiveGeometric.Formula T.toSignature Γ →
+    Formula (nameCtx.{u, v} p D.per Γ)
+  | _, .eq a b => .eq (a.interp D.toStructure) (b.interp D.toStructure)
+      (D.nameEval a ≫ perQuotient _) (D.nameEval b ≫ perQuotient _) (D.cover_term a)
+      (D.cover_term b)
+  | _, .rel R args => .rel (Δ := nameCtx p D.per (T.relArity R)) (D.relCover R)
+      (PositiveGeometric.Args.interp D.toStructure args) (D.nameArgs args) (D.cover_args args)
+  | _, .pos R args => .pos (Δ := nameCtx p D.per (T.posArity R)) (D.posStream R)
+      (D.pullback_pos R).symm (PositiveGeometric.Args.interp D.toStructure args)
+      (D.nameArgs args) (D.cover_args args)
+  | _, .top => .top
+  | _, .bot => .bot
+  | _, .conj φ ψ => .conj (translate φ) (translate ψ)
+  | _, .disj φ ψ => .disj (translate φ) (translate ψ)
+  | _, .ex s φ => .ex (sortCtx p D.per s) (translate φ)
+
+theorem interp_translate : {Γ : List T.Sorts} → (φ : PositiveGeometric.Formula T.toSignature Γ) →
+    (D.translate φ).interp = φ.interp D.toStructure
+  | _, .eq _ _ => rfl
+  | _, .rel _ _ => rfl
+  | _, .pos _ _ => rfl
+  | _, .top => rfl
+  | _, .bot => rfl
+  | _, .conj φ ψ => by
+    change (D.translate φ).interp ⊓ (D.translate ψ).interp = _
+    rw [interp_translate φ, interp_translate ψ]
+    rfl
+  | _, .disj φ ψ => by
+    change (D.translate φ).interp ⊔ (D.translate ψ).interp = _
+    rw [interp_translate φ, interp_translate ψ]
+    rfl
+  | _, .ex s φ => by
+    change (Subobject.«exists» (fst _ _)).obj (D.translate φ).interp = _
+    rw [interp_translate φ]
+    rfl
+
 end ExtData
+
+/-- A split external model of `T` (§5.4): external data with tracked proof transformations
+`P_φ → P_ψ` over the context names for the axioms `φ ⊢ ψ`. -/
+structure ExtModel extends ExtData.{u, v} p T where
+  axiomProof : ∀ a, (toExtData.translate (T.premise a)).proofCover.obj ⟶
+    (toExtData.translate (T.conclusion a)).proofCover.obj
+  axiomProof_endpoint : ∀ a, axiomProof a ≫
+      (toExtData.translate (T.conclusion a)).proofCover.endpoint =
+    (toExtData.translate (T.premise a)).proofCover.endpoint
+
+/-- The internal models in `RT(B, A)`: positive relations `Σ`-classified, searchable sorts
+overt. -/
+abbrev InternalModel (T : Theory) :=
+  Model (C := RealizabilityObject.{u, max u v} p) truthRepresentation (sigmaTruth.{u, v} p) T
+
+/-- **Theorem 5.14**, objects: internalization of a split external model. Axiom
+transformations give validity by Corollary 5.12. -/
+def ExtModel.toModel (M : ExtModel.{u, v} p T) : InternalModel.{u, v} p T where
+  toStructure := M.toExtData.toStructure
+  pos_admissible R := M.pos_semidecidable R
+  overt s hs := M.overt s hs
+  valid a := by
+    rw [← M.interp_translate, ← M.interp_translate]
+    exact (Formula.sequent_valid_iff _ _).mpr ⟨M.axiomProof a, M.axiomProof_endpoint a⟩
 
 end External
 
