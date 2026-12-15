@@ -440,4 +440,189 @@ theorem genCover_eq_iff {W : Assembly.{u, max u v} p} [Assembly.IsPartitioned W]
 
 end GenContexts
 
+/-! ### Terms on presented contexts -/
+
+section GenTerms
+
+variable {S : Type} (sorts : S → GenSort.{u, v} p)
+
+/-- The name of a variable. -/
+def genVar : {Γ : List S} → {s : S} → Var Γ s → (genNames sorts Γ ⟶ (sorts s).names)
+  | _, _, .zero => Assembly.snd _ _
+  | _ :: Γ, _, .succ v => Assembly.fst (genNames sorts Γ) (sorts _).names ≫ genVar v
+
+/-- Tupling of names. -/
+def genTuple {W : Assembly.{u, max u v} p} : (Δ : List S) →
+    ((t : S) → Var Δ t → (W ⟶ (sorts t).names)) → (W ⟶ genNames sorts Δ)
+  | [], _ => Assembly.partitionedUnitIsTerminal.from W
+  | s :: Δ, f => Assembly.pairLift (genTuple Δ fun t v => f t v.succ) (f s .zero)
+
+theorem genTuple_var {W : Assembly.{u, max u v} p} :
+    {Δ : List S} → (f : (t : S) → Var Δ t → (W ⟶ (sorts t).names)) →
+      {t : S} → (v : Var Δ t) → genTuple sorts Δ f ≫ genVar sorts v = f t v
+  | _ :: _, _, _, .zero => Assembly.pairLift_snd _ _
+  | s :: Δ, f, _, .succ v => by
+    change genTuple sorts (s :: Δ) f ≫ Assembly.fst (genNames sorts Δ) (sorts s).names ≫
+      genVar sorts v = _
+    rw [← Category.assoc, genTuple, Assembly.pairLift_fst]
+    exact genTuple_var (fun t v => f t v.succ) v
+
+theorem genCover_var : {Γ : List S} → {s : S} → (v : Var Γ s) →
+    genCover sorts Γ ≫ v.proj = Assembly.quotientMap (genVar sorts v) ≫ (sorts s).eq.projection
+  | _ :: _, _, .zero => genCover_snd sorts _ _
+  | s :: Γ, _, .succ v => by
+    change genCover sorts (s :: Γ) ≫ fst _ _ ≫ v.proj = _
+    rw [← Category.assoc, genCover_fst, Category.assoc, genCover_var v, ← Category.assoc,
+      ← quotientMap_comp]
+    rfl
+
+theorem genTuple_cover {W : Assembly.{u, max u v} p} {Δ : List S}
+    (f : (t : S) → Var Δ t → (W ⟶ (sorts t).names))
+    (g : (t : S) → Var Δ t → (Assembly.quotientObject W ⟶ genCarrier sorts t))
+    (h : ∀ t v, Assembly.quotientMap (f t v) ≫ (sorts t).eq.projection = g t v) :
+    Assembly.quotientMap (genTuple sorts Δ f) ≫ genCover sorts Δ = tuple Δ g :=
+  PositiveGeometric.ctx_hom_ext fun t v => by
+    rw [Category.assoc, genCover_var, PositiveGeometric.tuple_proj, ← Category.assoc,
+      ← quotientMap_comp, genTuple_var, h]
+
+/-- Descent of a tracked operation with tracked extensionality evidence. -/
+theorem exists_genDesc {Γ : List S} {s : S} (g : genNames sorts Γ ⟶ (sorts s).names)
+    (ge : genEq sorts Γ ⟶ (sorts s).eq.obj)
+    (hl : ge ≫ (sorts s).eq.left = genLeft sorts Γ ≫ g)
+    (hr : ge ≫ (sorts s).eq.right = genRight sorts Γ ≫ g) :
+    ∃ f : ctx (genCarrier sorts) Γ ⟶ genCarrier sorts s,
+      genCover sorts Γ ≫ f = Assembly.quotientMap g ≫ (sorts s).eq.projection := by
+  refine exists_desc_of_regularEpi _ _ fun {K} a b hab => ?_
+  obtain ⟨c⟩ := CoverOf.nonempty K
+  obtain ⟨a', ha'⟩ := Assembly.embedding_full (c.cover ≫ a)
+  obtain ⟨b', hb'⟩ := Assembly.embedding_full (c.cover ≫ b)
+  have h : Assembly.quotientMap a' ≫ genCover sorts Γ =
+      Assembly.quotientMap b' ≫ genCover sorts Γ := by
+    rw [ha', hb', Category.assoc, Category.assoc, hab]
+  obtain ⟨t, rfl, rfl⟩ := (genCover_eq_iff sorts Γ a' b').mp h
+  have h' : Assembly.quotientMap (t ≫ genLeft sorts Γ ≫ g) ≫ (sorts s).eq.projection =
+      Assembly.quotientMap (t ≫ genRight sorts Γ ≫ g) ≫ (sorts s).eq.projection := by
+    rw [← hl, ← hr]
+    exact ((sorts s).eq.projection_eq_iff _ _).mpr ⟨t ≫ ge, rfl, rfl⟩
+  rw [← cancel_epi c.cover, ← Category.assoc c.cover a, ← Category.assoc c.cover b, ← ha',
+    ← hb', ← Category.assoc, ← Category.assoc (Assembly.quotientMap (t ≫ genRight sorts Γ)),
+    ← quotientMap_comp, ← quotientMap_comp, Category.assoc t, Category.assoc t]
+  exact h'
+
+end GenTerms
+
+/-! ### Formula covers on arbitrary carriers -/
+
+section GenCovers
+
+variable {S : Type} (sorts : S → GenSort.{u, v} p)
+
+theorem top_le_equalizerSubobject_iff {C : Type*} [Category C] [HasEqualizers C]
+    [HasPullbacks C] {X Y : C} (a b : X ⟶ Y) : ⊤ ≤ equalizerSubobject a b ↔ a = b := by
+  constructor
+  · intro h
+    have hf := Subobject.factors_of_le (𝟙 X) h (Subobject.top_factors (𝟙 X))
+    simpa using (equalizerSubobject_factors_iff a b (𝟙 X)).mp hf
+  · intro h
+    have hf : (equalizerSubobject a b).Factors (𝟙 X) :=
+      (equalizerSubobject_factors_iff a b (𝟙 X)).mpr (by rw [h])
+    rw [Subobject.top_eq_id]
+    exact Subobject.mk_le_of_comm _ (Subobject.factorThru_arrow _ _ hf)
+
+/-- Equality of two terms on arbitrary carriers: name tuples together with equality evidence
+joining the two evaluated names. -/
+def ProofCover.genEquality {Γ : List S} {s : S} (a b : ctx (genCarrier sorts) Γ ⟶ genCarrier sorts s)
+    (f g : genNames sorts Γ ⟶ (sorts s).names)
+    (hf : genCover sorts Γ ≫ a = Assembly.quotientMap f ≫ (sorts s).eq.projection)
+    (hg : genCover sorts Γ ≫ b = Assembly.quotientMap g ≫ (sorts s).eq.projection) :
+    ProofCover (genCover sorts Γ) (equalizerSubobject a b) where
+  obj := Assembly.fiber (Assembly.pairLift f g)
+    (Assembly.pairLift (sorts s).eq.left (sorts s).eq.right)
+  partitioned := Assembly.isPartitioned_fiber _ _
+  endpoint := Assembly.fiberFst _ _
+  image_eq := by
+    have hc := Assembly.fiber_condition (Assembly.pairLift f g)
+      (Assembly.pairLift (sorts s).eq.left (sorts s).eq.right)
+    have hc₁ : Assembly.fiberFst (Assembly.pairLift f g)
+          (Assembly.pairLift (sorts s).eq.left (sorts s).eq.right) ≫ f =
+        Assembly.fiberSnd (Assembly.pairLift f g)
+          (Assembly.pairLift (sorts s).eq.left (sorts s).eq.right) ≫ (sorts s).eq.left := by
+      have := hc =≫ Assembly.fst _ _
+      simpa only [Category.assoc, Assembly.pairLift_fst] using this
+    have hc₂ : Assembly.fiberFst (Assembly.pairLift f g)
+          (Assembly.pairLift (sorts s).eq.left (sorts s).eq.right) ≫ g =
+        Assembly.fiberSnd (Assembly.pairLift f g)
+          (Assembly.pairLift (sorts s).eq.left (sorts s).eq.right) ≫ (sorts s).eq.right := by
+      have := hc =≫ Assembly.snd _ _
+      simpa only [Category.assoc, Assembly.pairLift_snd] using this
+    have key : ∀ {W : Assembly.{u, max u v} p} (x : W ⟶ genNames sorts Γ),
+        ⊤ ≤ (Subobject.pullback (Assembly.quotientMap x)).obj
+          ((Subobject.pullback (genCover sorts Γ)).obj (equalizerSubobject a b)) ↔
+        Assembly.quotientMap (x ≫ f) ≫ (sorts s).eq.projection =
+          Assembly.quotientMap (x ≫ g) ≫ (sorts s).eq.projection := by
+      intro W x
+      rw [← Subobject.pullback_comp, pullback_equalizerSubobject,
+        top_le_equalizerSubobject_iff, Category.assoc, Category.assoc, hf, hg,
+        quotientMap_comp, quotientMap_comp, Category.assoc, Category.assoc]
+    refine le_antisymm (le_of_partitioned _ _ fun W _ x hx => ?_)
+      (le_of_partitioned _ _ fun W _ x hx => ?_)
+    · obtain ⟨y, rfl⟩ := (top_le_pullback_image_iff x _).mp hx
+      rw [key, Category.assoc y, Category.assoc y, hc₁, hc₂, ← Category.assoc y,
+        ← Category.assoc y]
+      exact ((sorts s).eq.projection_eq_iff _ _).mpr ⟨_, rfl, rfl⟩
+    · obtain ⟨t, ht₁, ht₂⟩ := ((sorts s).eq.projection_eq_iff _ _).mp ((key x).mp hx)
+      refine (top_le_pullback_image_iff x _).mpr
+        ⟨Assembly.fiberLift x t (Assembly.Hom.ext fun w => Prod.ext
+          (congrArg (fun k => k w) ht₁).symm (congrArg (fun k => k w) ht₂).symm), ?_⟩
+      exact Assembly.Hom.ext fun _ => rfl
+
+/-- **Proposition 5.9** on arbitrary carriers: with tracked transport along equality
+evidence, the image of the proof-name endpoint is the pulled-back regular image. -/
+theorem imageSubobject_eq_of_genTransport {Γ : List S} {D : Assembly.{u, max u v} p}
+    [Assembly.IsPartitioned D] (d : D ⟶ genNames sorts Γ)
+    (tr : Assembly.fiber d (genLeft sorts Γ) ⟶ D)
+    (htr : tr ≫ d = Assembly.fiberSnd _ _ ≫ genRight sorts Γ) :
+    imageSubobject (Assembly.quotientMap d) = (Subobject.pullback (genCover sorts Γ)).obj
+      (imageSubobject (Assembly.quotientMap d ≫ genCover sorts Γ)) := by
+  refine le_antisymm ?_ (le_of_partitioned _ _ fun W _ x hx => ?_)
+  · rw [imageSubobject_le_iff_top_le, ← Subobject.pullback_comp]
+    exact top_le_pullback_imageSubobject _
+  · rw [← Subobject.pullback_comp, ← imageSubobject_le_iff_top_le,
+      imageSubobject_le_iff_exists_lift (regularProjective_quotientObject W)] at hx
+    obtain ⟨l, hl⟩ := hx
+    obtain ⟨y, rfl⟩ := Assembly.embedding_full l
+    rw [← Category.assoc, ← quotientMap_comp] at hl
+    obtain ⟨t, ht₁, ht₂⟩ := (genCover_eq_iff sorts Γ _ _).mp hl
+    refine (top_le_pullback_image_iff x d).mpr
+      ⟨Assembly.fiberLift y t ht₁.symm ≫ tr, ?_⟩
+    rw [Category.assoc, htr, ← Category.assoc]
+    exact (congrArg (· ≫ genRight sorts Γ) (Assembly.Hom.ext fun _ => rfl)).trans ht₂
+
+/-- **Theorem 5.4** on arbitrary carriers: a stream saturated along the equality evidence
+classifies the pullback of its existential image. -/
+theorem pullback_exists_streamClassifier_gen {Γ : List S}
+    (θ : genNames sorts Γ ⟶ streams.{u, v} p)
+    (hθ : ∀ w, genLeft sorts Γ w ∈ Hit θ → genRight sorts Γ w ∈ Hit θ) :
+    (Subobject.pullback (genCover sorts Γ)).obj
+      ((Subobject.«exists» (genCover sorts Γ)).obj (streamClassifier θ)) =
+        streamClassifier θ := by
+  refine le_antisymm (le_of_partitioned _ _ fun W _ x hx => ?_)
+    (((Subobject.existsPullbackAdj _).gc _ _).mp le_rfl)
+  rw [← hitProj_image, exists_imageSubobject, ← Subobject.pullback_comp,
+    ← imageSubobject_le_iff_top_le,
+    imageSubobject_le_iff_exists_lift (regularProjective_quotientObject W)] at hx
+  obtain ⟨l, hl⟩ := hx
+  obtain ⟨y, rfl⟩ := Assembly.embedding_full l
+  rw [← Category.assoc, ← quotientMap_comp] at hl
+  obtain ⟨t, ht₁, ht₂⟩ := (genCover_eq_iff sorts Γ _ _).mp hl
+  rw [← streamClassifier_comp, top_le_streamClassifier_iff]
+  intro w
+  have h₁ : genLeft sorts Γ (t w) = hitProj θ (y w) := congrArg (fun k => k w) ht₁
+  have h₂ : genRight sorts Γ (t w) = x w := congrArg (fun k => k w) ht₂
+  have := hθ (t w) (h₁ ▸ ⟨_, (y w).property⟩)
+  rw [h₂] at this
+  exact this
+
+end GenCovers
+
 end EffectiveDomainTheory.Relative
