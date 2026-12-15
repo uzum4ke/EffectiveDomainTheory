@@ -99,3 +99,5 @@ import EffectiveDomainTheory.RelativeDominance
 import EffectiveDomainTheory.RelativeModest
 import EffectiveDomainTheory.RelativeSigma
 import EffectiveDomainTheory.RelativeModel
+import EffectiveDomainTheory.ProjectiveExtraction
+import EffectiveDomainTheory.RelativeExtraction
