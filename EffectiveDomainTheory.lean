@@ -96,3 +96,4 @@ import EffectiveDomainTheory.RelativePrograms
 import EffectiveDomainTheory.RelativeStreams
 import EffectiveDomainTheory.RelativeFiniteHits
 import EffectiveDomainTheory.RelativeDominance
+import EffectiveDomainTheory.RelativeModest
