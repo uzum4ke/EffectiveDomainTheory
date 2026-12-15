@@ -528,7 +528,8 @@ and `Quot.sound`.
 ## M8 declaration ledger (in progress)
 
 M8 is **not complete**. Formalized so far: the signatures and internal models of §5.4,
-Theorem 5.14 with the §5.4.1 independence check, Proposition 5.19, Theorem 5.20 (every clause
+Theorem 5.14 with the §5.4.1 independence check, the §5.4.2 equality proof covers with
+Theorem 5.16, Proposition 5.19, Theorem 5.20 (every clause
 of the statement), Example 5.21, and all of §5.5.1. §5.5.1 covers the classification of partial
 elements, guarded flattening as the multiplication, the tracked hit isomorphism and the
 presentation-level monad equations. The exit criterion is Theorems 5.17, 5.20 and 5.22 at
@@ -538,6 +539,7 @@ their stated scope. It is met for 5.20 only.
 | --- | --- |
 | §5.4, signatures | [Signatures](../EffectiveDomainTheory/Signatures.lean): `Signature` (sorts, operations, ordinary relations, positive relations, designated searchable sorts), `Var`, `Term`, `Args`, `Formula` (equality, both kinds of atoms, `⊤`, `⊥`, `∧`, `∨`, `∃`), `Theory`, `ctx`, `tuple`, `ctxMap`, `SubobjectJoins` (finite joins as least upper bounds), `Structure`, `Term.interp`, `Formula.interp`, `Model` (positive relations `Σ`-classified, searchable carriers overt, axioms valid), `Structure.Hom`, `Model.category`, `Model.transport`, `Formula.interp_transport`, `Model.transportIso`. |
 | Theorem 5.14 | [RelativePresentationTheorem](../EffectiveDomainTheory/RelativePresentationTheorem.lean): `ctxNames`, `ctxQuot`, `ctxCover`, `ctxIso`, `ctxCover_eq_iff`, `exists_ctxDesc`, `nameCtx`, `nameCtx_cons`, `ExtData` (PER carriers, tracked extensional operations, proof names with tracked equality transport, saturated streams, split search presentations), `ExtModel` (with tracked axiom transformations over the names), `ExtData.toStructure`, `imageSubobject_eq_of_transport`, `ExtData.relCover`, `ExtData.pos_semidecidable`, `ExtData.overt`, `ExtData.translate`, `ExtData.interp_translate`, `ExtModel.toModel`, `ExtArrow` (tracked carrier maps with operation preservation, proof transformations and support inclusion), `ExtArrow.map`, `ExtArrow.toHom`, `ExtArrow.setoid` (equality of interpreted carrier maps), `ExtModel.category`, `ExtArrow.exists_of_name` (§5.4.1: preservation is independent of the trackers), `modestModels`, `internalize`, `internalize_faithful`, `exists_arrow_of_hom`, `internalize_full`, `extData`, `extModel`, `extModelIso`, `exists_extModel`, `internalize_essSurj`, **`internalize_isEquivalence`**. |
+| §5.4.2 and Theorem 5.16 | [RelativeGeneralPresentation](../EffectiveDomainTheory/RelativeGeneralPresentation.lean): `EqualityCover` (partitioned equality proof names with both endpoints, tracked reflexivity, symmetry and transitivity), `EqualityCover.image`, `EqualityCover.rel` (the equivalence relation by regular image), `EqualityCover.quotient`, `EqualityCover.projection`, `EqualityCover.projection_eq_iff` (effectiveness: identified exactly when tracked evidence joins), `EqualityCover.exists_desc`, `GenSort`, `genNames`, `genEq`, `genLeft`, `genRight`, `genCover`, `genCover_eq_iff`, `exists_genDesc` (extensional operations descend), `ProofCover.genEquality` (equality clause), `imageSubobject_eq_of_genTransport` (Proposition 5.9 on arbitrary carriers), `pullback_exists_streamClassifier_gen` (Theorem 5.4 on the selected projective cover), `WitnessedSearch` with `.overt` and `nonempty_of_overt` (Lemma 5.15 data), `GenData` (presented sorts, tracked extensional operations, proof names with tracked equality transport, saturated streams, witnessed search), `GenData.proofCover` (formula covers by recursion on syntax), `GenModel`, `GenModel.toModel`, `GenArrow` (tracked name maps carrying evidence, operation evidence, proof transformations, support inclusion), `GenArrow.map`, `GenArrow.toHom`, `GenArrow.setoid`, `GenModel.category`, `internalizeGen` (into all internal models), `internalizeGen_faithful`, `exists_genArrow_of_hom`, `internalizeGen_full`, `exists_kernelCover` (a projective cover of the kernel pair with tracked lifts of the kernel-pair operations), `EqualityCover.nonempty_iso`, `exists_genSort`, `genModel`, `genModelIso`, `exists_genModel`, `internalizeGen_essSurj`, **`internalizeGen_isEquivalence`**. |
 | Example 5.21 | [RelativeCountable](../EffectiveDomainTheory/RelativeCountable.lean): `subsetAssembly` (a subset of the numerals, modest and externally countable), `semidecidable_of_overt` and `exists_hit_of_overt` (overtness makes membership semidecidable, with a hit stream), `exists_rawSubsetIso`, `ce_of_overt` (in `RT(K₁, K₁)` an overt subset is recognized by a program, through `sigmaTruth_native`), `coHalting`, `rawSubobject_coHalting` (it is upstream's complement of the diagonal halting set), **`coHalting_not_overt`**. The programs `eqAt` and `eqStreamCode` decide equality of numerals. |
 | Proposition 5.19 | [RelativePresentations](../EffectiveDomainTheory/RelativePresentations.lean): `CoverOf` (a partitioned name assembly with a regular epic cover), `CoverOf.nonempty`, `TrackedLift` (tracked name maps that descend), `TrackedLift.interpret`, `TrackedLift.exists_interpret_eq` (every map lifts on the projective source cover), `TrackedLift.interpret_eq_iff` (equal interpretations iff equal after the target quotient), `TrackedLift.comp`, `TrackedLift.interpret_comp`, `TrackedLift.id`, `TrackedLift.interpret_id`, `TrackedLift.setoid`, `TrackedLift.interpretEquiv` (lifts modulo this equality are exactly the hom-set), `kernelRelation`, `TrackedLift.interpret_eq_iff_proofNames` (an equation holds iff the lifted pair has tracked proof names in a selected proof cover of the target kernel pair), `CoverOf.exists_comparison` (independence of the selected covers). |
 | §5.5.1, partial elements | [RelativePartialElements](../EffectiveDomainTheory/RelativePartialElements.lean): `exists_desc_of_regularEpi`, `PartialPresentation` (a stream `θ` and a value `v : H_θ → P_τ`, `τ`-extensional on hits over the same parameter), `hitValue_extensional` (descent condition on `H_θ ×_P H_θ`), `domCover` (`H_θ ↠ D_θ`), `domValue`, `toPartial` (the map `P → LΣ X_τ` presented), `toPartial_test`, `pullback_toPartial` (its extent is the stream classifier), `toPartial_eq_iff` (equal supports and `τ`-equivalent values), `toPartial_surjective`, `equiv` (the bijection), `hitReindex`, `reindex`, `toPartial_reindex` (naturality in the parameter). [RelativePartialMaps](../EffectiveDomainTheory/RelativePartialMaps.lean): `PartialPresentation.total`, `toPartial_total` (the unit: constant-one stream and the given total value name), `PartialPresentation.test_iff`. |
@@ -553,6 +555,17 @@ These are the representation choices.
   `interpret_eq_iff_proofNames`. The ideal object is not replaced by anything: a cover only
   presents it, so its universal property is untouched. The instance for the `JΣ`-algebra
   structure maps of a given effective dcpo is not stated separately.
+* Theorem 5.16. A presented sort is a partitioned name assembly with an `EqualityCover`; its
+  carrier is the exact quotient of the regular image of the evidence. Upstream's
+  `Assembly.InternalEquivalence` is not used, because Mathlib's `EquivalenceRelation` asks for
+  joint monicity and equality evidence keeps proof names. Extensionality and operation
+  preservation are stated as the existence of tracked evidence maps; relation transport and
+  proof transformations are data. Formula proof covers are built directly on the syntax of
+  `PositiveGeometric.Formula`. The M7 `Formula` type is not reused, because its equality
+  clause expects carriers that are quotients of assemblies. Witnessed search keeps the chosen
+  projective cover of `Σ^X` and the presenting stream as data, as Lemma 5.15 does. The target
+  of `internalizeGen` is the category of all internal models. The manuscript's remark that this
+  extends Theorem 5.14 is not stated as a separate comparison functor.
 * In §5.5.1 the lift `LΣ X_τ` is any `PartialMapClassifier` for `Σ` on `X_τ`, and the parameter
   is any partitioned assembly. The manuscript says "projective". Partitioned assemblies are
   projective (`exists_lift_of_partitioned`), and every object is covered by one
@@ -580,8 +593,6 @@ These are the representation choices.
 
 These M8 items are not yet formalized.
 
-* Theorem 5.16, the presentation theorem for arbitrary carriers with partitioned equality
-  proof covers.
 * Theorem 5.17 and Corollary 5.18, which build on 5.16 and 5.14.
 * Theorem 5.22 (the four-corner square), Corollary 5.23, Proposition 5.24 and Theorem B.
   Proposition 5.24 refers to the presentation fibration of Section 7 (M12).
@@ -606,6 +617,8 @@ checked for `ExtPartialMap.toPartial_eq_iff`, `ExtPartialMap.toPartial_surjectiv
 It holds for `NestedPresentation.toPartial_flatten_unitOuter`,
 `NestedPresentation.toPartial_flatten_unitInner` and `TriplePresentation.toPartial_assoc`.
 Finally it holds for `internalize_isEquivalence`, `ExtArrow.exists_of_name`,
-`ExtModel.toModel` and `exists_extModel` (Theorem 5.14), and for `app_eqAt`,
+`ExtModel.toModel` and `exists_extModel` (Theorem 5.14), for `internalizeGen_isEquivalence`,
+`GenModel.toModel`, `exists_genModel`, `exists_kernelCover` and
+`WitnessedSearch.nonempty_of_overt` (Theorem 5.16), and for `app_eqAt`,
 `semidecidable_of_overt`, `exists_hit_of_overt`, `exists_rawSubsetIso`, `ce_of_overt`,
 `rawSubobject_coHalting` and `coHalting_not_overt` (Example 5.21).
