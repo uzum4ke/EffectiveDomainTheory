@@ -711,6 +711,67 @@ def internalize : ExtModel.{u, v} p T ⥤ (modestModels p T).FullSubcategory whe
 
 end Arrows
 
+/-! ### Faithfulness and fullness -/
+
+section Equivalence
+
+variable {p T}
+
+instance internalize_faithful : (internalize p T).Faithful where
+  map_injective {M N} := by
+    rintro ⟨f⟩ ⟨g⟩ h
+    exact Quotient.sound (funext fun s =>
+      congrArg (fun k => PositiveGeometric.Structure.Hom.map (InducedCategory.Hom.hom k) s) h)
+
+/-- Fullness: an internal homomorphism lifts on the carrier covers. Operation preservation is
+equality after interpretation, ordinary relation preservation splits the pulled-back target
+proof cover (Corollary 5.12), and positive preservation is support inclusion (Lemma 5.3). -/
+theorem exists_arrow_of_hom {M N : ExtModel.{u, v} p T}
+    (h : Structure.Hom M.toModel.toStructure N.toModel.toStructure) :
+    ∃ f : ExtArrow M N, ∀ s, f.map s = h.map s := by
+  choose g hg using fun s => Assembly.embedding_full (h.map s)
+  choose name hname using fun s => Assembly.exists_lift_of_partitioned
+    (perQuotient (N.per s)) (perQuotient_cover _) (perQuotient (M.per s) ≫ g s)
+  have hq : ∀ s, Assembly.quotientMap (perQuotient (M.per s)) ≫ h.map s =
+      Assembly.quotientMap (name s ≫ perQuotient (N.per s)) := fun s => by
+    rw [← hg s, ← quotientMap_comp, hname s]
+  have hpt : ∀ s a, perQuotient (N.per s) (name s a) = g s (perQuotient (M.per s) a) :=
+    fun s a => congrArg (fun k => k a) (hname s)
+  have hcov := fun Γ => ctxCover_ctxMap name h.map hq Γ
+  have hrel : ∀ R, ∃ t : M.relNames R ⟶ N.relNames R,
+      t ≫ N.relEndpoint R = M.relEndpoint R ≫ ctxNameMap p name _ := by
+    intro R
+    obtain ⟨t, ht⟩ := ((M.relCover R).le_iff ((N.relCover R).substitute (ctxMap h.map _)
+      (ctxNameMap p name _) (hcov _).symm)).mp (h.rel R)
+    refine ⟨t ≫ Assembly.fiberSnd _ _, ?_⟩
+    change t ≫ Assembly.fiberSnd (ctxNameMap p name _) (N.relEndpoint R) ≫ N.relEndpoint R = _
+    rw [← Assembly.fiber_condition, ← Category.assoc]
+    exact congrArg (· ≫ ctxNameMap p name _) ht
+  choose relProof hrelProof using hrel
+  refine ⟨⟨name, fun s a b hab => by rw [hpt, hpt, hab], fun ω a => ?_, relProof, hrelProof,
+    fun R a ha => ?_⟩, fun s => ?_⟩
+  · have hop : M.op ω ≫ h.map _ = ctxMap h.map _ ≫ N.op ω := h.op ω
+    have e : Assembly.quotientMap (M.opName ω ≫ name _ ≫ perQuotient _) =
+        Assembly.quotientMap (ctxNameMap p name _ ≫ N.opName ω ≫ perQuotient _) := by
+      rw [quotientMap_comp (M.opName ω), ← hq, ← Category.assoc, ← quotientMap_comp,
+        ← M.cover_op, Category.assoc, hop, ← Category.assoc, hcov, Category.assoc, N.cover_op,
+        ← quotientMap_comp]
+    exact congrArg (fun k => k a) (Assembly.embedding.map_injective e)
+  · have hle : streamClassifier (M.posStream R) ≤
+        streamClassifier (ctxNameMap p name _ ≫ N.posStream R) := by
+      rw [← M.pullback_pos, streamClassifier_comp, ← N.pullback_pos, ← Subobject.pullback_comp,
+        ← hcov, Subobject.pullback_comp]
+      exact (Subobject.pullback _).monotone (h.pos R)
+    exact (support_order _ _).mp hle ha
+  · rw [← cancel_epi (Assembly.quotientMap (perQuotient (M.per s))), ExtArrow.quotient_map, hq]
+
+instance internalize_full : (internalize p T).Full where
+  map_surjective {M N} h := by
+    obtain ⟨f, hf⟩ := exists_arrow_of_hom h.hom
+    exact ⟨⟦f⟧, ObjectProperty.hom_ext _ (PositiveGeometric.Structure.hom_ext hf)⟩
+
+end Equivalence
+
 end External
 
 end EffectiveDomainTheory.Relative
