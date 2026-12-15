@@ -213,7 +213,7 @@ theorem holds_relation_comp {R : SearchablePresentation hD} (m : P ⟶ Q) (n : Q
     (d : Γ ⟶ R.pres.B.carrier) (b : Γ ⟶ P.pres.B.carrier) :
     Family.Holds (relation (m ≫ n)) d b ↔ Locally Γ (fun T x => ∃ c : T ⟶ Q.pres.B.carrier,
       Family.Holds (relation m) c (x ≫ b) ∧ Family.Holds (relation n) (x ≫ d) c) := by
-  change (Ideal.kleisliMatrix (m.1 ≫ Ideal.extend n.1)).Holds d b ↔ _
+  change (Ideal.kleisliMatrix (m.val ≫ Ideal.extend n.val)).Holds d b ↔ _
   rw [Ideal.kleisliMatrix_comp, Distributor.comp_holds]
 
 /-- The relation of an identity is the approximation relation. -/
@@ -1203,7 +1203,8 @@ theorem isSearchable : IsSearchable ρ σ M.toStructure where
   ApStructure.toSearchable hD (isSearchable M) s
 
 /-- The arrow of an edge of a model. -/
-def edgeHom (hD : IsDominance ρ σ) (e : E) : toSearchable M hD (src e) ⟶ toSearchable M hD (tgt e) :=
+def edgeHom (hD : IsDominance ρ σ) (e : E) :
+    toSearchable M hD (src e) ⟶ toSearchable M hD (tgt e) :=
   ApStructure.edgeHom hD (isSearchable M) (laws M).edge e
 
 
@@ -1364,7 +1365,7 @@ def ofDiagram : Model (C := C) ρ σ (apTheory src tgt) where
   toStructure := ApStructure.ofDiagram R m
   pos_admissible
     | .approx s => admissible_pullback ρ σ _ (R s).searchable.classified
-    | .edge e => admissible_pullback ρ σ _ (m e).2.2
+    | .edge e => admissible_pullback ρ σ _ (m e).property.2
   overt s _ := (R s).searchable.overt
   valid := (valid_iff (M := ApStructure.ofDiagram R m)).mpr
     ⟨sortLaws_ofDiagram R m, edgeLaws_ofDiagram R m⟩
