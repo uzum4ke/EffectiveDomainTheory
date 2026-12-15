@@ -177,4 +177,539 @@ def isoOfPresMaps {X Y : ObservedPresentation ρ σ} (φ : X.pres.base ⟶ Y.pre
 
 end ObservedPresentation
 
+/-! ## The observed directed-cover theory -/
+
+namespace ObservedCoverTheory
+
+open PositiveGeometric
+
+/-- The sorts of the observed directed-cover theory: generators `P`, cover indices `C` and
+observation generators `G`. -/
+inductive OCSort
+  | gen
+  | idx
+  | obs
+
+/-- The ordinary relations: the order `p ≤ q`, row membership `I_c(p)` and observation
+evaluation `U(g, p)`. -/
+inductive OCRel
+  | le
+  | mem
+  | ev
+
+/-- The signature of observed directed-cover presentations. Its one operation is the endpoint
+`ℓ : C → P`. It has no positive relations and no designated searchable sorts. -/
+@[reducible] def ocSignature : Signature where
+  Sorts := OCSort
+  Op := Unit
+  opArity _ := [OCSort.idx]
+  opSort _ := OCSort.gen
+  Rel := OCRel
+  relArity
+    | .le => [OCSort.gen, OCSort.gen]
+    | .mem => [OCSort.gen, OCSort.idx]
+    | .ev => [OCSort.gen, OCSort.obs]
+  PosRel := Empty
+  posArity := Empty.elim
+  searchable _ := False
+
+/-- The argument of a unary operation. -/
+def args₁ {Γ : List OCSort} {s : OCSort} (a : Term ocSignature Γ s) : Args ocSignature Γ [s]
+  | _, .zero => a
+
+/-- The arguments `(a, b)` of a binary atom. The head of an arity is its last argument. -/
+def args₂ {Γ : List OCSort} {s₁ s₂ : OCSort} (a : Term ocSignature Γ s₁)
+    (b : Term ocSignature Γ s₂) : Args ocSignature Γ [s₂, s₁]
+  | _, .zero => b
+  | _, .succ .zero => a
+
+/-- The endpoint `ℓ(c)`. -/
+def endpointT {Γ : List OCSort} (c : Term ocSignature Γ OCSort.idx) :
+    Term ocSignature Γ OCSort.gen :=
+  Term.op (Sig := ocSignature) () (args₁ c)
+
+/-- `p ≤ q`. -/
+def leF {Γ : List OCSort} (p q : Term ocSignature Γ OCSort.gen) : Formula ocSignature Γ :=
+  Formula.rel (Sig := ocSignature) OCRel.le (args₂ p q)
+
+/-- `I_c(p)`. -/
+def memF {Γ : List OCSort} (c : Term ocSignature Γ OCSort.idx)
+    (p : Term ocSignature Γ OCSort.gen) : Formula ocSignature Γ :=
+  Formula.rel (Sig := ocSignature) OCRel.mem (args₂ c p)
+
+/-- `U(g, p)`. -/
+def evF {Γ : List OCSort} (g : Term ocSignature Γ OCSort.obs)
+    (p : Term ocSignature Γ OCSort.gen) : Formula ocSignature Γ :=
+  Formula.rel (Sig := ocSignature) OCRel.ev (args₂ g p)
+
+/-- The variable at depth `0`, `1`, `2` or `3`. -/
+abbrev v₀ {s : OCSort} {Γ : List OCSort} : Term ocSignature (s :: Γ) s := .var .zero
+abbrev v₁ {s t : OCSort} {Γ : List OCSort} : Term ocSignature (t :: s :: Γ) s :=
+  .var (.succ .zero)
+abbrev v₂ {s t t' : OCSort} {Γ : List OCSort} : Term ocSignature (t' :: t :: s :: Γ) s :=
+  .var (.succ (.succ .zero))
+abbrev v₃ {s t t' t'' : OCSort} {Γ : List OCSort} :
+    Term ocSignature (t'' :: t' :: t :: s :: Γ) s :=
+  .var (.succ (.succ (.succ .zero)))
+
+/-- The axiom sequents. -/
+inductive OCAxiom
+  /-- `⊤ ⊢_p p ≤ p`. -/
+  | refl
+  /-- `p ≤ q ∧ q ≤ r ⊢ p ≤ r`. -/
+  | trans
+  /-- `⊤ ⊢_c ∃p I_c(p)`. -/
+  | inhabited
+  /-- `I_c(p) ∧ q ≤ p ⊢ I_c(q)`. -/
+  | lower
+  /-- `I_c(p) ∧ I_c(q) ⊢ ∃r [I_c(r) ∧ p ≤ r ∧ q ≤ r]`. -/
+  | directed
+  /-- `U(g, p) ∧ p ≤ q ⊢ U(g, q)`. -/
+  | upper
+  /-- `U(g, ℓ(c)) ⊢ ∃p [I_c(p) ∧ U(g, p)]`. -/
+  | compat
+
+/-- The contexts of the axioms, head first. -/
+def ocCtx : OCAxiom → List OCSort
+  | .refl => [OCSort.gen]
+  | .trans => [OCSort.gen, OCSort.gen, OCSort.gen]
+  | .inhabited => [OCSort.idx]
+  | .lower => [OCSort.gen, OCSort.gen, OCSort.idx]
+  | .directed => [OCSort.gen, OCSort.gen, OCSort.idx]
+  | .upper => [OCSort.gen, OCSort.gen, OCSort.obs]
+  | .compat => [OCSort.idx, OCSort.obs]
+
+/-- The premises. In `trans`, `p, q, r` are `v₂, v₁, v₀`. In `lower` and `directed`,
+`c, p, q` are `v₂, v₁, v₀`. In `upper`, `g, p, q` are `v₂, v₁, v₀`. In `compat`, `g, c` are
+`v₁, v₀`. -/
+def ocPremise : (a : OCAxiom) → Formula ocSignature (ocCtx a)
+  | .refl => .top
+  | .trans => .conj (leF v₂ v₁) (leF v₁ v₀)
+  | .inhabited => .top
+  | .lower => .conj (memF v₂ v₁) (leF v₀ v₁)
+  | .directed => .conj (memF v₂ v₁) (memF v₂ v₀)
+  | .upper => .conj (evF v₂ v₁) (leF v₁ v₀)
+  | .compat => evF v₁ (endpointT v₀)
+
+/-- The conclusions. Under `∃`, the bound variable is `v₀` and the others shift by one. -/
+def ocConclusion : (a : OCAxiom) → Formula ocSignature (ocCtx a)
+  | .refl => leF v₀ v₀
+  | .trans => leF v₂ v₀
+  | .inhabited => .ex OCSort.gen (memF v₁ v₀)
+  | .lower => memF v₂ v₀
+  | .directed => .ex OCSort.gen (.conj (memF v₃ v₀) (.conj (leF v₂ v₀) (leF v₁ v₀)))
+  | .upper => evF v₂ v₀
+  | .compat => .ex OCSort.gen (.conj (memF v₁ v₀) (evF v₂ v₀))
+
+/-- The observed directed-cover theory (§5.4.3). -/
+@[reducible] def ocTheory : Theory where
+  toSignature := ocSignature
+  Axiom := OCAxiom
+  axiomCtx := ocCtx
+  premise := ocPremise
+  conclusion := ocConclusion
+
+/-! ## The axioms at generalized elements -/
+
+section Semantics
+
+omit [MonoidalClosed C]
+variable [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)]
+
+namespace OCStructure
+
+variable (M : Structure ocSignature C)
+
+/-- `p ≤ q`. -/
+def Le {T : C} (p q : T ⟶ M.carrier OCSort.gen) : Prop :=
+  (M.rel OCRel.le).Factors
+    (show T ⟶ ctx M.carrier [OCSort.gen, OCSort.gen] from lift (lift (toUnit T) p) q)
+
+/-- `I_c(p)`. -/
+def Mem {T : C} (c : T ⟶ M.carrier OCSort.idx) (p : T ⟶ M.carrier OCSort.gen) : Prop :=
+  (M.rel OCRel.mem).Factors
+    (show T ⟶ ctx M.carrier [OCSort.gen, OCSort.idx] from lift (lift (toUnit T) c) p)
+
+/-- `U(g, p)`. -/
+def Ev {T : C} (g : T ⟶ M.carrier OCSort.obs) (p : T ⟶ M.carrier OCSort.gen) : Prop :=
+  (M.rel OCRel.ev).Factors
+    (show T ⟶ ctx M.carrier [OCSort.gen, OCSort.obs] from lift (lift (toUnit T) g) p)
+
+/-- The endpoint `ℓ : C → P`. -/
+def endpoint : M.carrier OCSort.idx ⟶ M.carrier OCSort.gen :=
+  (show M.carrier OCSort.idx ⟶ ctx M.carrier [OCSort.idx] from lift (toUnit _) (𝟙 _)) ≫
+    M.op ()
+
+omit [Regular C] [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+@[simp] theorem interp_var {Γ : List OCSort} {s : OCSort} (v : Var Γ s) :
+    (Term.var v : Term ocSignature Γ s).interp M = v.proj := rfl
+
+omit [Regular C] [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+@[simp] theorem interp_endpointT {Γ : List OCSort} (c : Term ocSignature Γ OCSort.idx) :
+    (endpointT c).interp M = c.interp M ≫ endpoint M := by
+  have e : (lift (toUnit _) (c.interp M) : ctx M.carrier Γ ⟶ 𝟙_ C ⊗ M.carrier OCSort.idx) =
+      c.interp M ≫ lift (toUnit _) (𝟙 _) := by
+    rw [comp_lift, comp_toUnit, Category.comp_id]
+  exact (congrArg (fun x => x ≫ M.op ()) e).trans (Category.assoc _ _ _)
+
+@[simp] theorem factors_leF {Γ : List OCSort} (p q : Term ocSignature Γ OCSort.gen) {T : C}
+    (w : T ⟶ ctx M.carrier Γ) :
+    ((leF p q).interp M).Factors w ↔ Le M (w ≫ p.interp M) (w ≫ q.interp M) := by
+  simp only [leF, Formula.interp, holds_pull]
+  have e : (w ≫ lift (lift (toUnit _) (p.interp M)) (q.interp M) :
+      T ⟶ (𝟙_ C ⊗ M.carrier OCSort.gen) ⊗ M.carrier OCSort.gen) =
+      lift (lift (toUnit T) (w ≫ p.interp M)) (w ≫ q.interp M) := by
+    rw [comp_lift, comp_lift, comp_toUnit]
+  exact Iff.of_eq (congrArg (M.rel OCRel.le).Factors e)
+
+@[simp] theorem factors_memF {Γ : List OCSort} (c : Term ocSignature Γ OCSort.idx)
+    (p : Term ocSignature Γ OCSort.gen) {T : C} (w : T ⟶ ctx M.carrier Γ) :
+    ((memF c p).interp M).Factors w ↔ Mem M (w ≫ c.interp M) (w ≫ p.interp M) := by
+  simp only [memF, Formula.interp, holds_pull]
+  have e : (w ≫ lift (lift (toUnit _) (c.interp M)) (p.interp M) :
+      T ⟶ (𝟙_ C ⊗ M.carrier OCSort.idx) ⊗ M.carrier OCSort.gen) =
+      lift (lift (toUnit T) (w ≫ c.interp M)) (w ≫ p.interp M) := by
+    rw [comp_lift, comp_lift, comp_toUnit]
+  exact Iff.of_eq (congrArg (M.rel OCRel.mem).Factors e)
+
+@[simp] theorem factors_evF {Γ : List OCSort} (g : Term ocSignature Γ OCSort.obs)
+    (p : Term ocSignature Γ OCSort.gen) {T : C} (w : T ⟶ ctx M.carrier Γ) :
+    ((evF g p).interp M).Factors w ↔ Ev M (w ≫ g.interp M) (w ≫ p.interp M) := by
+  simp only [evF, Formula.interp, holds_pull]
+  have e : (w ≫ lift (lift (toUnit _) (g.interp M)) (p.interp M) :
+      T ⟶ (𝟙_ C ⊗ M.carrier OCSort.obs) ⊗ M.carrier OCSort.gen) =
+      lift (lift (toUnit T) (w ≫ g.interp M)) (w ≫ p.interp M) := by
+    rw [comp_lift, comp_lift, comp_toUnit]
+  exact Iff.of_eq (congrArg (M.rel OCRel.ev).Factors e)
+
+@[simp] theorem factors_conj {Γ : List OCSort} (φ ψ : Formula ocSignature Γ) {T : C}
+    (w : T ⟶ ctx M.carrier Γ) :
+    ((Formula.conj φ ψ).interp M).Factors w ↔ (φ.interp M).Factors w ∧ (ψ.interp M).Factors w :=
+  holds_inf ..
+
+@[simp] theorem factors_top {Γ : List OCSort} {T : C} (w : T ⟶ ctx M.carrier Γ) :
+    ((Formula.top : Formula ocSignature Γ).interp M).Factors w :=
+  holds_top _
+
+/-- The empty generalized element. -/
+def nil (T : C) : T ⟶ ctx M.carrier [] := toUnit T
+
+/-- Extension of a generalized element of `ctx Γ` by one of `X s`. -/
+def cons {Γ : List OCSort} {s : OCSort} {T : C} (w : T ⟶ ctx M.carrier Γ) (x : T ⟶ M.carrier s) :
+    T ⟶ ctx M.carrier (s :: Γ) := lift w x
+
+omit [Regular C] [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+@[reassoc (attr := simp)] theorem cons_proj_zero {Γ : List OCSort} {s : OCSort} {T : C} (w : T ⟶ ctx M.carrier Γ)
+    (x : T ⟶ M.carrier s) : cons M w x ≫ (Var.zero : Var (s :: Γ) s).proj = x :=
+  lift_snd _ _
+
+omit [Regular C] [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
+@[reassoc (attr := simp)] theorem cons_proj_succ {Γ : List OCSort} {s t : OCSort} {T : C}
+    (w : T ⟶ ctx M.carrier Γ) (x : T ⟶ M.carrier s) (v : Var Γ t) :
+    cons M w x ≫ (Var.succ v : Var (s :: Γ) t).proj = w ≫ v.proj :=
+  lift_fst_assoc _ _ _
+
+theorem factors_ex {Γ : List OCSort} {s : OCSort} (φ : Formula ocSignature (s :: Γ)) {T : C}
+    (w : T ⟶ ctx M.carrier Γ) :
+    ((Formula.ex s φ).interp M).Factors w ↔
+      Locally T (fun _ e => ∃ r : _ ⟶ M.carrier s, (φ.interp M).Factors (cons M (e ≫ w) r)) := by
+  simp only [Formula.interp]
+  refine (holds_exists (fst _ _)
+    (φ.interp M : Subobject (ctx M.carrier Γ ⊗ M.carrier s)) w).trans ?_
+  constructor
+  · intro h
+    refine h.map fun S e ⟨a, ha, hφ⟩ => ⟨a ≫ snd _ _, ?_⟩
+    have : cons M (e ≫ w) (a ≫ snd _ _) = a := by
+      apply CartesianMonoidalCategory.hom_ext <;> simp [cons, ha]
+    rwa [this]
+  · intro h
+    exact h.map fun S e ⟨r, hr⟩ => ⟨lift (e ≫ w) r, lift_fst .., hr⟩
+
+/-- The axioms of `ocTheory` at generalized elements. -/
+structure Laws : Prop where
+  refl : ∀ ⦃T : C⦄ (p : T ⟶ M.carrier OCSort.gen), Le M p p
+  trans : ∀ ⦃T : C⦄ {p q r : T ⟶ M.carrier OCSort.gen}, Le M p q → Le M q r → Le M p r
+  inhabited : ∀ ⦃T : C⦄ (c : T ⟶ M.carrier OCSort.idx),
+    Locally T (fun _ e => ∃ p, Mem M (e ≫ c) p)
+  lower : ∀ ⦃T : C⦄ {c : T ⟶ M.carrier OCSort.idx} {p q : T ⟶ M.carrier OCSort.gen},
+    Mem M c p → Le M q p → Mem M c q
+  directed : ∀ ⦃T : C⦄ {c : T ⟶ M.carrier OCSort.idx} {p q : T ⟶ M.carrier OCSort.gen},
+    Mem M c p → Mem M c q →
+      Locally T (fun _ e => ∃ r, Mem M (e ≫ c) r ∧ Le M (e ≫ p) r ∧ Le M (e ≫ q) r)
+  upper : ∀ ⦃T : C⦄ {g : T ⟶ M.carrier OCSort.obs} {p q : T ⟶ M.carrier OCSort.gen},
+    Ev M g p → Le M p q → Ev M g q
+  compat : ∀ ⦃T : C⦄ {g : T ⟶ M.carrier OCSort.obs} {c : T ⟶ M.carrier OCSort.idx},
+    Ev M g (c ≫ endpoint M) →
+      Locally T (fun _ e => ∃ p, Mem M (e ≫ c) p ∧ Ev M (e ≫ g) p)
+
+/-- The axioms of `ocTheory` are valid exactly when their readings at generalized elements
+hold. -/
+theorem valid_iff :
+    (∀ a, (ocPremise a).interp M ≤ (ocConclusion a).interp M) ↔ Laws M := by
+  constructor
+  · intro h
+    have hrefl : (Formula.top : Formula ocSignature [OCSort.gen]).interp M ≤
+        (leF v₀ v₀).interp M := h .refl
+    have htrans : (Formula.conj (leF v₂ v₁) (leF v₁ v₀) :
+        Formula ocSignature [OCSort.gen, OCSort.gen, OCSort.gen]).interp M ≤
+        (leF v₂ v₀).interp M := h .trans
+    have hinh : (Formula.top : Formula ocSignature [OCSort.idx]).interp M ≤
+        (Formula.ex OCSort.gen (memF v₁ v₀)).interp M := h .inhabited
+    have hlower : (Formula.conj (memF v₂ v₁) (leF v₀ v₁) :
+        Formula ocSignature [OCSort.gen, OCSort.gen, OCSort.idx]).interp M ≤
+        (memF v₂ v₀).interp M := h .lower
+    have hdir : (Formula.conj (memF v₂ v₁) (memF v₂ v₀) :
+        Formula ocSignature [OCSort.gen, OCSort.gen, OCSort.idx]).interp M ≤
+        (Formula.ex OCSort.gen (.conj (memF v₃ v₀) (.conj (leF v₂ v₀) (leF v₁ v₀)))).interp M :=
+      h .directed
+    have hupper : (Formula.conj (evF v₂ v₁) (leF v₁ v₀) :
+        Formula ocSignature [OCSort.gen, OCSort.gen, OCSort.obs]).interp M ≤
+        (evF v₂ v₀).interp M := h .upper
+    have hcompat : (evF v₁ (endpointT v₀) : Formula ocSignature [OCSort.idx, OCSort.obs]).interp M ≤
+        (Formula.ex OCSort.gen (.conj (memF v₁ v₀) (evF v₂ v₀))).interp M := h .compat
+    refine ⟨fun T p => ?_, fun T p q r hpq hqr => ?_, fun T c => ?_, fun T c p q hp hqp => ?_,
+      fun T c p q hp hq => ?_, fun T g p q hp hpq => ?_, fun T g c hc => ?_⟩
+    · have := le_iff_holds.mp hrefl (cons M (nil M T) p) (holds_top _)
+      simpa only [factors_leF, interp_var, cons_proj_zero] using this
+    · have := le_iff_holds.mp htrans (cons M (cons M (cons M (nil M T) p) q) r)
+        (by simpa only [factors_conj, factors_leF, interp_var, cons_proj_zero, cons_proj_succ]
+          using And.intro hpq hqr)
+      simpa only [factors_leF, interp_var, cons_proj_zero, cons_proj_succ] using this
+    · have := le_iff_holds.mp hinh (cons M (nil M T) c) (holds_top _)
+      rw [factors_ex] at this
+      refine this.map fun S e ⟨r, hr⟩ => ⟨r, ?_⟩
+      simpa only [factors_memF, interp_var, cons_proj_zero, cons_proj_succ, Category.assoc]
+        using hr
+    · have := le_iff_holds.mp hlower (cons M (cons M (cons M (nil M T) c) p) q)
+        (by simpa only [factors_conj, factors_leF, factors_memF, interp_var, cons_proj_zero,
+          cons_proj_succ] using And.intro hp hqp)
+      simpa only [factors_memF, interp_var, cons_proj_zero, cons_proj_succ] using this
+    · have := le_iff_holds.mp hdir (cons M (cons M (cons M (nil M T) c) p) q)
+        (by simpa only [factors_conj, factors_memF, interp_var, cons_proj_zero,
+          cons_proj_succ] using And.intro hp hq)
+      rw [factors_ex] at this
+      refine this.map fun S e ⟨r, hr⟩ => ⟨r, ?_⟩
+      simpa only [factors_conj, factors_leF, factors_memF, interp_var, cons_proj_zero,
+        cons_proj_succ, Category.assoc] using hr
+    · have := le_iff_holds.mp hupper (cons M (cons M (cons M (nil M T) g) p) q)
+        (by simpa only [factors_conj, factors_leF, factors_evF, interp_var, cons_proj_zero,
+          cons_proj_succ] using And.intro hp hpq)
+      simpa only [factors_evF, interp_var, cons_proj_zero, cons_proj_succ] using this
+    · have := le_iff_holds.mp hcompat (cons M (cons M (nil M T) g) c)
+        (by simpa only [factors_evF, interp_endpointT, interp_var, cons_proj_zero,
+          cons_proj_zero_assoc, cons_proj_succ] using hc)
+      rw [factors_ex] at this
+      refine this.map fun S e ⟨r, hr⟩ => ⟨r, ?_⟩
+      simpa only [factors_conj, factors_memF, factors_evF, interp_var, cons_proj_zero,
+        cons_proj_succ, Category.assoc] using hr
+  · intro L a
+    cases a
+    · change (Formula.top : Formula ocSignature [OCSort.gen]).interp M ≤ (leF v₀ v₀).interp M
+      refine le_iff_holds.mpr fun T w _ => ?_
+      simpa only [factors_leF, interp_var] using L.refl (w ≫ Var.zero.proj)
+    · change (Formula.conj (leF v₂ v₁) (leF v₁ v₀) :
+        Formula ocSignature [OCSort.gen, OCSort.gen, OCSort.gen]).interp M ≤
+        (leF v₂ v₀).interp M
+      refine le_iff_holds.mpr fun T w hw => ?_
+      simp only [factors_conj, factors_leF, interp_var] at hw ⊢
+      exact L.trans hw.1 hw.2
+    · change (Formula.top : Formula ocSignature [OCSort.idx]).interp M ≤
+        (Formula.ex OCSort.gen (memF v₁ v₀)).interp M
+      refine le_iff_holds.mpr fun T w _ => ?_
+      rw [factors_ex]
+      refine (L.inhabited (w ≫ Var.zero.proj)).map fun S e ⟨r, hr⟩ => ⟨r, ?_⟩
+      simpa only [factors_memF, interp_var, cons_proj_zero, cons_proj_succ, Category.assoc]
+        using hr
+    · change (Formula.conj (memF v₂ v₁) (leF v₀ v₁) :
+        Formula ocSignature [OCSort.gen, OCSort.gen, OCSort.idx]).interp M ≤
+        (memF v₂ v₀).interp M
+      refine le_iff_holds.mpr fun T w hw => ?_
+      simp only [factors_conj, factors_leF, factors_memF, interp_var] at hw ⊢
+      exact L.lower hw.1 hw.2
+    · change (Formula.conj (memF v₂ v₁) (memF v₂ v₀) :
+        Formula ocSignature [OCSort.gen, OCSort.gen, OCSort.idx]).interp M ≤
+        (Formula.ex OCSort.gen (.conj (memF v₃ v₀) (.conj (leF v₂ v₀) (leF v₁ v₀)))).interp M
+      refine le_iff_holds.mpr fun T w hw => ?_
+      simp only [factors_conj, factors_memF, interp_var] at hw
+      rw [factors_ex]
+      refine (L.directed hw.1 hw.2).map fun S e ⟨r, hr⟩ => ⟨r, ?_⟩
+      simpa only [factors_conj, factors_leF, factors_memF, interp_var, cons_proj_zero,
+        cons_proj_succ, Category.assoc] using hr
+    · change (Formula.conj (evF v₂ v₁) (leF v₁ v₀) :
+        Formula ocSignature [OCSort.gen, OCSort.gen, OCSort.obs]).interp M ≤
+        (evF v₂ v₀).interp M
+      refine le_iff_holds.mpr fun T w hw => ?_
+      simp only [factors_conj, factors_leF, factors_evF, interp_var] at hw ⊢
+      exact L.upper hw.1 hw.2
+    · change (evF v₁ (endpointT v₀) : Formula ocSignature [OCSort.idx, OCSort.obs]).interp M ≤
+        (Formula.ex OCSort.gen (.conj (memF v₁ v₀) (evF v₂ v₀))).interp M
+      refine le_iff_holds.mpr fun T w hw => ?_
+      simp only [factors_evF, interp_endpointT, interp_var] at hw
+      rw [factors_ex]
+      have hw' : Ev M (w ≫ (Var.succ Var.zero : Var [OCSort.idx, OCSort.obs] _).proj)
+          ((w ≫ (Var.zero : Var [OCSort.idx, OCSort.obs] _).proj) ≫ endpoint M) := by
+        simpa only [Category.assoc] using hw
+      refine (L.compat hw').map fun S e ⟨r, hr⟩ => ⟨r, ?_⟩
+      simpa only [factors_conj, factors_memF, factors_evF, interp_var, cons_proj_zero,
+        cons_proj_succ, Category.assoc] using hr
+
+end OCStructure
+
+end Semantics
+
+/-! ## Internal models as observed presentations -/
+
+section Interpretation
+
+variable [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)]
+
+omit [CartesianMonoidalCategory C] [MonoidalClosed C] [∀ X : C, Max (Subobject X)]
+  [∀ X : C, Bot (Subobject X)] in
+theorem factors_imageSubobject {X Y T : C} (f : X ⟶ Y) (x : T ⟶ Y) :
+    (imageSubobject f).Factors x ↔ Locally T (fun _ e => ∃ a : _ ⟶ X, a ≫ f = e ≫ x) := by
+  have h : (Subobject.«exists» f).obj ⊤ = imageSubobject f := by
+    rw [Subobject.top_eq_id, Subobject.exists_mk_eq_imageSubobject, Category.id_comp]
+  rw [← h, holds_exists]
+  exact ⟨fun h => h.map fun _ _ ⟨a, ha, _⟩ => ⟨a, ha⟩,
+    fun h => h.map fun _ _ ⟨a, ha⟩ => ⟨a, ha, holds_top _⟩⟩
+
+namespace OCModel
+
+variable (M : Model (C := C) ρ σ ocTheory)
+
+open OCStructure
+
+omit [MonoidalClosed C] in
+theorem laws : Laws M.toStructure := (valid_iff _).mp M.valid
+
+/-- The order matrix `{(p, q) | p ≤ q}` on the generators. -/
+def leMatrix : Subobject (M.carrier OCSort.gen ⊗ M.carrier OCSort.gen) :=
+  pull (lift (lift (toUnit _) (fst _ _)) (snd _ _) :
+    _ ⟶ ctx M.carrier [OCSort.gen, OCSort.gen]) (M.rel OCRel.le)
+
+omit [MonoidalClosed C] in
+theorem factors_leMatrix {T : C} (p q : T ⟶ M.carrier OCSort.gen) :
+    (leMatrix M).Factors (lift p q) ↔ Le M.toStructure p q := by
+  refine (holds_pull _ _ _).trans ?_
+  have e : (lift p q ≫ lift (lift (toUnit _) (fst _ _)) (snd _ _) :
+      T ⟶ (𝟙_ C ⊗ M.carrier OCSort.gen) ⊗ M.carrier OCSort.gen) = lift (lift (toUnit T) p) q := by
+    simp
+  exact Iff.of_eq (congrArg (M.rel OCRel.le).Factors e)
+
+/-- The internal preorder of generators. -/
+def base : OmegaCat ρ :=
+  OmegaCat.ofMatrix (leMatrix M) (fun _ x => (factors_leMatrix M x x).mpr ((laws M).refl x))
+    (fun _ _ _ _ h₁ h₂ => (factors_leMatrix M _ _).mpr
+      ((laws M).trans ((factors_leMatrix M _ _).mp h₁) ((factors_leMatrix M _ _).mp h₂)))
+
+omit [MonoidalClosed C] in
+theorem relates_base {T : C} (p q : T ⟶ M.carrier OCSort.gen) :
+    (base M).relates p q ↔ Le M.toStructure p q := by
+  simp only [base, OmegaCat.relates, OmegaCat.matrix_ofMatrix]
+  exact factors_leMatrix M p q
+
+/-- Row membership as a family of subobjects of `P` over `C`. -/
+def memFamily : Subobject (M.carrier OCSort.gen ⊗ M.carrier OCSort.idx) :=
+  pull (lift (lift (toUnit _) (snd _ _)) (fst _ _) :
+    _ ⟶ ctx M.carrier [OCSort.gen, OCSort.idx]) (M.rel OCRel.mem)
+
+omit [MonoidalClosed C] in
+theorem holds_memFamily {T : C} (p : T ⟶ M.carrier OCSort.gen) (c : T ⟶ M.carrier OCSort.idx) :
+    Family.Holds (memFamily M) p c ↔ Mem M.toStructure c p := by
+  refine (holds_pull _ _ _).trans ?_
+  have e : (lift p c ≫ lift (lift (toUnit _) (snd _ _)) (fst _ _) :
+      T ⟶ (𝟙_ C ⊗ M.carrier OCSort.idx) ⊗ M.carrier OCSort.gen) =
+      lift (lift (toUnit T) c) p := by
+    simp
+  exact Iff.of_eq (congrArg (M.rel OCRel.mem).Factors e)
+
+omit [MonoidalClosed C] in
+/-- The rows are ideals: lower, inhabited and directed. -/
+theorem isIdeal : Ideal.IsIdeal (base M) (memFamily M) where
+  lower _ _ _ hab hb := (holds_memFamily M _ _).mpr
+    ((laws M).lower ((holds_memFamily M _ _).mp hb) ((relates_base M _ _).mp hab))
+  inhabited j := ((laws M).inhabited j).map fun _ _ ⟨p, hp⟩ => ⟨p, (holds_memFamily M _ _).mpr hp⟩
+  directed _ _ _ ha hb := ((laws M).directed ((holds_memFamily M _ _).mp ha)
+    ((holds_memFamily M _ _).mp hb)).map fun _ _ ⟨r, hr, har, hbr⟩ =>
+      ⟨r, (holds_memFamily M _ _).mpr hr, (relates_base M _ _).mpr har,
+        (relates_base M _ _).mpr hbr⟩
+
+/-- Observation evaluation as a family of subobjects of `P` over `G`. -/
+def evFamily : Subobject (M.carrier OCSort.gen ⊗ M.carrier OCSort.obs) :=
+  pull (lift (lift (toUnit _) (snd _ _)) (fst _ _) :
+    _ ⟶ ctx M.carrier [OCSort.gen, OCSort.obs]) (M.rel OCRel.ev)
+
+omit [MonoidalClosed C] in
+theorem holds_evFamily {T : C} (p : T ⟶ M.carrier OCSort.gen) (g : T ⟶ M.carrier OCSort.obs) :
+    Family.Holds (evFamily M) p g ↔ Ev M.toStructure g p := by
+  refine (holds_pull _ _ _).trans ?_
+  have e : (lift p g ≫ lift (lift (toUnit _) (snd _ _)) (fst _ _) :
+      T ⟶ (𝟙_ C ⊗ M.carrier OCSort.obs) ⊗ M.carrier OCSort.gen) =
+      lift (lift (toUnit T) g) p := by
+    simp
+  exact Iff.of_eq (congrArg (M.rel OCRel.ev).Factors e)
+
+omit [MonoidalClosed C] in
+theorem isUpper : Upper.IsUpper (base M) (evFamily M) := fun _ _ _ _ hpq hp =>
+  (holds_evFamily M _ _).mpr ((laws M).upper ((holds_evFamily M _ _).mp hp)
+    ((relates_base M _ _).mp hpq))
+
+/-- The upper predicate `U(g, -)` named by an observation generator. -/
+def generator : M.carrier OCSort.obs ⟶ (Upper.obj (base M)).carrier :=
+  Upper.encode (base M) (evFamily M) (isUpper M)
+
+theorem mem_generator {T : C} (p : T ⟶ M.carrier OCSort.gen) (g : T ⟶ M.carrier OCSort.obs) :
+    Upper.Mem (base M) p (g ≫ generator M) ↔ Ev M.toStructure g p := by
+  exact (Upper.mem_encode (base M) (evFamily M) (isUpper M) p g).trans (holds_evFamily M p g)
+
+/-- The rows `I : C → Idl P`. -/
+def cover : M.carrier OCSort.idx ⟶ (Ideal.obj (base M)).carrier :=
+  Ideal.encode (base M) (memFamily M) (isIdeal M)
+
+theorem mem_cover {T : C} (p : T ⟶ M.carrier OCSort.gen) (c : T ⟶ M.carrier OCSort.idx) :
+    Ideal.Mem (base M) p (c ≫ cover M) ↔ Mem M.toStructure c p := by
+  exact (Ideal.mem_encode (base M) (memFamily M) (isIdeal M) p c).trans (holds_memFamily M p c)
+
+/-- The directed-cover presentation `ℓ(c) ◁ I_c` of a model. -/
+abbrev coverPresentation : CoverPresentation ρ where
+  base := base M
+  index := M.carrier OCSort.idx
+  endpoint := endpoint M.toStructure
+  cover := cover M
+
+/-- The generating observations `{U(g, -) | g ∈ G}`. -/
+def generators : Subobject (Upper.obj (base M)).carrier := imageSubobject (generator M)
+
+/-- Cover compatibility makes every generator compatible (4.8). -/
+theorem generators_le_compatible : generators M ≤ (coverPresentation M).compatible := by
+  refine le_iff_holds.mpr fun T U hU => ?_
+  rw [generators, factors_imageSubobject] at hU
+  rw [← locally_holds_iff]
+  refine hU.map fun S e ⟨g, hg⟩ => ?_
+  rw [← hg, CoverPresentation.factors_compatible]
+  intro T' e' c hc
+  have hc' : Ev M.toStructure (e' ≫ g) (c ≫ endpoint M.toStructure) :=
+    (mem_generator M _ (e' ≫ g)).mp (by rw [Category.assoc]; exact hc)
+  refine ((laws M).compat hc').map fun V d ⟨p, hp, hpe⟩ => ⟨p, ?_, ?_⟩
+  · have := (mem_cover M p (d ≫ c)).mpr hp
+    simpa only [Category.assoc] using this
+  · have := (mem_generator M p (d ≫ e' ≫ g)).mpr (by simpa only [Category.assoc] using hpe)
+    simpa only [Category.assoc] using this
+
+/-- An internal model of `ocTheory` as an observed directed-cover presentation. Its
+observation structure is the observation closure of the generators (Section C.6). -/
+def toObservedPresentation : ObservedPresentation ρ σ where
+  pres := coverPresentation M
+  obs := generated σ (base M) (generators M)
+  isObservation := generated_isObservation _
+  obs_compatible := generated_le
+    (CoverPresentation.compatible_isObservation (coverPresentation M))
+    (generators_le_compatible M)
+
+end OCModel
+
+end Interpretation
+
+end ObservedCoverTheory
+
 end EffectiveDomainTheory
