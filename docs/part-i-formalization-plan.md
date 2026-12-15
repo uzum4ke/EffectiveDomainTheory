@@ -428,3 +428,80 @@ checked for `relates_iff`, `Partial.monad`, `toOmega_relates_iff`, `supArrow_eq_
 `idealLambda_value`, `algebraMonad`, `algebraMonad_a_value`, `comparisonIso`,
 `comparisonNatIso`, `comparisonIso_mult`, `comparison_sup_value`, `toLift_defined_iff`,
 `mem_positive_toLift`, `admissible_value_toLift` and `admissible_memberFamily_ofLift`.
+
+## M7 declaration ledger
+
+`RT(B, A)` is the exact completion of assemblies over a relative PCA `B ↪ A`
+(`RelativePCA`). Names lie in `A` and trackers lie in `B` (`p.permitted`). Global elements
+are tracked maps from the terminal object, that is, elements with a *permitted* name
+(`Assembly.Point`). No statement assumes that an ambient name gives a global element. Modest
+objects are presented by PERs on `A`: `perCover ρ ↠ perAssembly ρ` is `P_ρ ↠ X_ρ`.
+
+| Part I items | Lean declarations |
+| --- | --- |
+| §5.1 programs, Lemma 5.2 | [RelativePrograms](../EffectiveDomainTheory/RelativePrograms.lean): `bit`, `app₂_bit`, `numeral`, `succCode`, `fixCode`, `iterAt`, `diagCode`, `StreamName`, `searchCode`, `search_spec` (Lemma 5.2). |
+| §5.1 numerals, bits, streams | [RelativeStreams](../EffectiveDomainTheory/RelativeStreams.lean): `numerals`, `numeralObject_isNNO`, `bits`, `bitCoproduct`, `streams`, `streamObjectIso`, `streams_realizes_iff`, `stream_family_name`. |
+| Lemma 5.3, §5.1.1 | [RelativeFiniteHits](../EffectiveDomainTheory/RelativeFiniteHits.lean): `streamObservation`, `sigmaTruth` (`Σ`), `hitAssembly` (`H_θ`), `hitProj`, `hitProj_image`, `support_order` (Lemma 5.3), `hitSearch`, `streamClassifier_eq_iff`, `semidecidable_denoteRaw_iff`, `semidecidable_iff_locally_stream`. |
+| Theorem 5.5 | [RelativeDominance](../EffectiveDomainTheory/RelativeDominance.lean): `guardTerm`, `compositeCode`, `assembly_domain_comp`, `rosoliniDominance`, `assembly_exists_numerals`, `numerals_overt`. [RelativeModel](../EffectiveDomainTheory/RelativeModel.lean): `streamObservation_exists`, `streamObjectIso_finiteHit`, `rosoliniImage_finiteHit`, `isRosoliniDominant`, `numerals_overt_generic`. |
+| Proposition 5.1, Theorem 5.4, Lemma 5.6 | [RelativeModest](../EffectiveDomainTheory/RelativeModest.lean): `PER`, `perAssembly`, `perCover`, `perQuotient`, `modest_iso_perAssembly` (5.1), `perMap`, `perMap_surjective`, `perMap_eq_iff` (5.1), `IsModest.product`, `IsModest.exponential`, `IsModest.of_mono`, `IsModestObject.prod`, `IsModestObject.exponential`, `IsModestObject.of_mono`, `functionPER` (5.6), `SupportInvariant`, `pullback_exists_streamClassifier`, `exists_stream_of_map`, `exists_map_of_stream`, `finiteHitClassification` (5.4). |
+| Lemma 5.7 | [RelativeSigma](../EffectiveDomainTheory/RelativeSigma.lean): `sigmaAssembly`, `sigmaObservation_mono`, `sigmaIso`, `sigma_kernelPER_iff`, `sigma_modest`; one-element case `unitPCA`, `tracked_of_subsingleton`, `IsModestObject.subterminal`, `sigmaIsoBits`. |
+| Theorem 5.8 | [RelativeRoundedPoints](../EffectiveDomainTheory/RelativeRoundedPoints.lean): `points_mono_sigmaPower`, `points_modest`, `points_perPresentation`, `points_modest_of_subsingleton`, `roundedPoints_modest`. |
+| Proposition 5.9, Lemma 5.10 | Generic, in a regular category: [ProjectiveExtraction](../EffectiveDomainTheory/ProjectiveExtraction.lean) `interpretedRelation`, `coverComparison`, `transportComparison_regularEpi`, `extensional_cover_criterion` (5.9), `ProofNames`, `witness_extraction`, `witness_extraction_exists` (5.10). In `RT(B, A)`: [RelativeExtraction](../EffectiveDomainTheory/RelativeExtraction.lean) `regularProjective_quotientObject`, `equalityNames`, `transportNames`, `EqualityTransport`, `relative_extensional_cover_criterion` (5.9), `partitionedProofNames`, `relative_witness_extraction` (5.10). |
+| Lemma 5.11, Corollary 5.12 | [RelativeFormulas](../EffectiveDomainTheory/RelativeFormulas.lean): `ProofCover` (a partitioned `P_R` with endpoint image `P ×_X R`), the clauses `ProofCover.equality`, `ProofCover.substitute`, `ProofCover.ofStream`, `ProofCover.top`, `ProofCover.bot` (empty assembly), `ProofCover.inf` (`P_φ ×_P P_ψ`), `ProofCover.sup` (tagged sum `sumAssembly` with the case tracker `caseCode`), `ProofCover.exists` (witness kept in the proof name), `NameContext`, `NameContext.extend`, `Formula`, `Formula.interp`, `Formula.proofCover`, `Formula.cover_regularEpi` (5.11), `ProofCover.transport` (equality transport, 5.11), `ProofCover.compare`, `Formula.substitute_compare` (substitution, 5.11), `Formula.sequent_valid_iff`, `Formula.sequent_valid_iff_of_covers` (5.12 and independence of covers). |
+| §5.3.3, Proposition 5.13 | [RelativeEvaluator](../EffectiveDomainTheory/RelativeEvaluator.lean): `Evaluator`, `evaluators` (`C_ρ`, named by `⟨t, a⟩`), `evaluation`, `pullback_exists_streamClassifier_of_invariant`, `evaluator` (`C_ρ ↠ Σ^{X_ρ}`), `evaluator_presentsEvaluation`, `specialize`, `specialize_evaluation` (`p ↦ (σ_p, t, ε_P p)`), `exists_specialize_eq`, `SplitSearchPresentation` (5.1), `overt_iff_splitSearchPresentation` (5.13). |
+| Lemma 5.15 | [RelativeSearch](../EffectiveDomainTheory/RelativeSearch.lean): `universalExists`, `overt_iff_universal`, `imageSubobject_le_iff_exists_lift`, `exists_stream_of_semidecidable`, `coverEvaluation`, `PresentsEvaluation`, `exists_presentsEvaluation`, `witnessProj`, `search_on_general_carrier`. |
+| §5.6, §C.2.1: proper relative models | [RelativeModels](../EffectiveDomainTheory/RelativeModels.lean): `ambientNames`, `ambientNames_globalElements` (global elements of the ambient-name assembly are exactly `B`), `prodPCA`, `diagonalPCA` (`(Δ_A, A × A)`), `diagonalPCA_proper`, `diagonalPCA_not_isAbsolute`, `diagonal_globalElements`. |
+
+The exit criterion is met as follows.
+
+* A search over a presented overt carrier decodes to hit witnesses: in
+  `search_on_general_carrier` the maps `W → H_S` and `H_S → W` are tracked assembly maps over
+  the parameter cover. They descend because the image is invariant under the parameter kernel
+  pair. `overt_iff_splitSearchPresentation` specializes this to the universal evaluator.
+* The parameterized guarded composition is `compositeCode`, with
+  `assembly_exists_numerals`. Its domain is presented on hit witnesses (`assembly_domain_comp`).
+* The model library has a proper tracker sub-PCA: `diagonalPCA_proper`, and
+  `diagonalPCA_not_isAbsolute` shows that an ambient name need not give a global element.
+
+These are the representation choices.
+
+* `RT` has no coproducts. The tagged sum of the disjunction clause is the assembly
+  `sumAssembly`, which is a coproduct of assemblies (`sumDesc`, `sum_hom_ext`). Its two
+  inclusions jointly cover in `RT` (`sup_imageSubobject_sum`): a section is built through a
+  partitioned presentation.
+* Falsity uses the empty subassembly of the context. Every subobject of its quotient is total
+  (`subobject_eq_top_of_isEmpty`), so its image is `⊥`.
+* Contexts are `NameContext`s: a partitioned name assembly with a regular epic cover. A sort is
+  added with `NameContext.extend` and the product cover. The `Formula` atoms carry their
+  tracked data: evaluators of terms, the selected proof covers of ordinary relations, and
+  saturated streams of positive relations.
+* Equality transport (`ProofCover.transport`) is stated for a context presented by an assembly
+  cover `q : P ↠ X`, which is the PER situation of §5.3.2. It is derived from Proposition 5.9.
+* Theorem 5.8 proves modesty and the regular-epimorphic PER cover of `PtΣ(D_r)`. The explicit
+  description of that PER on stream names, which the manuscript gives informally, is not
+  separately formalized.
+
+The named models of C.1–C.2 are not constructed: the oracle Kleene algebras `K₁^Z`, the
+function algebra `K₂`, and its computable sub-PCA `K₂rec ⊆ K₂`. The absolute case is
+upstream `EffectiveTopos`: its `RelativePCA` has every element permitted and recovers the
+effective topos. The proper relative example in the library is the diagonal model, with its
+global-element calculation. Constructing `K₁^Z` needs oracle-relative universal machines.
+Constructing `K₂` needs the continuous application on Baire space with its `S` and `K`
+combinators. Both are standalone computability developments outside this milestone's proofs.
+
+The 14 M7 modules depend only on `propext`, `Classical.choice` and `Quot.sound`. This was
+checked for `search_spec`, `numeralObject_isNNO`, `support_order`,
+`semidecidable_denoteRaw_iff`, `rosoliniDominance`, `numerals_overt`,
+`modest_iso_perAssembly`, `perMap_eq_iff`, `IsModestObject.exponential`,
+`finiteHitClassification`, `sigmaIso`, `sigma_modest`, `sigmaIsoBits`,
+`isRosoliniDominant`, `numerals_overt_generic`, `extensional_cover_criterion`,
+`witness_extraction_exists`, `relative_extensional_cover_criterion`,
+`relative_witness_extraction`, `overt_iff_universal`, `search_on_general_carrier`,
+`roundedPoints_modest`, `points_perPresentation`, `ambientNames_globalElements`,
+`Formula.cover_regularEpi`, `Formula.sequent_valid_iff`,
+`Formula.sequent_valid_iff_of_covers`, `Formula.substitute_compare`,
+`ProofCover.transport`, `ProofCover.sup`, `ProofCover.bot`, `ProofCover.exists`,
+`sup_imageSubobject_sum`, `overt_iff_splitSearchPresentation`, `specialize_evaluation`,
+`exists_specialize_eq`, `evaluator_presentsEvaluation` and
+`pullback_exists_streamClassifier_of_invariant`. `diagonalPCA_proper` uses only `propext`
+and `Quot.sound`.
