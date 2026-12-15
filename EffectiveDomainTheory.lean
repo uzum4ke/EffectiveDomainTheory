@@ -95,3 +95,4 @@ import EffectiveDomainTheory.LiftedCoordinates
 import EffectiveDomainTheory.RelativePrograms
 import EffectiveDomainTheory.RelativeStreams
 import EffectiveDomainTheory.RelativeFiniteHits
+import EffectiveDomainTheory.RelativeDominance
