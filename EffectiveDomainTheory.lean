@@ -157,3 +157,4 @@ import EffectiveDomainTheory.SliceObservations
 import EffectiveDomainTheory.SlicePoints
 import EffectiveDomainTheory.SliceClosure
 import EffectiveDomainTheory.SliceLift
+import EffectiveDomainTheory.SliceAdmitted
