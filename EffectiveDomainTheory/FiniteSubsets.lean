@@ -137,6 +137,18 @@ theorem mem_adjoin_cases {y : T ⟶ X} {A : T ⟶ Power (Ω := Ω) X} {x : T ⟶
     (fun S e he => h2 e ((factors_eqRight (e ≫ y) (e ≫ A) (e ≫ x)).mp (by
       rwa [comp_lift, comp_lift] at he)))
 
+/-- `[y ∈ A ∪ {x}] = [y ∈ A] ∨ [y = x]`, as predicates on the context. -/
+theorem pull_mem_adjoin (y : T ⟶ X) (A : T ⟶ Power (Ω := Ω) X) (x : T ⟶ X) :
+    pull (lift y (lift A x ≫ adjoin ρ X)) (Family.universal ρ X) =
+      Truth.disj ρ (pull (lift y A) (Family.universal ρ X)) (pull (lift y x) (graph (𝟙 X))) := by
+  apply eq_of_holds
+  intro S e
+  rw [holds_pull, comp_lift, ← Category.assoc, comp_lift]
+  change Mem ρ (e ≫ y) (lift (e ≫ A) (e ≫ x) ≫ adjoin ρ X) ↔ _
+  rw [mem_adjoin_iff, Truth.holds_disj, Truth.holds_disj]
+  simp only [comp_lift, holds_pull, factors_graph_id, Category.assoc, lift_fst, lift_snd,
+    lift_snd_assoc]
+
 theorem comp_adjoin (e : S ⟶ T) (A : T ⟶ Power (Ω := Ω) X) (x : T ⟶ X) :
     e ≫ lift A x ≫ adjoin ρ X = lift (e ≫ A) (e ≫ x) ≫ adjoin ρ X := by
   rw [← Category.assoc, comp_lift]

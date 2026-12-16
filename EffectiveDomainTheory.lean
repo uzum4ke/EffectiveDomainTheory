@@ -136,3 +136,5 @@ import EffectiveDomainTheory.PredicateTransformers
 import EffectiveDomainTheory.NumeralObjects
 import EffectiveDomainTheory.DecidableLogic
 import EffectiveDomainTheory.FiniteSubsets
+import EffectiveDomainTheory.FiniteQuantifiers
+import EffectiveDomainTheory.FiniteOvertness
