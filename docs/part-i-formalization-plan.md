@@ -693,3 +693,101 @@ The same holds for the 5.17–5.24 and Theorem B declarations. The audit covered
 `traceIsoOfIso`, `splittingIsoOfIso_comm`, `trackedSemanticEquiv`, `trackedSquare`,
 `modest_closedUnderFiniteProducts`, `exists_tracked_canonical`, `theoremB_semantic`,
 `SearchablePresentation.theoremB_searchable` and `Relative.theoremB_realizability`.
+
+## M9 declaration ledger
+
+M9 is complete except for Proposition 6.10 (indexed semantics over slices); see the end of
+this section. The last sentence of Example 6.3 refers forward to Theorem 6.38: in the
+effective topos, `Tot` restricted to `PF` is not `Σ`-classified. That clause belongs to M11.
+
+Formalized:
+* the numerical and finite data of §6.1;
+* (6.1), Proposition 6.1, Theorem 6.2, (6.2) and (6.3);
+* §6.1.1, including the finite-information matrix of composition;
+* Example 6.3, up to the Theorem 6.38 clause;
+* §6.1.2;
+* Proposition 6.4, Theorem 6.5, Remark 6.6, Theorem 6.7, both parts of Theorem 6.8 and
+  Proposition 6.9.
+
+The exit criterion is met.
+* An observed numerical function is evaluated by `ev`, specialized by the transpose `lam` of
+  Theorem 6.2 and composed by `comp`. All three are maps of `EDcpoΣ`, so they apply to
+  functions given in an arbitrary context `X` as effective maps `X → F`. No program index
+  appears.
+* The extension criterion of Theorem 6.5 (`extends_iff`) requires the observation transpose
+  `g`. The Set model of Remark 6.6 shows that automatic extension fails.
+* Theorem 6.7 uses the basic approximants `r(b)` as witnesses. It is instantiated at the
+  rational cuts of Example 4.45, which have no compact elements.
+
+| Part I items | Lean declarations |
+| --- | --- |
+| §6.1, numerals and decidable logic | [NumeralObjects](../EffectiveDomainTheory/NumeralObjects.lean): `NumeralObject`, `iter`, `iter_zero`, `iter_succ`, `iter_unique` (iteration with parameters), `induction`, `degenerate_of_zero_eq_succ`, `pred`, `succ_pred`, `decidable_eq`, `admissible_eq`. [DecidableLogic](../EffectiveDomainTheory/DecidableLogic.lean): `Truth.disj`, `Truth.holds_disj`, `Truth.IsDecidable`, `Truth.IsDecidable.admissible`. |
+| §6.1, finite data | [FiniteSubsets](../EffectiveDomainTheory/FiniteSubsets.lean): `FinitePower.reach`, `FinitePower.finite`, `empty_finite`, `adjoin_finite`, `FinitePower.induction`. [FiniteQuantifiers](../EffectiveDomainTheory/FiniteQuantifiers.lean): `forallMem`, `forallMem_adjoin_iff`, `forallMem_valued`, `forallMem_sigma`, `decidable_mem`, `admissible_matrix`. [FiniteOvertness](../EffectiveDomainTheory/FiniteOvertness.lean): `FinitePower.adjoinPred`, `FinitePower.overt`. [FiniteGraphs](../EffectiveDomainTheory/FiniteGraphs.lean): `FiniteGraph.functional`, `isDecidable_functional`, `FiniteGraph.obj` (the object `G`), `relates_iff`, **`FiniteGraph.isPositiveBasis`**, `ofCode`, `empty`, `single`, `unionBelow`. |
+| (6.1), Proposition 6.1, (6.3) | [FunctionObject](../EffectiveDomainTheory/FunctionObject.lean): `FinitePower.exists_bound` (finitely many witnesses in an ideal are bounded by one member), `pres`, `observed` (`F`), `isSearchable`, `graph`, `mem_graph`, `graph_functional`, `partialMaps`, `subgraphs`, `mem_subgraphs`, `mem_iff_le_graph`, **`graphIso`** (Proposition 6.1), `mem_graph_sup`, `delta`, `delta_mem_obs`, `mem_obs_iff` (6.3), `trace_sigma`, `eq_union_delta`, `overtFamily_trace`. [TotalityExample](../EffectiveDomainTheory/TotalityExample.lean): `ext_graph` (elements of `F` are determined by their graphs), `graph_mono`. |
+| Theorem 6.2 | [NumericalExponential](../EffectiveDomainTheory/NumericalExponential.lean): `numeralsObs`, `liftedObs` (`N⊥`, Theorem 4.53), `applyArrow`, `fromFunction`, `functionIso`, `dcpoIso` (`F ≅ [N → N⊥]`), `evalDcpo`, `evalDcpo_eq_iff`, `comap_evalDcpo_positive`, `ev`, `mem_curryDcpo`, `curryDcpo`, `delta_comap_curry` (6.4), `ObservedDcpo.obs_insert`, `ObservedDcpo.obs_finiteMeet`, `obs_comap_curry`, `lam`, `eval_triangle`, `eq_lam_iff`, **`homEquiv`**, `homEquiv_naturality`. |
+| (6.2) | [FunctionPoints](../EffectiveDomainTheory/FunctionPoints.lean): `numerals_points`, `evPoint`, `usem` (`U_sem`), `usem_value`, `usem_extent_admissible`, `factors_usem_extent` (the domain of `U_sem` is jointly `Σ`-classified), `admissible_graph_defined`, `admissible_partialFamily`, `ofPartial`, `mem_ofPartial`, `ofPartial_points`, `pointsHom_value`, `mem_graph_pointsInv`, **`pointsIso`** (`PtΣ(F) ≅ (LΣ N)^N`). |
+| §6.1.1 | [TypedComposition](../EffectiveDomainTheory/TypedComposition.lean): `mem_graph_iff_ev`, `ev_lam`, `seqEval` (strength, lifting and multiplication), `seqEval_value`, **`comp`**, `ev_comp`, `mem_graph_comp` (relational composite), `comp_assoc_apply`, **`comp_assoc`**, `idPoint` (the total identity), `mem_graph_idPoint`, **`comp_id`**, **`id_comp`**. [FunctionPoints](../EffectiveDomainTheory/FunctionPoints.lean): `compPt`, `usem_compPt_value` (at effective points, composition of `Σ`-partial functions). [CompositionMatrix](../EffectiveDomainTheory/CompositionMatrix.lean): `witnessCat` (`G × G`), `overt_witnesses`, `stepFamily`, `stepFamily_mono`, `compMatrix`, `factors_compMatrix`, `admissible_stepFamily`, `admissible_compMatrix` (the witnesses form an overt finite-data object with a `Σ`-classified matrix), **`mem_comp_iff`** (a finite output graph is produced exactly when finite graphs of the inner and outer function contain the intermediate values). |
+| Example 6.3 | [TotalityExample](../EffectiveDomainTheory/TotalityExample.lean): `NumeralObject.induction_imp`, `NumeralObject.induction_eq`, `NumeralObject.add`, `add_zero`, `add_succ`, `add_comm`, `NumeralObject.lt`, `degenerate_of_add_succ_eq`, `degenerate_of_lt_self`, `stage` (`g_k = {(i, i) \| i < k}` by iteration), `stage_succ`, `stage_mem`, `chainGraph`, `chainGraph_le_add`, `chainPoint` (`↓g_k`), `chainPoint_le_add`, `chainIdeal`, `mem_graph_chainSup`, **`chainSup_eq_idPoint`** (the supremum is the total identity), `totalLocus`, `totality`, `total_chainSup`, `degenerate_of_total_le` (no member of the chain is total), **`not_isScott_totality`**, **`totality_not_mem_obs`**. |
+| §6.1.2 | [EnumerableSubsets](../EffectiveDomainTheory/EnumerableSubsets.lean): `basis` (`Fin(N)`), `isPositiveBasis`, `observed` (`W`), `factors_obs_iff`, `union`, `mem_union`, **`unionIso`** (with `Ω^N`), `mem_iff_le_union`, `finSubsets`, `mem_union_finSubsets`, `mem_union_sup`, `finSubsets_points`, `mem_union_iff_singleton`, `union_sigma`, **`pointsIso`** (`PtΣ(W) ≅ Σ^N`), `sigmaPowerIso`. |
+| Proposition 6.4 | [PointsObservations](../EffectiveDomainTheory/PointsObservations.lean): `Scott.compose`, `ObservedDcpo.compFamily`, `homComp`, `homName` (§6.2.1), `sierpinski`, `liftOneIso`, `sierpinskiIsoLift`, `sierpinski_points`, **`pointsIso`**, `pointsIso_naturality`, **`obsIso`**, `obsFamily`, `obsIso_naturality`, `valueAt_compFamily_point`, `ObservedPreorder.restrictObs`, `restrictObs_naturality` (square 6.5). |
+| Theorem 6.5 | [ChuRepresentation](../EffectiveDomainTheory/ChuRepresentation.lean): `ChuSpace`, `ChuSpace.homLocus`, `ChuSpace.compPairs`, `ChuSpace.homComp`, `chuFunctor`, `chuHom`, `homComp_chuHom`, `homName_id_chuHom`, `ApproximationPresentation.restrictObs_mono` (separation), `ObservedDcpo.IsSearchable`, `ObservedDcpo.SearchCat`, `rowFamily`, `rowFamily_rounded`, `chuExtension`, `valueAt_chuExtension`, `ChuSpace.prePost`, `chuExtend`, `family_ext_basic`, `family_ext_points`, `eq_of_ptMap_eq`, `gval_eq_comapAt`, `eq_obsMap_of_square`, `square_iff`, **`extends_iff`**, **`isIso_chuHom`**, **`searchChuFullyFaithful`**. |
+| Remark 6.6 | [RestrictionNotOnto](../EffectiveDomainTheory/RestrictionNotOnto.lean): `SetModel.sigma_eq_top`, `SetModel.oneLift`, `oneLift_points`, `not_exists_restrictObs_eq_botName`, **`not_epi_restrictObs`**, `not_extends_swap`, `not_exists_square_swap`, `topObs`, **`not_forall_extends`**, `Points.holds_observe`, `ObservedPreorder.mem_iff_of_restrictObs_eq`. |
+| Theorem 6.7 | [FiniteInformation](../EffectiveDomainTheory/FiniteInformation.lean): `roundedObs`, `factors_roundedObs_iff`, `basicRestrict`, `basicRestrict_locus`, `basicRestrict_toUpper`, **`finiteInfoIso`**, `value_finiteInfoIso_inv`, `mem_finiteInfoIso_inv` (6.8), `admissible_finiteInfo_conj`, `admissible_finiteInfo`, `observe_finiteInfoIso_inv`, `witness`, `ObservedPreorder.classifiedObs`, `image_witness`, `RationalOrder.finiteInfoIso`, `basicPointOf`, `finiteInfoIsoOf`, `finiteInfoIsoOf_hom_locus`, `mem_finiteInfoIsoOf_inv`, `image_witnessOf`. |
+| Theorem 6.8 | [AbstractRice](../EffectiveDomainTheory/AbstractRice.lean): `HasEffectiveBottom`, `IsDiscrete`, **`riceIso`** (on hom-objects), `eq_const_of_discrete`. [DiscreteDecisions](../EffectiveDomainTheory/DiscreteDecisions.lean): `OmegaCat.discrete`, `DiscreteDcpo.eq_of_mem`, `DiscreteDcpo.sup`, `DiscreteDcpo.dcpo`, `DiscreteDcpo.isScott`, `DiscreteDcpo.observed`, `observed_isDiscrete`, `Two.obj`, `DiscreteDcpo.two`, **`decisionIso`**, **`decision_const`**, `ObservedDcpo.partition_const`. |
+| Proposition 6.9 | [PredicateTransformers](../EffectiveDomainTheory/PredicateTransformers.lean): `Partial.observedMonad`, `positive` (`U⁺`), `diamond` (`f⋄`), `diamondUp`, `mem_diamondUp`, **`diamond_kleisli`**, **`diamond_eta`**, `diamond_kleisli'`, `diamond_eta'`, `diamondUp_meet`, `union_diamondUp`, `mem_union_diamondUp`, `mem_diamondUp_top`, `diamond_top_iff`, `diamond_top_iff_extent`, **`diamond_injective`**, `ObservedDcpo.relates_iff_obs_of_iso`. |
+| Proposition 6.10 | Not formalized; see below. |
+
+These are the representation choices.
+
+* `N` is a natural numbers object (`NumeralObject`). Iteration and induction with parameters
+  come from cartesian closure. Overtness of `N` (`Overt ρ σ 𝒩.N`), `⊥ ∈ Σ` and dominance of
+  `Σ` are explicit hypotheses where they are used.
+* The finite data are Kuratowski-finite subsets, reached from `∅` by adjoining elements. They
+  are not sorted lists. Disjunction is impredicative, because the regular category need not
+  have coproducts. For the same reason, `2` is the object of decidable truth values.
+  Overtness of finite subsets is proved by induction on the reachability stages, not by an
+  enumeration of lists.
+* Example 6.3 states "not Scott open" internally: if `Tot` were Scott open, the terminal
+  context would be degenerate (every truth value would hold). The chain `↓g_k` enters as the
+  ideal `{J | ∃k. J ≤ ↓g_k}` of `F`, which it generates. Addition and the strict order on `N`
+  are defined in the same module for this purpose.
+* The finite-information matrix of §6.1.1 bounds the intermediate-value witnesses once, in the
+  product ideal `g × f` of `G × G`.
+
+What remains open:
+
+* **Proposition 6.10.** The proposition concerns the slices `E/S` and the logical pullback
+  functors `u* : E/S → E/T`. Formalizing it requires two things:
+  * the slices as instances of the generic setting: regular and cartesian closed, with
+    `Ω_S`, `Σ_S` and `N_S`. This needs a topos hypothesis that the generic regular cartesian
+    closed `C` does not carry;
+  * a proof that a logical functor preserves each primitive (pullback, image, `∀`, power
+    objects, classification) and therefore each construction.
+
+  Neither Mathlib nor EffectiveTopos provides this for the present setting. What the library
+  does provide is substitution of parameters: every construction is stated for generalized
+  elements, stable under precomposition. Examples are `Upper.IsScott.substitute`,
+  `closure_substitute` and `familyEquiv_subst`. This is substitution in a fixed object, not
+  the slice comparison isomorphisms `u* JΣ,S(P) ≅ JΣ,T(u* P)`, `u* IdlS(D) ≅ IdlT(u* D)`,
+  `u* PS D ≅ PT(u* D)` and `u* LS D ≅ LT(u* D)`.
+* **Example 6.3, last clause.** It is Theorem 6.38, in M11.
+
+The axiom audit was run on the headline declarations of every M9 module. Each depends only on
+`propext`, `Classical.choice` and `Quot.sound`. The audited declarations are
+`ObservedDcpo.riceIso`, `ObservedDcpo.eq_const_of_discrete`, `ObservedDcpo.pointsIso`,
+`ObservedDcpo.pointsIso_naturality`, `ObservedDcpo.obsIso`, `ObservedDcpo.obsIso_naturality`,
+`ObservedDcpo.valueAt_compFamily_point` and `ObservedPreorder.restrictObs_naturality`. They
+also include `ObservedDcpo.isIso_chuHom`, `ObservedDcpo.searchChuFullyFaithful`,
+`ObservedDcpo.extends_iff`, `ApproximationPresentation.restrictObs_mono`,
+`SetModel.not_epi_restrictObs`, `SetModel.not_forall_extends`,
+`ApproximationPresentation.finiteInfoIso`, `ApproximationPresentation.image_witness`,
+`ApproximationPresentation.finiteInfoIsoOf` and `RationalOrder.finiteInfoIso`. Next come
+`DiscreteDcpo.decisionIso`, `DiscreteDcpo.decision_const`, `ObservedDcpo.partition_const`,
+`Partial.diamond_kleisli`, `Partial.diamond_eta`, `Partial.union_diamondUp`,
+`Partial.diamond_injective`, `Partial.diamond_top_iff_extent`, `NumeralObject.decidable_eq`,
+`FinitePower.overt` and `FiniteGraph.isPositiveBasis`. The `FunctionObject` declarations are
+`graphIso`, `mem_graph_sup`, `eq_union_delta`, `dcpoIso`, `homEquiv`, `homEquiv_naturality`,
+`comp_assoc`, `comp_id`, `id_comp`, `pointsIso`, `usem_extent_admissible`,
+`usem_compPt_value`, `mem_comp_iff`, `admissible_compMatrix`, `not_isScott_totality`,
+`totality_not_mem_obs` and `chainSup_eq_idPoint`. The audit ends with
+`EnumerableSubsets.unionIso` and `EnumerableSubsets.pointsIso`.
