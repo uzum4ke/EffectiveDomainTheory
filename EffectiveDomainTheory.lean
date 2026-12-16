@@ -143,3 +143,4 @@ import EffectiveDomainTheory.FunctionObject
 import EffectiveDomainTheory.NumericalExponential
 import EffectiveDomainTheory.TypedComposition
 import EffectiveDomainTheory.FunctionPoints
+import EffectiveDomainTheory.EnumerableSubsets
