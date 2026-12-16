@@ -146,3 +146,7 @@ import EffectiveDomainTheory.FunctionPoints
 import EffectiveDomainTheory.EnumerableSubsets
 import EffectiveDomainTheory.TotalityExample
 import EffectiveDomainTheory.CompositionMatrix
+import EffectiveDomainTheory.SliceRegular
+import EffectiveDomainTheory.SliceSubobjects
+import EffectiveDomainTheory.SliceClassifier
+import EffectiveDomainTheory.SliceClosed
