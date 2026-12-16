@@ -129,3 +129,4 @@ import EffectiveDomainTheory.TheoremB
 import EffectiveDomainTheory.AbstractRice
 import EffectiveDomainTheory.PointsObservations
 import EffectiveDomainTheory.ChuRepresentation
+import EffectiveDomainTheory.RestrictionNotOnto
