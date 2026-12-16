@@ -131,3 +131,4 @@ import EffectiveDomainTheory.PointsObservations
 import EffectiveDomainTheory.ChuRepresentation
 import EffectiveDomainTheory.RestrictionNotOnto
 import EffectiveDomainTheory.FiniteInformation
+import EffectiveDomainTheory.DiscreteDecisions
