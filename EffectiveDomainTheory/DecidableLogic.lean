@@ -1,19 +1,20 @@
 import EffectiveDomainTheory.SierpinskiDomain
+import EffectiveDomainTheory.LiftedDcpo
 
 /-!
 # Disjunction and decidable predicates (§6.1)
 
 The finite data of §6.1 (finite partial graphs, finite subsets) is decidable: membership,
 inclusion and compatibility are `Σ`-classified because they are decidable and `⊥ ∈ Σ`. Since
-the regular category need not have chosen coproducts, disjunction is the impredicative one,
+the regular category need not have chosen coproducts, disjunction is the impredicative one of
+§4.12,
 
   `P ∨ Q := ∀r : Ω [(P ⇒ r) ⇒ (Q ⇒ r) ⇒ r]`  (`Truth.disj`),
 
-with introduction and elimination into arbitrary truth values (`Truth.disj_inl`,
-`Truth.disj_inr`, `Truth.disj_cases`). A predicate is decidable when its truth value is,
-`∀x [P(x) ∨ ¬P(x)]` (`Truth.IsDecidable`). Decidable predicates are stable under
-substitution and closed under `⊤`, `⊥`, `∧` and `∨`; when `⊥ ∈ Σ` they are `Σ`-classified
-(`Truth.IsDecidable.admissible`).
+characterized here by elimination into arbitrary truth values (`Truth.holds_disj`). A
+predicate is decidable when its truth value is, `∀x [P(x) ∨ ¬P(x)]` (`Truth.IsDecidable`).
+Decidable predicates are stable under substitution and closed under `⊤`, `⊥`, `∧`, `∨` and
+`⇒`; when `⊥ ∈ Σ` they are `Σ`-classified (`Truth.IsDecidable.admissible`).
 -/
 
 noncomputable section
@@ -35,13 +36,6 @@ namespace Truth
 
 /-! ## Disjunction -/
 
-variable (ρ) in
-/-- Disjunction `P ∨ Q := ∀r : Ω [(P ⇒ r) ⇒ (Q ⇒ r) ⇒ r]`. -/
-def disj (P Q : Subobject Γ) : Subobject Γ :=
-  forallOn ρ Ω (implies ρ (implies ρ (pull (snd Ω Γ) P) (pull (fst Ω Γ) (value ρ)))
-    (implies ρ (implies ρ (pull (snd Ω Γ) Q) (pull (fst Ω Γ) (value ρ)))
-      (pull (fst Ω Γ) (value ρ))))
-
 theorem holds_disj (P Q : Subobject Γ) (x : T ⟶ Γ) :
     (disj ρ P Q).Factors x ↔ ∀ ⦃S : C⦄ (e : S ⟶ T) (r : S ⟶ Ω),
       (∀ ⦃S' : C⦄ (d : S' ⟶ S), P.Factors (d ≫ e ≫ x) → Holds ρ (d ≫ r)) →
@@ -62,36 +56,6 @@ theorem holds_disj (P Q : Subobject Γ) (x : T ⟶ Γ) :
         simpa only [Category.assoc] using h1 (d' ≫ d) (by simpa only [Category.assoc] using hd'))
       (fun S' d' hd' => by
         simpa only [Category.assoc] using h2 d' (by simpa only [Category.assoc] using hd'))
-
-theorem disj_inl {P : Subobject Γ} (Q : Subobject Γ) {x : T ⟶ Γ} (h : P.Factors x) :
-    (disj ρ P Q).Factors x :=
-  (holds_disj P Q x).mpr fun S e r h1 _ => by
-    simpa only [Category.id_comp] using h1 (𝟙 S) (by
-      rw [Category.id_comp]; exact holds_precomp h e)
-
-theorem disj_inr (P : Subobject Γ) {Q : Subobject Γ} {x : T ⟶ Γ} (h : Q.Factors x) :
-    (disj ρ P Q).Factors x :=
-  (holds_disj P Q x).mpr fun S e r _ h2 => by
-    simpa only [Category.id_comp] using h2 (𝟙 S) (by
-      rw [Category.id_comp]; exact holds_precomp h e)
-
-/-- Elimination of `P ∨ Q` into a truth value. -/
-theorem disj_elim {P Q : Subobject Γ} {x : T ⟶ Γ} (h : (disj ρ P Q).Factors x) (r : T ⟶ Ω)
-    (h1 : ∀ ⦃S : C⦄ (e : S ⟶ T), P.Factors (e ≫ x) → Holds ρ (e ≫ r))
-    (h2 : ∀ ⦃S : C⦄ (e : S ⟶ T), Q.Factors (e ≫ x) → Holds ρ (e ≫ r)) : Holds ρ r := by
-  exact (holds_disj P Q x).mp h (𝟙 T) r
-    (fun S d hd => h1 d (by simpa only [Category.id_comp] using hd))
-    (fun S d hd => h2 d (by simpa only [Category.id_comp] using hd))
-
-/-- Elimination of `P ∨ Q` into a predicate on the context. -/
-theorem disj_cases {P Q : Subobject Γ} {x : T ⟶ Γ} (h : (disj ρ P Q).Factors x)
-    (R : Subobject T)
-    (h1 : ∀ ⦃S : C⦄ (e : S ⟶ T), P.Factors (e ≫ x) → R.Factors e)
-    (h2 : ∀ ⦃S : C⦄ (e : S ⟶ T), Q.Factors (e ≫ x) → R.Factors e) : R.Factors (𝟙 T) := by
-  have k := disj_elim h (name ρ R) (fun S e he => (holds_name ρ R e).mpr (h1 e he))
-    (fun S e he => (holds_name ρ R e).mpr (h2 e he))
-  rw [← Category.id_comp (name ρ R), holds_name] at k
-  exact k
 
 theorem disj_pull (f : S ⟶ Γ) (P Q : Subobject Γ) (x : T ⟶ S) :
     (pull f (disj ρ P Q)).Factors x ↔ (disj ρ (pull f P) (pull f Q)).Factors x := by
@@ -170,12 +134,27 @@ theorem IsDecidable.disj {P Q : Subobject Γ} (hP : IsDecidable ρ P) (hQ : IsDe
   · have k := h1 (e' ≫ e) (disj_inr P (by rwa [Category.assoc]))
     simpa only [Category.assoc] using k
   · have k := h0 (e' ≫ e) fun V d hd => by
-      have k' := disj_cases hd (falsum ρ V)
+      have k' := disj_elim hd (falsum ρ V)
         (fun V' d' hd' => (holds_falsum ρ _).mpr (hnP (d' ≫ d ≫ e') (by
           simpa only [Category.assoc] using hd')))
         (fun V' d' hd' => (holds_falsum ρ _).mpr (hnQ (d' ≫ d) (by
           simpa only [Category.assoc] using hd')))
       exact (holds_falsum ρ _).mp k'
+    simpa only [Category.assoc] using k
+
+theorem IsDecidable.implies {P Q : Subobject Γ} (hP : IsDecidable ρ P) (hQ : IsDecidable ρ Q) :
+    IsDecidable ρ (implies ρ P Q) := by
+  refine (isDecidable_iff _).mpr fun T x r h1 h0 => ?_
+  refine hP.elim x r (fun S e hPe => ?_) (fun S e hnP => h1 e ((holds_implies ..).mpr
+    fun S' e' hP' => (hnP e' hP').factors Q _))
+  refine hQ.elim (e ≫ x) (e ≫ r) (fun S' e' hQe => ?_) (fun S' e' hnQ => ?_)
+  · have k := h1 (e' ≫ e) ((holds_implies ..).mpr fun S'' e'' _ => by
+      simpa only [Category.assoc] using holds_precomp hQe e'')
+    simpa only [Category.assoc] using k
+  · have k := h0 (e' ≫ e) fun V d hd => by
+      have hi := (holds_implies ..).mp hd (𝟙 V) (by
+        simpa only [Category.id_comp, Category.assoc] using holds_precomp hPe (d ≫ e'))
+      exact hnQ d (by simpa only [Category.id_comp, Category.assoc] using hi)
     simpa only [Category.assoc] using k
 
 /-- Decidable predicates are `Σ`-classified when `⊥ ∈ Σ`. -/

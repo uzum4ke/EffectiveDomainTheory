@@ -131,7 +131,7 @@ theorem mem_adjoin_cases {y : T ⟶ X} {A : T ⟶ Power (Ω := Ω) X} {x : T ⟶
     (h : Mem ρ y (lift A x ≫ adjoin ρ X)) (R : Subobject T)
     (h1 : ∀ ⦃S : C⦄ (e : S ⟶ T), Mem ρ (e ≫ y) (e ≫ A) → R.Factors e)
     (h2 : ∀ ⦃S : C⦄ (e : S ⟶ T), e ≫ y = e ≫ x → R.Factors e) : R.Factors (𝟙 T) :=
-  Truth.disj_cases ((mem_adjoin_iff y A x).mp h) R
+  Truth.disj_elim ((mem_adjoin_iff y A x).mp h) R
     (fun S e he => h1 e ((factors_memLeft (e ≫ y) (e ≫ A) (e ≫ x)).mp (by
       rwa [comp_lift, comp_lift] at he)))
     (fun S e he => h2 e ((factors_eqRight (e ≫ y) (e ≫ A) (e ≫ x)).mp (by
