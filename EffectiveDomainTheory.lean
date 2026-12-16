@@ -133,3 +133,6 @@ import EffectiveDomainTheory.RestrictionNotOnto
 import EffectiveDomainTheory.FiniteInformation
 import EffectiveDomainTheory.DiscreteDecisions
 import EffectiveDomainTheory.PredicateTransformers
+import EffectiveDomainTheory.NumeralObjects
+import EffectiveDomainTheory.DecidableLogic
+import EffectiveDomainTheory.FiniteSubsets

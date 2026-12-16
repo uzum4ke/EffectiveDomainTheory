@@ -129,6 +129,31 @@ theorem decidable_elim {p : T ⟶ Ω} (hp : (decidable ρ).Factors p) (r : T ⟶
   · simp only [Category.id_comp] at hd' ⊢
     exact h0 d' hd'
 
+/-- `p ∨ ¬p`, as elimination into an arbitrary truth value. -/
+theorem holds_decidable (p : T ⟶ Ω) :
+    (decidable ρ).Factors p ↔ ∀ ⦃S : C⦄ (e : S ⟶ T) (r : S ⟶ Ω),
+      (∀ ⦃S' : C⦄ (d : S' ⟶ S), Holds ρ (d ≫ e ≫ p) → Holds ρ (d ≫ r)) →
+      (∀ ⦃S' : C⦄ (d : S' ⟶ S),
+        (∀ ⦃V : C⦄ (d' : V ⟶ S'), Holds ρ (d' ≫ d ≫ e ≫ p) → Degenerate ρ V) →
+          Holds ρ (d ≫ r)) →
+      Holds ρ r := by
+  constructor
+  · intro hp S e r h1 h0
+    exact decidable_elim (holds_precomp hp e) r h1 h0
+  · intro h
+    apply (holds_forallOn ρ _ _).mpr
+    intro S e r
+    rw [holds_decidableBody]
+    intro S₁ e₁ h1 S₂ d h0
+    have k := h (d ≫ e₁ ≫ e) (d ≫ e₁ ≫ r)
+      (fun S' d' hd' => by
+        have := h1 (d' ≫ d) (by simpa only [Category.assoc] using hd')
+        simpa only [Category.assoc] using this)
+      (fun S' d' hd' => by
+        have := h0 d' (fun V d'' hd'' => hd' d'' (by simpa only [Category.assoc] using hd''))
+        simpa only [Category.assoc] using this)
+    simpa only [Category.assoc] using k
+
 theorem decidable_top : (decidable ρ).Factors (top ρ) := by
   apply (holds_forallOn ρ _ _).mpr
   intro S e r
