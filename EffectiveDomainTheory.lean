@@ -144,3 +144,4 @@ import EffectiveDomainTheory.NumericalExponential
 import EffectiveDomainTheory.TypedComposition
 import EffectiveDomainTheory.FunctionPoints
 import EffectiveDomainTheory.EnumerableSubsets
+import EffectiveDomainTheory.TotalityExample
