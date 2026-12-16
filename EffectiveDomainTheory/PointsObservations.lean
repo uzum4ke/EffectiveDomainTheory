@@ -223,6 +223,7 @@ theorem compFamily_id_right (F : Γ ⟶ (homObject X Y).carrier) :
     rw [comp_compFamily, valueAt_compFamily, ← Category.assoc, valueAt_homName,
       show (𝟙 Y : Y ⟶ Y).map.f.arrow = 𝟙 _ from rfl, Category.comp_id]
 
+
 end ObservedDcpo
 
 /-! ## Lemma 4.11 for families of maps
@@ -470,6 +471,61 @@ end OmegaCat
 namespace ObservedDcpo
 
 open Points Ideal ObservedPreorder
+
+/-! ## Global elements of hom-objects -/
+
+/-- The effective map named by a global element of the hom-object, `x ↦ F(x)`. -/
+def homOfName {X Y : ObservedDcpo ρ σ} (F : 𝟙_ C ⟶ (homObject X Y).carrier) : X ⟶ Y where
+  map := productLift (toTerminalDcpo X.dcpo ≫
+      pointHom (Scott.functionDcpo X.dcpo Y.dcpo) (F ≫ (homLocus X Y).arrow)) (𝟙 _) ≫
+    Scott.eval X.dcpo Y.dcpo
+  preserves T V hV := by
+    have h : V ≫ Upper.comap (productLift (toTerminalDcpo X.dcpo ≫
+        pointHom (Scott.functionDcpo X.dcpo Y.dcpo) (F ≫ (homLocus X Y).arrow)) (𝟙 _) ≫
+          Scott.eval X.dcpo Y.dcpo).f = comapAt (toUnit T ≫ F) V := by
+      apply Upper.ext
+      intro S d x
+      have hx : x ≫ (productLift (toTerminalDcpo X.dcpo ≫
+          pointHom (Scott.functionDcpo X.dcpo Y.dcpo) (F ≫ (homLocus X Y).arrow)) (𝟙 _) ≫
+            Scott.eval X.dcpo Y.dcpo).f.arrow =
+          valueAt X Y ((d ≫ toUnit T) ≫ F) x := by
+        change x ≫ lift (toUnit _ ≫ F ≫ (homLocus X Y).arrow) (𝟙 _) ≫ _ = _
+        rw [comp_lift_assoc, Category.comp_id, comp_toUnit_assoc, Scott.value_eval, valueAt_eq,
+          scottFamily, toUnit_unique (toUnit S) (d ≫ toUnit T)]
+        simp only [Category.assoc]
+      rw [← Category.assoc d V, Upper.mem_comap, comp_comapAt, mem_comapAt, hx,
+        ← Category.assoc]
+    rw [h]
+    exact comapAt_mem _ hV
+
+theorem homOfName_arrow {X Y : ObservedDcpo ρ σ} (F : 𝟙_ C ⟶ (homObject X Y).carrier)
+    (x : Γ ⟶ X.dcpo.A.carrier) :
+    x ≫ (homOfName F).map.f.arrow = valueAt X Y (toUnit Γ ≫ F) x := by
+  change x ≫ lift (toUnit _ ≫ F ≫ (homLocus X Y).arrow) (𝟙 _) ≫ _ = _
+  rw [comp_lift_assoc, Category.comp_id, comp_toUnit_assoc, Scott.value_eval, valueAt_eq,
+    scottFamily, Category.assoc]
+
+@[simp] theorem homName_homOfName {X Y : ObservedDcpo ρ σ}
+    (F : 𝟙_ C ⟶ (homObject X Y).carrier) :
+    homName (homOfName F) = F :=
+  homObject_ext fun _ e x => by
+    rw [valueAt_homName, homOfName_arrow, toUnit_unique e (toUnit _)]
+
+@[simp] theorem homOfName_homName {X Y : ObservedDcpo ρ σ} (f : X ⟶ Y) :
+    homOfName (homName f) = f := by
+  apply hom_ext
+  apply OmegaFunctor.ext
+  have h := homOfName_arrow (homName f) (𝟙 X.dcpo.A.carrier)
+  rw [Category.id_comp, valueAt_homName, Category.id_comp] at h
+  exact h
+
+/-- **The underlying category of the enrichment is `C`:** global elements of the hom-object
+`C(X, Y)` are the effective maps `X → Y`. -/
+def nameEquiv {X Y : ObservedDcpo ρ σ} : (X ⟶ Y) ≃ (𝟙_ C ⟶ (homObject X Y).carrier) where
+  toFun := homName
+  invFun := homOfName
+  left_inv := homOfName_homName
+  right_inv := homName_homOfName
 
 /-- A predicate on the one-point dcpo that is `Σ`-valued at the point is a `Σ`-constant, hence
 an observation. -/

@@ -128,3 +128,4 @@ import EffectiveDomainTheory.RelativeAdequacy
 import EffectiveDomainTheory.TheoremB
 import EffectiveDomainTheory.AbstractRice
 import EffectiveDomainTheory.PointsObservations
+import EffectiveDomainTheory.ChuRepresentation
