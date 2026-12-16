@@ -139,3 +139,4 @@ import EffectiveDomainTheory.FiniteSubsets
 import EffectiveDomainTheory.FiniteQuantifiers
 import EffectiveDomainTheory.FiniteOvertness
 import EffectiveDomainTheory.FiniteGraphs
+import EffectiveDomainTheory.FunctionObject

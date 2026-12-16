@@ -143,8 +143,7 @@ private theorem mem_of_pull {y : T ⟶ X} {A : T ⟶ Power (Ω := Ω) X}
 /-- `A ∪ ∅ = A`. -/
 theorem union_empty (A : T ⟶ Power (Ω := Ω) X) :
     lift A (toUnit T ≫ empty ρ X) ≫ union ρ X = A := by
-  apply ext
-  intro S e y
+  refine ext (ρ := ρ) fun S e y => ?_
   rw [comp_union]
   constructor
   · intro h
@@ -157,8 +156,7 @@ theorem union_empty (A : T ⟶ Power (Ω := Ω) X) :
 /-- `A ∪ (B ∪ {x}) = (A ∪ B) ∪ {x}`. -/
 theorem union_adjoin (A B : T ⟶ Power (Ω := Ω) X) (x : T ⟶ X) :
     lift A (lift B x ≫ adjoin ρ X) ≫ union ρ X = lift (lift A B ≫ union ρ X) x ≫ adjoin ρ X := by
-  apply ext
-  intro S e y
+  refine ext (ρ := ρ) fun S e y => ?_
   simp only [comp_union, comp_adjoin]
   constructor
   · intro h
@@ -291,6 +289,33 @@ theorem factors_functional (a : T ⟶ Codes ρ 𝒩) :
       (by simpa only [Category.assoc] using hpq)
     simpa only [Category.assoc] using k
 
+/-- `∀q ∈ A. agree(q, p)`, in the variables `(p, A)`, for an arbitrary code `A`. -/
+private abbrev agreeAllCodes (ρ : SubobjectRepresentableBy Ω) (𝒩 : NumeralObject C) :
+    Subobject ((𝒩.N ⊗ 𝒩.N) ⊗ Power (Ω := Ω) (𝒩.N ⊗ 𝒩.N)) :=
+  pull (lift (snd _ _) (fst _ _)) (forallMem ρ (agree ρ 𝒩))
+
+variable (ρ) in
+/-- Functionality as a subobject of all codes: the graphs of the Ω-partial maps `N ⇀ N`. -/
+def functionalLocus : Subobject (Power (Ω := Ω) (𝒩.N ⊗ 𝒩.N)) :=
+  pull (lift (𝟙 _) (𝟙 _)) (forallMem ρ (agreeAllCodes ρ 𝒩))
+
+theorem factors_functionalLocus (A : T ⟶ Power (Ω := Ω) (𝒩.N ⊗ 𝒩.N)) :
+    (functionalLocus ρ 𝒩).Factors A ↔ IsFunctional ρ 𝒩 A := by
+  rw [functionalLocus, holds_pull, comp_lift, Category.comp_id, holds_forallMem]
+  simp only [holds_pull, comp_lift, lift_snd, lift_fst, holds_forallMem, factors_agree,
+    Category.assoc]
+  constructor
+  · intro h S e p q hp hq hpq
+    have k := h e p hp (𝟙 S) q (by rwa [Category.id_comp]) (𝟙 S)
+      (by simpa only [Category.id_comp] using hpq)
+    simpa only [Category.id_comp] using k
+  · intro h S e p hp S' e' q hq S'' e'' hpq
+    have k := h (e'' ≫ e' ≫ e) (e'' ≫ e' ≫ p) (e'' ≫ q)
+      (by simpa only [Category.assoc] using (hp.reindex (e'' ≫ e')))
+      (by simpa only [Category.assoc] using hq.reindex e'')
+      (by simpa only [Category.assoc] using hpq)
+    simpa only [Category.assoc] using k
+
 theorem isDecidable_functional : Truth.IsDecidable ρ (functional ρ 𝒩) := by
   have hagree : Truth.IsDecidable ρ (agree ρ 𝒩) :=
     ((isDecidable_eqN 𝒩).pull _).implies ((isDecidable_eqN 𝒩).pull _)
@@ -348,14 +373,18 @@ theorem matrix_eq : (obj ρ 𝒩).matrix = pull (lift (fst _ _ ≫ (functional �
     rw [holds_pull, comp_lift, lift_fst_assoc, lift_snd_assoc]
     exact OmegaCat.induced_relates _ _ x y
 
+/-- The inclusion order of `G` is `Σ`-classified. -/
+theorem admissible_obj_matrix (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ)) :
+    Admissible ρ σ (obj ρ 𝒩).matrix := by
+  rw [matrix_eq]
+  exact admissible_pullback ρ σ _ (admissible_matrix 𝒩 hD hbot (decidable_eqPair 𝒩))
+
 /-- **`G` is overt and its inclusion order is `Σ`-classified**, given an overt `N`. -/
 theorem isPositiveBasis (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ))
     (hN : Overt ρ σ 𝒩.N) : IsPositiveBasis σ (obj ρ 𝒩) where
   overt := Overt.subobject hD (FinitePower.overt 𝒩 (hN.product hN) hN)
     (admissible_functional 𝒩 hD hbot)
-  classified := by
-    rw [matrix_eq]
-    exact admissible_pullback ρ σ _ (admissible_matrix 𝒩 hD hbot (decidable_eqPair 𝒩))
+  classified := admissible_obj_matrix 𝒩 hD hbot
 
 /-! ## Constructing graphs -/
 
@@ -441,6 +470,22 @@ theorem unionBelow_code (g g' : T ⟶ (obj ρ 𝒩).carrier) {B : T ⟶ Power (�
     (hB : IsFunctional ρ 𝒩 B) (hg hg') :
     unionBelow 𝒩 g g' hB hg hg' ≫ code ρ 𝒩 = lift (g ≫ code ρ 𝒩) (g' ≫ code ρ 𝒩) ≫ union ρ _ :=
   ofCode_code ..
+
+/-- The union of two graphs below `B` lies below `B`. -/
+theorem unionBelow_le (g g' : T ⟶ (obj ρ 𝒩).carrier) {B : T ⟶ Power (Ω := Ω) (𝒩.N ⊗ 𝒩.N)}
+    (hB : IsFunctional ρ 𝒩 B) (hg hg') ⦃S : C⦄ (e : S ⟶ T) (p : S ⟶ 𝒩.N ⊗ 𝒩.N)
+    (hp : Mem ρ p (e ≫ unionBelow 𝒩 g g' hB hg hg' ≫ code ρ 𝒩)) : Mem ρ p (e ≫ B) := by
+  rw [unionBelow_code, comp_union] at hp
+  have k := mem_union_cases hp (pull (lift p (e ≫ B)) (Family.universal ρ _))
+    (fun S' d hd => by
+      rw [holds_pull, comp_lift]
+      simpa only [Category.assoc] using
+        hg (d ≫ e) (d ≫ p) (by simpa only [Category.assoc] using hd))
+    (fun S' d hd => by
+      rw [holds_pull, comp_lift]
+      simpa only [Category.assoc] using
+        hg' (d ≫ e) (d ≫ p) (by simpa only [Category.assoc] using hd))
+  simpa only [holds_pull, Category.id_comp] using k
 
 theorem le_unionBelow_left (g g' : T ⟶ (obj ρ 𝒩).carrier)
     {B : T ⟶ Power (Ω := Ω) (𝒩.N ⊗ 𝒩.N)} (hB : IsFunctional ρ 𝒩 B) (hg hg') :
