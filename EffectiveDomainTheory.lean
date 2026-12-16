@@ -132,3 +132,4 @@ import EffectiveDomainTheory.ChuRepresentation
 import EffectiveDomainTheory.RestrictionNotOnto
 import EffectiveDomainTheory.FiniteInformation
 import EffectiveDomainTheory.DiscreteDecisions
+import EffectiveDomainTheory.PredicateTransformers
