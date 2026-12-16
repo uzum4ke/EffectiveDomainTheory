@@ -155,3 +155,4 @@ import EffectiveDomainTheory.SliceOmega
 import EffectiveDomainTheory.SliceIdeals
 import EffectiveDomainTheory.SliceObservations
 import EffectiveDomainTheory.SlicePoints
+import EffectiveDomainTheory.SliceClosure
