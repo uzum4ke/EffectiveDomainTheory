@@ -150,3 +150,7 @@ import EffectiveDomainTheory.SliceRegular
 import EffectiveDomainTheory.SliceSubobjects
 import EffectiveDomainTheory.SliceClassifier
 import EffectiveDomainTheory.SliceClosed
+import EffectiveDomainTheory.SlicePullback
+import EffectiveDomainTheory.SliceOmega
+import EffectiveDomainTheory.SliceIdeals
+import EffectiveDomainTheory.SliceObservations
