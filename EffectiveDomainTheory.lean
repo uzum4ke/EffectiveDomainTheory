@@ -127,3 +127,4 @@ import EffectiveDomainTheory.SearchableHomObjects
 import EffectiveDomainTheory.RelativeAdequacy
 import EffectiveDomainTheory.TheoremB
 import EffectiveDomainTheory.AbstractRice
+import EffectiveDomainTheory.PointsObservations
