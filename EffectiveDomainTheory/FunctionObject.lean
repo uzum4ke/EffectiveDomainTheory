@@ -273,7 +273,14 @@ theorem isSearchable (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ))
 variable (σ) in
 /-- **The function object** (6.1): `F = Idl(G)` with the Scott opens whose traces on the
 principal ideals `↓g` are `Σ`-valued, uniformly in `g`. -/
-abbrev observed (hD : IsDominance ρ σ) : ObservedDcpo ρ σ := (pres ρ 𝒩).observed hD
+abbrev observed (hD : IsDominance ρ σ) : ObservedDcpo ρ σ where
+  dcpo := (pres ρ 𝒩).completion
+  obs := (pres ρ 𝒩).obs σ
+  isObservation := (pres ρ 𝒩).obs_isObservation hD
+  scott _ U hU := (((pres ρ 𝒩).factors_obs_iff U).mp hU).1
+
+/-- `F` is the observed rounded completion of `(G, y_G)` (Lemma 4.39). -/
+theorem observed_eq (hD : IsDominance ρ σ) : observed σ 𝒩 hD = (pres ρ 𝒩).observed hD := rfl
 
 theorem pres_locus : (pres ρ 𝒩).locus = ⊤ :=
   ApproximationPresentation.algebraic_locus (FiniteGraph.obj ρ 𝒩)
