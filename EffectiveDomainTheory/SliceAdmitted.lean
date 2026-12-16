@@ -201,7 +201,7 @@ theorem truthS_pairing {W : Over T}
     (I : W ⟶ (Ideal.obj (omegaObj u P)).carrier) :
     truthS u (lift vT I ≫ Positive.pairing (sigma σ T) (omegaObj u P)) =
       lift vS (idlS u I) ≫ Positive.pairing (sigma σ S) P := by
-  apply truth_ext_push
+  apply truth_ext_push (ρ := ρ)
   intro V k
   rw [truthS_comp, holds_truthS, Positive.comp_lift_pairing, Positive.comp_lift_pairing,
     Positive.holds_pairing, Positive.holds_pairing, idlS_comp]
