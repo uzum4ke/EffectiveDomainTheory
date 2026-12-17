@@ -162,3 +162,5 @@ import EffectiveDomainTheory.SliceIndexed
 import EffectiveDomainTheory.SliceIndexedFunctors
 import EffectiveDomainTheory.SliceIndexedPoints
 import EffectiveDomainTheory.SliceIndexedLift
+import EffectiveDomainTheory.SliceIndexedExtension
+import EffectiveDomainTheory.SliceNumerals

@@ -696,8 +696,7 @@ The same holds for the 5.17–5.24 and Theorem B declarations. The audit covered
 
 ## M9 declaration ledger
 
-M9 is complete except for Proposition 6.10 (indexed semantics over slices); see the end of
-this section. The last sentence of Example 6.3 refers forward to Theorem 6.38: in the
+M9 is complete. The last sentence of Example 6.3 refers forward to Theorem 6.38: in the
 effective topos, `Tot` restricted to `PF` is not `Σ`-classified. That clause belongs to M11.
 
 Formalized:
@@ -707,7 +706,9 @@ Formalized:
 * Example 6.3, up to the Theorem 6.38 clause;
 * §6.1.2;
 * Proposition 6.4, Theorem 6.5, Remark 6.6, Theorem 6.7, both parts of Theorem 6.8 and
-  Proposition 6.9.
+  Proposition 6.9;
+* §6.4.1: the preservation properties of `u* : E/S → E/T` stated before Proposition 6.10, and
+  every clause of Proposition 6.10.
 
 The exit criterion is met.
 * An observed numerical function is evaluated by `ev`, specialized by the transpose `lam` of
@@ -735,7 +736,10 @@ The exit criterion is met.
 | Theorem 6.7 | [FiniteInformation](../EffectiveDomainTheory/FiniteInformation.lean): `roundedObs`, `factors_roundedObs_iff`, `basicRestrict`, `basicRestrict_locus`, `basicRestrict_toUpper`, **`finiteInfoIso`**, `value_finiteInfoIso_inv`, `mem_finiteInfoIso_inv` (6.8), `admissible_finiteInfo_conj`, `admissible_finiteInfo`, `observe_finiteInfoIso_inv`, `witness`, `ObservedPreorder.classifiedObs`, `image_witness`, `RationalOrder.finiteInfoIso`, `basicPointOf`, `finiteInfoIsoOf`, `finiteInfoIsoOf_hom_locus`, `mem_finiteInfoIsoOf_inv`, `image_witnessOf`. |
 | Theorem 6.8 | [AbstractRice](../EffectiveDomainTheory/AbstractRice.lean): `HasEffectiveBottom`, `IsDiscrete`, **`riceIso`** (on hom-objects), `eq_const_of_discrete`. [DiscreteDecisions](../EffectiveDomainTheory/DiscreteDecisions.lean): `OmegaCat.discrete`, `DiscreteDcpo.eq_of_mem`, `DiscreteDcpo.sup`, `DiscreteDcpo.dcpo`, `DiscreteDcpo.isScott`, `DiscreteDcpo.observed`, `observed_isDiscrete`, `Two.obj`, `DiscreteDcpo.two`, **`decisionIso`**, **`decision_const`**, `ObservedDcpo.partition_const`. |
 | Proposition 6.9 | [PredicateTransformers](../EffectiveDomainTheory/PredicateTransformers.lean): `Partial.observedMonad`, `positive` (`U⁺`), `diamond` (`f⋄`), `diamondUp`, `mem_diamondUp`, **`diamond_kleisli`**, **`diamond_eta`**, `diamond_kleisli'`, `diamond_eta'`, `diamondUp_meet`, `union_diamondUp`, `mem_union_diamondUp`, `mem_diamondUp_top`, `diamond_top_iff`, `diamond_top_iff_extent`, **`diamond_injective`**, `ObservedDcpo.relates_iff_obs_of_iso`. |
-| Proposition 6.10 | Not formalized; see below. |
+| §6.4.1, slices and `u*` | [SliceRegular](../EffectiveDomainTheory/SliceRegular.lean): `regular` (`E/S` is regular). [SliceSubobjects](../EffectiveDomainTheory/SliceSubobjects.lean): `cartesianMonoidal`, `subobjectEquiv`. [SliceClassifier](../EffectiveDomainTheory/SliceClassifier.lean): `omega` (`Ω_S`), `rho`, `sigma` (`Σ_S`), **`isDominance`**. [SliceClosed](../EffectiveDomainTheory/SliceClosed.lean): `obj` (the exponential), `homEquiv`, **`monoidalClosed`**. [SlicePullback](../EffectiveDomainTheory/SlicePullback.lean): `reindex` (`u*`), `push` (`Σ_u`), `toS`, `ofS`, `eltEquiv`, `isRegularEpi_push_iff`, `isRegularEpi_liftMap` (images), `forall_push`, `exists_elt`, `pbProd`, `pbFam`, `holds_pbFam`. [SliceNumerals](../EffectiveDomainTheory/SliceNumerals.lean): `numerals` (`N_S`), `numeralsIso`, `reindex_succ_numeralsIso`, `reindex_zero_numeralsIso`, **`isNNO_reindex`** (`u*` preserves the natural numbers object). |
+| Proposition 6.10, comparison isomorphisms | [SliceOmega](../EffectiveDomainTheory/SliceOmega.lean): `omegaObj` (`u* P`), `omegaFunctor`, `restrictIso` (loci of power objects). [SliceIdeals](../EffectiveDomainTheory/SliceIdeals.lean): `idealIso`, `upperIso`, `dcpoObj`, `dcpoFunctor`, **`freeIso`** (`u* Idl_S(D) ≅ Idl_T(u* D)`). [SliceObservations](../EffectiveDomainTheory/SliceObservations.lean): `truthS`, `upS`, `obsT`, `observedObj`, `observedFunctor`. [SliceClosure](../EffectiveDomainTheory/SliceClosure.lean): `obsT_generated`, `observedObj_ofGenerators` (the least observation closure). [SlicePoints](../EffectiveDomainTheory/SlicePoints.lean): **`ptIso`** (`u* P_S D ≅ P_T(u* D)`), **`obsIsoD`**, `observe_comparison` (evaluation). [SliceLift](../EffectiveDomainTheory/SliceLift.lean): `partialIso`, `liftDcpoIso`, **`liftObsIso`** (`u* L_S D ≅ L_T(u* D)`), `liftObsIso_eta`, `liftObsIso_mult`. [SliceAdmitted](../EffectiveDomainTheory/SliceAdmitted.lean): **`admittedOmegaIso`** (`u* JΣ,S(P) ≅ JΣ,T(u* P)`), `admittedOmegaIso_unit`, `admittedOmegaIso_mult`. |
+| Proposition 6.10, indexed categories and functors | [SliceIndexed](../EffectiveDomainTheory/SliceIndexed.lean): `IndexedCat`, `IndexedCat.toPseudofunctor`, `IndexedFunctor`, `IndexedFunctor.toStrongTrans`, `sliceIndexed` (`S ↦ E/S`), `omegaIndexed`, `observedIdIso`, `observedCompIso`. [SliceIndexedFunctors](../EffectiveDomainTheory/SliceIndexedFunctors.lean): `IndexedCat.ofLaws`, `IndexedCat.op`, `IndexedFunctor.ofComparison`, `dcpoIndexed`, `EDcpo`, `observedIndexed` (`S ↦ EDcpoΣ(E/S)`), `ptIso_id`, `ptIso_comp`, `obsIsoD_id`, `obsIsoD_comp`, `partialIso_id`, `partialIso_comp`, `admittedOmegaIso_id`, `admittedOmegaIso_comp`, **`idealIndexed`** (`Idl`), **`admittedIndexed`** (`JΣ`). [SliceIndexedPoints](../EffectiveDomainTheory/SliceIndexedPoints.lean): **`pointsIndexed`** (`P`), **`observationIndexed`** (`O`, on the opposite indexed category). [SliceIndexedLift](../EffectiveDomainTheory/SliceIndexedLift.lean): `liftObsIso_id`, `liftObsIso_comp`, **`liftIndexed`** (`L`). |
+| Proposition 6.10, transformers and extension | [SliceIndexedLift](../EffectiveDomainTheory/SliceIndexedLift.lean): `kleisliMap` (transport of Kleisli arrows), `kleisliMap_eta`, `kleisliMap_comp`, `positive_upperIso`, `positiveObsMap_comparison`, **`diamond_comparison`** (`u*(f⋄)` is `(u* f)⋄` under the comparisons). [SliceIndexedExtension](../EffectiveDomainTheory/SliceIndexedExtension.lean): `presObj` (the reindexed presentation), `presObj_isSearchable`, `presRoundedIso`, `observedCompletionIso`, **`isSearchable_observedObj`**, `ptMap_observedMap`, **`obsMap_observedMap`** (`(u* F)* = u*(F*)`), **`square_comparison`**, **`extension_comparison`**. |
 
 These are the representation choices.
 
@@ -753,23 +757,41 @@ These are the representation choices.
   are defined in the same module for this purpose.
 * The finite-information matrix of §6.1.1 bounds the intermediate-value witnesses once, in the
   product ideal `g × f` of `G × G`.
+* The slices of §6.4.1 are instances of the generic setting: `E/S` is regular, with the
+  classifier `Ω_S`, the dominance `Σ_S` and the natural numbers object `N_S = N × S`. Its
+  exponentials are constructed in `SliceClosed` from the power objects of `E`; the indexed
+  modules take `[∀ S, MonoidalClosed (Over S)]` as a hypothesis, which `monoidalClosed`
+  discharges.
+* Generalized elements of `u* X` at a stage `B` over `T` are generalized elements of `X` at
+  `Σ_u B` over `S` (`toS`, `ofS`). Each comparison isomorphism of Proposition 6.10 is
+  built through this correspondence, construction by construction: subobjects, products,
+  families, loci in power objects, ideals, upper sets, observation structures, their least
+  closure, points, observations, the partial-map classifier and the admissible ideals. This is
+  the manuscript's argument that `u*` preserves the defining universal properties. There is no
+  general theorem that a logical functor preserves every bounded construction.
+* An indexed category is given by fibres, reindexing functors and identity and composition
+  constraints satisfying the pseudofunctor laws (`IndexedCat`). It yields a Mathlib
+  `Pseudofunctor (LocallyDiscrete Eᵒᵖ) Cat` (`IndexedCat.toPseudofunctor`). An indexed functor
+  has components and comparison isomorphisms with identity and composition coherence
+  (`IndexedFunctor`), and yields a strong transformation (`IndexedFunctor.toStrongTrans`). The coherence of each comparison is reduced to that of slice
+  pullback, as in the proof of Proposition 6.10.
+* The extension comparison follows the proof of Proposition 6.10, applied to the formulas of
+  Theorem 6.5. A searchable presentation `(B, r)` over `S` is reindexed to `(u* B, u* r)`
+  over `T`. Its observed completion is `u*` of the original one (`observedCompletionIso`), so
+  `u*` preserves searchability. Uniqueness in Theorem 6.5 (`eq_of_ptMap_eq`) then identifies
+  the extension of the transported point map with `u* F` (`extension_comparison`), and its
+  observation transpose with `u*(F*)` (`obsMap_observedMap`). The square (6.6) is carried to
+  the square (6.6) over `T` (`square_comparison`).
+* The positive predicate transformers are compared through the transport `kleisliMap` of
+  Kleisli arrows, which preserves units and Kleisli composition (`kleisliMap_eta`,
+  `kleisliMap_comp`). Hence the equations `(g ⋆ f)⋄ = f⋄ g⋄` and `η⋄ = id` of Proposition 6.9
+  over `T` are the reindexed equations over `S` (`diamond_comparison`).
+* In `SliceIndexedPoints`, six declarations raise `maxHeartbeats` to `1000000`. The kernel
+  check of the effective-point and observation comparisons unfolds the point and observation
+  functors and takes 20–40 s per declaration. The module builds in about four minutes.
 
 What remains open:
 
-* **Proposition 6.10.** The proposition concerns the slices `E/S` and the logical pullback
-  functors `u* : E/S → E/T`. Formalizing it requires two things:
-  * the slices as instances of the generic setting: regular and cartesian closed, with
-    `Ω_S`, `Σ_S` and `N_S`. This needs a topos hypothesis that the generic regular cartesian
-    closed `C` does not carry;
-  * a proof that a logical functor preserves each primitive (pullback, image, `∀`, power
-    objects, classification) and therefore each construction.
-
-  Neither Mathlib nor EffectiveTopos provides this for the present setting. What the library
-  does provide is substitution of parameters: every construction is stated for generalized
-  elements, stable under precomposition. Examples are `Upper.IsScott.substitute`,
-  `closure_substitute` and `familyEquiv_subst`. This is substitution in a fixed object, not
-  the slice comparison isomorphisms `u* JΣ,S(P) ≅ JΣ,T(u* P)`, `u* IdlS(D) ≅ IdlT(u* D)`,
-  `u* PS D ≅ PT(u* D)` and `u* LS D ≅ LT(u* D)`.
 * **Example 6.3, last clause.** It is Theorem 6.38, in M11.
 
 The axiom audit was run on the headline declarations of every M9 module. Each depends only on
@@ -789,5 +811,13 @@ also include `ObservedDcpo.isIso_chuHom`, `ObservedDcpo.searchChuFullyFaithful`,
 `graphIso`, `mem_graph_sup`, `eq_union_delta`, `dcpoIso`, `homEquiv`, `homEquiv_naturality`,
 `comp_assoc`, `comp_id`, `id_comp`, `pointsIso`, `usem_extent_admissible`,
 `usem_compPt_value`, `mem_comp_iff`, `admissible_compMatrix`, `not_isScott_totality`,
-`totality_not_mem_obs` and `chainSup_eq_idPoint`. The audit ends with
-`EnumerableSubsets.unionIso` and `EnumerableSubsets.pointsIso`.
+`totality_not_mem_obs` and `chainSup_eq_idPoint`. Then come
+`EnumerableSubsets.unionIso` and `EnumerableSubsets.pointsIso`. The audit ends with the
+§6.4.1 declarations in `EffectiveDomainTheory.Slice`: `sliceIndexed`, `omegaIndexed`,
+`dcpoIndexed`, `observedIndexed`, `idealIndexed`, `admittedIndexed`, `pointsIndexed`,
+`observationIndexed`, `liftIndexed`, `liftObsIso_eta`, `liftObsIso_mult`,
+`admittedOmegaIso_unit`, `admittedOmegaIso_mult`, `observe_comparison`, `kleisliMap_eta`,
+`kleisliMap_comp`, `positiveObsMap_comparison`, `diamond_comparison`, `presCompletionIso`,
+`observedCompletionIso`, `isSearchable_observedObj`, `ptMap_observedMap`, `obsMap_observedMap`,
+`square_comparison`, `extension_comparison`, `numerals`, `numeralsIso`,
+`reindex_succ_numeralsIso`, `reindex_zero_numeralsIso` and `isNNO_reindex`.
