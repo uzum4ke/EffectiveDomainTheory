@@ -18,4 +18,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
+      # Builds the API documentation and deploys it to GitHub Pages. The deployment fails unless
+      # Pages is enabled (Settings > Pages > Source: GitHub Actions), so the step waits for that.
       - uses: leanprover-community/docgen-action@v1
+        if: github.event.repository.has_pages
+        with:
+          # The default, `docs`, is this repository's plan and manuscript, not a Jekyll site.
+          homepage: home_page
