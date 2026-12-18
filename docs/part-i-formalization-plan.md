@@ -6,7 +6,7 @@ Use EffectiveTopos as a dependency, not a second implementation of the effective
 
 ## Starting point and reuse
 
-At the start of the project, EffectiveDomainTheory had only a starter Lean module. The [EffectiveTopos dependency](https://github.com/uzum4ke/EffectiveTopos) is pinned to `02de66ff9cf6349b267618f32418157c93f1fba6`.
+At the start of the project, EffectiveDomainTheory had only a starter Lean module. The [EffectiveTopos dependency](https://github.com/uzum4ke/EffectiveTopos) is pinned to `cc93e02485829d18a397522796ebf1982155b24a`.
 
 | Layer | Reuse from EffectiveTopos | New work for Part I |
 | --- | --- | --- |
@@ -426,11 +426,11 @@ These are the representation choices.
   routes the same step through `W(p, x) ⇔ W(⊥) ∨ ∃a : p W(η x(a))`, which comes from the
   directed decomposition `approx_eq_id`.
 
-The Iteration paragraph after Corollary 4.56 moves to M10. It is stated for the relative
-realizability models, where Theorem 5.5 (M7) makes `N` overt. Its content is the
-least-fixed-point construction and its Elgot iteration from Section 6.5, which are M10's
-scope. Its first step, that an overt union of principal admitted ideals is admitted with
-pairing `∃n u(x_n)`, is the union clause of Theorem 4.2 (`pairing_union`).
+The Iteration paragraph after Corollary 4.56 is proved in M10; see its ledger. It is stated
+for the relative realizability models, where Theorem 5.5 (M7) makes `N` overt. Its content
+is the least-fixed-point construction and its Elgot iteration from Section 6.5, which are
+M10's scope. Its first step, that an overt union of principal admitted ideals is admitted
+with pairing `∃n u(x_n)`, is the union clause of Theorem 4.2 (`pairing_union`).
 
 The 12 M6 modules depend only on `propext`, `Classical.choice` and `Quot.sound`. This was
 checked for `relates_iff`, `Partial.monad`, `toOmega_relates_iff`, `supArrow_eq_iff`,
@@ -821,3 +821,94 @@ also include `ObservedDcpo.isIso_chuHom`, `ObservedDcpo.searchChuFullyFaithful`,
 `observedCompletionIso`, `isSearchable_observedObj`, `ptMap_observedMap`, `obsMap_observedMap`,
 `square_comparison`, `extension_comparison`, `numerals`, `numeralsIso`,
 `reindex_succ_numeralsIso`, `reindex_zero_numeralsIso` and `isNNO_reindex`.
+
+## M10 declaration ledger
+
+M10 is complete. It covers every clause of items 6.11–6.30 and the constructions stated in the
+text of §6.5 between them.
+
+Formalized:
+* the Iteration paragraph after Corollary 4.56, which M6 left to this milestone;
+* §6.5 and §6.5.1: Theorem 6.11, Propositions 6.12, 6.14 and 6.15, and Theorem 6.13 with its
+  substitution clause;
+* §§6.5.2–6.5.4: Lemma 6.16, Proposition 6.17, Definition 6.18, Lemma 6.19, Theorem 6.20 on `E`
+  and on `AΣ` with the semantic comparison, and Remark 6.21;
+* §6.5.5: Theorem 6.22, Lemma 6.23 and Corollary 6.24;
+* §6.5.6: the category `Seq(E)`, its limits and exponentials, the later functor, Proposition 6.25,
+  the rule for `fix`, and internal sequences of computational algebras with their shift;
+* §6.5.7: Proposition 6.26, Definition 6.27, Theorem 6.28 and Example 6.29;
+* §6.5.8: (6.21) and Corollary 6.30.
+
+The exit criterion is met.
+* A process which only continues has every running stage `1` and no completed stratum, and its
+  finite completion is the undefined partial map (`loop_stage_isIso`, `loop_stratum_isInitial`,
+  `loop_finComp`).
+* A terminating feedback process has the same extent, output and positive observations in the
+  three interpretations. The finite completion of the guarded execution is the trace defined by
+  iteration (`finComp_exec`), with extent `extent_traceMap_eq`, output `exec_traceMap` and
+  observations `observes_finComp_exec`. The trace is the union of the finite paths
+  (`traceMap_extLE_iff`), and iteration is the least solution (`iterate_least`).
+* The cartesian trace (6.10) is a trace on `C⊥` (`EffectivelyPointed.trace`). The execution trace
+  (6.17) is a trace on `KΣ` for the coproduct (`AlgebraTrace.executionTrace`). They are separate
+  declarations on separate categories.
+
+| Part I items | Lean declarations |
+| --- | --- |
+| Iteration, after Corollary 4.56 | [ChainSuprema](../EffectiveDomainTheory/ChainSuprema.lean): `holds_pairing_chainIdeal` (pairing with `u` is `∃n. u(xₙ)`), **`chainIdeal_admitted`**. [RecursionWitnesses](../EffectiveDomainTheory/RecursionWitnesses.lean): `Relative.modelNumerals_overt` (`N` is overt in `RT(B, A)`). The rest of the paragraph is Proposition 6.17 and Theorems 6.20 and 6.28, below. |
+| §6.5, increasing sequences and leastness | [ChainSuprema](../EffectiveDomainTheory/ChainSuprema.lean): `IsIncreasing`, `chainIdeal`, `chainIdeal_admitted`, `IsChainSup`, `dcpoSup`, `algebraSup`, `mem_dcpoSup`, `obs_indexedUnion`. [HomPairing](../EffectiveDomainTheory/HomPairing.lean): `pairFamily`, `homProductIso`. [LeastSolutions](../EffectiveDomainTheory/LeastSolutions.lean): `iterate`, `IsLeastSolution`, `isLeastSolution_of_isChainSup`, `IsLeastSolution.dinatural`, `IsLeastSolution.diagonal`, `IsLeastSolution.bekic`, `iterate_simulation`. |
+| Theorem 6.11, Propositions 6.12 and 6.15 | [EffectiveRecursion](../EffectiveDomainTheory/EffectiveRecursion.lean): `iterates`, `valueAt_iterates`, **`dagger`**, **`dagger_isLeast`**, **`mem_dagger_iff`** (6.9), `dagger_param`, `dagger_mono`, **`dagger_simulation`**. [RecursionWitnesses](../EffectiveDomainTheory/RecursionWitnesses.lean): `iterateEval`, `daggerEval`, `daggerEval_eq_existsOn`, `Relative.dovetail_presents`, `Relative.dovetailIso`, **`Relative.dagger_finite_evidence`** (the realizability clause of Proposition 6.12). |
+| Theorem 6.13, Proposition 6.14 | [ConwayOperators](../EffectiveDomainTheory/ConwayOperators.lean): `SymmetricTrace`, `ConwayOperator`, `ConwayOperator.bekic`, `ConwayOperator.trace`, `trace_diag`. [PointedRecursion](../EffectiveDomainTheory/PointedRecursion.lean): `EffectivelyPointed`, **`EffectivelyPointed.conway`**, **`EffectivelyPointed.trace`**, `trace_eq` (6.10), **`dagger_bekic`**. [SliceRecursion](../EffectiveDomainTheory/SliceRecursion.lean): `overt_numerals`, `prodObsIso`, **`observedMap_dagger`**, `pointedFunctor`, **`pointedFunctor_dagger`**, **`pointedFunctor_trace`** (substitution in the ambient topos). |
+| §6.5.2, Lemma 6.16 | [FiniteSums](../EffectiveDomainTheory/FiniteSums.lean): `zeroIsInitial`, `IsDisjointUnion`, `IsDisjointUnion.isColimit`, `IsDisjointUnion.of_isPullback`, `sum_isDisjointUnion`, `hasFiniteCoproducts`, `finitaryExtensive`. [AlgebraSums](../EffectiveDomainTheory/AlgebraSums.lean): `OmegaCat.sum`, `exists_restrict`, `Admitted.reflectsSummands`, **`Admitted.sumIso`** (`JΣ(P + Q) ≅ JΣ P + JΣ Q`), `sumIso_natural`, `sumIso_unit`, `sumIso_mult`, `emptyIso`, `sumAlgebra`, **`sumAlgebraIsColimit`**, `emptyAlgebraIsInitial`, `createsBinaryCoproducts`, `createsInitial`. |
+| Proposition 6.17 | [AlgebraRecursion](../EffectiveDomainTheory/AlgebraRecursion.lean): `powers`, `lfpArrow_isLeast`, **`lfp`** (an algebra morphism), `lfp_preservesSup`, `lfp_natural`, `dagger`, `dagger_isLeast`, **`PointedAlgebra.conway`**, `PointedAlgebra.trace`, **`comparison_dagger`**. |
+| Definition 6.18, Lemma 6.19 | [FiniteReturns](../EffectiveDomainTheory/FiniteReturns.lean): `exitDomain`, `stepDomain`, `exitValue`, `nextState`, `extent_isDisjointUnion`, `returns`, `returnsIn_zero`, `returnsIn_succ`, `returns_unique`, `returnObject`, `exitPoint_isPullback`, `stepPoint_isPullback`, **`mono_lengthSource`**, **`returnDomain_admissible`**, **`returnsIn_length_unique`**, **`mono_source`**, **`source_admissible`**, `returnsIn_parametrized_substitute`. |
+| Theorem 6.20 on `E` | [ElgotMonads](../EffectiveDomainTheory/ElgotMonads.lean): `CompleteElgotMonad` (6.13)–(6.16), `CompleteElgotMonad.dinatural`, `ChosenCoproducts`, `IterationOperator`, `IterationOperator.trace_eq`, `kleisliCoproducts`, `CompleteElgotMonad.kleisliTrace`. [ElgotIteration](../EffectiveDomainTheory/ElgotIteration.lean): `iterate`, `iterate_value`, `iterate_fixed` (6.12), `approx_value`, `iterate_eq_union`, `iterate_least`, `iterate_naturality`, `iterate_codiagonal`, `iterate_uniform`, **`completeElgot`**, `iterateFamily_substitute`, `iterateArrow`, `strength_iterate`. |
+| Theorem 6.20 on `AΣ`, Remark 6.21 | [AlgebraStrength](../EffectiveDomainTheory/AlgebraStrength.lean): `strength`, `strength_sup_le`, `tensorialStrength`, `cases`. [AlgebraElgot](../EffectiveDomainTheory/AlgebraElgot.lean): `step` (`Φ`), **`iterationMap`**, `iterationMap_isLeast`, `value_iterates`, **`value_iterationMap`**, `iterateWith_substitute`, **`completeElgot`**, `strength_iterateHom`, `continue_solution`, `iterateHom_continue` (Remark 6.21). |
+| Theorem 6.20, semantic lifting | [ObservedSums](../EffectiveDomainTheory/ObservedSums.lean): `FullIdeals.sumDcpo`, `sumIsColimit`, `points_isDisjointSum`, `sumPointsIso`. [SemanticIteration](../EffectiveDomainTheory/SemanticIteration.lean): `elgot`, `elgotObs`, `comap_elgot`, `elgot_least`, **`Partial.comparison_elgot`**. |
+| Theorem 6.22 | [FinitePaths](../EffectiveDomainTheory/FinitePaths.lean): `exitMap`, `nextMap`, `power`, `power_add_value`, `returnsIn_iff_power`. [ExecutionTrace](../EffectiveDomainTheory/ExecutionTrace.lean): **`executionTrace`**, `executionTrace_of` (6.17), **`traceMap_extLE_iff`** (6.18), `extent_traceMap`, `direct_loop_disjoint`, `loop_length_unique`, **`traceMorphism`**, `traceWith_substitute`. |
+| Lemma 6.23 | [ListObjects](../EffectiveDomainTheory/ListObjects.lean): `ListObject.obj`, `recP`, `induction`. [ListOperations](../EffectiveDomainTheory/ListOperations.lean): `append`, `map`, **`cutIso`**. [TraceHistories](../EffectiveDomainTheory/TraceHistories.lean): `Valid`, `historyObject_isPullback`, `traceMap_iff`, **`historyIso`**, `traceMap_eq_of_histories`. [HistoryEquations](../EffectiveDomainTheory/HistoryEquations.lean): `traceMap_natural`, `valid_dinatural`, `traceMap_dinatural`, `traceMap_empty`, `traceMap_superpose`, `traceMap_swap`. [HistoryVanishing](../EffectiveDomainTheory/HistoryVanishing.lean): `Visits`, `valid_cut_iff`, `exists_vanishingIso`, **`traceMap_sum`**. |
+| Corollary 6.24 | [FeedbackTransformers](../EffectiveDomainTheory/FeedbackTransformers.lean): `transformer`, `transformer_bind`, `transformer_unit`, `transformer_overtJoin`, `truthSet_traceMap`, **`transformer_traceMap`**, **`observes_traceMap_iff`**, `AlgebraTrace.truthSet_traceHom`. [FeedbackWitnesses](../EffectiveDomainTheory/FeedbackWitnesses.lean): `pathMap`, `FeedbackEvidence`, `stream_presents`, `witnessIso`, **`Relative.feedback_finite_evidence`** (the realizability clause). |
+| §6.5.6, `Seq(E)` | [InverseDiagrams](../EffectiveDomainTheory/InverseDiagrams.lean): `NumeralObject.le`, `InverseDiagram`, `Res`, `ofRelation`, `freeAdj`, `preservesLimits_stageAt`. [InverseLimits](../EffectiveDomainTheory/InverseLimits.lean): `constant`, `topIsTerminal`, `fibre`, `hasFiniteLimits`. [InverseExponentials](../EffectiveDomainTheory/InverseExponentials.lean): `families`, `expo_existsUnique`, `expo_res`, `ev`, `curry`, `curry_ev`, `eq_curry`, **`monoidalClosed`**, `sharp_eq_fix`, `fix_equation`, **`fix_rule`**. [LaterFunctor](../EffectiveDomainTheory/LaterFunctor.lean): `later`, `later_zero`, `later_succ`, `next`, `next_succ`, `laterFunctor`, `nextNat`. |
+| Proposition 6.25 | [GuardedRecursion](../EffectiveDomainTheory/GuardedRecursion.lean): `solutions`, **`guarded_existsUnique`**, `sharp_zero`, `sharp_succ`, `comp_sharp`. [GuardedConway](../EffectiveDomainTheory/GuardedConway.lean): `GuardedFixedPoints`, `param`, `composition`, `dinatural`, `diagonal`, `bekic`, `uniform`, `GuardedTrace`, `trace`. [LaterProducts](../EffectiveDomainTheory/LaterProducts.lean): **`guardedFixedPoints`**, **`guardedTrace`**, `isIso_laterComparison`. [InverseSlices](../EffectiveDomainTheory/InverseSlices.lean): **`sliceEquivalence`**, `baseChange`, `laterBaseChange`, `next_baseChange`, `baseChange_sharp`. |
+| §6.5.6, sequences of algebras | [SliceAlgebras](../EffectiveDomainTheory/SliceAlgebras.lean): `algebraFunctor` (`u*` on `AΣ`), `IsDependentProduct`, `productAlgebra`, `productEval`, **`productHomEquiv`** (`u* ⊣ Π_u` on `AΣ`). [LaterDependentProduct](../EffectiveDomainTheory/LaterDependentProduct.lean): `family`, **`later_isDependentProduct`**. [StagedAlgebras](../EffectiveDomainTheory/StagedAlgebras.lean): **`StagedAlgebra`**, `mono`, `sup`, `ofElements`. [StagedShift](../EffectiveDomainTheory/StagedShift.lean): **`StagedAlgebra.later`**, **`laterZeroIso`** (stage zero is the terminal algebra), **`laterSuccIso`**, `isAlgebraHom_laterMap`, `isAlgebraHom_next`, `StagedAlgebraCat.shift`, `StagedAlgebraCat.pointing`. [StagedProducts](../EffectiveDomainTheory/StagedProducts.lean): `StagedAlgebra.prod`, `restr_prod`, `IsAlgebraHom.lift`, `StagedAlgebra.terminal`. |
+| §6.5.7, Proposition 6.26 | [InverseSums](../EffectiveDomainTheory/InverseSums.lean): `dependentSum`, `dependentSumAdj`, `sum`, `sumIsColimit`. [InverseExtents](../EffectiveDomainTheory/InverseExtents.lean): `HasExtent`, `ofExtent`, `HasExtent.existsUnique_iso`, `HasExtent.later`. [InverseBranches](../EffectiveDomainTheory/InverseBranches.lean): `branchSum`, `branchSum_cases`, `HasExtent.branchSum`. [RunningProcesses](../EffectiveDomainTheory/RunningProcesses.lean): `stepFunctor` (`Ψ_f`), `running`, `Run`, **`runFixed`**, **`existsUnique_fixed_iso`**. [RunningStages](../EffectiveDomainTheory/RunningStages.lean): `runZero_isPullback`, `runSuccIso`, `run_res_return`, `run_res_continue`. [RunningNormalForm](../EffectiveDomainTheory/RunningNormalForm.lean): `survive` (`H_n`), **`normalForm`** (6.19), `normalForm_stage`, `finishedMap_natural`, `surviveMap_natural`. [RunningSubstitution](../EffectiveDomainTheory/RunningSubstitution.lean): `runBaseChange`, `stepBaseChange`, `runFixed_natural`, `runParameter`. |
+| Definition 6.27 | [FiniteCompletion](../EffectiveDomainTheory/FiniteCompletion.lean): `RunningFamily`, `pairwise_disjoint_iff`, `mono_domain`, `domain_admissible`, **`finComp`**, `finComp_isPullback`, `extent_finComp`, `observes_finComp`, **`finComp_baseChange`**, `runFamily`. |
+| Theorem 6.28 | [CompletedStrata](../EffectiveDomainTheory/CompletedStrata.lean): `completedBy`, `IsNormalForm`, `run_isNormalForm`. [GuardedExecution](../EffectiveDomainTheory/GuardedExecution.lean): `guardedExec`, `execFamily`, `execFamily_strata`, `guardedExec_isNormalForm`, **`finComp_run`**, `extent_iterate_eq`, `source_iterate`, **`finComp_exec`** (6.20), `extent_traceMap_eq`, `exec_traceMap`, `observes_finComp_run`, **`transformer_finComp_exec`**, `observes_finComp_exec`, **`AlgebraTrace.finComp_iterateHom`**, **`AlgebraTrace.finComp_traceHom`**. [GuardedSubstitution](../EffectiveDomainTheory/GuardedSubstitution.lean): `finComp_run_parameter`, `guardedParameter`, **`finComp_exec_parameter`**, `traceFamily_substitute`. |
+| Example 6.29 | [RunningExamples](../EffectiveDomainTheory/RunningExamples.lean): `loop`, `loop_stage_isIso`, `loop_stratum_isInitial`, **`loop_finComp`**, `countdown`, `countdown_returnsIn_iff`, `countdown_length_isIso`, **`countdown_iterate`**, `countdown_completedPoint_stage`, `countdown_finComp`. |
+| (6.21), Corollary 6.30 | [InteractionComposition](../EffectiveDomainTheory/InteractionComposition.lean): `tr`, `link`, `link_assoc`, `link_tens`. [InteractionFeedback](../EffectiveDomainTheory/InteractionFeedback.lean): `coev`, `ev`, `link_coev_ev`, `link_ev_coev`, `loop_eq_canonical`, `loop_positive`. [InteractionCategory](../EffectiveDomainTheory/InteractionCategory.lean): `Interaction`, `symmetric`, `exactPairing`, **`rigid`**, `trace_eq_canonical`, **`embeddingFullyFaithful`**, `embeddingBraided`, **`embedding_trace`**. [AlgebraInteraction](../EffectiveDomainTheory/AlgebraInteraction.lean): **`homEquiv`** (6.21), `comp_eq_trace`, **`compactClosed`**, `dual_pair`, `embedding`, **`embedding_executionTrace`**. |
+
+These are the representation choices.
+
+* Overtness of `N`, dominance of `Σ` and `⊥ ∈ Σ` are explicit hypotheses where they are used, as in
+  M9. `RecursionWitnesses` and `FeedbackWitnesses` work in `RT(B, A)`, where M7 supplies them.
+* Finite coproducts are not assumed. `FiniteSums` constructs `0` and `X + Y` from the truth values
+  and powers of `E` and proves that `E` is extensive. Later modules take `[HasFiniteCoproducts C]`,
+  which `FiniteSums.hasFiniteCoproducts` discharges.
+* Recursion over `N` (the iterates of §6.5, the exact returns `R_n`, the running stages `G_n`) is
+  internal recursion in a function or power object. It is not an external sequence of objects.
+  Statements "uniform in `n`" hold at a generalized numeral.
+* Conway operators, symmetric traces, complete Elgot monads and the Int construction are external
+  categorical definitions. Their equations are derived in the manuscript's order: dinaturality and
+  the Bekić identity from leastness, the trace (6.10) from a Conway operator, the coproduct trace
+  from the dual correspondence, and compact closure from the trace equations.
+* Lemma 6.23 is proved on finite lists of interface states. The list object is constructed from `N`.
+  Vanishing at `U + V` cuts a list at its visits to `U` and is inverse to concatenation
+  (`cutIso`).
+* An inverse diagram over `X` is one object over `N × X` with one restriction arrow on
+  `{(a, m) | m ≤ stage a}`. `Seq(E)` is the case `X = 1`, and the diagrams over `X` are its slice
+  over the constant diagram `ΔX` (`sliceEquivalence`). Guarded fixed points are coded by their
+  finite prefixes, as in the proof of Proposition 6.25, and no external limit is used.
+* A running family is given by its dependent sum `Σ_n C_n` with index, domain and value. Pairwise
+  disjointness says that the domain determines the index. This is equivalent to disjointness of
+  `C_n` and `C_m` for `n < m` (`pairwise_disjoint_iff`).
+* An internal sequence of computational algebras is an algebra of the doctrine `JΣ` of the slice
+  `E/(N × X)`, carried by the stages of an inverse diagram, whose restrictions are morphisms of
+  algebras at every stage of definition. The shift is the dependent product along the successor.
+  As the manuscript requires, this uses the doctrine constructed in `E` and its slices, and no
+  ideal doctrine is constructed in the temporal category. The modules take
+  `[∀ S, MonoidalClosed (Over S)]` as a hypothesis, as in M9.
+
+Nothing in 6.11–6.30 remains open. The last clause of Example 6.3 is Theorem 6.38, in M11.
+
+The axiom audit was run on every constant of the 56 M10 modules (3672 constants). Each depends
+only on `propext`, `Classical.choice` and `Quot.sound`. The same audit of the whole library
+(240 modules with the root, 16011 constants) gives the same three axioms.
