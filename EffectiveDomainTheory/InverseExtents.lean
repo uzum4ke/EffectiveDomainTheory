@@ -336,47 +336,58 @@ theorem exists_later_succ_iff (n : T ⟶ 𝒩.N) (x : T ⟶ X) :
   · rintro ⟨b, h₁, h₂⟩
     exact ⟨b ≫ laterSucc ρ B, by rw [laterSucc_stage, h₁], by rw [laterSucc_base, h₂]⟩
 
+/-- The elements of `▷B` are determined by their stage and base point when those of `B` are. -/
+theorem HasExtent.later_ext (hB : HasExtent B Q) ⦃T : C⦄
+    {a b : T ⟶ (InverseDiagram.later ρ B).total}
+    (h₁ : a ≫ (InverseDiagram.later ρ B).stage = b ≫ (InverseDiagram.later ρ B).stage)
+    (h₂ : a ≫ (InverseDiagram.later ρ B).base = b ≫ (InverseDiagram.later ρ B).base) :
+    a = b := by
+  refine 𝒩.hom_ext_on ρ (a ≫ (InverseDiagram.later ρ B).stage) (fun S e he => ?_)
+    (fun S e k hk => ?_)
+  · refine later_ext_zero ρ ?_ ?_ ?_
+    · rw [Category.assoc, he]
+    · rw [Category.assoc, ← h₁, he]
+    · rw [Category.assoc, Category.assoc, h₂]
+  · refine later_ext_succ ρ (n := k) (fun a b l₁ l₂ => hB.ext (l₁.trans l₂.symm)) ?_ ?_ ?_
+    · rw [Category.assoc, hk]
+    · rw [Category.assoc, ← h₁, hk]
+    · rw [Category.assoc, Category.assoc, h₂]
+
 /-- **The extent of `▷B`**: everything at stage zero, and at stage `n + 1` the extent of `B` at
 stage `n`. -/
+theorem HasExtent.exists_later (hB : HasExtent B Q) : ∃ P,
+    HasExtent (InverseDiagram.later ρ B) P ∧
+      (∀ ⦃T : C⦄ (x : T ⟶ X), P.Factors (lift (𝒩.zeroAt T) x)) ∧
+        ∀ ⦃T : C⦄ (n : T ⟶ 𝒩.N) (x : T ⟶ X),
+          P.Factors (lift (n ≫ 𝒩.succ) x) ↔ Q.Factors (lift n x) := by
+  obtain ⟨P, hP⟩ := exists_extent (hB.later_ext ρ)
+  exact ⟨P, hP, fun T x => (hP.factors_iff _ _).mpr
+      ⟨x ≫ laterZero ρ B, laterZero_stage ρ _, laterZero_base ρ _⟩,
+    fun T n x => (hP.factors_iff _ _).trans
+      ((exists_later_succ_iff ρ n x).trans (hB.factors_iff n x).symm)⟩
+
+/-- A predicate with the same clauses is the extent of `▷B`. -/
 theorem HasExtent.later (hB : HasExtent B Q)
     (h0 : ∀ ⦃T : C⦄ (x : T ⟶ X), P.Factors (lift (𝒩.zeroAt T) x))
     (hs : ∀ ⦃T : C⦄ (n : T ⟶ 𝒩.N) (x : T ⟶ X),
       P.Factors (lift (n ≫ 𝒩.succ) x) ↔ Q.Factors (lift n x)) :
     HasExtent (InverseDiagram.later ρ B) P := by
-  have hext : ∀ ⦃T : C⦄ {a b : T ⟶ (InverseDiagram.later ρ B).total},
-      a ≫ (InverseDiagram.later ρ B).stage = b ≫ (InverseDiagram.later ρ B).stage →
-        a ≫ (InverseDiagram.later ρ B).base = b ≫ (InverseDiagram.later ρ B).base → a = b := by
-    intro T a b h₁ h₂
-    refine 𝒩.hom_ext_on ρ (a ≫ (InverseDiagram.later ρ B).stage) (fun S e he => ?_)
-      (fun S e k hk => ?_)
-    · refine later_ext_zero ρ ?_ ?_ ?_
-      · rw [Category.assoc, he]
-      · rw [Category.assoc, ← h₁, he]
-      · rw [Category.assoc, Category.assoc, h₂]
-    · refine later_ext_succ ρ (n := k) (fun a b l₁ l₂ => hB.ext (l₁.trans l₂.symm)) ?_ ?_ ?_
-      · rw [Category.assoc, hk]
-      · rw [Category.assoc, ← h₁, hk]
-      · rw [Category.assoc, Category.assoc, h₂]
-  obtain ⟨R, hR⟩ := exists_extent hext
-  have e : P = R := subobject_ext fun T n x => by
-    constructor
-    · intro hp
-      refine 𝒩.cases_on ρ n (fun S e he => ?_) (fun S e k hk => ?_)
-      · rw [comp_lift, he]
-        exact (hR.factors_iff _ _).mpr
-          ⟨(e ≫ x) ≫ laterZero ρ B, laterZero_stage ρ _, laterZero_base ρ _⟩
-      · have hp' := holds_precomp hp e
-        rw [comp_lift, hk] at hp' ⊢
-        exact (hR.factors_iff _ _).mpr ((exists_later_succ_iff ρ _ _).mpr
-          ((hB.factors_iff _ _).mp ((hs _ _).mp hp')))
-    · intro hr
-      refine 𝒩.cases_on ρ n (fun S e he => ?_) (fun S e k hk => ?_)
-      · rw [comp_lift, he]
-        exact h0 _
-      · have hr' := holds_precomp hr e
-        rw [comp_lift, hk] at hr' ⊢
-        exact (hs _ _).mpr ((hB.factors_iff _ _).mpr ((exists_later_succ_iff ρ _ _).mp
-          ((hR.factors_iff _ _).mp hr')))
+  obtain ⟨R, hR, r0, rs⟩ := hB.exists_later ρ
+  have key : ∀ {P R : Subobject (𝒩.N ⊗ X)},
+      (∀ ⦃T : C⦄ (x : T ⟶ X), R.Factors (lift (𝒩.zeroAt T) x)) →
+        (∀ ⦃T : C⦄ (n : T ⟶ 𝒩.N) (x : T ⟶ X), P.Factors (lift (n ≫ 𝒩.succ) x) →
+          R.Factors (lift (n ≫ 𝒩.succ) x)) →
+        ∀ ⦃T : C⦄ (n : T ⟶ 𝒩.N) (x : T ⟶ X), P.Factors (lift n x) → R.Factors (lift n x) := by
+    intro P R k0 ks T n x hp
+    refine 𝒩.cases_on ρ n (fun S e he => ?_) (fun S e k hk => ?_)
+    · rw [comp_lift, he]
+      exact k0 _
+    · have hp' := holds_precomp hp e
+      rw [comp_lift, hk] at hp' ⊢
+      exact ks _ _ hp'
+  have e : P = R := subobject_ext fun T n x =>
+    ⟨key r0 (fun T n x hp => (rs n x).mpr ((hs n x).mp hp)) n x,
+      key h0 (fun T n x hp => (hs n x).mpr ((rs n x).mp hp)) n x⟩
   rw [e]
   exact hR
 
