@@ -236,7 +236,7 @@ theorem stepReturn_baseChange (n : T ⟶ 𝒩.N) (p : T ⟶ (exitDomain L k : C)
   have e₃ : (stepReturn (baseChange r E) n p ≫ (stepBaseChangeHom h E).arrow) ≫ baseProj r _ =
       (lift n p : T ⟶ 𝒩.N ⊗ (exitDomain L k : C)) ≫ g.arrow := by
     rw [← e₂, ← e₁]
-    simp only [stepReturn, Category.assoc, A, B]
+    simp only [stepReturn, branchLeft, Category.assoc, A, B]
   refine e₃.trans ?_
   change lift n p ≫ (returnLift h).arrow ≫ _ = _
   rw [← Category.assoc, lift_returnLift]
@@ -258,7 +258,7 @@ theorem stepContinue_baseChange (p : T ⟶ (stepDomain L k : C)) (v : T ⟶ (bas
   have e₃ : (stepContinue p v hv ≫ (stepBaseChangeHom h E).arrow) ≫ baseProj r _ =
       baseLift (nextState L k) v p hv ≫ g.arrow := by
     rw [← e₂, ← e₁]
-    simp only [stepContinue, Category.assoc, A, B]
+    simp only [stepContinue, branchRight, Category.assoc, A, B]
   refine e₃.trans ?_
   change baseLift (nextState L k) v p hv ≫ (continueLift h E).arrow ≫ _ = _
   rw [← Category.assoc, lift_continueLift h E p v hv hv']
