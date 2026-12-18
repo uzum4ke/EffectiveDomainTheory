@@ -256,11 +256,11 @@ def embeddingCoreMonoidal : letI := S.monoidal; (embedding I).CoreMonoidal :=
   letI := S.monoidal
   { εIso := Iso.refl _
     μIso := embeddingTensor I
-    μIso_hom_natural_left := fun {A B} f D =>
+    μIso_hom_natural_left := fun {_ B} f D =>
       (congrArg (fun t => I.link (S.tens (S.map f (𝟙 S.zero)) t)
         (S.map (𝟙 (S.sum B D)) (S.leftIso S.zero).inv)) (S.map_id_id D S.zero).symm).trans
           (tens_embed f (𝟙 D))
-    μIso_hom_natural_right := fun {A B} D f =>
+    μIso_hom_natural_right := fun {_ B} D f =>
       (congrArg (fun t => I.link (S.tens t (S.map f (𝟙 S.zero)))
         (S.map (𝟙 (S.sum D B)) (S.leftIso S.zero).inv)) (S.map_id_id D S.zero).symm).trans
           (tens_embed (𝟙 D) f)
@@ -270,6 +270,7 @@ def embeddingCoreMonoidal : letI := S.monoidal; (embedding I).CoreMonoidal :=
 
 variable (I) in
 /-- **The embedding is symmetric monoidal.** -/
+@[instance_reducible]
 def embeddingBraided : letI := S.monoidal; letI := S.symmetric; (embedding I).Braided :=
   letI := S.monoidal
   letI := S.symmetric
