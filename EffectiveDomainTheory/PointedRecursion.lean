@@ -10,8 +10,8 @@ pointed (`ObservedDcpo.prodBottom`), so `C⊥` has the finite products of `EDcpo
 (`EffectivelyPointed.cartesian`).
 
 * **Theorem 6.13.** For overt `N`, `F ↦ F†` is a Conway operator on `C⊥`
-  (`EffectivelyPointed.conway`): the fixed-point and parameter equations, dinaturality (6.11) and the
-  double-dagger equation hold between effective maps. Hence `C⊥` with its cartesian product is a
+  (`EffectivelyPointed.conway`): the fixed-point and parameter equations, dinaturality (6.11) and
+  the double-dagger equation hold between effective maps. Hence `C⊥` with its cartesian product is a
   traced category (`EffectivelyPointed.trace`), with the trace (6.10)
   `Tr^D(h) = π_Y h ∘ ⟨id, (π_D h)†⟩` (`EffectivelyPointed.trace_eq`).
 * **Proposition 6.14 (Bekić decomposition)** (`ObservedDcpo.dagger_bekic`): with
