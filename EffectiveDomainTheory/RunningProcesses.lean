@@ -362,57 +362,94 @@ theorem step_degenerate {p : T ⟶ (exitDomain L f : C)} {q : T ⟶ (stepDomain 
   rw [h] at h₁
   exact h₁.disjoint ((nextState_continues L f).comp q)
 
+theorem stepContinue_congr {p p' : T ⟶ (stepDomain L f : C)} {v v' : T ⟶ E.total}
+    {h : v ≫ E.base = p ≫ nextState L f} {h' : v' ≫ E.base = p' ≫ nextState L f} (hp : p = p')
+    (hv : v = v') : stepContinue (𝒩 := 𝒩) p v h = stepContinue p' v' h' := by
+  subst hp hv
+  rfl
+
+/-- An element of the continuation summand determines its two components. -/
+theorem stepContinue_inj {p p' : T ⟶ (stepDomain L f : C)} {v v' : T ⟶ E.total}
+    {h : v ≫ E.base = p ≫ nextState L f} {h' : v' ≫ E.base = p' ≫ nextState L f}
+    (e : stepContinue (𝒩 := 𝒩) p v h = stepContinue p' v' h') : p = p' ∧ v = v' := by
+  have := (sum_isDisjointUnion ρ (constant 𝒩 (exitDomain L f).arrow)
+    (dependentSum (stepDomain L f).arrow (baseChange (nextState L f) E))).mono_right
+  have k : baseLift (nextState L f) v p h = baseLift (nextState L f) v' p' h' :=
+    (cancel_mono (sumInr ρ (constant 𝒩 (exitDomain L f).arrow)
+      (dependentSum (stepDomain L f).arrow (baseChange (nextState L f) E))).arrow).mp e
+  constructor
+  · rw [← baseLift_base (nextState L f) v p h, k, baseLift_base]
+  · rw [← baseLift_proj (nextState L f) v p h, k, baseLift_proj]
+
+theorem comp_stepReturn (e : S ⟶ T) (n : T ⟶ 𝒩.N) (p : T ⟶ (exitDomain L f : C)) :
+    e ≫ stepReturn E n p = stepReturn E (e ≫ n) (e ≫ p) := by
+  rw [stepReturn, stepReturn, ← Category.assoc, comp_lift]
+
+theorem comp_stepContinue (e : S ⟶ T) (p : T ⟶ (stepDomain L f : C)) (v : T ⟶ E.total) (h) :
+    e ≫ stepContinue (𝒩 := 𝒩) p v h =
+      stepContinue (e ≫ p) (e ≫ v) (by rw [Category.assoc, h, Category.assoc]) := by
+  rw [stepContinue, stepContinue, ← Category.assoc]
+  refine congrArg (fun t => t ≫ _) (baseChange_hom_ext (nextState L f) ?_ ?_)
+  · rw [Category.assoc, baseLift_proj, baseLift_proj]
+  · rw [Category.assoc, baseLift_base, baseLift_base]
+
+/-- Two elements of `Ψ_f(E)` at the same stage over the same base point agree, if their values in
+`E` agree wherever both continue. -/
+theorem stepDiagram_ext_of {w w' : T ⟶ (stepDiagram L 𝒩 f E).total}
+    (h₁ : w ≫ (stepDiagram L 𝒩 f E).stage = w' ≫ (stepDiagram L 𝒩 f E).stage)
+    (h₂ : w ≫ (stepDiagram L 𝒩 f E).base = w' ≫ (stepDiagram L 𝒩 f E).base)
+    (hE : ∀ ⦃S : C⦄ (e : S ⟶ T) (p : S ⟶ (stepDomain L f : C)) (v v' : S ⟶ E.total)
+      (hv : v ≫ E.base = p ≫ nextState L f) (hv' : v' ≫ E.base = p ≫ nextState L f),
+        e ≫ w = stepContinue p v hv → e ≫ w' = stepContinue p v' hv' → v = v') : w = w' := by
+  have key : (equalizerSubobject w w').Factors (𝟙 T) := by
+    refine stepDiagram_cases w (fun S e n₁ p hp => ?_) (fun S e p v hv hp => ?_)
+    · refine stepDiagram_cases (e ≫ w') (fun S' d n₂ p' hp' => ?_) (fun S' d p' v' hv' hp' => ?_)
+      · have hw : d ≫ e ≫ w = stepReturn E (d ≫ n₁) (d ≫ p) := by rw [hp, comp_stepReturn]
+        have s₁ : d ≫ n₁ = n₂ := by
+          rw [← stepReturn_stage (E := E) (d ≫ n₁) (d ≫ p), ← hw,
+            ← stepReturn_stage (E := E) n₂ p', ← hp']
+          simp only [Category.assoc, h₁]
+        have s₂ : d ≫ p = p' := by
+          rw [← cancel_mono (exitDomain L f).arrow, ← stepReturn_base (E := E) (d ≫ n₁) (d ≫ p),
+            ← hw, ← stepReturn_base (E := E) n₂ p', ← hp']
+          simp only [Category.assoc, h₂]
+        rw [equalizerSubobject_factors_iff]
+        simp only [Category.assoc, Category.comp_id]
+        rw [hw, hp', s₁, s₂]
+      · refine (step_degenerate (L := L) (f := f) (p := d ≫ p) (q := p') ?_).factors _ _
+        have hw : d ≫ e ≫ w = stepReturn E (d ≫ n₁) (d ≫ p) := by rw [hp, comp_stepReturn]
+        rw [← stepReturn_base (E := E) (d ≫ n₁) (d ≫ p), ← hw, ← stepContinue_base p' v' hv', ← hp']
+        simp only [Category.assoc, h₂]
+    · refine stepDiagram_cases (e ≫ w') (fun S' d n₂ p' hp' => ?_) (fun S' d p' v' hv' hp' => ?_)
+      · refine (step_degenerate (L := L) (f := f) (p := p') (q := d ≫ p) ?_).factors _ _
+        rw [← stepReturn_base (E := E) n₂ p', ← hp', Category.assoc d p, ← stepContinue_base p v hv,
+          ← hp]
+        simp only [Category.assoc, h₂]
+      · have s₂ : d ≫ p = p' := by
+          rw [← cancel_mono (stepDomain L f).arrow, ← stepContinue_base p' v' hv', ← hp',
+            Category.assoc d p, ← stepContinue_base p v hv, ← hp]
+          simp only [Category.assoc, h₂]
+        subst s₂
+        have hw : d ≫ e ≫ w = stepContinue (d ≫ p) (d ≫ v)
+            (by rw [Category.assoc, hv, Category.assoc]) := by rw [hp, comp_stepContinue]
+        have s₁ : d ≫ v = v' := hE (d ≫ e) (d ≫ p) _ _ _ hv' (by rw [Category.assoc, hw])
+          (by rw [Category.assoc, hp'])
+        rw [equalizerSubobject_factors_iff]
+        simp only [Category.assoc, Category.comp_id]
+        rw [hw, hp']
+        exact stepContinue_congr rfl s₁
+  rwa [equalizerSubobject_factors_iff, Category.id_comp, Category.id_comp] at key
+
 /-- Elements of `Ψ_f(E)` at stage `n` over the same base point agree when those of `E` do. -/
 theorem stepDiagram_ext {n : T ⟶ 𝒩.N}
     (hE : ∀ ⦃S : C⦄ (e : S ⟶ T) (a b : S ⟶ E.total), a ≫ E.stage = e ≫ n → b ≫ E.stage = e ≫ n →
       a ≫ E.base = b ≫ E.base → a = b) {w w' : T ⟶ (stepDiagram L 𝒩 f E).total}
     (h₁ : w ≫ (stepDiagram L 𝒩 f E).stage = n) (h₂ : w' ≫ (stepDiagram L 𝒩 f E).stage = n)
-    (h₃ : w ≫ (stepDiagram L 𝒩 f E).base = w' ≫ (stepDiagram L 𝒩 f E).base) : w = w' := by
-  have key : (equalizerSubobject w w').Factors (𝟙 T) := by
-    refine stepDiagram_cases w (fun S e n₁ p hp => ?_) (fun S e p v hv hp => ?_)
-    · refine stepDiagram_cases (e ≫ w') (fun S' d n₂ p' hp' => ?_) (fun S' d p' v' hv' hp' => ?_)
-      · have hw : d ≫ e ≫ w = stepReturn E (d ≫ n₁) (d ≫ p) := by
-          rw [hp, stepReturn, stepReturn, ← Category.assoc, comp_lift]
-        have s₁ : d ≫ n₁ = n₂ := by
-          rw [← stepReturn_stage (E := E) (d ≫ n₁) (d ≫ p), ← hw,
-            ← stepReturn_stage (E := E) n₂ p', ← hp']
-          simp only [Category.assoc, h₁, h₂]
-        have s₂ : d ≫ p = p' := by
-          rw [← cancel_mono (exitDomain L f).arrow, ← stepReturn_base (E := E) (d ≫ n₁) (d ≫ p),
-            ← hw, ← stepReturn_base (E := E) n₂ p', ← hp']
-          simp only [Category.assoc, h₃]
-        rw [equalizerSubobject_factors_iff]
-        simp only [Category.assoc, Category.comp_id]
-        rw [hw, hp', s₁, s₂]
-      · refine (step_degenerate (L := L) (f := f) (p := d ≫ p) (q := p') ?_).factors _ _
-        have hw : d ≫ e ≫ w = stepReturn E (d ≫ n₁) (d ≫ p) := by
-          rw [hp, stepReturn, stepReturn, ← Category.assoc, comp_lift]
-        rw [← stepReturn_base (E := E) (d ≫ n₁) (d ≫ p), ← hw, ← stepContinue_base p' v' hv', ← hp']
-        simp only [Category.assoc, h₃]
-    · refine stepDiagram_cases (e ≫ w') (fun S' d n₂ p' hp' => ?_) (fun S' d p' v' hv' hp' => ?_)
-      · refine (step_degenerate (L := L) (f := f) (p := p') (q := d ≫ p) ?_).factors _ _
-        rw [← stepReturn_base (E := E) n₂ p', ← hp', Category.assoc d p, ← stepContinue_base p v hv,
-          ← hp]
-        simp only [Category.assoc, h₃]
-      · have s₂ : d ≫ p = p' := by
-          rw [← cancel_mono (stepDomain L f).arrow, ← stepContinue_base p' v' hv', ← hp',
-            Category.assoc d p, ← stepContinue_base p v hv, ← hp]
-          simp only [Category.assoc, h₃]
-        have s₁ : d ≫ v = v' := by
-          refine hE (d ≫ e) _ _ ?_ ?_ ?_
-          · rw [Category.assoc, ← stepContinue_stage p v hv, ← hp]
-            simp only [Category.assoc, h₁]
-          · rw [← stepContinue_stage p' v' hv', ← hp']
-            simp only [Category.assoc, h₂]
-          · rw [Category.assoc, hv, hv', ← s₂, Category.assoc]
-        subst s₁ s₂
-        rw [equalizerSubobject_factors_iff]
-        simp only [Category.assoc, Category.comp_id]
-        rw [hp', hp, stepContinue, stepContinue, ← Category.assoc]
-        refine congrArg (fun t => t ≫ _) (baseChange_hom_ext (nextState L f) ?_ ?_)
-        · rw [Category.assoc, baseLift_proj, baseLift_proj]
-        · rw [Category.assoc, baseLift_base, baseLift_base]
-  rwa [equalizerSubobject_factors_iff, Category.id_comp, Category.id_comp] at key
+    (h₃ : w ≫ (stepDiagram L 𝒩 f E).base = w' ≫ (stepDiagram L 𝒩 f E).base) : w = w' :=
+  stepDiagram_ext_of (h₁.trans h₂.symm) h₃ fun S e p v v' hv hv' hw hw' => by
+    refine hE e v v' ?_ ?_ (hv.trans hv'.symm)
+    · rw [← stepContinue_stage p v hv, ← hw, Category.assoc, h₁]
+    · rw [← stepContinue_stage p v' hv', ← hw', Category.assoc, h₂]
 
 /-- **The extent of `Ψ_f(E)`** is one step of the extent of `E`. -/
 theorem stepDiagram_hasExtent {P : Subobject (𝒩.N ⊗ X)} (hE : HasExtent E P) :
