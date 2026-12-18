@@ -161,11 +161,13 @@ theorem exits_regroup (w : T ⟶ (X ⨿ U) ⨿ V) (z : T ⟶ Y ⨿ U) :
       ((z ≫ coprod.inl) ≫ assocHom Y U V) ≫ (L (Y ⨿ (U ⨿ V))).defined :=
   regroup_value hD f w _
 
+omit [CartesianMonoidalCategory C] [MonoidalClosed C] in
 /-- `g` exits to `Y` where `f` exits. -/
 theorem exits_regroup_left (w : T ⟶ (X ⨿ U) ⨿ V) (y : T ⟶ Y) :
     Exits (regroup hD f) w (y ≫ coprod.inl) ↔ Exits f (w ≫ assocHom X U V) y := by
   rw [exits_regroup, assocHom_left]
 
+omit [CartesianMonoidalCategory C] [MonoidalClosed C] in
 /-- `g` exits to `U` where `f` visits `U`. -/
 theorem exits_regroup_right (w : T ⟶ (X ⨿ U) ⨿ V) (u : T ⟶ U) :
     Exits (regroup hD f) w (u ≫ coprod.inr) ↔
