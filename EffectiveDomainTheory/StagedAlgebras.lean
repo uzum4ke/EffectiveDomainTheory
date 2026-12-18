@@ -170,9 +170,11 @@ theorem isStageSup_iff (f : omegaObj p 𝔸.A ⟶ omegaObj q 𝔸.A) : IsStageSu
   · intro h W I z
     exact ((key I z).1.trans (h _ _)).trans (key I z).2.symm
 
+omit [MonoidalClosed C] in
 theorem stageArrow_sup (φ : algebraObj p 𝔸 ⟶ algebraObj q 𝔸) : IsStageSup (stageArrow φ) :=
   (isStageSup_iff φ.f).mpr φ.h
 
+omit [MonoidalClosed C] in
 /-- An arrow which preserves the order and the selected suprema is a morphism of algebras. -/
 theorem exists_stageArrow (r : (reindex p).obj 𝔸.A.carrier ⟶ (reindex q).obj 𝔸.A.carrier)
     (hm : ∀ ⦃W : Over T⦄ (x y : W ⟶ (reindex p).obj 𝔸.A.carrier),
