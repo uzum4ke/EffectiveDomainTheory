@@ -318,8 +318,8 @@ theorem modelPrinciples (h : EnumerationAxiom (sigmaTruth.{u, v} p) (modelNumera
 theorem bot_mem_sigma : (sigmaTruth.{u, v} p).Factors (Truth.bot truthRepresentation.{u, v}) := by
   rw [← Positive.admissible_homEquiv_iff (ρ := truthRepresentation.{u, v})]
   have h : truthRepresentation.{u, v}.homEquiv (Truth.bot truthRepresentation.{u, v}) =
-      Truth.falsum truthRepresentation.{u, v} (𝟙_ (RealizabilityObject.{u, max u v} p)) := eq_of_holds fun T x => by
-    rw [← Truth.holds_comp, Truth.holds_bot, Truth.holds_falsum]
+      Truth.falsum truthRepresentation.{u, v} (𝟙_ (RealizabilityObject.{u, max u v} p)) :=
+    eq_of_holds fun T x => by rw [← Truth.holds_comp, Truth.holds_bot, Truth.holds_falsum]
   rw [h]
   exact semidecidable_of_decidable Truth.isDecidable_falsum
 
