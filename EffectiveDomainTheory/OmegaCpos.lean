@@ -248,7 +248,8 @@ private theorem decidable_test : Truth.IsDecidable ρ (act ⊓ pull (lift q u) Q
 
 /-- **A run is increasing**, whatever the proposals are. -/
 theorem increasing (h : IsRun Q b act u q) : 𝒩.IsIncreasing Q q := fun T n w => by
-  refine (decidable_test hact hQ (u := u) (q := q)).by_cases (lift n w) (fun S e he => ?_) (fun S e he => ?_)
+  refine (decidable_test hact hQ (u := u) (q := q)).by_cases (lift n w)
+    (fun S e he => ?_) (fun S e he => ?_)
   · have k := he
     rw [holds_inf, holds_pull, comp_lift] at k
     rw [comp_lift] at he
@@ -324,7 +325,8 @@ private theorem comparable (h : IsRun Q b act u q)
   · obtain ⟨k, w, rfl⟩ : ∃ (k : T ⟶ 𝒩.N) (w : T ⟶ W), γ = lift k w :=
       ⟨γ ≫ fst _ _, γ ≫ snd _ _, (lift_comp_fst_snd γ).symm⟩
     rw [holds_pull, comp_lift, lift_snd_assoc, ← Category.assoc, hm] at hγ ⊢
-    refine (decidable_test hact hQ (u := u) (q := q)).by_cases (lift n w) (fun V e he => ?_) (fun V e he => ?_)
+    refine (decidable_test hact hQ (u := u) (q := q)).by_cases (lift n w)
+      (fun V e he => ?_) (fun V e he => ?_)
     · have hγ := holds_precomp hγ e
       rw [comp_lift] at he
       simp only [comp_lift, ← Category.assoc] at hγ ⊢

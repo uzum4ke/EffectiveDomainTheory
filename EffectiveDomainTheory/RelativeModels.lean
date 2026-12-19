@@ -17,9 +17,9 @@ This is the general form of the global-section calculation of §C.2.1.
 * `diagonalPCA_proper`: for a nontrivial `A` the tracker sub-PCA is proper.
 * `diagonalPCA_not_isAbsolute`: in this model, not every ambient name supplies a global element.
 
-The named relative models of Appendix C are not constructed here: the oracle Kleene algebras
-`K₁^Z` and the function algebras `K₂rec ⊆ K₂`. They need an oracle-relative code calculus and
-continuous combinators that the dependency does not provide.
+Of the named models of Appendix C, the oracle Kleene algebras `K₁^Z` are constructed in
+`EffectiveDomainTheory.OracleAlgebra`. The function algebras `K₂rec ⊆ K₂` are not constructed: they
+need continuous combinators on Baire space that the dependency does not provide.
 -/
 
 noncomputable section

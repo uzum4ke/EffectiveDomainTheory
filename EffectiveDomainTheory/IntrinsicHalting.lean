@@ -492,11 +492,6 @@ private theorem degenerate_of_atZero
 
 /-! ### Definedness on `LΣ N` -/
 
-variable (Γ) in
-/-- Definedness on `LΣ N`, in the context `Γ`. -/
-abbrev definedIn : Subobject ((L 𝒩.N).obj ⊗ Γ) :=
-  pull (fst (L 𝒩.N).obj Γ) (Subobject.mk (L 𝒩.N).defined)
-
 /-- **Theorem 6.37: definedness on `LΣ N` is not decidable.** A classifier pulls back along
 evaluation at a numeral to a classifier for `H` at that numeral. -/
 theorem defined_not_decidable

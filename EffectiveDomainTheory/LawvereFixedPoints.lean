@@ -175,12 +175,12 @@ def operatorEquiv :
     Operator D ≃ {s : (ihom D).obj D ⟶ (solutions D : C) // s ≫ proj D = 𝟙 _} where
   toFun s := ⟨(solutions D).factorThru (lift (𝟙 _) s.fix) ((factors_solutions _ _).mpr s.fixed),
     by rw [proj, Subobject.factorThru_arrow_assoc, lift_fst]⟩
-  invFun s := ⟨s.1 ≫ (solutions D).arrow ≫ snd _ _, by
-    have h := (factors_solutions ((s.1 ≫ (solutions D).arrow) ≫ fst _ _)
-      ((s.1 ≫ (solutions D).arrow) ≫ snd _ _)).mp (by
+  invFun s := ⟨s.val ≫ (solutions D).arrow ≫ snd _ _, by
+    have h := (factors_solutions ((s.val ≫ (solutions D).arrow) ≫ fst _ _)
+      ((s.val ≫ (solutions D).arrow) ≫ snd _ _)).mp (by
         rw [← comp_lift, lift_fst_snd, Category.comp_id]
         exact Subobject.factors_comp_arrow _)
-    have k : s.1 ≫ (solutions D).arrow ≫ fst _ _ = 𝟙 _ := s.2
+    have k : s.val ≫ (solutions D).arrow ≫ fst _ _ = 𝟙 _ := s.property
     rw [Category.assoc, k, Category.assoc] at h
     exact h⟩
   left_inv s := by
@@ -189,7 +189,7 @@ def operatorEquiv :
   right_inv s := by
     apply Subtype.ext
     apply (cancel_mono (solutions D).arrow).mp
-    have k : s.1 ≫ (solutions D).arrow ≫ fst _ _ = 𝟙 _ := s.2
+    have k : s.val ≫ (solutions D).arrow ≫ fst _ _ = 𝟙 _ := s.property
     rw [Subobject.factorThru_arrow]
     apply CartesianMonoidalCategory.hom_ext
     · rw [lift_fst, Category.assoc, k]
@@ -197,9 +197,9 @@ def operatorEquiv :
 
 /-- A fixed-point operator gives the fixed-point property. -/
 theorem Operator.hasFixedPoints (s : Operator D) : HasFixedPoints D := by
-  have h := (operatorEquiv D s).2
+  have h := (operatorEquiv D s).property
   exact ⟨fun f g e => by
-    have e := congrArg ((operatorEquiv D s).1 ≫ ·) e
+    have e := congrArg ((operatorEquiv D s).val ≫ ·) e
     simpa only [← Category.assoc, h, Category.id_comp] using e⟩
 
 /-- **Leastness is further structure on a section** `s` of `p_D`, for an order on `D`: the chosen
@@ -359,7 +359,8 @@ theorem isTotal_iff (R : Subobject ((D ⊗ D) ⊗ Γ)) : IsTotal R ↔ IsRegular
   constructor
   · intro h T z
     refine (h (z ≫ fst _ _) (z ≫ snd _ _)).map fun S e ⟨y, hy⟩ => ⟨R.factorThru _ hy, ?_⟩
-    rw [Subobject.factorThru_arrow_assoc, lift_whiskerRight, lift_fst, ← comp_lift, lift_comp_fst_snd]
+    rw [Subobject.factorThru_arrow_assoc, lift_whiskerRight, lift_fst, ← comp_lift,
+      lift_comp_fst_snd]
   · intro h T x γ
     refine (h (lift x γ)).map fun S e ⟨r, hr⟩ =>
       ⟨r ≫ R.arrow ≫ fst _ _ ≫ snd _ _, (factors_iff_arrow ..).mpr ⟨r, ?_⟩⟩

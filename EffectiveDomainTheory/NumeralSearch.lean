@@ -1,3 +1,4 @@
+import EffectiveDomainTheory.ElgotIteration
 import EffectiveDomainTheory.ListObjects
 
 /-!
@@ -369,16 +370,6 @@ theorem lt_succ_cases {i k : T ⟶ 𝒩.N} (h : 𝒩.lt.Factors (lift i (k ≫ �
     simp only [comp_lift_assoc, ha, succ_add] at h
     rw [Category.id_comp, Category.id_comp, add_succ, Category.assoc c q i, h, Category.assoc]
 
-variable (ρ) in
-include ρ in
-/-- No numeral is below `0`. -/
-theorem degenerate_of_lt_zero {i : T ⟶ 𝒩.N} (h : 𝒩.lt.Factors (lift i (𝒩.zeroAt T))) :
-    Truth.Degenerate ρ T := by
-  obtain ⟨S, q, hq, d, hd⟩ := (factors_lt ..).mp h
-  rw [comp_zeroAt, ← Category.assoc, add_succ] at hd
-  have k := 𝒩.degenerate_of_zero_eq_succ ρ hd.symm
-  exact Truth.Degenerate.of_cover q k
-
 end Order
 
 /-! ## Least-index search -/
@@ -433,7 +424,7 @@ private theorem bounded_search (n : T ⟶ 𝒩.N) (γ : T ⟶ Γ) :
   · rw [factors_noneBelow]
     intro V e i hi
     rw [comp_zeroAt] at hi
-    exact Truth.Degenerate.factors (degenerate_of_lt_zero ρ hi) _ _
+    exact Truth.Degenerate.factors (𝒩.degenerate_of_lt_zero ρ hi) _ _
   · refine FiniteSums.disj_cases ih (fun V e he => Truth.disj_inl _ ?_) (fun V e he => ?_)
     · rw [holds_pull, Category.assoc, lift_snd] at he ⊢
       exact he

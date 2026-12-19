@@ -48,18 +48,6 @@ namespace NumeralObject
 
 variable {𝒩 : NumeralObject C}
 
-/-- `i < k + 1` implies `i < k` or `i = k`, as a case principle. -/
-theorem lt_succ_cases (ρ : SubobjectRepresentableBy Ω) {n m : T ⟶ 𝒩.N}
-    (h : 𝒩.lt.Factors (lift n (m ≫ 𝒩.succ))) {R : Subobject Γ} {q : T ⟶ Γ}
-    (h₁ : ∀ ⦃S : C⦄ (e : S ⟶ T), 𝒩.lt.Factors (lift (e ≫ n) (e ≫ m)) → R.Factors (e ≫ q))
-    (h₂ : ∀ ⦃S : C⦄ (e : S ⟶ T), e ≫ n = e ≫ m → R.Factors (e ≫ q)) : R.Factors q := by
-  refine trichotomy ρ n m h₁ h₂ (fun S e he => ?_)
-  have k := holds_precomp h e
-  rw [comp_lift, ← Category.assoc, ← 𝒩.factors_le_iff_lt] at k
-  have k' := (𝒩.factors_le_iff_lt _ _).mpr (𝒩.succ_lt_succ he)
-  exact (𝒩.degenerate_of_lt_self ρ ((𝒩.factors_le_iff_lt _ _).mp (𝒩.le_trans k' k))
-    ).factors _ _
-
 /-- Substitution in a definition by cases. -/
 theorem whiskerLeft_natCases (r : Z ⟶ Γ) (z : Γ ⟶ X) (g : 𝒩.N ⊗ Γ ⟶ X) :
     (𝒩.N ◁ r) ≫ 𝒩.natCases z g = 𝒩.natCases (r ≫ z) ((𝒩.N ◁ r) ≫ g) := by

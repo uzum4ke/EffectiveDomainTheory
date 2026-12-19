@@ -1,5 +1,6 @@
 import EffectiveDomainTheory.RunningNormalForm
 import EffectiveDomainTheory.FeedbackWitnesses
+import EffectiveDomainTheory.NumeralSearch
 
 /-!
 # Finite completion of a running family (Definition 6.27)
@@ -42,64 +43,6 @@ open IndexedLogic InternalLogic
 variable {C : Type u} [Category.{v} C] [Regular C] [CartesianMonoidalCategory C]
 variable [MonoidalClosed C] {Ω : C} {ρ : SubobjectRepresentableBy Ω} {σ : Subobject Ω}
 variable {S T U V W X Y Z Γ Δ : C}
-
-/-! ## Comparison of numerals -/
-
-namespace NumeralObject
-
-variable {𝒩 : NumeralObject C}
-
-/-- **Trichotomy** for numerals, as a case principle. -/
-theorem trichotomy (ρ : SubobjectRepresentableBy Ω) (n m : T ⟶ 𝒩.N) {R : Subobject Γ} {q : T ⟶ Γ}
-    (h₁ : ∀ ⦃S : C⦄ (e : S ⟶ T), 𝒩.lt.Factors (lift (e ≫ n) (e ≫ m)) → R.Factors (e ≫ q))
-    (h₂ : ∀ ⦃S : C⦄ (e : S ⟶ T), e ≫ n = e ≫ m → R.Factors (e ≫ q))
-    (h₃ : ∀ ⦃S : C⦄ (e : S ⟶ T), 𝒩.lt.Factors (lift (e ≫ m) (e ≫ n)) → R.Factors (e ≫ q)) :
-    R.Factors q := by
-  let E : Subobject (𝒩.N ⊗ 𝒩.N) := equalizerSubobject (fst _ _) (snd _ _)
-  let G : Subobject (𝒩.N ⊗ 𝒩.N) := pull (lift (snd _ _) (fst _ _)) 𝒩.lt
-  have hE : ∀ {S : C} (a b : S ⟶ 𝒩.N), E.Factors (lift a b) ↔ a = b := fun a b => by
-    rw [equalizerSubobject_factors_iff, lift_fst, lift_snd]
-  have hG : ∀ {S : C} (a b : S ⟶ 𝒩.N), G.Factors (lift a b) ↔ 𝒩.lt.Factors (lift b a) :=
-    fun a b => by rw [holds_pull, comp_lift, lift_fst, lift_snd]
-  have key : (Truth.disj ρ 𝒩.lt (Truth.disj ρ E G)).Factors (lift n m) := by
-    refine 𝒩.induction_all ρ _ (fun S b => ?_) (fun S a ih b => ?_) n m
-    · refine 𝒩.cases_on ρ b (fun S' e he => ?_) (fun S' e k hk => ?_)
-      · rw [comp_lift, he, NumeralObject.comp_zeroAt]
-        exact Truth.disj_inr _ (Truth.disj_inl _ ((hE _ _).mpr rfl))
-      · rw [comp_lift, hk, NumeralObject.comp_zeroAt]
-        exact Truth.disj_inl _ (𝒩.zero_lt_succ k)
-    · refine 𝒩.cases_on ρ b (fun S' e he => ?_) (fun S' e k hk => ?_)
-      · rw [comp_lift, he, ← Category.assoc]
-        exact Truth.disj_inr _ (Truth.disj_inr _ ((hG _ _).mpr (𝒩.zero_lt_succ _)))
-      · rw [comp_lift, hk, ← Category.assoc]
-        refine FiniteSums.disj_cases (ih e k) (fun S'' d hd => ?_) (fun S'' d hd => ?_)
-        · rw [comp_lift] at hd ⊢
-          have k' := 𝒩.succ_lt_succ hd
-          exact Truth.disj_inl _ (by simpa only [Category.assoc] using k')
-        · refine Truth.disj_inr _ (FiniteSums.disj_cases hd (fun S₃ c hc => ?_)
-            (fun S₃ c hc => ?_))
-          · rw [comp_lift, comp_lift, hE] at hc
-            rw [comp_lift, comp_lift]
-            refine Truth.disj_inl _ ((hE _ _).mpr ?_)
-            have k' := congrArg (fun t => t ≫ 𝒩.succ) hc
-            simpa only [Category.assoc] using k'
-          · rw [comp_lift, comp_lift, hG] at hc
-            rw [comp_lift, comp_lift]
-            refine Truth.disj_inr _ ((hG _ _).mpr ?_)
-            have k' := 𝒩.succ_lt_succ hc
-            simpa only [Category.assoc] using k'
-  refine FiniteSums.disj_cases key (fun S e he => ?_) (fun S e he => ?_)
-  · rw [comp_lift] at he
-    exact h₁ e he
-  · refine FiniteSums.disj_cases he (fun S' d hd => ?_) (fun S' d hd => ?_)
-    · rw [comp_lift, comp_lift, hE, ← Category.assoc, ← Category.assoc] at hd
-      rw [← Category.assoc]
-      exact h₂ _ hd
-    · rw [comp_lift, comp_lift, hG, ← Category.assoc, ← Category.assoc] at hd
-      rw [← Category.assoc]
-      exact h₃ _ hd
-
-end NumeralObject
 
 /-! ## Running families -/
 
