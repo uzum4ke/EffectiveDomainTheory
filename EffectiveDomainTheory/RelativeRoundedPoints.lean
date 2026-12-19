@@ -17,9 +17,9 @@ case `Σ^B` is modest (Lemmas 5.6 and 5.7), so `PtΣ(D_r)` is modest.
   modest basis is subterminal, so the inhabited rounded ideals form a subterminal object.
 * `roundedPoints_modest`: **Theorem 5.8**, both cases.
 
-The explicit description of the canonical PER by stream names for membership, with evidence for
-ideality and rounding, is not formalized here. We give the PER abstractly, as the kernel PER of
-a modest presentation.
+Here the PER is given abstractly, as the kernel PER of a modest presentation. The explicit
+description, by stream names for membership with evidence for ideality and rounding, is in
+`EffectiveDomainTheory.RelativeIdealNames` (`idealPER`, `idealPoint_regularEpi`, `idealNamesIso`).
 -/
 
 noncomputable section

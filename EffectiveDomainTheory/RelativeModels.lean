@@ -18,8 +18,8 @@ This is the general form of the global-section calculation of §C.2.1.
 * `diagonalPCA_not_isAbsolute`: in this model, not every ambient name supplies a global element.
 
 Of the named models of Appendix C, the oracle Kleene algebras `K₁^Z` are constructed in
-`EffectiveDomainTheory.OracleAlgebra`. The function algebras `K₂rec ⊆ K₂` are not constructed: they
-need continuous combinators on Baire space that the dependency does not provide.
+`EffectiveDomainTheory.OracleAlgebra`, and the function algebras `K₂rec ⊆ K₂` in
+`EffectiveDomainTheory.FunctionAlgebra`.
 -/
 
 noncomputable section

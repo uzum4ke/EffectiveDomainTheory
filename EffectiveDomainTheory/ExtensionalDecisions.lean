@@ -20,7 +20,7 @@ Let `q : B ↠ P` be a regular epimorphism, read as an interpretation of names.
 * **§7.2.5.** For `t : B → B` the regular image of `(q, t ≫ q)` is a total relation
   (`nameRelation_isTotal`). It is the graph of a map exactly when `t ≫ q` respects denotation
   (`graphImage_functional_iff`). In the models it has a fixed point
-  (`exists_interpreted_fixedPoint`).
+  (`IndexTheory.fixedPoint`).
 * `NativeComparison.indexTheory`, `Oracle.indexTheory`: the statements in the effective topos and in
   its oracle-effective versions.
 -/

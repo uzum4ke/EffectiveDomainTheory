@@ -19,7 +19,7 @@ invariant under isomorphism, and they do not depend on a choice of generators.
 (`semanticIsoOfIso`), inverse computational maps `A_P ≅ A_Q` (`splittingIsoOfIso`), and
 inverse positive-observation maps `Γ_Q ≅ Γ_P` (`traceIsoOfIso`). They agree under the comparison
 of the square (`splittingIsoOfIso_comm`). The clause on fibres of the presentation fibration
-refers to Section 7 and is not formalized here.
+is in `EffectiveDomainTheory.RelativeCoding` (`presentationFibres`, `changeFibres`).
 -/
 
 noncomputable section
