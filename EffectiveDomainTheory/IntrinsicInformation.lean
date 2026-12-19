@@ -204,7 +204,8 @@ theorem applied_admissible : Admissible ρ σ (hM.applied B) :=
   (Positive.admissible_homEquiv_iff _).mpr (Subobject.factors_comp_arrow _)
 
 omit [HasFiniteCoproducts C] in
-theorem holds_applied (x : T ⟶ (hM.idealPoints B).carrier ⊗ (ihom (hM.idealPoints B).carrier).obj σ) :
+theorem holds_applied
+    (x : T ⟶ (hM.idealPoints B).carrier ⊗ (ihom (hM.idealPoints B).carrier).obj σ) :
     (hM.applied B).Factors x ↔
       Truth.Holds ρ (x ≫ (ihom.ev (hM.idealPoints B).carrier).app (σ : C) ≫ σ.arrow) :=
   holds_homEquiv_iff _ x
@@ -439,7 +440,8 @@ theorem totality_not_admissible (h : Admissible ρ σ
     have k := hM.principal_arrow 𝒩.isFiniteData_graphs
     exact (congrArg (fun f => (totalLocus ρ 𝒩).Factors (g ≫ f)) k).mp hg'
   refine (((pres ρ 𝒩).mem_sup _ g).mp hg₁).bind fun V d ⟨J, hJ, hgJ⟩ => ?_
-  rw [← Category.assoc e, ← Category.assoc d, FunctionObject.mem_chainIdeal, factors_chainLocus] at hJ
+  rw [← Category.assoc e, ← Category.assoc d, FunctionObject.mem_chainIdeal,
+    factors_chainLocus] at hJ
   refine hJ.map fun W c ⟨k, hk⟩ => degenerate_of_total_le 𝒩 (k := k)
     (J := (c ≫ d ≫ g) ≫ (pres ρ 𝒩).basic.arrow) ?_ ?_
   · have hle : (pres ρ 𝒩).rounded.relates ((c ≫ d ≫ g) ≫ (pres ρ 𝒩).basic.arrow) (c ≫ J) :=
