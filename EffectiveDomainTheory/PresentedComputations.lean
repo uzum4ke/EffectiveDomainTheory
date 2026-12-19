@@ -152,6 +152,38 @@ theorem returnsIn_renameOut (n : T ⟶ 𝒩.N) (x : T ⟶ X) (y' : T ⟶ Y') :
   obtain rfl := returnsIn_length_unique (hm.renameOut hD a) h
   exact ⟨y, hm, rfl⟩
 
+/-! ### The iteration wrapper on names -/
+
+variable {A N D : C} {q : N ⟶ A} {r : D ⟶ Y} {F : A ⟶ (L (Y ⨿ A)).obj} {u : N ⟶ (L (D ⨿ N)).obj}
+
+omit [CartesianMonoidalCategory C] [MonoidalClosed C] in
+/-- An equation on names over a semantic equation, with the names of the outputs interpreted. -/
+theorem relation_of_adequate (h : Adequate hD L q (coprod.map r q) F u) :
+    q ≫ F = renameOut hD u r ≫ (liftingFunctor hD L).map (coprod.map (𝟙 _) q) := by
+  have e : coprod.map r (𝟙 N) ≫ coprod.map (𝟙 _) q = coprod.map r q := by
+    rw [coprod.map_map, Category.comp_id, Category.id_comp]
+  rw [renameOut, Category.assoc, ← Functor.map_comp, e, h]
+
+/-- **The iteration of an equation on names implements the semantic iteration.** -/
+theorem iterate_adequate (h : Adequate hD L q (coprod.map r q) F u) :
+    Adequate hD L q r (iterate hD hb hN F) (iterate hD hb hN u) := by
+  rw [Adequate, iterate_uniform hD hb hN (relation_of_adequate hD h)]
+  have k := iterate_naturality hD hb hN u (r ≫ (L Y).defined)
+  refine k.trans (congrArg (iterate hD hb hN) (congrArg (u ≫ ·) (congrArg (bind hD L) ?_)))
+  refine coprod.hom_ext ?_ ?_
+  · rw [coprod.inl_desc, ← Category.assoc, coprod.inl_map, Category.assoc, Category.assoc,
+      defined_map]
+  · rw [coprod.inr_desc, ← Category.assoc, coprod.inr_map, Category.id_comp]
+
+include hb hN in
+/-- **The finite executions on names are the relations `R_n` of the semantic equation**, of the
+same exact length. -/
+theorem returnsIn_adequate (h : Adequate hD L q (coprod.map r q) F u) (n : T ⟶ 𝒩.N) (c : T ⟶ N)
+    (y : T ⟶ Y) : ReturnsIn L 𝒩 F n (c ≫ q) y ↔
+      ∃ d : T ⟶ D, ReturnsIn L 𝒩 u n c d ∧ d ≫ r = y :=
+  (returnsIn_uniform hD (relation_of_adequate hD h) n c y).trans
+    (returnsIn_renameOut hD hb hN r n c y)
+
 end FiniteReturns
 
 /-! ## Presented sorts -/
@@ -447,22 +479,13 @@ def desc (φ : Implemented L hD P R) (ψ : Implemented L hD Q R) :
 
 /-- The equation on names, in the coordinates of the carriers. -/
 theorem code_equation (φ : Implemented L hD X (Y.sum hb U)) :
-    φ.code ≫ (liftingFunctor hD L).map (coprod.map Y.cover U.cover) =
-      X.cover ≫ φ.den.f.arrow ≫ (liftingFunctor hD L).map (split hb Y.sort U.sort) := by
+    Adequate hD L X.cover (coprod.map Y.cover U.cover)
+      (φ.den.f.arrow ≫ (liftingFunctor hD L).map (split hb Y.sort U.sort)) φ.code := by
   have h : φ.code ≫ (liftingFunctor hD L).map (PresentedSort.sumCover Y U) =
       X.cover ≫ φ.den.f.arrow := φ.adequate
-  rw [← PresentedSort.sumCover_split hb, Functor.map_comp, reassoc_of% h]
+  rw [Adequate, ← PresentedSort.sumCover_split hb, Functor.map_comp, reassoc_of% h]
 
 variable {𝒩 : NumeralObject C} (hN : Overt ρ σ 𝒩.N)
-
-/-- The equation on names and the semantic equation are related along the covers. -/
-theorem cover_equation (φ : Implemented L hD X (Y.sum hb X)) :
-    X.cover ≫ equationArrow hD hb φ.den =
-      renameOut hD φ.code Y.cover ≫ (liftingFunctor hD L).map (coprod.map (𝟙 _) X.cover) := by
-  have e : coprod.map Y.cover (𝟙 X.names) ≫ coprod.map (𝟙 _) X.cover =
-      coprod.map Y.cover X.cover := by
-    rw [coprod.map_map, Category.comp_id, Category.id_comp]
-  rw [renameOut, Category.assoc, ← Functor.map_comp, e, code_equation hb φ]
 
 /-- **The iteration wrapper on codes** implements the semantic iteration. It is the finite-return
 iteration of the code of the equation. Its extent is the domain of termination of the loop; the
@@ -471,15 +494,8 @@ def iterate (φ : Implemented L hD X (Y.sum hb X)) : Implemented L hD X Y where
   den := iterateHom hD hb hN φ.den
   code := FiniteReturns.iterate hD hb hN φ.code
   adequate := by
-    rw [Adequate, iterateHom_arrow,
-      iterate_uniform hD hb hN (cover_equation hb φ)]
-    have k := iterate_naturality hD hb hN φ.code (Y.cover ≫ (L Y.sort.A.carrier).defined)
-    refine k.trans (congrArg (FiniteReturns.iterate hD hb hN)
-      (congrArg (φ.code ≫ ·) (congrArg (bind hD L) ?_)))
-    refine coprod.hom_ext ?_ ?_
-    · rw [coprod.inl_desc, ← Category.assoc, coprod.inl_map, Category.assoc, Category.assoc,
-        defined_map]
-    · rw [coprod.inr_desc, ← Category.assoc, coprod.inr_map, Category.id_comp]
+    rw [iterateHom_arrow]
+    exact iterate_adequate hD hb hN (code_equation hb φ)
 
 include hN in
 /-- **The finite executions of the wrapper are the relations `R_n` of Lemma 6.19.** The semantic
@@ -489,8 +505,7 @@ theorem returnsIn_iterate (φ : Implemented L hD X (Y.sum hb X)) {T : C} (n : T 
     (c : T ⟶ X.names) (y : T ⟶ Y.sort.A.carrier) :
     ReturnsIn L 𝒩 (equationArrow hD hb φ.den) n (c ≫ X.cover) y ↔
       ∃ d : T ⟶ Y.names, ReturnsIn L 𝒩 φ.code n c d ∧ d ≫ Y.cover = y :=
-  (returnsIn_uniform hD (cover_equation hb φ) n c y).trans
-    (returnsIn_renameOut hD hb hN Y.cover n c y)
+  returnsIn_adequate hD hb hN (code_equation hb φ) n c y
 
 /-- The equation read on the second summand of the input. -/
 def second (φ : Implemented L hD (X.sum hb U) (Y.sum hb U)) :
