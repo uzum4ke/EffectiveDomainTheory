@@ -278,3 +278,5 @@ import EffectiveDomainTheory.NumericalOrder
 import EffectiveDomainTheory.NumericalCompilers
 import EffectiveDomainTheory.NumericalGraphCode
 import EffectiveDomainTheory.NumericalIndexTheorem
+import EffectiveDomainTheory.RegisterSearch
+import EffectiveDomainTheory.NumericalWitnesses

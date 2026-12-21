@@ -325,7 +325,8 @@ include R hδ in
 theorem exists_emptyCode : ∃ l₀, ∀ n m, δ ((n, m), l₀) = false := by
   let U := Assembly.partitionedUnit p
   obtain ⟨S, d, _, z, hz⟩ := Ideal.inhabited _ ((numQ (cstN U (emptyIndex o)) ≫
-    programCover.{v} R ≫ pcArrow p R) ≫ (pres truthRepresentation (modelNumerals.{0, v} p)).locus.arrow)
+    programCover.{v} R ≫ pcArrow p R) ≫
+      (pres truthRepresentation (modelNumerals.{0, v} p)).locus.arrow)
   obtain ⟨V, π, ζ, g, hπ, hg, ⟨v₀⟩⟩ := exists_codeCover d z
   have k := Ideal.mem_reindex _ hz π
   rw [← hπ] at k
