@@ -284,3 +284,5 @@ import EffectiveDomainTheory.NumericalSemidecisions
 import EffectiveDomainTheory.NumericalSubsets
 import EffectiveDomainTheory.NumericalRice
 import EffectiveDomainTheory.NumericalOperators
+import EffectiveDomainTheory.FiniteBounds
+import EffectiveDomainTheory.NumericalObservations
