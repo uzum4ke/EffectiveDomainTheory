@@ -260,6 +260,8 @@ import EffectiveDomainTheory.TrackedPrograms
 import EffectiveDomainTheory.FiniteTrees
 import EffectiveDomainTheory.TypedTrees
 import EffectiveDomainTheory.TreeInterpretation
+import EffectiveDomainTheory.TheoremA
+import EffectiveDomainTheory.TheoremC
 import EffectiveDomainTheory.FunctionAlgebra
 import EffectiveDomainTheory.FunctionRealizability
 import EffectiveDomainTheory.GraphModel

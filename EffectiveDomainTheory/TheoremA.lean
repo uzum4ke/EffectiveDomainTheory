@@ -1,0 +1,236 @@
+import EffectiveDomainTheory.AdmittedUniversal
+import EffectiveDomainTheory.DoctrineExponentials
+import EffectiveDomainTheory.FreeAlgebras
+import EffectiveDomainTheory.LiftedAlgebras
+import EffectiveDomainTheory.SemanticIteration
+import EffectiveDomainTheory.GuardedExecution
+import EffectiveDomainTheory.RecursionWitnesses
+import EffectiveDomainTheory.IntrinsicModels
+
+/-!
+# Theorem A (dominance-selected completion)
+
+The manuscript says that the proof of Theorem A is given in Theorems 4.2, 4.9, 4.55, 6.20,
+6.22 and 6.28 and Propositions 4.4 and 4.6. This file collects those results. Each conjunct
+restates a declaration proved earlier. Nothing new is constructed here.
+
+* `theoremA`. This holds for any dominance `Σ`.
+  * The admitted ideals define a locally monotone KZ monad `JΣ` whose values are posets, with a
+    monad morphism `j : JΣ ↪ Idl` that is monic in each component (Theorem 4.2).
+  * `JΣ` is the largest internal submonad of ideal completion for which `Σ` has the admitted
+    suprema computed through `i`. It is terminal among them over `Idl` (Proposition 4.4).
+  * `AΣ = Alg(JΣ)` is cartesian closed (Theorem 4.9).
+  * Free algebras on posets are algebraic (Definition 4.5, `isAlgebraic_free`).
+  * Continuous algebras are those with `t_A ⊣ a_A`, and `a_A ⊣ η_A` always holds. The adjoint
+    satisfies the equations of Proposition 4.6. `Spl(AΣ) ≃ Kar Kl(JΣ)` as locally ordered
+    categories (Proposition 4.6).
+  * There is a distributive law `JΣ LΣ ⇒ LΣ JΣ`. The monad it induces on `AΣ` lies over `LΣ`
+    (Theorem 4.55, Corollary 4.56).
+* `TheoremARecursion`. These are the clauses that hold in the recursion setting of §6.5, a
+  Rosolini-dominant topos with overt `N`. `theoremA_recursion` proves them there.
+  * Complete Elgot iteration on `LΣ` over `E` and on its lift to `AΣ` is given by exact finite
+    returns. The same operation supplies both structures (Theorem 6.20).
+  * Iteration is the least solution. On the function algebras it is the intrinsic
+    least-fixed-point operator of Proposition 6.17, and it agrees with semantic lifting
+    (Theorem 6.20).
+  * The Kleisli category `KΣ` carries the coproduct execution trace (6.17) (Theorem 6.22).
+  * The finite returns are the completed strata of `Run(f)`, and the guarded entering process
+    has its normal form (Proposition 6.26). Finite completion gives `f‡` and the trace
+    (Theorem 6.28). For algebra morphisms the completions are the operations of `AΣ`.
+* `Relative.theoremA_realizability`. The clauses of `TheoremARecursion` hold in every relative
+  realizability model `RT(B, A)`. There `Σ` is a dominance containing `⊥` and `N` is overt
+  (Theorem 5.5). `L` is the constructed partial-map classifier, and the finite coproducts of `E`
+  and of `AΣ` are those constructed in `FiniteSums` and `AlgebraSums`.
+-/
+
+noncomputable section
+
+universe u v
+
+namespace EffectiveDomainTheory
+
+open CategoryTheory CategoryTheory.Limits CategoryTheory.Monad
+open CategoryTheory.MonoidalCategory CategoryTheory.CartesianMonoidalCategory
+open EffectiveTopos.Partiality hiding bind_value unit_bind bind_assoc bind_unit pairWith
+  pairWith_value
+open IndexedLogic InternalLogic
+
+variable {C : Type u} [Category.{v} C] [Regular C] [CartesianMonoidalCategory C]
+variable [MonoidalClosed C] {Ω : C} {ρ : SubobjectRepresentableBy Ω} {σ : Subobject Ω}
+
+/-- **Theorem A, the completion clauses.**
+* `JΣ` is a locally monotone KZ monad on internal posets. The inclusions `j_P : JΣ P ↪ Idl P`
+  form a monad morphism (Theorem 4.2).
+* It is the largest submonad of ideal completion for which `Σ` has the admitted suprema
+  computed through `i`, and it is terminal among them (Proposition 4.4).
+* `AΣ` is cartesian closed (Theorem 4.9). Free algebras are algebraic.
+* Continuous algebras are characterized by `t_A ⊣ a_A ⊣ η_A`, and
+  `Spl(AΣ) ≃ Kar Kl(JΣ)` (Proposition 4.6).
+* There is a distributive law `JΣ LΣ ⇒ LΣ JΣ`, which lifts partiality to `AΣ`
+  (Theorem 4.55, Corollary 4.56). -/
+theorem theoremA (hD : IsDominance ρ σ) (L : ∀ A : C, PartialMapClassifier ρ σ A) :
+    (∀ {P Q : OmegaCat ρ} {f g : P ⟶ Q}, f ≤ g →
+      (Admitted.monad ρ σ).map f ≤ (Admitted.monad ρ σ).map g) ∧
+    (∀ P : OmegaCat ρ, (Admitted.monad ρ σ).map ((Admitted.monad ρ σ).η.app P) ≤
+      (Admitted.monad ρ σ).η.app ((Admitted.monad ρ σ).obj P)) ∧
+    (∀ P : OmegaCat ρ, ((Admitted.monad ρ σ).obj P).IsSeparated) ∧
+    (∀ P : OmegaCat ρ, Mono ((Admitted.inclusion ρ σ).app P)) ∧
+    (Admitted.doctrine ρ σ).AdmitsSigmaSups σ ∧
+    (∀ D : IdealDoctrine ρ, D.AdmitsSigmaSups σ ↔ ∀ P, D.locus P ≤ Admitted.locus σ P) ∧
+    (∀ D : IdealDoctrine ρ, D.AdmitsSigmaSups σ →
+      ∃! φ : MonadHom D.monad (Admitted.monad ρ σ),
+        ∀ P, φ.app P ≫ (Admitted.inclusion ρ σ).app P = D.inclusion.app P) ∧
+    HasFiniteProducts (Admitted.doctrine ρ σ).Algebra ∧
+    Nonempty (@MonoidalClosed (Admitted.doctrine ρ σ).Algebra _
+      (Admitted.algebraCartesian ρ σ).toMonoidalCategory) ∧
+    (∀ P : OmegaCat ρ, P.IsSeparated →
+      (Admitted.doctrine ρ σ).IsAlgebraic ((Admitted.monad ρ σ).free.obj P)) ∧
+    (∀ X : (Admitted.doctrine ρ σ).Algebra, (Admitted.doctrine ρ σ).IsSplit X ↔
+      ∃ t : X.A ⟶ (Admitted.doctrine ρ σ).obj X.A, OmegaFunctor.IsAdjoint t X.a) ∧
+    (∀ X : (Admitted.doctrine ρ σ).Algebra,
+      OmegaFunctor.IsAdjoint X.a ((Admitted.doctrine ρ σ).unit X.A)) ∧
+    (∀ (X : (Admitted.doctrine ρ σ).Algebra) {t : X.A ⟶ (Admitted.doctrine ρ σ).obj X.A},
+      OmegaFunctor.IsAdjoint t X.a →
+        t ≫ X.a = 𝟙 X.A ∧ X.a ≫ t ≤ 𝟙 ((Admitted.doctrine ρ σ).obj X.A) ∧
+          t ≤ (Admitted.doctrine ρ σ).unit X.A ∧
+          (Admitted.doctrine ρ σ).map t ≫ (Admitted.doctrine ρ σ).mult X.A = X.a ≫ t ∧
+          t ≫ (Admitted.doctrine ρ σ).map t ≫ (Admitted.doctrine ρ σ).mult X.A = t) ∧
+    Nonempty ((Admitted.doctrine ρ σ).KaroubiKleisli ≌ (Admitted.doctrine ρ σ).SplitCategory) ∧
+    (∀ {A B : (Admitted.doctrine ρ σ).KaroubiKleisli} (f g : A ⟶ B),
+      (Admitted.doctrine ρ σ).karoubiToSplit.map f ≤
+          (Admitted.doctrine ρ σ).karoubiToSplit.map g ↔ f ≤ g) ∧
+    Nonempty (MonadDistributiveLaw (Admitted.monad ρ σ) (Partial.monad hD L)) ∧
+    (Partial.algebraMonad hD L).toFunctor ⋙ Monad.forget (Admitted.monad ρ σ) =
+      Monad.forget (Admitted.monad ρ σ) ⋙ (Partial.monad hD L).toFunctor ∧
+    (∀ X : (Admitted.monad ρ σ).Algebra,
+      ((Partial.algebraMonad hD L).η.app X).f = (Partial.monad hD L).η.app X.A ∧
+        ((Partial.algebraMonad hD L).μ.app X).f = (Partial.monad hD L).μ.app X.A) :=
+  ⟨fun h => Admitted.map_monotone (σ := σ) h, fun P => Admitted.kockZoeberlein (σ := σ) P,
+    fun P => Admitted.separated (σ := σ) P,
+    fun P => ⟨fun _ _ h => (Admitted.doctrine ρ σ).hom_ext h⟩,
+    IdealDoctrine.admitted_admitsSigmaSups (ρ := ρ) σ, fun _ => IdealDoctrine.admitsSigmaSups_iff,
+    fun _ h => ⟨IdealDoctrine.toAdmitted h, IdealDoctrine.toAdmitted_incl h,
+      fun φ hφ => IdealDoctrine.toAdmitted_unique h φ hφ⟩,
+    by let _ := Admitted.algebraCartesian ρ σ; infer_instance,
+    ⟨Admitted.algebraMonoidalClosed ρ σ⟩,
+    fun _ sep => (Admitted.doctrine ρ σ).isAlgebraic_free sep,
+    fun X => (Admitted.doctrine ρ σ).isSplit_iff_adjoint X,
+    fun X => (Admitted.doctrine ρ σ).algebra_sup_adjoint X,
+    fun X _ h => (Admitted.doctrine ρ σ).adjoint_triple X h,
+    ⟨(Admitted.doctrine ρ σ).splitCompletionEquiv⟩,
+    fun f g => (Admitted.doctrine ρ σ).karoubiToSplit_order f g,
+    ⟨Partial.distributiveLaw hD L⟩, rfl, fun _ => ⟨rfl, rfl⟩⟩
+
+section Recursion
+
+open FiniteReturns AlgebraIteration AlgebraTrace AlgebraRecursion
+open Partial (algebraMonad)
+
+variable [HasFiniteCoproducts C] [HasFiniteCoproducts (Admitted.doctrine ρ σ).Algebra]
+
+/-- **Theorem A, the recursion clauses**, for a dominance `Σ` with `⊥ ∈ Σ`, overt numerals `N`
+and partial-map classifiers `L`.
+* `LΣ` is a complete Elgot monad on `E` whose iteration is the classifying map of the exact
+  finite returns (Theorem 6.20, (6.13)–(6.16)). It is the least solution of `[η, b]⋆ f ≤ b`.
+* The lift of `LΣ` to `AΣ` is a complete Elgot monad whose iteration has the iteration in `E` as
+  underlying arrow (Theorem 6.20: the same finite-return operation supplies both structures).
+* On the function algebras, `(−)‡ : [X, LΣ(Y + X)]Σ → [X, LΣ Y]Σ` is the algebra morphism given
+  by the least-fixed-point operator of Proposition 6.17. It is the least solution, and its values
+  are the iteration by finite returns (Theorem 6.20).
+* Iteration agrees with semantic lifting through `K(D⊥) ≅ LΣ(K D)` (Theorem 6.20).
+* `KΣ = Kl(LΣ on AΣ)` carries a trace for `+`, given by (6.17) (Theorem 6.22).
+* The finite returns are the completed strata of `Run(f)`, and the finite completion of `Run(f)`
+  is `f‡`. The guarded entering process `GExec_U(h)` has its normal form, and its finite
+  completion is `Tr^U(h)` (Proposition 6.26, Theorem 6.28, (6.20)).
+* For algebra morphisms these finite completions are the underlying arrows of `f‡` and of the
+  trace of `KΣ` (Theorem 6.28). -/
+def TheoremARecursion (hD : IsDominance ρ σ) (hb : σ.Factors (Truth.bot ρ))
+    {𝒩 : NumeralObject C} (hN : Overt ρ σ 𝒩.N) (L : ∀ A : C, PartialMapClassifier ρ σ A) :
+    Prop :=
+  (∃ E : CompleteElgotMonad (PartialMapClassifier.liftingMonad hD L),
+    ∀ {X Y : C} (f : X ⟶ (L (Y ⨿ X)).obj), E.iterate f = iterate hD hb hN f) ∧
+  (∀ {T X Y : C} (f : X ⟶ (L (Y ⨿ X)).obj) (x : T ⟶ X) (y : T ⟶ Y),
+    x ≫ iterate hD hb hN f = y ≫ (L Y).defined ↔ ∃ n : T ⟶ 𝒩.N, ReturnsIn L 𝒩 f n x y) ∧
+  (∀ {X Y : C} (f : X ⟶ (L (Y ⨿ X)).obj) {b : X ⟶ (L Y).obj},
+    ExtLE (f ≫ PartialMapClassifier.bind hD L (coprod.desc (L Y).defined b)) b →
+      ExtLE (iterate hD hb hN f) b) ∧
+  (∃ E : CompleteElgotMonad (algebraMonad hD L),
+    ∀ {X Y : (Admitted.doctrine ρ σ).Algebra} (f : X ⟶ (algebraMonad hD L).obj (Y ⨿ X)),
+      (E.iterate f).f.arrow = iterate hD hb hN (equationArrow hD hb f)) ∧
+  (∀ X Y : (Admitted.doctrine ρ σ).Algebra, iterationMap L hD X Y hb hN =
+    IdealDoctrine.curry (Admitted.hasProducts σ) (step L hD X Y) ≫
+      lfp (undefinedPoint L hD X Y hb) hN) ∧
+  (∀ X Y : (Admitted.doctrine ρ σ).Algebra,
+    IsLeastSolution (P := (equations L hD X Y).A) (Q := (solutions L hD X Y).A)
+      (step L hD X Y).f (iterationMap L hD X Y hb hN).f.arrow) ∧
+  (∀ {T : C} {X Y : (Admitted.doctrine ρ σ).Algebra}
+    (f : T ⟶ (equations L hD X Y).A.carrier) (x : T ⟶ X.A.carrier),
+    solValue hD (f ≫ (iterationMap L hD X Y hb hN).f.arrow) x =
+      lift f x ≫ iterateFamily hD hb hN (family L hD X Y hb)) ∧
+  (∀ {X Y : ObservedDcpo ρ σ} (f : X ⟶ Partial.observed (ObservedDcpo.sum Y X)),
+    (Partial.pointAlgebra hD).map (ObservedDcpo.elgot hb hN f) ≫
+        (Partial.comparisonIso hD L Y).hom =
+      iterateHom hD hb hN (Partial.pointEquation hD L hb f)) ∧
+  (letI := (kleisliCoproducts (algebraMonad hD L)).monoidal;
+    letI := (kleisliCoproducts (algebraMonad hD L)).symmetric;
+    ∃ Tr : SymmetricTrace (Kleisli (algebraMonad hD L)),
+      ∀ {X Y U : (Admitted.doctrine ρ σ).Algebra}
+        (f : X ⨿ U ⟶ (algebraMonad hD L).obj (Y ⨿ U)),
+        (Tr.trace (X := .mk _ X) (Y := .mk _ Y) (.mk _ U) (.mk f)).of =
+          traceHom hD hb hN f) ∧
+  (∀ {X Y : C} (f : X ⟶ (L (Y ⨿ X)).obj),
+    (runFamily 𝒩 hD hb f).IsNormalForm (Run L 𝒩 f) (survive 𝒩 hD hb f) ∧
+      (runFamily 𝒩 hD hb f).finComp L hN = iterate hD hb hN f) ∧
+  (∀ {X Y U : C} (h : X ⨿ U ⟶ (L (Y ⨿ U)).obj),
+    (execFamily 𝒩 hD hb h).IsNormalForm (guardedExec 𝒩 hD hb h) (execUnfinished 𝒩 hD hb h) ∧
+      (execFamily 𝒩 hD hb h).finComp L hN = traceMap hD hb hN h) ∧
+  (∀ {X Y : (Admitted.doctrine ρ σ).Algebra} (f : X ⟶ (algebraMonad hD L).obj (Y ⨿ X)),
+    (runFamily 𝒩 hD hb (equationArrow hD hb f)).finComp L hN =
+      (iterateHom hD hb hN f).f.arrow) ∧
+  (∀ {X Y U : (Admitted.doctrine ρ σ).Algebra} (h : X ⨿ U ⟶ (algebraMonad hD L).obj (Y ⨿ U)),
+    (execFamily 𝒩 hD hb (carrierMap hD hb h)).finComp L hN = (traceHom hD hb hN h).f.arrow)
+
+/-- **Theorem A, the recursion clauses** hold in the recursion setting of §6.5 (Theorems 6.20,
+6.22 and 6.28, Proposition 6.26). -/
+theorem theoremA_recursion (hD : IsDominance ρ σ) (hb : σ.Factors (Truth.bot ρ))
+    {𝒩 : NumeralObject C} (hN : Overt ρ σ 𝒩.N) (L : ∀ A : C, PartialMapClassifier ρ σ A) :
+    TheoremARecursion hD hb hN L :=
+  ⟨⟨FiniteReturns.completeElgot hD hb hN, fun _ => rfl⟩,
+    fun f x y => iterate_value hD hb hN f x y,
+    fun f _ h => iterate_least hD hb hN f h,
+    ⟨AlgebraIteration.completeElgot L hD hb hN, fun f => iterateHom_arrow hD hb hN f⟩,
+    fun X Y => iterationMap_eq_lfp L hD X Y hb hN,
+    fun X Y => iterationMap_isLeast L hD X Y hb hN,
+    fun f x => value_iterationMap hD hb hN f x,
+    fun f => Partial.comparison_elgot hD L hb hN f,
+    ⟨executionTrace L hD hb hN, fun f => executionTrace_of hD hb hN f⟩,
+    fun f => ⟨run_isNormalForm 𝒩 hD hb f, finComp_run 𝒩 hD hb hN f⟩,
+    fun h => ⟨guardedExec_isNormalForm 𝒩 hD hb h, finComp_exec 𝒩 hD hb hN h⟩,
+    fun f => AlgebraTrace.finComp_iterateHom 𝒩 hD hb hN f,
+    fun h => AlgebraTrace.finComp_traceHom 𝒩 hD hb hN h⟩
+
+end Recursion
+
+end EffectiveDomainTheory
+
+namespace EffectiveDomainTheory.Relative
+
+open EffectiveTopos EffectiveTopos.Computability EffectiveTopos.Realizability
+open EffectiveTopos.RealizabilityObject EffectiveTopos.Partiality
+open CategoryTheory CategoryTheory.Limits
+
+variable {A : Type u} (p : RelativePCA A)
+
+/-- **Theorem A, the recursion clauses in `RT(B, A)`.** In every relative realizability model
+`Σ` is a dominance with `⊥ ∈ Σ` and `N` is overt (Theorem 5.5), so the complete Elgot
+structure, the execution trace and finite completion of guarded running processes of
+`TheoremARecursion` exist there. `L` is the constructed partial-map classifier. -/
+theorem theoremA_realizability :
+    haveI := Admitted.algebra_hasFiniteCoproducts (bot_mem_sigma.{u, v} (p := p))
+    TheoremARecursion (rosoliniDominance.{u, v} (p := p)) (bot_mem_sigma.{u, v} (p := p))
+      (modelNumerals_overt.{u, v} (p := p))
+      (PartialSingleton.classifier (rosoliniDominance.{u, v} (p := p))) :=
+  haveI := Admitted.algebra_hasFiniteCoproducts (bot_mem_sigma.{u, v} (p := p))
+  theoremA_recursion _ _ _ _
+
+end EffectiveDomainTheory.Relative
