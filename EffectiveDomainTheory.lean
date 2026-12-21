@@ -267,3 +267,4 @@ import EffectiveDomainTheory.StructuredRegisters
 import EffectiveDomainTheory.RegisterMacros
 import EffectiveDomainTheory.RegisterCompleteness
 import EffectiveDomainTheory.RegisterCompilers
+import EffectiveDomainTheory.RegisterRealization
