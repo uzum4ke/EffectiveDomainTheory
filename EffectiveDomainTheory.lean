@@ -268,3 +268,4 @@ import EffectiveDomainTheory.RegisterMacros
 import EffectiveDomainTheory.RegisterCompleteness
 import EffectiveDomainTheory.RegisterCompilers
 import EffectiveDomainTheory.RegisterRealization
+import EffectiveDomainTheory.FamilyPoints
