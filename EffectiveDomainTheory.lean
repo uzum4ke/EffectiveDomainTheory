@@ -289,3 +289,4 @@ import EffectiveDomainTheory.NumericalObservations
 import EffectiveDomainTheory.NumericalOperatorExamples
 import EffectiveDomainTheory.RelativeRationals
 import EffectiveDomainTheory.RationalPoints
+import EffectiveDomainTheory.OracleRelativization
