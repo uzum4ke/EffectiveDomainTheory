@@ -275,3 +275,5 @@ import EffectiveDomainTheory.NumericalNames
 import EffectiveDomainTheory.NativeRegisters
 import EffectiveDomainTheory.NumericalHalting
 import EffectiveDomainTheory.NumericalOrder
+import EffectiveDomainTheory.NumericalCompilers
+import EffectiveDomainTheory.NumericalGraphCode
