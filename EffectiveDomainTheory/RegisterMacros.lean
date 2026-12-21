@@ -445,7 +445,8 @@ theorem runs_pairNine {R : ℕ → ℕ} (h : ∀ i, 0 < i → i < 9 → R i = 0)
       ((runs_addTo (by decide) _).of_eq ?_))))
     funext i
     simp only [Function.update_apply]
-    split_ifs <;> subst_vars <;> first | contradiction | (simp only [h1, h2, h3, Nat.zero_add] <;> omega)
+    split_ifs <;> subst_vars <;>
+      first | contradiction | (simp only [h1, h2, h3, Nat.zero_add] <;> omega)
 
 theorem pairNine_below : pairNine.Below 10 := fun r h => by
   simp [pairNine, Uses] at h

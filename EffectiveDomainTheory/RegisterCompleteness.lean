@@ -196,7 +196,8 @@ theorem computed_pair {f g : Set ℕ → ℕ → ℕ} (hf : Computed o f) (hg : 
         and_false, Nat.succ_ne_self, hN, hN1, zero_add]
       split_ifs <;> first | rfl | omega | (subst_vars; simp_all)
 
-theorem Computed.of_eq {f g : Set ℕ → ℕ → ℕ} (hf : Computed o f) (e : ∀ n, f o.oracle n = g o.oracle n) :
+theorem Computed.of_eq {f g : Set ℕ → ℕ → ℕ} (hf : Computed o f)
+    (e : ∀ n, f o.oracle n = g o.oracle n) :
     Computed o g := by
   obtain ⟨c, B, hc, h⟩ := hf
   exact ⟨c, B, hc, h.below, fun R hR => (h.runs R hR).of_eq (by rw [e])⟩
