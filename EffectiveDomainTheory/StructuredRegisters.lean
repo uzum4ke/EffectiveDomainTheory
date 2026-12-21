@@ -201,7 +201,8 @@ theorem reaches {c : Cmd} {R R' : ℕ → ℕ} (h : Runs Z c R R') :
   | skip => exact fun _ => ⟨0, rfl⟩
   | inc r R =>
     intro P b hP
-    exact ⟨1, by rw [steps_one, next_inc (by simpa [compile] using hP.at (i := 0) (by simp [len]))]; rfl⟩
+    have h := hP.at (i := 0) (by simp [len])
+    exact ⟨1, by rw [steps_one, next_inc (by simpa [compile] using h)]; rfl⟩
   | dec r R =>
     intro P b hP
     refine ⟨1, ?_⟩
@@ -213,7 +214,8 @@ theorem reaches {c : Cmd} {R R' : ℕ → ℕ} (h : Runs Z c R R') :
     · rfl
   | query r R =>
     intro P b hP
-    exact ⟨1, by rw [steps_one, next_query (by simpa [compile] using hP.at (i := 0) (by simp [len]))]; rfl⟩
+    have h := hP.at (i := 0) (by simp [len])
+    exact ⟨1, by rw [steps_one, next_query (by simpa [compile] using h)]; rfl⟩
   | seq _ _ ih₁ ih₂ =>
     rename_i c d R R₁ R₂ _ _
     intro P b hP
@@ -224,7 +226,8 @@ theorem reaches {c : Cmd} {R R' : ℕ → ℕ} (h : Runs Z c R R') :
     rename_i r c R
     intro P b hP
     refine ⟨1, ?_⟩
-    rw [steps_one, next_dec (by simpa [compile] using hP.at (i := 0) (by simp only [length_compile, len]; omega)), ite_eq_left h0]
+    have h := hP.at (i := 0) (by simp only [length_compile, len]; omega)
+    rw [steps_one, next_dec (by simpa [compile] using h), ite_eq_left h0]
     simp only [len, Config.mk.injEq, and_true]
     omega
   | loopStep h0 _ _ ih₁ ih₂ =>
