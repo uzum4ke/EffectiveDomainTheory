@@ -6,7 +6,7 @@ Use EffectiveTopos as a dependency, not a second implementation of the effective
 
 ## Starting point and reuse
 
-At the start of the project, EffectiveDomainTheory had only a starter Lean module. The [EffectiveTopos dependency](https://github.com/uzum4ke/EffectiveTopos) is pinned to `cc93e02485829d18a397522796ebf1982155b24a`.
+At the start of the project, EffectiveDomainTheory had only a starter Lean module, and the [EffectiveTopos dependency](https://github.com/uzum4ke/EffectiveTopos) was pinned to `cc93e02485829d18a397522796ebf1982155b24a`. It is now pinned to `251bdee294c8768c3b6c7934cea731bbc974590a` on upstream's `relative-realizability` branch.
 
 | Layer | Reuse from EffectiveTopos | New work for Part I |
 | --- | --- | --- |
@@ -152,8 +152,8 @@ Close the ledger against §§2–7: map each numbered statement to its Lean decl
 ## Early integration checks
 
 - **Internal representation:** Before expanding the category API, prototype one power-object construction in a nonterminal slice and use the two-element chain to check `PtΣ(FΣ 2) ≅ JΣ 2 ≅ Σ`. This tests universe levels, substitution, and the distinction between internal and external predicates. Done in M4: [SierpinskiDomain](../EffectiveDomainTheory/SierpinskiDomain.lean) constructs `2` internally and proves `PtΣ(FΣ 2) ≅ JΣ 2 ≅ Σ` over `Idl 2 ≅ Ω`.
-- **Relative trackers:** After the first absolute-model bridge, test a computation with a supplied noncomputable ambient name and a permitted tracker. This detects an accidental identification of realizers, trackers, and global points before the general presentation work depends on it.
-- **Synthetic continuity:** Begin the model-principles proof while building the domain hierarchy. It is a separate dependency of the strongest §6 results; numerical Rice–Shapiro or Myhill–Shepherdson alone would not discharge it.
+- **Relative trackers:** After the first absolute-model bridge, test a computation with a supplied noncomputable ambient name and a permitted tracker. This detects an accidental identification of realizers, trackers, and global points before the general presentation work depends on it. Done in M7 and M12. In the diagonal model an ambient name need not give a global element (`Relative.diagonalPCA_not_isAbsolute`). In every `RT(B, A)` the global elements of the ambient-name assembly are exactly the permitted names (`Relative.ambientNames_globalElements`). In `K₂rec ⊆ K₂` the permitted tracker `waitCode` is applied to arbitrary, possibly noncomputable, sequences, and the domain of that application is not semidecidable (`FunctionAlgebra.kleeneVesley_not_classified`); the global elements are the total recursive sequences (`FunctionAlgebra.kleeneVesley_globalElements`).
+- **Synthetic continuity:** Begin the model-principles proof while building the domain hierarchy. It is a separate dependency of the strongest §6 results; numerical Rice–Shapiro or Myhill–Shepherdson alone would not discharge it. Done in M11. [SyntheticContinuity](../EffectiveDomainTheory/SyntheticContinuity.lean) proves continuity from `ModelPrinciples` (`ModelPrinciples.monotone`, `ModelPrinciples.preserves_sup`). The models prove the principles (`NativeComparison.modelPrinciples`, `Oracle.modelPrinciples`).
 
 ## M1 declaration ledger
 
@@ -166,9 +166,9 @@ used in Set and in EffectiveTopos.
 | 2.1–2.2 | [InternalLogic](../EffectiveDomainTheory/InternalLogic.lean): `LocalRepresentative`, `localRepresentative`, `descends_iff`, `uniqueValue`. Reflection of subobject inclusion is reused from EffectiveTopos. |
 | 2.3–2.4 | [Rosolini](../EffectiveDomainTheory/Rosolini.lean): `finiteHit`, `rosoliniImage`, `admissible_iff_local_hit`, `admissible_of_decision`, `finiteHit_top`, `finiteHit_bot`, `finiteHit_sup`, `finiteHit_inf`. The closure proofs take the Boolean truth-table laws and, for meets, a regular-epimorphic enumeration of numerical pairs. They do not use dominance or choose global stream representatives. |
 | 2.5–2.6 | [Rosolini](../EffectiveDomainTheory/Rosolini.lean): `IsRosoliniDominant`, `dominance_iff_dependent`, `dependent_admissible`, using the EffectiveTopos `IsDominance` and classified-domain interfaces. |
-| 2.7–2.8 | [PartialMapClassifier](../EffectiveDomainTheory/PartialMapClassifier.lean): `PartialSingleton.classifier`. [Lifting](../EffectiveDomainTheory/Lifting.lean): `partialMapEquiv`, `liftingMonad`, `bind_pullback`. [StrongLifting](../EffectiveDomainTheory/StrongLifting.lean): `liftingStrength`. |
+| 2.7–2.8 | [PartialMapClassifier](../EffectiveDomainTheory/PartialMapClassifier.lean): `PartialSingleton.Lift` (partial singletons with classified support), `PartialSingleton.classifier`, `PartialMapClassifier.name`, `name_pullback`, `name_unique`: an element of `L Y` is an extent `p ∈ Σ` with a value under it, so `L Y = Σ_{p : Σ} Y^p` (2.1), read internally. [Lifting](../EffectiveDomainTheory/Lifting.lean): `partialMapEquiv`, `liftingMonad`, `bind_pullback`. [StrongLifting](../EffectiveDomainTheory/StrongLifting.lean): `liftingStrength`. |
 | 2.9–2.11 | [Restriction](../EffectiveDomainTheory/Restriction.lean): `restrictToDomain`, `restriction`; [Lifting](../EffectiveDomainTheory/Lifting.lean): `classify_reindex`; [SetModel](../EffectiveDomainTheory/SetModel.lean): `sigma_eq_top`, `liftIsoOption`, `overt`. The option description is specific to Set. |
-| 2.12–2.14 | [Overtness](../EffectiveDomainTheory/Overtness.lean): `Overt`, `RelativelyOvert`, `overtExists`, closure under products, sums, covers and classified subobjects, substitution, Frobenius and Fubini. [PositiveRelations](../EffectiveDomainTheory/PositiveRelations.lean): `positiveCompose_substitute`, `positiveCompose_assoc`. |
+| 2.12–2.14 | [Overtness](../EffectiveDomainTheory/Overtness.lean): `Overt`, `RelativelyOvert`, `overtExists`, closure under products, sums, covers and classified subobjects, substitution, Frobenius and Fubini. [PositiveRelations](../EffectiveDomainTheory/PositiveRelations.lean): `positiveCompose` (2.2), `positiveCompose_substitute`, `positiveCompose_assoc`. |
 
 The [EffectiveTopos model](../EffectiveDomainTheory/EffectiveToposModel.lean) reuses
 the native stream observation and numerical search. Its `native_bind` identifies
@@ -189,10 +189,10 @@ they are not replaced by witnesses on global points.
 | 3.3 | [InternalFrames](../EffectiveDomainTheory/InternalFrames.lean): the internal frame of truth values and the frame of upper presheaves. [Characters](../EffectiveDomainTheory/Characters.lean): the locus of frame characters inside the exponential. |
 | 3.4 | [CharacterDuality](../EffectiveDomainTheory/CharacterDuality.lean): `upperCharacterEquiv` by transposition. [UpperCharacterAdjunction](../EffectiveDomainTheory/UpperCharacterAdjunction.lean): `upperFunctor`, `characterFunctor`, `upperCharacterAdjunction`. |
 | 3.5 | [IdealCharacters](../EffectiveDomainTheory/IdealCharacters.lean): `idealCharacterFamilyEquiv`, `idealCharacterNatIso`, `upperCharacterMonadIso`. The two directions are flat pairing and evaluation at principal upper predicates. |
-| 3.6 | [Ideals](../EffectiveDomainTheory/Ideals.lean): the ideal locus and enriched Yoneda. [IdealCompletion](../EffectiveDomainTheory/IdealCompletion.lean): `kleisliMatrix_comp`, `mem_lowerImage`, `mem_union`, `completionMonad`, `map_monotone`, `kockZoeberlein`. |
+| 3.6 | [Ideals](../EffectiveDomainTheory/Ideals.lean): the ideal locus and enriched Yoneda. [IdealCompletion](../EffectiveDomainTheory/IdealCompletion.lean): `kleisliMatrix_comp`, `Ideal.yoneda`, `mem_yoneda`, `mem_lowerImage`, `mem_union` (the formulas (3.1)), `completionMonad`, `map_monotone`, `kockZoeberlein`. |
 | 3.7–3.8 | [Dcpo](../EffectiveDomainTheory/Dcpo.lean): `algebra_sup_adjoint`, `algebraOfSup`, `algebra_sup_le`, `freeHomOrderIso`. |
 | 3.9 | [DcpoProducts](../EffectiveDomainTheory/DcpoProducts.lean): ideal suprema in products and `projected_pair` (diagonal cofinality). [ScottFunctionObjects](../EffectiveDomainTheory/ScottFunctionObjects.lean): `locus`, `functionDcpo`, `value_functionSup`. [ScottExponentials](../EffectiveDomainTheory/ScottExponentials.lean): joint Scott evaluation, currying, `exponentialAdjunction`, `dcpoMonoidalClosed`. |
-| 3.10 | [ScottTrace](../EffectiveDomainTheory/ScottTrace.lean): `traceOrderIso`, natural under substitution. [ScottTruth](../EffectiveDomainTheory/ScottTruth.lean): `open_truth_iff`, `extension_character` (finite meets and arbitrary internal joins). |
+| 3.10 | [ScottTrace](../EffectiveDomainTheory/ScottTrace.lean): `traceOrderIso`, natural under substitution. [ScottTruth](../EffectiveDomainTheory/ScottTruth.lean): `open_truth_iff`, `extension_character` (finite meets and arbitrary internal joins), `extension` and `holds_extension` (`U†` of (3.2)). [LiftedCompletion](../EffectiveDomainTheory/LiftedCompletion.lean): `Upper.dagger`, `mem_dagger` (`U†` as a map of upper predicates). |
 | 3.11–3.12 | [Approximation](../EffectiveDomainTheory/Approximation.lean): the way-below distributor is a right extension, `continuous_iff_adjoint`, `approximationScott`. |
 | 3.13 | [Interpolation](../EffectiveDomainTheory/Interpolation.lean): local interpolation of way-below and Scott openness of the basic predicates. |
 | 3.14 | [Interpolation](../EffectiveDomainTheory/Interpolation.lean): compact elements of free completions are exactly the principals. [AlgebraicCompletion](../EffectiveDomainTheory/AlgebraicCompletion.lean): `isAlgebraic_iff_isIso`, `compactCompletionIso`. |
@@ -212,12 +212,12 @@ asserts that admitted membership is positive or that `JΣ P` is overt.
 | Part I items | Lean declarations |
 | --- | --- |
 | 4.1 | [AdmittedIdeals](../EffectiveDomainTheory/AdmittedIdeals.lean): `Positive.obj` (the object `UΣ P`), `Positive.pairing` (χ), `Admitted.chi`, `Admitted.locus` (the defining pullback), `Admitted.factors_iff`. |
-| 4.2 | [IdealDoctrine](../EffectiveDomainTheory/IdealDoctrine.lean): `IdealDoctrine`, `monad`, `inclusion` (the monad morphism `j`), `mem_map`, `mem_mult`, `map_monotone`, `kockZoeberlein`. [AdmittedIdeals](../EffectiveDomainTheory/AdmittedIdeals.lean): `pairing_principal`, `pairing_lowerImage`, `pairing_slice`, `pairing_union` (equation 4.1, via `hat`), `Admitted.doctrine`, `Admitted.monad`, `Admitted.inclusion`, `Admitted.kockZoeberlein`. |
+| 4.2 | [IdealDoctrine](../EffectiveDomainTheory/IdealDoctrine.lean): `IdealDoctrine`, `monad`, `inclusion` (the monad morphism `j`), `mem_map`, `mem_mult`, `map_monotone`, `kockZoeberlein`. [AdmittedIdeals](../EffectiveDomainTheory/AdmittedIdeals.lean): `pairing_principal`, `pairing_lowerImage`, `pairing_slice`, `pairing_union` ((4.1), via `hat`), `Admitted.doctrine`, `Admitted.monad`, `Admitted.inclusion`, `Admitted.kockZoeberlein`. |
 | 4.3 | [PreorderPresentations](../EffectiveDomainTheory/PreorderPresentations.lean): `Ideal.separationIso`, `Admitted.separationIso` (`JΣ P ≅ JΣ P_sep`), `IdealDoctrine.posMonad`, `posAlgebraEquiv`. [DoctrineAlgebras](../EffectiveDomainTheory/DoctrineAlgebras.lean): `algebra_separated`. |
 | 4.4 | [AdmittedUniversal](../EffectiveDomainTheory/AdmittedUniversal.lean): `Positive.omegaSup`, `omegaSup_le`, `Admitted.sigmaSup_spec`, `Admitted.sigmaAlgebra`, `AdmitsSigmaSups`, `admitted_admitsSigmaSups`, `locus_le_admitted`, `admitsSigmaSups_iff` (largest), `toAdmitted`, `toAdmitted_unique` (terminal). |
 | 4.5 | [DoctrineAlgebras](../EffectiveDomainTheory/DoctrineAlgebras.lean): `Algebra`, `algebra_sup_adjoint` (`a ⊣ η`), `algebraOfSup`, `PreservesSup`, `freeHomOrderIso`. [SplitAlgebras](../EffectiveDomainTheory/SplitAlgebras.lean): `IsSplit` (section in `Alg(JΣ)`). [CompactAlgebras](../EffectiveDomainTheory/CompactAlgebras.lean): `IsAlgebraic`. |
 | 4.6 | [SplitAlgebras](../EffectiveDomainTheory/SplitAlgebras.lean): `isSplit_iff_adjoint`, `adjoint_triple`, `isSplit_iff_free_retract`. [SplitKaroubi](../EffectiveDomainTheory/SplitKaroubi.lean): `splitFixed`, `splitCompletionEquiv` (`Spl(AΣ) ≃ Kar Kl(JΣ)`), `karoubiToSplit_order`. |
-| §4.2.1 | [SplitAlgebras](../EffectiveDomainTheory/SplitAlgebras.lean): `wayBelow` (the right extension of equation 4.2), `wayBelow_universal`, `wayBelow_iff`, `wayBelow_iff_mem` (`b ≪Σ x ⇔ b ∈ t_A(x)`). |
+| §4.2.1 | [SplitAlgebras](../EffectiveDomainTheory/SplitAlgebras.lean): `wayBelow` (the right extension (4.2)), `wayBelow_universal`, `wayBelow_iff`, `wayBelow_iff_mem` (`b ≪Σ x ⇔ b ∈ t_A(x)`). |
 | 4.7 | [CompactAlgebras](../EffectiveDomainTheory/CompactAlgebras.lean): `compactLocus` (the equalizer of `t_A` and `η_A`), `compactJoin` (`c_A`), `factors_compactLocus_iff_wayBelow`, `compactLocus_unique`, `freeCompactLocus`, `freeCompactsIso` (`K(JΣ B) ≅ B`), `isAlgebraic_iff_isIso`. |
 | 4.8 | [AdmittedProducts](../EffectiveDomainTheory/AdmittedProducts.lean): `Ideal.productIdeal_projections`, `IdealDoctrine.HasProducts`, `productIso`, `unit_productIso`, `locus_unit`, `unitIso`, `Admitted.pairing_product`, `Admitted.hasProducts`, `Admitted.productIso`, `Admitted.unitIso`. |
 | 4.9 | [DoctrineProducts](../EffectiveDomainTheory/DoctrineProducts.lean): `productAlgebra`, `productIsLimit`, `terminalIsTerminal`, `algebraCartesian`, `productIdeal_sup`. [DoctrineFunctionObjects](../EffectiveDomainTheory/DoctrineFunctionObjects.lean): `functionLocus`, `pointwiseValue_sup_le`, `functionAlgebra`, `value_functionSup` (pointwise admitted suprema). [DoctrineExponentials](../EffectiveDomainTheory/DoctrineExponentials.lean): `projected_pair`, `eval`, `curry`, `uncurry`, `exponentialAdjunction`, `algebraMonoidalClosed`, `Admitted.algebraMonoidalClosed`. |
@@ -747,8 +747,8 @@ The exit criterion is met.
 | §6.1.1 | [TypedComposition](../EffectiveDomainTheory/TypedComposition.lean): `mem_graph_iff_ev`, `ev_lam`, `seqEval` (strength, lifting and multiplication), `seqEval_value`, **`comp`**, `ev_comp`, `mem_graph_comp` (relational composite), `comp_assoc_apply`, **`comp_assoc`**, `idPoint` (the total identity), `mem_graph_idPoint`, **`comp_id`**, **`id_comp`**. [FunctionPoints](../EffectiveDomainTheory/FunctionPoints.lean): `compPt`, `usem_compPt_value` (at effective points, composition of `Σ`-partial functions). [CompositionMatrix](../EffectiveDomainTheory/CompositionMatrix.lean): `witnessCat` (`G × G`), `overt_witnesses`, `stepFamily`, `stepFamily_mono`, `compMatrix`, `factors_compMatrix`, `admissible_stepFamily`, `admissible_compMatrix` (the witnesses form an overt finite-data object with a `Σ`-classified matrix), **`mem_comp_iff`** (a finite output graph is produced exactly when finite graphs of the inner and outer function contain the intermediate values). |
 | Example 6.3 | [TotalityExample](../EffectiveDomainTheory/TotalityExample.lean): `NumeralObject.induction_imp`, `NumeralObject.induction_eq`, `NumeralObject.add`, `add_zero`, `add_succ`, `add_comm`, `NumeralObject.lt`, `degenerate_of_add_succ_eq`, `degenerate_of_lt_self`, `stage` (`g_k = {(i, i) \| i < k}` by iteration), `stage_succ`, `stage_mem`, `chainGraph`, `chainGraph_le_add`, `chainPoint` (`↓g_k`), `chainPoint_le_add`, `chainIdeal`, `mem_graph_chainSup`, **`chainSup_eq_idPoint`** (the supremum is the total identity), `totalLocus`, `totality`, `total_chainSup`, `degenerate_of_total_le` (no member of the chain is total), **`not_isScott_totality`**, **`totality_not_mem_obs`**. |
 | §6.1.2 | [EnumerableSubsets](../EffectiveDomainTheory/EnumerableSubsets.lean): `basis` (`Fin(N)`), `isPositiveBasis`, `observed` (`W`), `factors_obs_iff`, `union`, `mem_union`, **`unionIso`** (with `Ω^N`), `mem_iff_le_union`, `finSubsets`, `mem_union_finSubsets`, `mem_union_sup`, `finSubsets_points`, `mem_union_iff_singleton`, `union_sigma`, **`pointsIso`** (`PtΣ(W) ≅ Σ^N`), `sigmaPowerIso`. |
-| Proposition 6.4 | [PointsObservations](../EffectiveDomainTheory/PointsObservations.lean): `Scott.compose`, `ObservedDcpo.compFamily`, `homComp`, `homName` (§6.2.1), `sierpinski`, `liftOneIso`, `sierpinskiIsoLift`, `sierpinski_points`, **`pointsIso`**, `pointsIso_naturality`, **`obsIso`**, `obsFamily`, `obsIso_naturality`, `valueAt_compFamily_point`, `ObservedPreorder.restrictObs`, `restrictObs_naturality` (square 6.5). |
-| Theorem 6.5 | [ChuRepresentation](../EffectiveDomainTheory/ChuRepresentation.lean): `ChuSpace`, `ChuSpace.homLocus`, `ChuSpace.compPairs`, `ChuSpace.homComp`, `chuFunctor`, `chuHom`, `homComp_chuHom`, `homName_id_chuHom`, `ApproximationPresentation.restrictObs_mono` (separation), `ObservedDcpo.IsSearchable`, `ObservedDcpo.SearchCat`, `rowFamily`, `rowFamily_rounded`, `chuExtension`, `valueAt_chuExtension`, `ChuSpace.prePost`, `chuExtend`, `family_ext_basic`, `family_ext_points`, `eq_of_ptMap_eq`, `gval_eq_comapAt`, `eq_obsMap_of_square`, `square_iff`, **`extends_iff`**, **`isIso_chuHom`**, **`searchChuFullyFaithful`**. |
+| Proposition 6.4 | [PointsObservations](../EffectiveDomainTheory/PointsObservations.lean): `Scott.compose`, `ObservedDcpo.compFamily`, `homComp`, `homName` (§6.2.1), `sierpinski`, `liftOneIso`, `sierpinskiIsoLift`, `sierpinski_points`, **`pointsIso`**, `pointsIso_naturality`, **`obsIso`**, `obsFamily`, `obsIso_naturality`, `valueAt_compFamily_point`, `ObservedPreorder.restrictObs`, `restrictObs_naturality` (the square (6.5)). |
+| Theorem 6.5 | [ChuRepresentation](../EffectiveDomainTheory/ChuRepresentation.lean): `ChuSpace`, `ChuSpace.homLocus`, `ChuSpace.compPairs`, `ChuSpace.homComp`, `chuFunctor`, `chuHom`, `homComp_chuHom`, `homName_id_chuHom`, `ApproximationPresentation.restrictObs_mono` (separation), `ObservedDcpo.IsSearchable`, `ObservedDcpo.SearchCat`, `rowFamily` (the matrix (6.7)), `rowFamily_rounded`, `chuExtension`, `valueAt_chuExtension`, `ChuSpace.prePost`, `chuExtend`, `family_ext_basic`, `family_ext_points`, `eq_of_ptMap_eq`, `gval_eq_comapAt`, `eq_obsMap_of_square`, `square_iff`, **`extends_iff`**, **`isIso_chuHom`**, **`searchChuFullyFaithful`**. |
 | Remark 6.6 | [RestrictionNotOnto](../EffectiveDomainTheory/RestrictionNotOnto.lean): `SetModel.sigma_eq_top`, `SetModel.oneLift`, `oneLift_points`, `not_exists_restrictObs_eq_botName`, **`not_epi_restrictObs`**, `not_extends_swap`, `not_exists_square_swap`, `topObs`, **`not_forall_extends`**, `Points.holds_observe`, `ObservedPreorder.mem_iff_of_restrictObs_eq`. |
 | Theorem 6.7 | [FiniteInformation](../EffectiveDomainTheory/FiniteInformation.lean): `roundedObs`, `factors_roundedObs_iff`, `basicRestrict`, `basicRestrict_locus`, `basicRestrict_toUpper`, **`finiteInfoIso`**, `value_finiteInfoIso_inv`, `mem_finiteInfoIso_inv` (6.8), `admissible_finiteInfo_conj`, `admissible_finiteInfo`, `observe_finiteInfoIso_inv`, `witness`, `ObservedPreorder.classifiedObs`, `image_witness`, `RationalOrder.finiteInfoIso`, `basicPointOf`, `finiteInfoIsoOf`, `finiteInfoIsoOf_hom_locus`, `mem_finiteInfoIsoOf_inv`, `image_witnessOf`. |
 | Theorem 6.8 | [AbstractRice](../EffectiveDomainTheory/AbstractRice.lean): `HasEffectiveBottom`, `IsDiscrete`, **`riceIso`** (on hom-objects), `eq_const_of_discrete`. [DiscreteDecisions](../EffectiveDomainTheory/DiscreteDecisions.lean): `OmegaCat.discrete`, `DiscreteDcpo.eq_of_mem`, `DiscreteDcpo.sup`, `DiscreteDcpo.dcpo`, `DiscreteDcpo.isScott`, `DiscreteDcpo.observed`, `observed_isDiscrete`, `Two.obj`, `DiscreteDcpo.two`, **`decisionIso`**, **`decision_const`**, `ObservedDcpo.partition_const`. |
@@ -870,13 +870,13 @@ The exit criterion is met.
 | Part I items | Lean declarations |
 | --- | --- |
 | Iteration, after Corollary 4.56 | [ChainSuprema](../EffectiveDomainTheory/ChainSuprema.lean): `holds_pairing_chainIdeal` (pairing with `u` is `∃n. u(xₙ)`), **`chainIdeal_admitted`**. [RecursionWitnesses](../EffectiveDomainTheory/RecursionWitnesses.lean): `Relative.modelNumerals_overt` (`N` is overt in `RT(B, A)`). The rest of the paragraph is Proposition 6.17 and Theorems 6.20 and 6.28, below. |
-| §6.5, increasing sequences and leastness | [ChainSuprema](../EffectiveDomainTheory/ChainSuprema.lean): `IsIncreasing`, `chainIdeal`, `chainIdeal_admitted`, `IsChainSup`, `dcpoSup`, `algebraSup`, `mem_dcpoSup`, `obs_indexedUnion`. [HomPairing](../EffectiveDomainTheory/HomPairing.lean): `pairFamily`, `homProductIso`. [LeastSolutions](../EffectiveDomainTheory/LeastSolutions.lean): `iterate`, `IsLeastSolution`, `isLeastSolution_of_isChainSup`, `IsLeastSolution.dinatural`, `IsLeastSolution.diagonal`, `IsLeastSolution.bekic`, `iterate_simulation`. |
+| §6.5, increasing sequences and leastness | [ChainSuprema](../EffectiveDomainTheory/ChainSuprema.lean): `IsIncreasing`, `chainIdeal`, `chainIdeal_admitted`, `IsChainSup`, `dcpoSup`, `algebraSup`, `mem_dcpoSup`, `obs_indexedUnion`. [HomPairing](../EffectiveDomainTheory/HomPairing.lean): `pairFamily`, `homProductIso`. [LeastSolutions](../EffectiveDomainTheory/LeastSolutions.lean): `iterate`, `IsLeastSolution`, `isLeastSolution_of_isChainSup`, `IsLeastSolution.dinatural` (6.11), `IsLeastSolution.diagonal`, `IsLeastSolution.bekic`, `iterate_simulation`. |
 | Theorem 6.11, Propositions 6.12 and 6.15 | [EffectiveRecursion](../EffectiveDomainTheory/EffectiveRecursion.lean): `iterates`, `valueAt_iterates`, **`dagger`**, **`dagger_isLeast`**, **`mem_dagger_iff`** (6.9), `dagger_param`, `dagger_mono`, **`dagger_simulation`**. [RecursionWitnesses](../EffectiveDomainTheory/RecursionWitnesses.lean): `iterateEval`, `daggerEval`, `daggerEval_eq_existsOn`, `Relative.dovetail_presents`, `Relative.dovetailIso`, **`Relative.dagger_finite_evidence`** (the realizability clause of Proposition 6.12). |
-| Theorem 6.13, Proposition 6.14 | [ConwayOperators](../EffectiveDomainTheory/ConwayOperators.lean): `SymmetricTrace`, `ConwayOperator`, `ConwayOperator.bekic`, `ConwayOperator.trace`, `trace_diag`. [PointedRecursion](../EffectiveDomainTheory/PointedRecursion.lean): `EffectivelyPointed`, **`EffectivelyPointed.conway`**, **`EffectivelyPointed.trace`**, `trace_eq` (6.10), **`dagger_bekic`**. [SliceRecursion](../EffectiveDomainTheory/SliceRecursion.lean): `overt_numerals`, `prodObsIso`, **`observedMap_dagger`**, `pointedFunctor`, **`pointedFunctor_dagger`**, **`pointedFunctor_trace`** (substitution in the ambient topos). |
+| Theorem 6.13, Proposition 6.14 | [ConwayOperators](../EffectiveDomainTheory/ConwayOperators.lean): `SymmetricTrace`, `ConwayOperator`, `ConwayOperator.bekic`, `ConwayOperator.trace`, `trace_diag`. [PointedRecursion](../EffectiveDomainTheory/PointedRecursion.lean): `EffectivelyPointed`, **`EffectivelyPointed.conway`**, **`EffectivelyPointed.trace`**, `trace_eq` (6.10), `ObservedDcpo.dagger_dinatural` (6.11), **`dagger_bekic`**. [SliceRecursion](../EffectiveDomainTheory/SliceRecursion.lean): `overt_numerals`, `prodObsIso`, **`observedMap_dagger`**, `pointedFunctor`, **`pointedFunctor_dagger`**, **`pointedFunctor_trace`** (substitution in the ambient topos). |
 | §6.5.2, Lemma 6.16 | [FiniteSums](../EffectiveDomainTheory/FiniteSums.lean): `zeroIsInitial`, `IsDisjointUnion`, `IsDisjointUnion.isColimit`, `IsDisjointUnion.of_isPullback`, `sum_isDisjointUnion`, `hasFiniteCoproducts`, `finitaryExtensive`. [AlgebraSums](../EffectiveDomainTheory/AlgebraSums.lean): `OmegaCat.sum`, `exists_restrict`, `Admitted.reflectsSummands`, **`Admitted.sumIso`** (`JΣ(P + Q) ≅ JΣ P + JΣ Q`), `sumIso_natural`, `sumIso_unit`, `sumIso_mult`, `emptyIso`, `sumAlgebra`, **`sumAlgebraIsColimit`**, `emptyAlgebraIsInitial`, `createsBinaryCoproducts`, `createsInitial`. |
 | Proposition 6.17 | [AlgebraRecursion](../EffectiveDomainTheory/AlgebraRecursion.lean): `powers`, `lfpArrow_isLeast`, **`lfp`** (an algebra morphism), `lfp_preservesSup`, `lfp_natural`, `dagger`, `dagger_isLeast`, **`PointedAlgebra.conway`**, `PointedAlgebra.trace`, **`comparison_dagger`**. |
 | Definition 6.18, Lemma 6.19 | [FiniteReturns](../EffectiveDomainTheory/FiniteReturns.lean): `exitDomain`, `stepDomain`, `exitValue`, `nextState`, `extent_isDisjointUnion`, `returns`, `returnsIn_zero`, `returnsIn_succ`, `returns_unique`, `returnObject`, `exitPoint_isPullback`, `stepPoint_isPullback`, **`mono_lengthSource`**, **`returnDomain_admissible`**, **`returnsIn_length_unique`**, **`mono_source`**, **`source_admissible`**, `returnsIn_parametrized_substitute`. |
-| Theorem 6.20 on `E` | [ElgotMonads](../EffectiveDomainTheory/ElgotMonads.lean): `CompleteElgotMonad` (6.13)–(6.16), `CompleteElgotMonad.dinatural`, `ChosenCoproducts`, `IterationOperator`, `IterationOperator.trace_eq`, `kleisliCoproducts`, `CompleteElgotMonad.kleisliTrace`. [ElgotIteration](../EffectiveDomainTheory/ElgotIteration.lean): `iterate`, `iterate_value`, `iterate_fixed` (6.12), `approx_value`, `iterate_eq_union`, `iterate_least`, `iterate_naturality`, `iterate_codiagonal`, `iterate_uniform`, **`completeElgot`**, `iterateFamily_substitute`, `iterateArrow`, `strength_iterate`. |
+| Theorem 6.20 on `E` | [ElgotMonads](../EffectiveDomainTheory/ElgotMonads.lean): `CompleteElgotMonad` (6.13), (6.14), (6.15), (6.16), `CompleteElgotMonad.dinatural`, `ChosenCoproducts`, `IterationOperator`, `IterationOperator.trace_eq`, `kleisliCoproducts`, `CompleteElgotMonad.kleisliTrace`. [ElgotIteration](../EffectiveDomainTheory/ElgotIteration.lean): `iterate`, `iterate_value`, `iterate_fixed` (6.12), `approx_value`, `iterate_eq_union`, `iterate_least`, `iterate_naturality`, `iterate_codiagonal`, `iterate_uniform`, **`completeElgot`**, `iterateFamily_substitute`, `iterateArrow`, `strength_iterate`. |
 | Theorem 6.20 on `AΣ`, Remark 6.21 | [AlgebraStrength](../EffectiveDomainTheory/AlgebraStrength.lean): `strength`, `strength_sup_le`, `tensorialStrength`, `cases`. [AlgebraElgot](../EffectiveDomainTheory/AlgebraElgot.lean): `step` (`Φ`), **`iterationMap`**, `iterationMap_isLeast`, `value_iterates`, **`value_iterationMap`**, `iterateWith_substitute`, **`completeElgot`**, `strength_iterateHom`, `continue_solution`, `iterateHom_continue` (Remark 6.21). |
 | Theorem 6.20, semantic lifting | [ObservedSums](../EffectiveDomainTheory/ObservedSums.lean): `FullIdeals.sumDcpo`, `sumIsColimit`, `points_isDisjointSum`, `sumPointsIso`. [SemanticIteration](../EffectiveDomainTheory/SemanticIteration.lean): `elgot`, `elgotObs`, `comap_elgot`, `elgot_least`, **`Partial.comparison_elgot`**. |
 | Theorem 6.22 | [FinitePaths](../EffectiveDomainTheory/FinitePaths.lean): `exitMap`, `nextMap`, `power`, `power_add_value`, `returnsIn_iff_power`. [ExecutionTrace](../EffectiveDomainTheory/ExecutionTrace.lean): **`executionTrace`**, `executionTrace_of` (6.17), **`traceMap_extLE_iff`** (6.18), `extent_traceMap`, `direct_loop_disjoint`, `loop_length_unique`, **`traceMorphism`**, `traceWith_substitute`. |
@@ -1202,3 +1202,125 @@ Nothing in 7.17–7.31 or in Example 4.45 remains open.
 The root library builds (`lake build`, 4225 jobs). The axiom audit was run on every constant of the
 whole library (311 modules with the root, 23161 constants). Each depends only on `propext`,
 `Classical.choice` and `Quot.sound`. No M13 module uses Mathlib's computability library.
+
+## M14 declaration ledger
+
+M14 is complete. It adds no new mathematics. It does four things.
+* It states Theorems A and C as Lean declarations. Theorem B was stated in M8.
+* It checks the comparison with upstream's reference presentation of `K₁`.
+* It closes the ledger against §§2–7.
+* It audits the whole library.
+
+| Part I items | Lean declarations |
+| --- | --- |
+| Theorem A | [TheoremA](../EffectiveDomainTheory/TheoremA.lean): **`theoremA`** (for any dominance: Theorems 4.2, 4.9 and 4.55, Propositions 4.4 and 4.6, Definition 4.5, Corollary 4.56), `TheoremARecursion`, **`theoremA_recursion`** (in the recursion setting of §6.5: Theorems 6.20, 6.22 and 6.28, Propositions 6.17 and 6.26), **`Relative.theoremA_realizability`** (the recursion clauses in every `RT(B, A)`). |
+| Theorem B | [TheoremB](../EffectiveDomainTheory/TheoremB.lean): `theoremB_semantic`, `SearchablePresentation.theoremB_searchable`, `Relative.theoremB_realizability` (see the M8 ledger). |
+| Theorem C | [TheoremC](../EffectiveDomainTheory/TheoremC.lean): **`Relative.theoremC_fibration`** (Proposition 7.2, Lemma 7.3, Theorem 7.8(1), Proposition 5.24), **`Relative.theoremC_refinement`** (Theorem 7.6), **`Relative.theoremC_operations`** (Theorems 7.6, 7.8(2) and 7.9, §7.1.4), **`Relative.theoremC_quotient`** (Theorems 7.6–7.9), all in `RT(B, A)`; **`Programs.theoremC_descriptions`** (Propositions 7.13 and 7.14, Theorem 7.15, in any relative PCA). |
+| §5.6, the reference presentation of `K₁` | [ReferenceComparison](../EffectiveDomainTheory/ReferenceComparison.lean): `NativeComparison.sigmaReferenceIso` (upstream's `nativeReferenceEquivalence` carries the relative `Σ` of `RT(K₁, K₁)` to the reference `Σ`), `NativeComparison.semidecidable_reference_iff`, `NativeComparison.referenceLiftIso`, `NativeComparison.reference_bind`. |
+
+Each bundle restates declarations proved earlier, and the manuscript's proof of each theorem names
+those results. The Theorem A bundle is split at the manuscript's own boundary. The clauses up to
+the distributive law hold for every dominance. The clauses on complete Elgot structure, the
+execution trace and finite completion are stated "in the relative realizability models". They are
+proved in the recursion setting and then instantiated in `RT(B, A)`.
+
+### Coverage
+
+* All 182 numbered items of §§2–7 appear in the first column of the M1–M13 ledgers (§2: 14, §3: 16,
+  §4: 56, §5: 24, §6: 41, §7: 31). Each is mapped to its Lean declarations. Where the Lean form
+  differs from the manuscript's, the equivalent is stated in that milestone's representation
+  choices.
+* The 62 numbered displays of §§2–7 are each cited by number in a ledger row (§2: 2, §3: 2, §4: 21,
+  §5: 1, §6: 21, §7: 15). M14 added the numbers of (2.1), (2.2), (3.1), (3.2), (4.1), (4.2), (6.5),
+  (6.7), (6.11), (6.14) and (6.15) to the rows that already held their declarations.
+* Every identifier in backquotes in this document was checked against the constants of the built
+  library and its EffectiveTopos imports: 3020 distinct identifiers. The ones that are not constants
+  fall into five groups:
+  * notation and variable names (`D_r`, `K₁`, `JΣ`, `hD`, …);
+  * names of modules and namespaces;
+  * Mathlib class names (`Category`, `Full`, `Faithful`, `HasFiniteLimits`, …);
+  * Lean keywords and options;
+  * the standard axioms.
+* No milestone ledger has an open item. The earlier notes that "two clauses were left open here"
+  record clauses proved in later milestones, each with its row. The certificate type theory of
+  Appendix A is outside this roadmap.
+
+### Where each result holds
+
+| Setting | Part I items | Instances |
+| --- | --- | --- |
+| The generic interface: a regular, cartesian closed category with a power-object representation `ρ` of `Ω` and a subobject `Σ ⊆ Ω`, a dominance where the manuscript asks for one. | §§2–4, except the Set descriptions below and the realizability clauses of Example 4.45. In §5: Proposition 5.9 and Lemma 5.10 (any regular category); the square of Theorem 5.22 with its finite products, observations, lifting and parameters; the general clauses of Corollary 5.23 and Proposition 5.24. In §6: 6.4, 6.5, 6.7–6.9. Proposition 6.10 and §6.5.6 use the slice exponentials, which `Slice.monoidalClosed` builds from `ρ`. In §7: Definition 7.1, Proposition 7.2, Lemma 7.3, Propositions 7.4 and 7.10, Definition 7.5, §§7.1.4–7.1.5, and the categorical halves of Theorems 7.6 and 7.7 (`PresOver.isEquivalence_denFunctor`, `PresOver.isEquivalence_semFunctor`). | `RT(B, A)` with `Relative.rosoliniDominance`; Set with `Σ = Ω` (`SetModel.sigma_eq_top`). |
+| Numerals `𝒩`, with `N` overt where the manuscript uses it. | Proposition 6.1, Theorem 6.2, Example 6.3. | `Relative.modelNumerals` with `Relative.modelNumerals_overt` (Theorem 5.5). |
+| The recursion setting of §6.5: a dominance `hD`, `⊥ ∈ Σ` (`hb`), overt `N` (`hN`), partial-map classifiers `L`, and finite coproducts in `E` and in `AΣ`. | 6.11–6.29. Proposition 6.25 needs only the numerals. | `Relative.rosoliniDominance`, `Relative.bot_mem_sigma`, `Relative.modelNumerals_overt`, `PartialSingleton.classifier`, `FiniteSums.hasFiniteCoproducts`, `Admitted.algebra_hasFiniteCoproducts`; together in `Relative.theoremA_realizability`. |
+| `ModelPrinciples`: `Σ` is the Rosolini dominance, `N` is overt, and Countable Choice, Markov's principle and the Enumeration axiom hold, in every context. | 6.32, 6.33, 6.35 and 6.37–6.40. Theorem 6.31, Lemmas 6.34 and 6.36 and Proposition 6.41 need only the numerals. | Every `RT(B, A)` satisfies all but Enumeration (`Relative.modelPrinciples`). Enumeration holds over a numerical algebra (`Relative.IsNumerical.enumerationAxiom`). Hence `NativeComparison.modelPrinciples` (`Eff`) and `Oracle.modelPrinciples Z` (`RT(K₁^Z)`). |
+| `RT(B, A)` for a relative PCA `B ↪ A`. | §5 except its general clauses above; the realizability clauses of Proposition 6.12 and Corollary 6.24; Theorems 7.6–7.9 in the models, and the interpretation of Proposition 7.14. | Any `p : RelativePCA A`. |
+| A relative PCA alone, with no topos. | Lemma 7.12, Propositions 7.13 and 7.14 (trees and quotation), Theorem 7.15, Remark 7.16. | Any `p : RelativePCA A`. |
+| A register realization `R : RegisterRealization p o`. | 7.17–7.31 and the realizability clauses of Example 4.45. | `NativeComparison.registerRealization` (`Eff`) and `Oracle.registerRealization Z` (`RT(K₁^Z)`). |
+| Set, or a one-element algebra. | The Set descriptions of 2.9–2.11 (`SetModel`), the Set clause of Example 4.22, Example 4.25 (`SetDcpos`), the remarks after Theorem 4.46 (`UnpresentedAlgebraic`) and after 4.47 (`RedundantBases`), Remark 6.6 (`RestrictionNotOnto`). The one-element algebra: the one-element case of Lemma 5.7 (`Relative.unitPCA`) and Proposition 7.11 (`TransportFailure`). | These are the counterexamples and boundary cases of the manuscript, proved where it states them. |
+
+Each dependent generalization assumes only hypotheses the manuscript names. Each required concrete
+instance discharges them, as the last column shows. No model hypothesis is left open.
+
+### The exit checks
+
+* **Set boundaries.** The Set model (`SetModel`) has `Σ = Ω`, and lifts are option types
+  (`liftIsoOption`). In Example 4.22 the identity from the constant observations to all Scott
+  opens is not effective (`not_isIso_chainIdentity`), although the effective-point algebras agree
+  (`isIso_pointComparison_chainIdentity`). The two-chain effective dcpo of Example 4.25 is not
+  continuous (`not_isContinuous_twoChain`). Remark 6.6 shows that restriction of observations is
+  not onto (`not_epi_restrictObs`, `not_forall_extends`).
+* **Absolute comparison.** Upstream's `RelativePCA` with every element permitted is the absolute
+  case. Its `RT` is upstream's construction of the effective topos.
+* **Native comparison.** `RT(K₁, K₁)` is literally upstream's `NativeExactCompletion`. Its relative
+  `Σ` is upstream's Σ (`NativeComparison.sigmaTruth_native`), so semidecidability agrees
+  (`NativeComparison.semidecidable_native_iff`). The numerals and Booleans are isomorphic
+  (`NativeComparison.numeralIso`, `NativeComparison.bitIso`). The generic lift and its Kleisli
+  extension are the native ones (`EffectiveToposModel.genericLiftIso`,
+  `EffectiveToposModel.native_bind`).
+* **Reference comparison.** Upstream's `nativeReferenceEquivalence` carries all of this to the
+  reference numbering: `Σ` (`NativeComparison.sigmaReferenceIso`), semidecidability
+  (`NativeComparison.semidecidable_reference_iff`), and lifts with Kleisli extension
+  (`NativeComparison.referenceLiftIso`, `NativeComparison.reference_bind`). The manuscript itself
+  does not use the reference numbering.
+* **Oracle instances.** The oracle algebras are `Oracle.algebra`. For every `Z ⊆ ℕ`,
+  `RT(K₁^Z)` has:
+  * the model principles (`Oracle.modelPrinciples`);
+  * the synthetic model and the intrinsic theory (`Oracle.syntheticModel`,
+    `Oracle.intrinsicTheory`);
+  * a register realization (`Oracle.registerRealization`);
+  * Proposition 7.31 (`OracleRelativization`);
+  * the global points of Example 4.45, the reals lower semicomputable relative to `Z`
+    (`oracleGlobalPoints`).
+* **Proper relative examples.** `(Δ_A, A × A)` has a proper tracker sub-PCA
+  (`Relative.diagonalPCA_proper`), and there an ambient name need not give a global element
+  (`Relative.diagonalPCA_not_isAbsolute`). In every `RT(B, A)` the global elements of the
+  ambient-name assembly are exactly `B` (`Relative.ambientNames_globalElements`). The pair
+  `K₂rec ⊆ K₂` is proper (`FunctionAlgebra.kleeneVesley_proper`). The global elements of its
+  ambient-name assembly are the total recursive sequences
+  (`FunctionAlgebra.kleeneVesley_globalElements`).
+* **Searchable versus general maps.** Each comparison is stated on both sides.
+
+  | | General | Searchable |
+  | --- | --- | --- |
+  | Semantic | Theorem 4.30: `ObservedPresentation.covEquiv`. | Theorem 4.33: `canonicalEquiv`, `CΣ ≃ Spl(AΣ)`. |
+  | Arrows | Proposition 5.19: tracked lifts modulo the quotient (`TrackedLift.interpretEquiv`, `effectiveHomEquiv`). | Theorem 4.46: rounded maps (`effective_tfae`, `effectiveEquiv`). |
+  | In `RT(B, A)` | Theorem 5.17: `Relative.trackedCovEquiv`. | Theorem 5.22: `Relative.trackedSquare`, and `Relative.trackedApproxEquiv` for rounded maps. |
+  | External models | Theorem 5.16: `Relative.extToGen` is full and faithful, and `Relative.extToGen_essImage_iff` gives its essential image, the general models on modest carriers. | |
+  | Quotient by denotation | Theorem 7.7: `PresOver.isEquivalence_semFunctor` for every effective domain. | Theorem 7.6: `PresOver.isEquivalence_denFunctor`. |
+
+  The two quotients agree on searchable presentations (`Relative.denotation_iff_semantic`).
+
+### Audit
+
+* The root library imports every module, including `TheoremA`, `TheoremC` and
+  `ReferenceComparison`. The pinned build passes (`lake build`, 4253 jobs).
+* The dependency is EffectiveTopos at `251bdee294c8768c3b6c7934cea731bbc974590a`.
+* No source file contains `sorry`, `admit`, an `axiom` declaration, `native_decide`,
+  `implemented_by` or `extern`.
+* Following EffectiveTopos's convention for Lean's standard axioms, `collectAxioms` was run on every
+  constant of the library: 317 modules with the root, 23,429 constants. Each depends only on
+  `propext`, `Classical.choice` and `Quot.sound`.
+* This includes the eleven theorem bundles (`theoremA`, `theoremA_recursion`,
+  `Relative.theoremA_realizability`, `theoremB_semantic`,
+  `SearchablePresentation.theoremB_searchable`, `Relative.theoremB_realizability` and the five
+  Theorem C declarations) and the reference comparison.

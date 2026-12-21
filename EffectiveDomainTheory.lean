@@ -262,6 +262,7 @@ import EffectiveDomainTheory.TypedTrees
 import EffectiveDomainTheory.TreeInterpretation
 import EffectiveDomainTheory.TheoremA
 import EffectiveDomainTheory.TheoremC
+import EffectiveDomainTheory.ReferenceComparison
 import EffectiveDomainTheory.FunctionAlgebra
 import EffectiveDomainTheory.FunctionRealizability
 import EffectiveDomainTheory.GraphModel
