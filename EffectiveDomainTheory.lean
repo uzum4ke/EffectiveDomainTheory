@@ -260,3 +260,10 @@ import EffectiveDomainTheory.TreeInterpretation
 import EffectiveDomainTheory.FunctionAlgebra
 import EffectiveDomainTheory.FunctionRealizability
 import EffectiveDomainTheory.GraphModel
+import EffectiveDomainTheory.RegisterPrograms
+import EffectiveDomainTheory.PrimitiveRecursion
+import EffectiveDomainTheory.RegisterRecursion
+import EffectiveDomainTheory.StructuredRegisters
+import EffectiveDomainTheory.RegisterMacros
+import EffectiveDomainTheory.RegisterCompleteness
+import EffectiveDomainTheory.RegisterCompilers
