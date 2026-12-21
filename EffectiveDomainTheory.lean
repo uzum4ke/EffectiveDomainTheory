@@ -282,3 +282,4 @@ import EffectiveDomainTheory.RegisterSearch
 import EffectiveDomainTheory.NumericalWitnesses
 import EffectiveDomainTheory.NumericalSemidecisions
 import EffectiveDomainTheory.NumericalSubsets
+import EffectiveDomainTheory.NumericalRice
