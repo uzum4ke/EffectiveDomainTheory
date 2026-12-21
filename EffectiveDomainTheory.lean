@@ -274,3 +274,4 @@ import EffectiveDomainTheory.NumericalCoverEpi
 import EffectiveDomainTheory.NumericalNames
 import EffectiveDomainTheory.NativeRegisters
 import EffectiveDomainTheory.NumericalHalting
+import EffectiveDomainTheory.NumericalOrder
