@@ -105,7 +105,8 @@ theorem lift_tripleMap {V : Assembly.{0, v} p} (α β γ : V ⟶ numerals.{0, v}
 
 /-! ## The universal stream family (7.5) -/
 
-theorem _root_.EffectiveDomainTheory.Programs.Tracked.beqNat : Tracked p (fun z : ℕ × ℕ => z.1 == z.2) := by
+theorem _root_.EffectiveDomainTheory.Programs.Tracked.beqNat :
+    Tracked p (fun z : ℕ × ℕ => z.1 == z.2) := by
   refine (Tracked.ltPair.ite (Tracked.const (y := false) (bit_mem p false))
     (Tracked.lt.ite (Tracked.const (y := false) (bit_mem p false))
       (Tracked.const (y := true) (bit_mem p true)))).congr ?_
@@ -168,13 +169,16 @@ theorem mem_hit_universalStreams (R : RegisterRealization p o) (x : triples.{v} 
 /-! ## The universal family -/
 
 /-- **The universal family** `{((n, m), e) | φ_e(n) = m} ⊆ (N × N) × N`. -/
-def universalFamily (R : RegisterRealization p o) : Subobject (((modelNumerals.{0, v} p).N ⊗ (modelNumerals.{0, v} p).N) ⊗ (modelNumerals.{0, v} p).N) :=
+def universalFamily (R : RegisterRealization p o) :
+    Subobject (((modelNumerals.{0, v} p).N ⊗ (modelNumerals.{0, v} p).N) ⊗
+      (modelNumerals.{0, v} p).N) :=
   pull (tripleMap.{v} p) (streamClassifier (universalStreams R))
 
 variable (R : RegisterRealization p o)
 
 theorem factors_universalFamily {V : Assembly.{0, v} p} (α β γ : V ⟶ numerals.{0, v} p) :
-    (universalFamily R).Factors (lift (lift (numQ α) (numQ β)) (numQ γ)) ↔ ∀ x, Registers.Eval o (γ x).down (α x).down (β x).down := by
+    (universalFamily R).Factors (lift (lift (numQ α) (numQ β)) (numQ γ)) ↔
+      ∀ x, Registers.Eval o (γ x).down (α x).down (β x).down := by
   rw [universalFamily, holds_pull, lift_tripleMap, factors_streamClassifier_iff]
   exact forall_congr' fun x => mem_hit_universalStreams R _
 
@@ -188,7 +192,8 @@ theorem exists_numerals_lift {V : Assembly.{0, v} p}
     ∃ α : V ⟶ numerals.{0, v} p, numQ α = x :=
   Assembly.embedding_full x
 
-theorem singleValued_universalFamily : SingleValued (modelNumerals.{0, v} p) (universalFamily R) := by
+theorem singleValued_universalFamily :
+    SingleValued (modelNumerals.{0, v} p) (universalFamily R) := by
   intro T n m m' z h h'
   obtain ⟨V, _, c, hc⟩ := exists_partitioned_cover T
   obtain ⟨α, hα⟩ := exists_numerals_lift (c ≫ n)
@@ -217,7 +222,8 @@ def programCover : (modelNumerals.{0, v} p).N ⟶ PC.{v} R :=
     (singleValued_universalFamily R) (admissible_universalFamily R)
 
 /-- **`q(e)` has the graph of `φ_e`.** -/
-theorem mem_graph_programCover {T : RealizabilityObject.{0, v} p} (z : T ⟶ (modelNumerals.{0, v} p).N) (n m : T ⟶ (modelNumerals.{0, v} p).N) :
+theorem mem_graph_programCover {T : RealizabilityObject.{0, v} p}
+    (z : T ⟶ (modelNumerals.{0, v} p).N) (n m : T ⟶ (modelNumerals.{0, v} p).N) :
     Mem truthRepresentation (lift n m) ((z ≫ programCover R ≫
       (pts (observed (sigmaTruth.{0, v} p) (modelNumerals.{0, v} p)
         R.numerical.modelPrinciples.dominance)).arrow) ≫ graph truthRepresentation _) ↔
