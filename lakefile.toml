@@ -21,7 +21,7 @@ rev = "v4.37.0-rc1"
 [[require]]
 name = "EffectiveTopos"
 git = "https://github.com/uzum4ke/EffectiveTopos.git"
-rev = "cc93e02485829d18a397522796ebf1982155b24a"
+rev = "251bdee294c8768c3b6c7934cea731bbc974590a"
 
 [[lean_lib]]
 name = "EffectiveDomainTheory"
