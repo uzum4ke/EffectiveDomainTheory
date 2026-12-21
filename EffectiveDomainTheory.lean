@@ -272,3 +272,4 @@ import EffectiveDomainTheory.FamilyPoints
 import EffectiveDomainTheory.NumericalCover
 import EffectiveDomainTheory.NumericalCoverEpi
 import EffectiveDomainTheory.NumericalNames
+import EffectiveDomainTheory.NativeRegisters
