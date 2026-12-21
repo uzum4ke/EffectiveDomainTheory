@@ -1,5 +1,6 @@
 import EffectiveDomainTheory.NumericalOperatorExamples
 import EffectiveDomainTheory.NumericalOrder
+import EffectiveDomainTheory.NumericalApproximations
 
 /-!
 # Oracle relativization (Proposition 7.31)
@@ -42,9 +43,11 @@ further hypothesis, and its recursive and c.e. notions are those relative to `Z`
 
 * **Numerical presentation** (Propositions 7.17, 7.18): `q : N ↠ PC` and `e ↦ W_e` are regular
   epimorphisms whose kernel pairs are extensional equality of oracle programs and equality of
-  their domains; `PC` is the modest quotient of program indices; the evaluation, specialization
-  and composition squares; the compilers `s` and `c` with (7.7), (7.8), primitive recursive in `Z`;
-  the exact code `j` of a finite graph.
+  their domains; `PC` is the modest quotient of program indices; the finite approximations
+  `g_{e,s}` of the oracle programs, primitive recursive in `(e, s)` relative to `Z`
+  (`finiteApproximations`); the evaluation, specialization and composition squares; the compilers
+  `s` and `c` with (7.7), (7.8), primitive recursive in `Z`; the exact code `j` of a finite
+  graph.
 * **Halting** (Theorem 7.19, Corollary 7.20): the halting set `K^Z` of the oracle programs is c.e.
   relative to `Z` and not recursive relative to `Z`; internally `K` is not decidable and no
   decision `N → 2` classifies it, its complement and the completed order of `F` are not
@@ -54,7 +57,8 @@ further hypothesis, and its recursive and c.e. notions are those relative to `Z`
   `O_W ≅ Σ^{PtΣ(W)}`, the internal finite-information formula, the staged semidecisions recursive
   in `Z`; **an extensional index set c.e. relative to `Z` is determined by the finite subgraphs**
   (`finiteInformation`, `finiteInformation_dom`), with the switching, freezing and extension
-  witness transformations partial recursive in `Z`.
+  witness transformations partial recursive in `Z`; conversely a family of finite graphs c.e.
+  relative to `Z` pulls back to an extensional index set c.e. relative to `Z` (`ceIn_pullback`).
 * **Rice** (Theorem 7.26): an extensional index set recursive relative to `Z` is trivial, for
   oracle programs and for the sets c.e. relative to `Z`; internally, decidable saturated predicates
   do not depend on the index.
@@ -187,6 +191,16 @@ theorem comp_square :
       pcComp (realization Z) (fst _ _ ≫ programCover.{v} (realization Z))
         (snd _ _ ≫ programCover.{v} (realization Z)) :=
   Relative.comp_square (realization Z)
+
+/-- **The finite approximations `g_{e,s}` of the oracle programs** (§7.4): primitive recursive in
+`(e, s)` relative to `Z`, increasing, with union `graph(φ_e)`. -/
+theorem finiteApproximations :
+    (PrimrecIn Z fun y => if (fstN (sndN y), sndN (sndN y)) ∈
+        Registers.approx (some Z) (fstN (fstN y)) (sndN (fstN y)) then 0 else 1) ∧
+      (∀ e s t, s ≤ t → Registers.approx (some Z) e s ⊆ Registers.approx (some Z) e t) ∧
+      ∀ e n m, Registers.Eval (some Z) e n m ↔ ∃ s, (n, m) ∈ Registers.approx (some Z) e s :=
+  ⟨Registers.primrec_approx (some Z), fun _ _ _ h => Registers.approx_mono h,
+    fun _ _ _ => Registers.eval_iff_exists_approx⟩
 
 /-- **The compilers `s` and `c` of the oracle syntax**, (7.7) and (7.8), primitive recursive
 in `Z`: the specialization and recursion constructions use the same wrappers. -/
@@ -345,6 +359,22 @@ theorem finiteInformation (D : CodeData.{v} (realization Z)) {W : Set ℕ} (hW :
     (hA 0 d).mp (hext e d hed ((hA 0 e).mpr he))
   rw [hA 0 e, D.accepts_iff_exists_code hθ hx]
   simp only [← hA 0]
+
+/-- **Theorem 7.24 relative to `Z`, the converse**: a family `S` of finite graphs c.e. relative to
+`Z` pulls back along `q` to an extensional index set c.e. relative to `Z`, by joint search for a
+graph in `S` and the computation witnesses of its containment in `φ_e`. -/
+theorem ceIn_pullback (D : CodeData.{v} (realization Z)) {S : Set ℕ} (hS : CEIn Z S) :
+    CEIn Z {e | ∃ c ∈ S, ∀ n m, D.δ ((n, m), c) = true → Registers.Eval (some Z) e n m} ∧
+      ∀ e d, ProgEq (some Z) e d →
+        (∃ c ∈ S, ∀ n m, D.δ ((n, m), c) = true → Registers.Eval (some Z) e n m) →
+          ∃ c ∈ S, ∀ n m, D.δ ((n, m), c) = true → Registers.Eval (some Z) d n m := by
+  refine ⟨?_, fun e d hed ⟨c, hc, hce⟩ => ⟨c, hc, fun n m h => (hed n m).mp (hce n m h)⟩⟩
+  obtain ⟨σ, hσ, hS⟩ := (ceIn_iff_stages Z).mp hS
+  obtain ⟨θ, hθ, h⟩ := D.exists_traceStages hσ
+  refine (ceIn_iff_stages Z).mpr ⟨θ, hθ, fun a e => ?_⟩
+  rw [h]
+  change (∃ c ∈ S, _) ↔ _
+  simp only [hS a]
 
 /-- **Corollary 7.25 relative to `Z`**: an index set of sets c.e. relative to `Z` that is c.e.
 relative to `Z` and respects `W_e = W_d` has the form `W_e ∈ A ⇔ ∃F ⊆fin W_e (F ∈ S)`. -/

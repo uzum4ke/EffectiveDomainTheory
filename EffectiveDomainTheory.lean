@@ -280,6 +280,7 @@ import EffectiveDomainTheory.NumericalGraphCode
 import EffectiveDomainTheory.NumericalIndexTheorem
 import EffectiveDomainTheory.RegisterSearch
 import EffectiveDomainTheory.NumericalWitnesses
+import EffectiveDomainTheory.NumericalApproximations
 import EffectiveDomainTheory.NumericalSemidecisions
 import EffectiveDomainTheory.NumericalSubsets
 import EffectiveDomainTheory.NumericalRice
