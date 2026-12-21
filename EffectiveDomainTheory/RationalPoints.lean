@@ -23,7 +23,7 @@ for `c.e.` relative to the oracle of `o`. It then specializes to `Eff = RT(K₁)
 
 * `holds_iff_forall`: on every tracked family of rationals, `F` holds exactly when each value lies
   in `S_F`. Pulled back to codes, `F` is the hit set of a tracked stream family. A family of
-  rationals is covered by the family of its codes (`codeCover`).
+  rationals is covered by the family of its codes (`ratCodeCover`).
 * `ratCE_of_semidecidable`: `S_F` is c.e. relative to the oracle.
 
 **The global points.**
@@ -32,8 +32,8 @@ for `c.e.` relative to the oracle of `o`. It then specializes to `Eff = RT(K₁)
   exactly when it is an inhabited rounded lower cut (`IsRoundedCut`) and c.e. (`RatCE`).
 * `globalPoint_ext`: a global effective point is determined by its rationals.
 * `globalPointsEquiv`: global effective points correspond to c.e. inhabited rounded cuts.
-* `isRoundedCut_iff`, `cutEquiv`: inhabited rounded cuts are the cuts `{q | q < x}` of the
-  extended reals `x ≠ −∞`.
+* `isRoundedCut_iff`, `lowerCut_injective`: inhabited rounded cuts are the cuts `{q | q < x}` of
+  the extended reals `x ≠ −∞`, and `x` is determined by its cut.
 * `globalPointsEReal`: global effective points correspond to the lower semicomputable extended
   reals with nonempty rational lower cut.
 * `effGlobalPoints`: **the clause of Example 4.45 in `Eff`**, where `c.e.` is plain register
@@ -219,27 +219,27 @@ section Codes
 variable {W : Assembly.{0, v} p} (α : W ⟶ rationals.{0, v} p)
 
 /-- The codes of a family of rationals: pairs `(w, n)` with `n` a code of `α(w)`. -/
-abbrev codeCover : Assembly.{0, v} p where
+abbrev ratCodeCover : Assembly.{0, v} p where
   Carrier := {z : W × ULift.{v} ℕ // ratDecode z.2.down = (α z.1).down}
   realizes r z := ∃ a, r = p.pair a (numeral p z.val.2.down) ∧ W.realizes a z.val.1
   inhabited z := (W.inhabited z.val.1).elim fun a ha => ⟨_, a, rfl, ha⟩
 
 /-- `(w, n) ↦ w`. -/
-def codeFst : codeCover α ⟶ W where
+def ratCodeFst : ratCodeCover α ⟶ W where
   toFun z := z.val.1
   tracked := ⟨p.first, by permitted, by
     rintro _ z ⟨a, rfl, ha⟩
     exact ⟨a, by simp, ha⟩⟩
 
 /-- `(w, n) ↦ n`. -/
-def codeSnd : codeCover α ⟶ numerals.{0, v} p where
+def ratCodeSnd : ratCodeCover α ⟶ numerals.{0, v} p where
   toFun z := z.val.2
   tracked := ⟨p.second, by permitted, by
     rintro _ z ⟨a, rfl, ha⟩
     exact ⟨_, by simp, rfl⟩⟩
 
 /-- A tracker of `α` finds a code of `α(w)` from a name of `w`. -/
-theorem codeFst_cover : Assembly.Cover (codeFst α) := by
+theorem ratCodeFst_cover : Assembly.Cover (ratCodeFst α) := by
   obtain ⟨t, ht, k⟩ := α.tracked
   refine ⟨p.fanout p.identity t, by permitted, ?_⟩
   intro b w hb
@@ -248,12 +248,12 @@ theorem codeFst_cover : Assembly.Cover (codeFst α) := by
   rw [p.app_fanout, p.app_identity, Part.bind_some]
   exact Part.mem_map _ hc
 
-instance : IsRegularEpi (Assembly.quotientMap (codeFst α)) := by
-  have : IsRegularEpi (codeFst α) := Assembly.isRegularEpi_of_cover _ (codeFst_cover α)
+instance : IsRegularEpi (Assembly.quotientMap (ratCodeFst α)) := by
+  have : IsRegularEpi (ratCodeFst α) := Assembly.isRegularEpi_of_cover _ (ratCodeFst_cover α)
   change IsRegularEpi (Assembly.embedding.map _)
   infer_instance
 
-theorem codeFst_comp : codeFst α ≫ α = codeSnd α ≫ ratEnum :=
+theorem ratCodeFst_comp : ratCodeFst α ≫ α = ratCodeSnd α ≫ ratEnum :=
   Assembly.Hom.ext fun z => ULift.ext z.property.symm
 
 end Codes
@@ -307,15 +307,15 @@ theorem holds_iff_forall (hF : Semidecidable p F) {W : Assembly.{0, v} p}
   constructor
   · intro h w
     obtain ⟨n, hn⟩ := exists_ratDecode_eq (α w).down
-    have hcov := Family.reindex (Assembly.quotientMap (codeFst α)) h
-    rw [← quotientMap_comp, codeFst_comp] at hcov
-    have k := (hA (codeSnd α) _).mp hcov ⟨(w, ULift.up n), hn⟩
+    have hcov := Family.reindex (Assembly.quotientMap (ratCodeFst α)) h
+    rw [← quotientMap_comp, ratCodeFst_comp] at hcov
+    have k := (hA (ratCodeSnd α) _).mp hcov ⟨(w, ULift.up n), hn⟩
     rw [← hn]
     exact (hpt n).mpr k
   · intro h
-    refine Family.reflect (Assembly.quotientMap (codeFst α)) ?_
-    rw [← quotientMap_comp, codeFst_comp]
-    refine (hA (codeSnd α) _).mpr fun z => ?_
+    refine Family.reflect (Assembly.quotientMap (ratCodeFst α)) ?_
+    rw [← quotientMap_comp, ratCodeFst_comp]
+    refine (hA (ratCodeSnd α) _).mpr fun z => ?_
     have hz := h z.val.1
     rw [← z.property] at hz
     exact (hpt _).mp hz

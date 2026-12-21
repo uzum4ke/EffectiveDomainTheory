@@ -12,7 +12,7 @@ register programs.
 * Moving, adding, copying and truncated subtraction of registers (`Cmd.clear`, `Cmd.addTo`,
   `Cmd.copy`, `Cmd.subFrom`), multiplication (`Cmd.mulAdd`), and a zero test (`Cmd.ifz`).
 * **Pairs.** `Cmd.pairWith n` replaces register `0` by `⟨R n, R 0⟩`. The components of a coded
-  pair are found by counting through the enumeration of pairs (`Cmd.next`, `pair_next`): `n`
+  pair are found by counting through the enumeration of pairs (`Cmd.next`, `pair_nextPair`): `n`
   steps from `(0, 0)` reach `unpair n` (`unpair_eq_iterate`). This gives `Cmd.fst` and `Cmd.snd`.
 -/
 

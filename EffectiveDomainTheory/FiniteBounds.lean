@@ -1,4 +1,5 @@
 import EffectiveDomainTheory.TotalityExample
+import EffectiveDomainTheory.InverseDiagrams
 
 /-!
 # Finite partial graphs are bounded (§7.7.1)
@@ -6,11 +7,12 @@ import EffectiveDomainTheory.TotalityExample
 §7.7.1: "If it were, Lemma 7.23 applied to any total recursive function would produce a finite
 partial function that was total, which is impossible on `N`." Internally, every Kuratowski-finite
 subset `A ⊆ N × N` has a bound on its first coordinates, `∃k ∀p ∈ A. fst p < k`
-(`FinitePower.exists_firstBound`), by induction on finite subsets (`FinitePower.induction`): the empty
-set is bounded by `0`, and `A ∪ {x}` by `(fst x + 1) + k` when `A` is bounded by `k`. By
+(`FinitePower.exists_firstBound`), by induction on finite subsets (`FinitePower.induction`): the
+empty set is bounded by `0`, and `A ∪ {x}` by `(fst x + 1) + k` when `A` is bounded by `k`. By
 irreflexivity of `<`, a finite subset is undefined at its bound (`FinitePower.degenerate_of_mem`).
 
-* `NumeralObject.add_assoc`: `(a + d) + y = a + (d + y)`, by induction on `a`.
+* `NumeralObject.add_assoc` (from `EffectiveDomainTheory.InverseDiagrams`):
+  `(a + d) + y = a + (d + y)`.
 * `NumeralObject.lt_add_left`: `i < k ⇒ i < a + k`, and `NumeralObject.lt_succ_add`:
   `x < (x + 1) + k`; `k + j < k` is impossible (`NumeralObject.degenerate_of_add_lt`).
 -/
@@ -34,28 +36,6 @@ variable {S T : C}
 namespace NumeralObject
 
 variable (𝒩 : NumeralObject C)
-
-/-- **Associativity of addition**, `(a + d) + y = a + (d + y)`. -/
-theorem add_assoc (a d y : T ⟶ 𝒩.N) :
-    lift (lift a d ≫ 𝒩.add) y ≫ 𝒩.add = lift a (lift d y ≫ 𝒩.add) ≫ 𝒩.add := by
-  have hf : ∀ {T : C} (n : T ⟶ 𝒩.N) (γ : T ⟶ 𝒩.N ⊗ 𝒩.N),
-      lift n γ ≫ lift (lift (fst _ _) (snd _ _ ≫ fst _ _) ≫ 𝒩.add) (snd _ _ ≫ snd _ _) ≫
-        𝒩.add = lift (lift n (γ ≫ fst _ _) ≫ 𝒩.add) (γ ≫ snd _ _) ≫ 𝒩.add := by
-    intro T n γ
-    simp only [comp_lift_assoc, lift_fst, lift_snd_assoc]
-  have hg : ∀ {T : C} (n : T ⟶ 𝒩.N) (γ : T ⟶ 𝒩.N ⊗ 𝒩.N),
-      lift n γ ≫ lift (fst _ _) (snd _ _ ≫ 𝒩.add) ≫ 𝒩.add = lift n (γ ≫ 𝒩.add) ≫ 𝒩.add := by
-    intro T n γ
-    simp only [comp_lift_assoc, lift_fst, lift_snd_assoc]
-  have k := 𝒩.induction_eq (Γ := 𝒩.N ⊗ 𝒩.N)
-    (f := lift (lift (fst _ _) (snd _ _ ≫ fst _ _) ≫ 𝒩.add) (snd _ _ ≫ snd _ _) ≫ 𝒩.add)
-    (g := lift (fst _ _) (snd _ _ ≫ 𝒩.add) ≫ 𝒩.add)
-    (fun T γ => by
-      rw [hf, hg, zero_add, zero_add, ← comp_lift, lift_fst_snd, Category.comp_id])
-    (fun T n γ h => by
-      rw [hf, hg, succ_add, succ_add, succ_add, ← hf, ← hg, h])
-    a (lift d y)
-  rwa [hf, hg, lift_fst, lift_snd] at k
 
 /-- `i < k ⇒ i < a + k`. -/
 theorem lt_add_left {i k : T ⟶ 𝒩.N} (h : 𝒩.lt.Factors (lift i k)) (a : T ⟶ 𝒩.N) :

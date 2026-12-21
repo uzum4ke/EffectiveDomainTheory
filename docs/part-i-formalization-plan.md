@@ -359,10 +359,11 @@ Example 4.45 is proved for any `RationalOrder`, that is, the rationals with over
 and `Σ`-classified `<`, read internally. It is instantiated in Set. Two clauses need a
 realizability model: the instance in a relative realizability topos, and the description
 of global points in Eff as lower semicomputable extended reals. They were handed to M7, which
-constructs those models, but M7 did not prove them, and no later milestone has either. **They
-are open.** They need the rationals as an object of `RT(B, A)` with decidable order, that is, a
-`RationalOrder` there. Example 7.30 (M13) uses the cuts again, so M13 must supply them.
-`EffectiveToposModel.nat_overt` already gives overtness of `N` in Eff.
+constructs those models, but M7 did not prove them. M13 proves both. The rationals of `RT(B, A)`
+with decidable order form a `RationalOrder` (`Relative.ratOrder`, `Relative.ratCuts_example_4_45`).
+The global effective points in `Eff` are the lower semicomputable extended reals other than `−∞`
+(`effGlobalPoints`), and in `RT(K₁^Z)` the extended reals lower semicomputable relative to `Z`
+(`oracleGlobalPoints`). See the M13 ledger.
 
 The 14 M5 modules depend only on `propext`, `Classical.choice` and `Quot.sound`. This was
 checked for `continuousIso`, `roundedTraceIso`, `effectiveContinuous`, `splitting`,
@@ -1076,3 +1077,108 @@ Nothing in 7.1–7.16 or C.3 remains open.
 The axiom audit was run on every constant of the whole library (280 modules with the root, 20433
 constants). Each depends only on `propext`, `Classical.choice` and `Quot.sound`. No M12 module uses
 Mathlib's computability library.
+
+## M13 declaration ledger
+
+M13 is complete. It covers every clause of items 7.17–7.31 and of the text of §§7.4–7.8 between
+them. It also proves the two realizability clauses of Example 4.45 that the M5 ledger left open.
+
+Every numerical result is proved for a register realization `R : RegisterRealization p o`. This is a
+numerical algebra `p` together with a register syntax `o`, and the two present the same
+computations. `NativeComparison.registerRealization` is the case of `K₁` with the plain syntax,
+which gives `Eff`. `Oracle.registerRealization Z` is the case of `K₁^Z` with the oracle syntax
+`some Z`. "Recursive" and "c.e." always mean relative to the oracle `o.oracle`: total functions of
+`Oracle.PartrecIn o.oracle`, and domains of register programs of `o`.
+
+The exit criterion is met.
+* The evaluation, composition and specialization squares preserve complete partial values,
+  including divergence.
+  * `Relative.usem_programCover` is `U = U_sem(q × id)` in `ParΣ`: `U_sem(q(e), n)` is defined
+    with value `m` exactly when `φ_e(n) = m`.
+  * `Relative.spec_square` and `Relative.comp_square` are equalities of maps into `PC`, the
+    effective points of `F`. So they are equalities of complete partial functions.
+  * On codes, `Registers.eval_spec` and `Registers.eval_comp` are equivalences of graphs, so they
+    preserve divergence.
+  * Compiling structured programs is correct for divergence (`Registers.Cmd.exits`,
+    `Registers.Cmd.eval_compile`).
+* In both numerical domains the finite-information and extension theorems have
+  parameter-uniform witnesses.
+  * For `PC`, the internal statement `Relative.factors_iff_graphCode` holds for an arbitrary
+    parameter object.
+  * On codes, `Relative.CodeData.accepts_iff_exists_code` takes a parameter name `a`. Its witness
+    transformations are `Relative.switchWitness_spec`, `Relative.CodeData.freezeWitness_spec` and
+    `Relative.CodeData.extendWitness_spec`. They are partial recursive
+    (`Relative.partrecIn_switchWitness`, `Relative.CodeData.partrecIn_freezeWitness`,
+    `Relative.CodeData.partrecIn_extendWitness`).
+  * For `W`: `Relative.factors_iff_finiteSubset`, `Relative.CodeData.accepts_iff_exists_code_dom`,
+    `Relative.switchWitness_spec_dom`, `Relative.CodeData.freezeWitness_spec_dom` and
+    `Relative.CodeData.extendWitness_spec_dom`.
+  * The extension theorems are `Relative.myhillShepherdson` and
+    `Relative.myhillShepherdson_subsets`. Their matrix witnesses are
+    `Relative.CodeData.matrixFreezeWitness_spec` and `Relative.CodeData.matrixExtendWitness_spec`,
+    uniform in the output graph.
+* The oracle versions keep every hypothesis. `Relative.OracleModel` states each result in
+  `RT(K₁^Z)` under the hypotheses of the `Eff` version, with recursive and c.e. read relative to
+  `Z`. `Oracle.registerRealization Z` discharges the register realization, so nothing else is
+  assumed.
+
+| Part I items | Lean declarations |
+| --- | --- |
+| §7.4, register programs and (7.5) | [RegisterPrograms](../EffectiveDomainTheory/RegisterPrograms.lean): `Registers.Instr`, `Registers.Syntax`, `Registers.ofCode?`, **`Registers.T`**, `Registers.Eval`, `Registers.Eval.det`, `Registers.T.mono`, `Registers.phi`, `Registers.phi_invalid` (invalid codes loop). [PrimitiveRecursion](../EffectiveDomainTheory/PrimitiveRecursion.lean): `Oracle.PrimrecIn`, `Oracle.PrimrecIn.totalIn`, `Oracle.PrimrecIn.ball`. [RegisterRecursion](../EffectiveDomainTheory/RegisterRecursion.lean): `Registers.nextC`, `Registers.validC_eq_zero_iff`, `Registers.haltsC`, `Registers.outC`, **`Registers.T_iff`**, `Registers.primrec_haltsC`, `Registers.primrec_outC`, `Registers.primrec_T`, **`Registers.partrecIn_eval`** (the universal interpreter). |
+| §7.4, register programs compute the partial recursive functions | [StructuredRegisters](../EffectiveDomainTheory/StructuredRegisters.lean): `Registers.Cmd`, `Registers.Cmd.Runs`, `Registers.Cmd.compile`, `Registers.Cmd.reaches`, `Registers.Cmd.exits`, **`Registers.Cmd.eval_compile`**. [RegisterMacros](../EffectiveDomainTheory/RegisterMacros.lean): `Registers.Cmd.pairWith`, `Registers.Cmd.fst`, `Registers.Cmd.snd`, `Registers.unpair_eq_iterate`. [RegisterCompleteness](../EffectiveDomainTheory/RegisterCompleteness.lean): `Registers.Cmd.exists_step`, `Registers.Cmd.machine`, `Registers.Cmd.exists_pcomputes`, **`Registers.exists_index`**. [RegisterSearch](../EffectiveDomainTheory/RegisterSearch.lean): `Oracle.Decided`, `Registers.decided_T`, `Oracle.partrecIn_least`, `Oracle.partrecIn_leastOut`. |
+| §7.4, the presentation of `K₁` and `K₁^Z` | [RegisterRealization](../EffectiveDomainTheory/RegisterRealization.lean): **`Relative.RegisterRealization`**, `Relative.RegisterRealization.realize`, `Relative.RegisterRealization.realize_eval`, `Relative.RegisterRealization.tracked`, **`Oracle.registerRealization`**. [NativeRegisters](../EffectiveDomainTheory/NativeRegisters.lean): `Registers.URM.interp`, `Registers.URM.runs_interp_iff`, `Registers.URM.exists_index`, **`NativeComparison.registerRealization`**. [NumericalHalting](../EffectiveDomainTheory/NumericalHalting.lean): `Relative.RegisterRealization.exists_index_of_tracked`. [NumericalWitnesses](../EffectiveDomainTheory/NumericalWitnesses.lean): `Relative.RegisterRealization.totalIn_of_tracked`. |
+| §7.4, the approximations `g_{e,s}` | [NumericalApproximations](../EffectiveDomainTheory/NumericalApproximations.lean): **`Registers.approx`**, `Registers.mem_approx`, `Registers.approx_functional`, `Registers.approx_mono`, `Registers.eval_iff_exists_approx`, **`Registers.primrec_approx`**, **`Registers.subset_graph_iff_approx`**. |
+| (7.6) | [FamilyPoints](../EffectiveDomainTheory/FamilyPoints.lean): `FunctionObject.familyGraph`, `FunctionObject.ofFamily`, `FunctionObject.mem_graph_ofFamily`, **`FunctionObject.mem_ofFamily`** (finite graph containment is a finite conjunction of tests), `FunctionObject.ofFamily_points`. [NumericalCover](../EffectiveDomainTheory/NumericalCover.lean): `Relative.universalStreams`, `Relative.universalFamily`, `Relative.singleValued_universalFamily`, **`Relative.programCover`**. |
+| Proposition 7.17, the cover | [NumericalCoverEpi](../EffectiveDomainTheory/NumericalCoverEpi.lean): `Relative.streamClassifier_eq_of_hit`, `Relative.exists_decision`, `Relative.IsNumerical.exists_search`, `Relative.graphEnum`, `Relative.exists_graphDecision`, `Relative.exists_memberStream`, `Relative.found_iff_mem_graph`, `Relative.found_functional`, `Relative.exists_programFamily`, **`Relative.isRegularEpi_programCover`**. |
+| Proposition 7.17, kernel pair and modesty | [NumericalCover](../EffectiveDomainTheory/NumericalCover.lean): **`Relative.programCover_eq_iff`**, `Relative.programCover_eq_iff_eval`. [NumericalNames](../EffectiveDomainTheory/NumericalNames.lean): `Relative.programPER`, `Relative.programIndex`, **`Relative.exists_programNamesIso`**, **`Relative.isModestObject_PC`**. [NumericalOperators](../EffectiveDomainTheory/NumericalOperators.lean): `Relative.kernelPair_programCover`. |
+| §7.4.1 | [NumericalCoverEpi](../EffectiveDomainTheory/NumericalCoverEpi.lean): the program from a point name (row above). [NumericalNames](../EffectiveDomainTheory/NumericalNames.lean): `Relative.stageFamily`, `Relative.stageFamily_mono`, `Relative.exists_stage`, `Relative.exists_commonStage`, `Relative.exists_verifyBits`, `Relative.verifyBits_zero_of_empty`, `Relative.exists_verifyBits_iff`, `Relative.exists_verifyStreams`, `Relative.memberStream_verifyStreams`, **`Relative.exists_hitTranslation`**. |
+| Proposition 7.18 | [RegisterCompilers](../EffectiveDomainTheory/RegisterCompilers.lean): `Registers.wrap`, `Registers.eval_wrap`, `Registers.wrapper`, `Registers.primrec_wrapper`, `Registers.spec`, `Registers.comp`, **`Registers.eval_spec`** (7.7), **`Registers.eval_comp`** (7.8), `Registers.primrec_spec`, `Registers.primrec_comp`, `Registers.eval_spec_spec`. [NumericalGraphCode](../EffectiveDomainTheory/NumericalGraphCode.lean): `Relative.isDecidable_enumEq`, `Relative.exists_enumEqDecision`, `Relative.totalIn_canon`, `Relative.canon_eq`, `Relative.eval_graphProgram`, `Relative.graphCode` (`j`), `Relative.graphEnum_graphCode`, **`Relative.mem_graph_graphCode`**, `Relative.mem_graphCode_iff`. |
+| §7.4, `U = U_sem(q × id_N)`, `s` and `c` | [NumericalCover](../EffectiveDomainTheory/NumericalCover.lean): **`Relative.usem_programCover`**. [NumericalCompilers](../EffectiveDomainTheory/NumericalCompilers.lean): `Relative.binHom`, `Relative.specHom`, `Relative.compHom`, `Relative.pairHom`, `Relative.paramPt`, **`Relative.spec_square`**, `Relative.pcComp`, **`Relative.comp_square`**. |
+| §7.4.2 | [NumericalCompilers](../EffectiveDomainTheory/NumericalCompilers.lean): `FunctionObject.mem_comp_iff` (the matrix (7.9)), `Relative.mem_graph_pcComp`, **`Relative.comp_assoc_cover`**. |
+| Theorem 7.19 | [NumericalHalting](../EffectiveDomainTheory/NumericalHalting.lean): `Relative.diagonalHalting`, `Relative.admissible_diagonalHalting`, `Relative.no_diagonal_decider`, **`Relative.not_isDecidable_diagonalHalting`**, **`Relative.no_decision_diagonalHalting`**, **`Relative.diagonal_ce`**, **`Relative.diagonal_not_recursive`**. |
+| Corollary 7.20 | [NumericalHalting](../EffectiveDomainTheory/NumericalHalting.lean): **`Relative.neg_diagonalHalting_not_admissible`**, from `ModelPrinciples.isDecidable_of_admissible_neg`. [NumericalOrder](../EffectiveDomainTheory/NumericalOrder.lean): `Relative.exists_valueHom`, `Relative.factors_diagonalHalting_of_halts`, `Relative.zeroIndex`, `Relative.eval_zeroIndex`, `Relative.emptyIndex`, `Relative.pull_order_eq_neg`, **`Relative.order_not_admissible`**. |
+| Theorem 7.21, (7.10) | [NumericalHalting](../EffectiveDomainTheory/NumericalHalting.lean): **`Relative.exists_recursion`** (7.10), **`Relative.exists_fixedPoint_index`**, **`Relative.exists_fixedPoint`** (an equation after `q`). |
+| §7.6, Theorem 7.24 | [NumericalIndexTheorem](../EffectiveDomainTheory/NumericalIndexTheorem.lean): `Relative.graphCode_principal`, **`Relative.factors_iff_graphCode`** ((7.11) with a parameter), **`Relative.observationIso_programCover`** (7.12), `Relative.indexObservationEquiv_programCover`, `Relative.exists_inclDecision`, `Relative.mem_programCover_iff_forallMem`, `Relative.exists_upperCode`, `Relative.exists_code_of_eval`, `Relative.exists_emptyCode`. [NumericalApproximations](../EffectiveDomainTheory/NumericalApproximations.lean): **`Relative.CodeData.exists_traceStages`** (an upper c.e. trace pulls back along `q` by joint search), `Relative.CodeData.extensional_traceStages`, `Relative.CodeData.accepts_traceStages_code`. |
+| Lemma 7.22 | [NumericalWitnesses](../EffectiveDomainTheory/NumericalWitnesses.lean): `Relative.StageHit`, `Relative.Accepts`, `Relative.Extensional`, `Relative.switchProgram`, `Relative.eval_switchProgram`, `Relative.accepts_switchProgram`, **`Relative.accepts_of_progSub`**, `Relative.SwitchWitness`, `Relative.partrecIn_switchWitness`, **`Relative.switchWitness_spec`**. |
+| Lemma 7.23 | [NumericalWitnesses](../EffectiveDomainTheory/NumericalWitnesses.lean): `Relative.CodeData`, `Relative.nonempty_codeData`, `Relative.CodeData.chain`, `Relative.CodeData.eval_freezeProgram`, `Relative.CodeData.accepts_freezeProgram`, **`Relative.CodeData.exists_finite_of_accepts`**, `Relative.CodeData.FreezeWitness`, `Relative.CodeData.partrecIn_freezeWitness`, **`Relative.CodeData.freezeWitness_spec`**. |
+| (7.11) on indices | [NumericalWitnesses](../EffectiveDomainTheory/NumericalWitnesses.lean): **`Relative.CodeData.accepts_iff_exists_code`**, `Relative.CodeData.ExtendWitness`, `Relative.CodeData.partrecIn_extendWitness`, **`Relative.CodeData.extendWitness_spec`**, `Relative.CodeData.accepts_code_mono`, `Relative.CodeData.decided_codeHit`. |
+| §7.6.1 | [NumericalSemidecisions](../EffectiveDomainTheory/NumericalSemidecisions.lean): **`Relative.exists_stagedSemidecision`**, `Relative.extensional_of_saturated`, `Descent.saturated_pull` (M12), **`Relative.CodeData.factors_iff_exists_code`**. The parameter object of `Relative.factors_iff_graphCode` is arbitrary, which gives the statement about exponential objects. |
+| §7.6.2 | [NumericalSubsets](../EffectiveDomainTheory/NumericalSubsets.lean): `Relative.domFamily`, **`Relative.subsetsCover`**, `Relative.subsetsCover_union`, `Relative.mem_subsetsCover_finite`, `Relative.factors_domFamily_numQ`, `Relative.factors_quotientMap_iff_points`, **`Relative.subsetsCover_eq_iff`**, `Relative.exists_hitProgram`, `Relative.exists_subsetsFamily`, **`Relative.isRegularEpi_subsetsCover`**. |
+| Corollary 7.25 | [NumericalSubsets](../EffectiveDomainTheory/NumericalSubsets.lean): **`ModelPrinciples.factors_iff_finite_index_subsets`**, `Relative.factors_iff_finiteSubset`, **`Relative.observationIso_subsetsCover`**, `Relative.indexObservationEquiv_subsetsCover`, `Relative.ExtensionalDom`, `Relative.extensionalDom_of_saturated`, `Relative.dom_switchProgram`, `Relative.accepts_of_domSub`, `Relative.switchWitness_spec_dom`, `Relative.CodeData.exists_finite_of_accepts_dom`, `Relative.CodeData.freezeWitness_spec_dom`, **`Relative.CodeData.accepts_iff_exists_code_dom`**, `Relative.CodeData.accepts_code_mono_dom`, `Relative.CodeData.extendWitness_spec_dom`, `Relative.CodeData.factors_iff_exists_code_dom`. |
+| Theorem 7.26 | [NumericalRice](../EffectiveDomainTheory/NumericalRice.lean): `ModelPrinciples.exists_eq_pull_snd_of_decidable`, `ModelPrinciples.exists_eq_pull_snd_of_decidable_subsets`, **`Relative.rice_programCover`**, `Relative.rice_subsetsCover`, `Relative.riceDecision_programCover`, `Relative.riceDecision_subsetsCover`, `Relative.bitSubobject`, **`Relative.rice`**, `Relative.rice_subsets`, **`Relative.not_recursive_of_nontrivial`**, `Relative.not_recursive_of_nontrivial_subsets`. |
+| Theorem 7.27, (7.13) | [NumericalOperators](../EffectiveDomainTheory/NumericalOperators.lean): `Relative.FObs`, **`Relative.restrictEquiv`** (7.13), `Relative.KernelPair`, **`Relative.exists_index_lift`**, `Relative.ext_of_index_lift`, `Relative.exists_unique_descent_index`, **`Relative.myhillShepherdson`**. |
+| (7.14), (7.15) | [NumericalOperators](../EffectiveDomainTheory/NumericalOperators.lean): `Relative.CodeData.matrixStages`, `Relative.CodeData.extensional_matrix`, `Relative.CodeData.progSub_apply`, `Relative.CodeData.Matrix` (7.14), `Relative.CodeData.matrix_lower`, `Relative.CodeData.matrix_empty`, `Relative.CodeData.matrix_directed`, `Relative.CodeData.matrix_mono`, **`Relative.CodeData.matrix_iff`**, `Relative.CodeData.matrixFreezeWitness_spec`, `Relative.CodeData.matrixExtendWitness_spec`, `Relative.CodeData.extIdeal` (7.15), `Relative.CodeData.extIdeal_iUnion`, `Relative.CodeData.isIdeal_extIdeal`, `Relative.CodeData.extIdeal_eval`, `Relative.CodeData.isIdeal_idealOf`, **`Relative.CodeData.extIdeal_unique`**, `Relative.CodeData.extOp`, `Relative.CodeData.extOp_iff_extIdeal`, `Relative.CodeData.extOp_eval`, `Relative.CodeData.extOp_mono`, **`Relative.CodeData.extOp_functional`**. |
+| Corollary 7.28 | [NumericalOperators](../EffectiveDomainTheory/NumericalOperators.lean): `Relative.WObs`, `Relative.restrictEquiv_subsets`, `Relative.kernelPair_subsetsCover`, **`Relative.myhillShepherdson_subsets`**, `Relative.memberStages`, `Relative.CodeData.extOpSubsets`, **`Relative.CodeData.extOpSubsets_eval`**, `Relative.CodeData.extOpSubsets_mono`, `Relative.CodeData.extOpSubsets_unique`. |
+| §7.7.1 | [FiniteBounds](../EffectiveDomainTheory/FiniteBounds.lean): `NumeralObject.add_assoc` (from [InverseDiagrams](../EffectiveDomainTheory/InverseDiagrams.lean)), `NumeralObject.lt_add_left`, `NumeralObject.lt_succ_add`, `NumeralObject.degenerate_of_add_lt`, `FinitePower.induction`, **`FinitePower.exists_firstBound`**, `FinitePower.degenerate_of_mem`. [NumericalObservations](../EffectiveDomainTheory/NumericalObservations.lean): `Relative.numPt_succ`, `Relative.numPt_zero`, `Relative.numPt_add`, `Relative.exists_dom_bound`, `Relative.exists_undefined`, `Relative.finite_dom`, `Relative.pointStages`, `Relative.extensional_pointStages`, `Relative.accepts_pointStages_code`, `Relative.definedStages`, `Relative.accepts_definedStages`, `Relative.accepts_graphStages`, `Relative.not_pointStages_inconsistent`, **`Relative.not_undefined_observation`**, **`Relative.not_totality_observation`**, `Relative.CodeData.subsetStages`, `Relative.CodeData.eval_sharp`, **`Relative.CodeData.accepts_iff_exists_subsetStages`**, `Relative.CodeData.extOpSubsets_iUnion`, `Relative.CodeData.extOp_iUnion`. |
+| Example 7.29 | [NumericalOperatorExamples](../EffectiveDomainTheory/NumericalOperatorExamples.lean): `Relative.directImage`, `Relative.directImage_mono`, `Relative.directImage_iUnion`, `Relative.directCompiler`, **`Relative.dom_directCompiler`**, `Relative.myhillShepherdson_directImage`, `Relative.CodeData.DirectMatrix`, `Relative.CodeData.directMatrix_iff_accepts`, `Relative.CodeData.directMatrix_lower`, `Relative.CodeData.directMatrix_empty`, `Relative.CodeData.directMatrix_directed`, `Relative.CodeData.exists_unionDomCode`, `Relative.CodeData.directMatrix_mono`, **`Relative.CodeData.directImage_eq_extOpSubsets`**, `Relative.finiteTrigger`, `Relative.triggerCompiler`, `Relative.dom_triggerCompiler`, `Relative.myhillShepherdson_finiteTrigger`, `Relative.finiteTrigger_iUnion`, **`Relative.finiteTrigger_union`**, **`Relative.finiteTrigger_nonempty_iff`**. |
+| Example 7.30 | [RelativeRationals](../EffectiveDomainTheory/RelativeRationals.lean): `RationalOrder.mem_iff_lowerBound`, `RationalOrder.lowerBound_wayBelow`, `RationalOrder.coordinate_trace`, `RationalOrder.lt_iff_exists_between`, **`RationalOrder.coordinate_trace_rounded`**, `RationalOrder.mem_map_iff`, **`RationalOrder.transport_cut`**, `RationalOrder.matrixCalculus`. |
+| Example 4.45 in `RT(B, A)` | [RelativeRationals](../EffectiveDomainTheory/RelativeRationals.lean): `Relative.ratDecode`, `Relative.exists_ratDecode_eq`, `Relative.rationals`, `Relative.ratEnum`, `Relative.ratObject_overt`, `Relative.ratLe`, `Relative.ratLt`, `Relative.factors_ratLe`, `Relative.factors_ratLt`, `Relative.eq_false_of_neg`, **`Relative.ratOrder`**, **`Relative.ratCuts_example_4_45`**. |
+| Example 4.45, global points in `Eff` | [RationalPoints](../EffectiveDomainTheory/RationalPoints.lean): `RationalOrder.rayUnion`, `RationalOrder.isCut_rayUnion`, `RationalOrder.admissible_rayUnion`, `IsRoundedCut`, `lowerCut`, **`isRoundedCut_iff`**, `lowerCut_injective`, `Relative.ratCodeCover`, **`Relative.holds_iff_forall`**, `Relative.RatCE`, `Relative.ratCE_of_semidecidable`, **`Relative.exists_globalPoint_iff`**, `Relative.globalPoint_ext`, `Relative.globalPointsEquiv`, `Relative.LowerSemicomputable`, **`Relative.globalPointsEReal`**, **`effGlobalPoints`**, `oracleGlobalPoints`. |
+| §7.8, the table | `Σ`-classified subobjects are semidecidable predicates on names (`Relative.exists_stagedSemidecision`). `Σ`-partial maps are partial recursive functions (`Relative.RegisterRealization.realize`, `Relative.usem_programCover`). The rows on presentation, evaluation, specialization, recursion, (7.12) and (7.13) are the rows above. The Elgot and feedback rows are Theorem 7.9 (M12). The row on description search refers to Appendix A, which is outside this roadmap. |
+| Proposition 7.31 | [OracleRelativization](../EffectiveDomainTheory/OracleRelativization.lean): `Relative.OracleModel.realization`, `Relative.OracleModel.RecursiveIn`, `Relative.OracleModel.CEIn`, **`Relative.OracleModel.partrecIn_iff_exists_index`**, `Relative.OracleModel.ceIn_iff_exists_index`, **`Relative.OracleModel.tracked_iff_totalIn`**, **`Relative.OracleModel.ceIn_iff_stages`**, and in `RT(K₁^Z)`: `isRegularEpi_programCover`, `kernelPair_programCover`, `exists_programNamesIso`, `isModestObject_PC`, `finiteApproximations`, `usem_programCover`, `spec_square`, `comp_square`, `compilers`, `graphCode`, `isRegularEpi_subsetsCover`, `kernelPair_subsetsCover`, **`halting_ceIn`**, **`halting_not_recursiveIn`**, `not_isDecidable_diagonalHalting`, `no_decision_diagonalHalting`, `neg_diagonalHalting_not_admissible`, `order_not_admissible`, `exists_recursion`, `exists_fixedPoint_index`, `exists_fixedPoint`, `observationIso`, `indexObservationEquiv`, `observationIso_subsets`, `exists_stagedSemidecision`, `factors_iff_exists_code`, **`finiteInformation`**, `ceIn_pullback`, **`finiteInformation_dom`**, `switchWitness`, `freezeWitness`, `extendWitness`, `subsetWitnesses`, **`rice`**, `not_recursiveIn_of_nontrivial`, `rice_subsets`, `not_recursiveIn_of_nontrivial_subsets`, `rice_programCover`, `rice_subsetsCover`, **`myhillShepherdson`**, `myhillShepherdson_subsets`, `exists_index_lift`, `exists_index_lift_subsets`, `matrix_iff` (all in `Relative.OracleModel`). |
+
+These are the representation choices.
+
+* The numerical presentation in the manuscript is the register-program enumeration of `K₁`. The
+  models use their own algebras. `Relative.RegisterRealization` compares the two by translations
+  that preserve complete partial values, including divergence, and never codes. The register
+  syntax is plain for `Eff` and has a query instruction for `RT(K₁^Z)`.
+* "Total recursive" is `Oracle.PartrecIn` with the oracle of the syntax (the empty set for the
+  plain syntax), on total graphs. "Primitive recursive" is `Oracle.PrimrecIn`. No computability
+  library is used.
+* An external extensional c.e. index set is presented by a staged semidecision `θ(a, e, s)` with a
+  parameter name `a`, as in §7.6. `Relative.OracleModel.ceIn_iff_stages` shows that these are
+  exactly the domains of partial recursive functions.
+* "The sequence `g_{e,s}` can be chosen primitive recursive" is read as follows. Membership in
+  `g_{e,s}` is a primitive recursive test of `⟨⟨e, s⟩, ⟨n, m⟩⟩`, and the domain of `g_{e,s}` lies
+  below `s`.
+* Finite graphs on codes are the lists `ν(l)` of the enumeration `Relative.graphEnum`. Their tests
+  are the fields of `Relative.CodeData`, which exists for every register realization.
+* "Global points in `Eff`" are maps from the terminal object `globalOne`. The c.e. sets of
+  rationals are presented through codes of triples (`Relative.ratDecode`).
+
+Nothing in 7.17–7.31 or in Example 4.45 remains open.
+
+The root library builds (`lake build`, 4225 jobs). The axiom audit was run on every constant of the
+whole library (311 modules with the root, 23161 constants). Each depends only on `propext`,
+`Classical.choice` and `Quot.sound`. No M13 module uses Mathlib's computability library.

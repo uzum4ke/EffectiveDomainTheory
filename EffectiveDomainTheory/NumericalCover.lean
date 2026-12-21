@@ -18,7 +18,7 @@ syntax `o` present the same computations. In `RT(p)`:
   uniformly in `e` (`FunctionObject.ofFamily_points`).
 * `usem_programCover`: **universal numerical evaluation is the pullback of semantic evaluation**,
   `U = U_sem(q × id)`, with divergence: `U_sem(q(e), n) = η m ⇔ φ_e(n) = m`.
-* `programCover_eq_iff`, `programCover_eq_iff_phi`: **the kernel pair of `q`** is extensional
+* `programCover_eq_iff`, `programCover_eq_iff_eval`: **the kernel pair of `q`** is extensional
   equality of the denoted partial functions, internally and on tracked families.
 -/
 
