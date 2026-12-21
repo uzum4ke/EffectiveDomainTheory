@@ -286,3 +286,4 @@ import EffectiveDomainTheory.NumericalRice
 import EffectiveDomainTheory.NumericalOperators
 import EffectiveDomainTheory.FiniteBounds
 import EffectiveDomainTheory.NumericalObservations
+import EffectiveDomainTheory.NumericalOperatorExamples
