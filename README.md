@@ -1,13 +1,27 @@
 # EffectiveDomainTheory
 
-## GitHub configuration
+A Lean 4 formalization of Conor Sheridan's *Synthetic Computability via Effective Domain Theory — Internal Ω-Enrichment in Hyland's Effective Topos*. It is built on [EffectiveTopos](https://github.com/uzum4ke/EffectiveTopos), a Lean formalization of Hyland's effective topos.
 
-To set up your new GitHub repository, follow these steps:
+## Status
 
-* Under your repository name, click **Settings**.
-* In the **Actions** section of the sidebar, click "General".
-* Check the box **Allow GitHub Actions to create and approve pull requests**.
-* Click the **Pages** section of the settings sidebar.
-* In the **Source** dropdown menu, select "GitHub Actions".
+The completed ledger covers Part I of *Synthetic Algorithmic Information and Randomness*. The standalone *Synthetic Computability via Effective Domain Theory* reorganizes that development and adds results in the effective topos. Theorems A and B have close Lean counterparts. Theorem C currently formalizes the projective route. The [formalization plan](docs/formalization-plan.md) tracks the arbitrary-cover quotient and the separate modest-target construction.
 
-After following the steps above, you can remove this section from the README file.
+## Sources
+
+Both manuscripts are dated 20 October 2026, so the source revisions below are what identify each draft.
+
+| Manuscript | Source revision | Lean map |
+| --- | --- | --- |
+| *Synthetic Computability via Effective Domain Theory* (standalone) | LaTeX source with SHA-256 `ad62fd3aa1fd7cec208146521e761fd6a016fe6d99c9da8b004d4513b011cf09`: [PDF](docs/manuscript/Synthetic_Computability_via_Effective_Domain_Theory.pdf), [LaTeX](docs/manuscript/Synthetic_Computability_via_Effective_Domain_Theory.tex) | [formalization plan](docs/formalization-plan.md) |
+| *Synthetic Algorithmic Information and Randomness*, Part I | The [PDF](https://github.com/uzum4ke/EffectiveDomainTheory/blob/6c36b558fadbc3654e580068719c29440028603d/docs/manuscript/Synthetic_Algorithmic_Probability_and_Randomness.pdf) at commit `6c36b55` | [Part I ledger](https://github.com/uzum4ke/EffectiveDomainTheory/blob/6c36b558fadbc3654e580068719c29440028603d/docs/part-i-formalization-plan.md) |
+
+## Building
+
+The project uses Lean `v4.37.0-rc1` and Mathlib at the same tag, with EffectiveTopos pinned in [`lakefile.toml`](lakefile.toml). With [elan](https://github.com/leanprover/elan) installed:
+
+```sh
+lake exe cache get   # download prebuilt Mathlib
+lake build
+```
+
+The root module [`EffectiveDomainTheory.lean`](EffectiveDomainTheory.lean) imports every module of the library.

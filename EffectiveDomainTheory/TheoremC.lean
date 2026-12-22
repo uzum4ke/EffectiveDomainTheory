@@ -5,11 +5,11 @@ import EffectiveDomainTheory.TypedTrees
 /-!
 # Theorem C (presentation enhancement and finite descriptions)
 
-The manuscript says that the implementation clauses of Theorem C follow from Theorems 7.7 to 7.9,
-using Theorem 5.20, and that its relative description clauses are Propositions 7.13 and 7.14 and
-Theorem 7.15. The fibration is that of Proposition 7.2. This file collects those results. Each
-conjunct restates a declaration proved earlier. Nothing new is constructed here. The statement is
-split into five theorems, one for each group of clauses.
+Part I of *Synthetic Algorithmic Information and Randomness* says that the implementation clauses of
+Theorem C follow from Theorems 7.7 to 7.9, using Theorem 5.20, and that its relative description
+clauses are Propositions 7.13 and 7.14 and Theorem 7.15. The fibration is that of Proposition 7.2.
+This file collects those results. Each conjunct restates a declaration proved earlier. Nothing new
+is constructed here. The statement is split into five theorems, one for each group of clauses.
 
 * `Relative.theoremC_fibration`, in `RT(B, A)`.
   * Name presentations form a fibration over effective domains, and over `C_ad`. The canonical name
@@ -136,9 +136,9 @@ theorem theoremC_fibration :
   ⟨inferInstance, inferInstance, fun f => nameCover_cartesian f,
     fun hP f => PresOver.exists_implementation hP f, fun f g h₁ h₂ => ⟨changeFibres f g h₁ h₂⟩⟩
 
+set_option maxHeartbeats 400000 in
 -- Elaborating the statement runs many `Category` instance searches over `RT(B, A)` and its
 -- effective dcpos, which exceed the default budget.
-set_option maxHeartbeats 400000 in
 /-- **Theorem C, invariance under common refinement**, in `RT(B, A)` (Theorem 7.6). Any two name
 presentations of isomorphic effective domains have a common projective refinement, whose
 comparison arrows interpret the identity and the given isomorphism. Implementations of the same

@@ -10,9 +10,10 @@ import EffectiveDomainTheory.IntrinsicModels
 /-!
 # Theorem A (dominance-selected completion)
 
-The manuscript says that the proof of Theorem A is given in Theorems 4.2, 4.9, 4.55, 6.20,
-6.22 and 6.28 and Propositions 4.4 and 4.6. This file collects those results. Each conjunct
-restates a declaration proved earlier. Nothing new is constructed here.
+Part I of *Synthetic Algorithmic Information and Randomness* says that the proof of Theorem A is
+given in Theorems 4.2, 4.9, 4.55, 6.20, 6.22 and 6.28 and Propositions 4.4 and 4.6. This file
+collects those results. Each conjunct restates a declaration proved earlier. Nothing new is
+constructed here.
 
 * `theoremA`. This holds for any dominance `Σ`.
   * The admitted ideals define a locally monotone KZ monad `JΣ` whose values are posets, with a

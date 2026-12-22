@@ -13,10 +13,10 @@ import EffectiveDomainTheory.RelativeLifting
 /-!
 # Theorem B (semantic and realizability adequacy)
 
-The manuscript says that Theorem B combines Theorems 4.21, 4.26, 4.30, 4.32, 4.33, 4.50,
-5.17, 5.20 and 5.22, Corollary 5.23 and Propositions 4.7 and 5.24. This file collects those
-results into three statements. Each conjunct restates a declaration proved earlier. Nothing
-new is constructed here.
+Part I of *Synthetic Algorithmic Information and Randomness* says that Theorem B combines Theorems
+4.21, 4.26, 4.30, 4.32, 4.33, 4.50, 5.17, 5.20 and 5.22, Corollary 5.23 and Propositions 4.7 and
+5.24. This file collects those results into three statements. Each conjunct restates a declaration
+proved earlier. Nothing new is constructed here.
 
 * `theoremB_semantic`. The locally ordered equivalences `Kl(T̂) ≃ AlgED_Σ`,
   `Kar Kl(T̂) ≃ Cont_Σ` and `Cov_Σ ≃ EDcpo_Σ` (Theorems 4.21, 4.26, 4.30). The
