@@ -346,3 +346,10 @@ import EffectiveDomainTheory.FormsTwist
 import EffectiveDomainTheory.PresentationForms
 import EffectiveDomainTheory.SignatureForms
 import EffectiveDomainTheory.FormsEff
+import EffectiveDomainTheory.SigmaConstants
+import EffectiveDomainTheory.DiscreteObservations
+import EffectiveDomainTheory.TruthObservations
+import EffectiveDomainTheory.RedundantTwo
+import EffectiveDomainTheory.NablaDcpos
+import EffectiveDomainTheory.LowerRealGlobals
+import EffectiveDomainTheory.ObservationExamplesEff

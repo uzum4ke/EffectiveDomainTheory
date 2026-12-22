@@ -525,6 +525,41 @@ The earlier manuscript proved several examples and remarks in sets, where Σ = �
 
 **Exit:** No index row relies on the model in sets or on the one-element algebra for a statement of the manuscript. Those results appear under Extensions.
 
+**Outcome.** Seven modules carry S8. Each construction is proved generically: for a dominance Σ with `⊥ ∈ Σ` and a nondegenerate global context, in every realizability topos over an absolute relative PCA, or for every register realization. [`ObservationExamplesEff`](../EffectiveDomainTheory/ObservationExamplesEff.lean) then states each one in `Eff = RT(K₁, K₁)`. There Σ is `sigmaTruth K₁`, the semidecidable truth values (`NativeComparison.sigmaTruth_native`), with `⊥ ∈ Σ` (`Relative.bot_mem_sigma`) and a nondegenerate global context (`Relative.not_degenerate_eff`).
+- [`SigmaConstants`](../EffectiveDomainTheory/SigmaConstants.lean): the Σ-constant tests on an Ω-category with a global point.
+  - The tests are the image of `Σ ↪ Ω ↪ Ω^P` (`Upper.constLocus`). A test is Σ-constant exactly when it is positive and agrees with its value at the point (`Upper.factors_constLocus_iff`).
+  - They form an observation structure (`Upper.constLocus_isObservation`), and every point is effective for them (`ObservedDcpo.sigmaConstant`, `ObservedDcpo.sigmaConstant_points`).
+- [`DiscreteObservations`](../EffectiveDomainTheory/DiscreteObservations.lean) covers 16.3, 31.4, 19.4 and the remark after 20.2:
+  - a discrete dcpo is the free algebra on its object, so it is algebraic, and way-below on it is equality (`DiscreteDcpo.isAlgebraic`, `DiscreteDcpo.wayBelow_iff`);
+  - 16.3 on discrete `2`: both observation structures (`DiscreteDcpo.two`, `DiscreteDcpo.twoConstant`) make every point effective (`DiscreteDcpo.two_points`). The effective identity between them is an isomorphism of effective-point algebras (`DiscreteDcpo.isIso_pointComparison_twoToConstant`). Its inverse is not effective (`DiscreteDcpo.not_exists_constantToTwo`), because the inverse image of `[b = 1]` is not constant (`DiscreteDcpo.oneUpper_not_const`);
+  - 31.4: `R_D` misses `b ↦ [b = 1]` (`DiscreteDcpo.not_factors_image_restrictObs`, `DiscreteDcpo.not_exists_restrictObs_eq`);
+  - 19.4: an overt subobject of an object with Σ-classified equality is Σ-classified by `e ↦ ∃ a. [a = e]` (`DiscreteDcpo.admissible_mk_of_overt`). In a rounded presentation of a discrete dcpo the basic-family map is regular epic (`DiscreteDcpo.isRegularEpi_basic`), so a non-overt discrete dcpo has no searchable presentation (`DiscreteDcpo.not_presented`);
+  - after 20.2: such a dcpo, observed by `Σ^A`, is not the completion of a searchable algebraic presentation (`DiscreteDcpo.not_iso_algebraic`).
+- [`TruthObservations`](../EffectiveDomainTheory/TruthObservations.lean) covers 31.1:
+  - the constant structure `D₀` on `Ω` has `Pt D₀ = Ω` (`ObservedDcpo.truthConstant_points`), against `Pt Sier = Σ`;
+  - the identity predicate is not constant (`Truth.holdsPredicate_not_const`), so the structures differ (`ObservedDcpo.truthConstant_obs_ne`);
+  - the naturality square of `Sier → 1` is not a pullback when `Σ ↪ Ω` is not iso (`ObservedDcpo.not_isPullback_sierpinski`).
+- [`RedundantTwo`](../EffectiveDomainTheory/RedundantTwo.lean) covers 20.4. The two-element presentation with every row `↓0` is searchable when `2` is overt (`RedundantTwo.isSearchable`). Its only rounded ideal is way below itself, while `1` is not a member (`RedundantTwo.converse_fails`), so it is not exact (`RedundantTwo.not_isExact`).
+- [`NablaDcpos`](../EffectiveDomainTheory/NablaDcpos.lean) covers 16.6:
+  - for an ordered set `D` with directed suprema, `∇D` is an internal dcpo (`Nabla.dcpo`). The reflected ideal of a global ideal is the set of values of its global members (`Nabla.members`), and its supremum is transposed back (`Nabla.supMap`, `Nabla.supMap_adj`);
+  - for the two-chain `D₀`, each chain ideal has supremum `1` (`Nabla.side_sup`), `⇓1 = {0}` in every context (`Nabla.wayBelow_top_iff`), and `∇D₀` is not continuous (`Nabla.not_isContinuous`);
+  - with the Σ-constant observations it is an effective dcpo (`Nabla.nablaObserved`).
+- [`LowerRealGlobals`](../EffectiveDomainTheory/LowerRealGlobals.lean) covers 19.13, second sentence:
+  - for an external real `α`, the rounded ideal `I_α` (`Relative.belowFamily`) gives a global element of `D` with rational support `{q : q < α}` (`Relative.lowerRealPoint`, `Relative.mem_lowerRealPoint`);
+  - by 19.13(i) it does not factor through `Pt D` when that set is not c.e. (`Relative.not_factors_ratPoints`). Such `α ∈ [0, 1]` exist by countability (`Relative.exists_not_ratCE`).
+- [`ObservationExamplesEff`](../EffectiveDomainTheory/ObservationExamplesEff.lean) states every item in `Eff` (the `Relative.*_eff` declarations).
+  - As the manuscript argues, both negative facts come from Corollary 42.2 (`Relative.neg_diagonalHalting_not_admissible`). These are that `Σ ↪ Ω` is not an isomorphism (`Relative.sigma_arrow_not_iso_eff`) and that `A = {e : N | ¬K(e)}` is not Σ-overt (`Relative.nonhalting_not_overt_eff`).
+  - Overtness of `2` comes from the model principles of `Eff` (`Relative.two_overt_eff`).
+
+Representation choices:
+- **The sheaf reflection.** 16.6 uses `Γ ⊣ ∇` (`RealizabilityObject.globalAdjunction`). Upstream's double-negation sheafification is `Γ ⋙ ∇`.
+- **Diagonal halting.** In 19.4 and 31.1, `K` is the diagonal halting predicate `H(e, e)` of the register realization of `Eff`, the predicate of Theorem 42.1. `A` is its negation `Truth.neg`, a subobject of the numerals of `Eff`. The comparison with `rawSubset coHalting` (Example 28.1) planned above is not needed.
+- **The ideal `I_α`.** `I_α` is the union of the rays below the codes `r < α`, which is the regular image of `C_α → ℚ` with `C_α` presented by codes of its second coordinate.
+
+The sweep: no statement row has model `Set` or `one-element`. The six `external` rows (41.3, the external clause of 42.1, the third clause of 42.3, 43.1, 43.2, and (43.1)) are statements that the manuscript makes about program indices and partial computable functions. They stay external. 4.9 is open for S9. The earlier results in sets are listed under Extensions, *The model in sets*.
+
+The root build passes (5497 jobs). Every identifier of the index resolves, apart from notation and four upstream declarations in modules that the root does not import, which the index lists. The axiom audit of all constants of the library finds only `propext`, `Classical.choice` and `Quot.sound`.
+
 ### S9 — Smaller comparisons
 
 **Covers:** the rows below. **Depends on:** S1.
