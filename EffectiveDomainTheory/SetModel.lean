@@ -6,6 +6,11 @@ import Mathlib.CategoryTheory.Limits.Types.Colimits
 
 /-! # The Set boundary case
 
+This file works in the model in sets, which the standalone manuscript, *Synthetic Computability via
+Effective Domain Theory*, does not use. It is an extension (see the Extensions section of
+`docs/standalone-index.md`), and its numbers refer to the earlier manuscript *Synthetic Algorithmic
+Information and Randomness*.
+
 In the category of types the two constant streams suffice to cover the truth-value
 object. All predicates are admissible, all sets are overt, and partial values are
 ordinary option values. The construction uses classical reasoning only in this model.

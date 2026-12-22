@@ -3,7 +3,7 @@ import EffectiveDomainTheory.RelativePartialMaps
 import EffectiveTopos.ExactCompletion.Exact
 
 /-!
-# The general relative presentation theorem (Part I, §5.4.2: Theorem 5.16)
+# The general relative presentation theorem (§26.2: Theorem 26.4)
 
 For an arbitrary carrier `X` choose a partitioned cover `q_X : P_X ↠ X` and a partitioned proof
 cover `E_X ↠ P_X ×_X P_X`. Equality evidence keeps both endpoints and a proof name.
@@ -21,16 +21,16 @@ effectiveness (`genCover_eq_iff`). On them:
 
 * equality of terms has the proof cover of equality evidence joining the evaluated names
   (`ProofCover.genEquality`);
-* Proposition 5.9 holds with tracked transport along context evidence
+* Proposition 25.1 holds with tracked transport along context evidence
   (`imageSubobject_eq_of_genTransport`);
-* Theorem 5.4 holds for streams saturated along context evidence
+* Theorem 4.7 holds for streams saturated along context evidence
   (`pullback_exists_streamClassifier_gen`);
 * tracked extensional operations descend (`exists_genDesc`).
 
-**Lemma 5.15** is packaged as witnessed-search data (`WitnessedSearch`, with `.overt` and
+**Lemma 26.3** is packaged as witnessed-search data (`WitnessedSearch`, with `.overt` and
 `nonempty_of_overt`).
 
-**Theorem 5.16** consists of the following parts.
+**Theorem 26.4** consists of the following parts.
 
 * `GenData` and `GenModel` are the general external models. `GenData.proofCover` builds the
   formula proof covers by recursion on syntax, and `GenModel.toModel` internalizes a model.
@@ -65,7 +65,7 @@ variable {A : Type u} {p : RelativePCA A}
 
 /-! ### Equality proof covers -/
 
-/-- A partitioned equality proof cover on partitioned names `P` (§5.4.2). Equality evidence
+/-- A partitioned equality proof cover on partitioned names `P` (§26.2). Equality evidence
 keeps both endpoints and a proof name. Reflexivity, symmetry and transitivity are tracked lifts
 of the kernel-pair operations; the transitivity premise `E ×_P E` is already partitioned. -/
 structure EqualityCover (P : Assembly.{u, max u v} p) where
@@ -605,7 +605,7 @@ def ProofCover.genEquality {Γ : List S} {s : S}
           (congrArg (fun k => k w) ht₁).symm (congrArg (fun k => k w) ht₂).symm), ?_⟩
       exact Assembly.Hom.ext fun _ => rfl
 
-/-- **Proposition 5.9** on arbitrary carriers: with tracked transport along equality
+/-- **Proposition 25.1** on arbitrary carriers: with tracked transport along equality
 evidence, the image of the proof-name endpoint is the pulled-back regular image. -/
 theorem imageSubobject_eq_of_genTransport {Γ : List S} {D : Assembly.{u, max u v} p}
     [Assembly.IsPartitioned D] (d : D ⟶ genNames sorts Γ)
@@ -627,7 +627,7 @@ theorem imageSubobject_eq_of_genTransport {Γ : List S} {D : Assembly.{u, max u 
     rw [Category.assoc, htr, ← Category.assoc]
     exact (congrArg (· ≫ genRight sorts Γ) (Assembly.Hom.ext fun _ => rfl)).trans ht₂
 
-/-- **Theorem 5.4** on arbitrary carriers: a stream saturated along the equality evidence
+/-- **Theorem 4.7** on arbitrary carriers: a stream saturated along the equality evidence
 classifies the pullback of its existential image. -/
 theorem pullback_exists_streamClassifier_gen {Γ : List S}
     (θ : genNames sorts Γ ⟶ streams.{u, v} p)
@@ -756,9 +756,9 @@ def genSortCtx (s : S) : NameContext.{u, v} p where
 
 end GenNameContexts
 
-/-! ### Witnessed search on a general carrier (Lemma 5.15) -/
+/-! ### Witnessed search on a general carrier (Lemma 26.3) -/
 
-/-- The witnessed-search data of **Lemma 5.15** for a presented sort: a projective cover of
+/-- The witnessed-search data of **Lemma 26.3** for a presented sort: a projective cover of
 `Σ^X`, a stream presenting the pulled-back evaluation, and a search stream on the parameter
 names with tracked maps between the witness object and the hit object over the parameters. -/
 structure WitnessedSearch (σ : GenSort.{u, v} p) where
@@ -782,13 +782,13 @@ structure WitnessedSearch (σ : GenSort.{u, v} p) where
 
 attribute [instance] WitnessedSearch.params_partitioned WitnessedSearch.paramCover_regularEpi
 
-/-- **Lemma 5.15**, sufficiency: a presented sort with witnessed search is overt. -/
+/-- **Lemma 26.3**, sufficiency: a presented sort with witnessed search is overt. -/
 theorem WitnessedSearch.overt {σ : GenSort.{u, v} p} (W : WitnessedSearch σ) :
     Overt truthRepresentation (sigmaTruth.{u, v} p) σ.eq.quotient :=
   (search_on_general_carrier W.paramCover σ.eq.projection W.evaluation W.presents).mpr
     ⟨W.stream, ⟨W.toHits, W.toHits_proj⟩, W.ofHits, W.ofHits_proj⟩
 
-/-- **Lemma 5.15**, necessity: an overt presented sort has witnessed search, for a chosen
+/-- **Lemma 26.3**, necessity: an overt presented sort has witnessed search, for a chosen
 projective cover of `Σ^X`. -/
 theorem WitnessedSearch.nonempty_of_overt (σ : GenSort.{u, v} p)
     (h : Overt truthRepresentation (sigmaTruth.{u, v} p) σ.eq.quotient) :
@@ -804,10 +804,10 @@ section GenExternal
 
 variable (p) (T : Theory)
 
-/-- The data of a general external model of `T` (§5.4.2), apart from the axiom
+/-- The data of a general external model of `T` (§26.2), apart from the axiom
 transformations: partitioned carrier presentations with equality proof covers, tracked
 extensional operations, relation proof covers with tracked equality transport, saturated
-finite-hit streams for the positive relations, and witnessed search (Lemma 5.15) for the
+finite-hit streams for the positive relations, and witnessed search (Lemma 26.3) for the
 designated searchable sorts. -/
 structure GenData where
   /-- The presented sorts. -/
@@ -876,7 +876,7 @@ def toStructure : Structure T.toSignature (RealizabilityObject.{u, max u v} p) w
   rel := D.rel
   pos := D.pos
 
-/-- Equality transport makes the relation images descend (Proposition 5.9). -/
+/-- Equality transport makes the relation images descend (Proposition 25.1). -/
 theorem pullback_rel (R : T.Rel) :
     (Subobject.pullback (genCover D.sorts _)).obj (D.rel R) =
       imageSubobject (Assembly.quotientMap (D.relEndpoint R)) :=
@@ -892,14 +892,14 @@ theorem pullback_pos (R : T.PosRel) :
       streamClassifier (D.posStream R) :=
   pullback_exists_streamClassifier_gen D.sorts (D.posStream R) (D.pos_saturated R)
 
-/-- **Theorem 5.4** on the selected projective carrier cover: a positive relation given by a
+/-- **Theorem 4.7** on the selected projective carrier cover: a positive relation given by a
 saturated stream is `Σ`-classified. -/
 theorem pos_semidecidable (R : T.PosRel) : Semidecidable p (D.pos R) :=
   semidecidable_of_cover (genCover D.sorts _) _ (by
     rw [pullback_pos]
     exact streamClassifier_semidecidable _)
 
-/-- **Lemma 5.15**: a sort with witnessed search is overt. -/
+/-- **Lemma 26.3**: a sort with witnessed search is overt. -/
 theorem overt (s : T.Sorts) (hs : T.searchable s) :
     Overt truthRepresentation (sigmaTruth.{u, v} p) (D.carrier s) :=
   (D.search s hs).overt
@@ -935,7 +935,7 @@ theorem cover_args {Γ Δ : List T.Sorts} (args : PositiveGeometric.Args T.toSig
   rw [nameArgs, genTuple_cover D.sorts _ _ (fun t v => (D.cover_term (args t v)).symm),
     PositiveGeometric.comp_tuple]
 
-/-- The proof-name objects of formulas over the presented contexts (§5.4.2): equality evidence
+/-- The proof-name objects of formulas over the presented contexts (§26.2): equality evidence
 joining the evaluated names, substituted relation covers, hit objects of the streams,
 products for conjunction, tagged sums for disjunction, and retained witness names for
 existential quantification. -/
@@ -958,7 +958,7 @@ def proofCover : {Γ : List T.Sorts} → (φ : PositiveGeometric.Formula T.toSig
 
 end GenData
 
-/-- A general external model of `T` (§5.4.2): general external data with tracked proof
+/-- A general external model of `T` (§26.2): general external data with tracked proof
 transformations `P_φ → P_ψ` over the context names for the axioms `φ ⊢ ψ`. -/
 structure GenModel extends GenData.{u, v} p T where
   axiomProof : ∀ a, (toGenData.proofCover (T.premise a)).obj ⟶
@@ -967,8 +967,8 @@ structure GenModel extends GenData.{u, v} p T where
     (toGenData.proofCover (T.premise a)).endpoint
 
 variable {p T} in
-/-- **Theorem 5.16**, objects: internalization of a general external model. Axiom
-transformations give validity by Corollary 5.12. -/
+/-- **Theorem 26.4**, objects: internalization of a general external model. Axiom
+transformations give validity by Corollary 25.4. -/
 def GenModel.toModel (M : GenModel.{u, v} p T) : InternalModel.{u, v} p T where
   toStructure := M.toGenData.toStructure
   pos_admissible R := M.pos_semidecidable R
@@ -1040,7 +1040,7 @@ theorem cover_ctxMap (f : GenArrow M N) (Γ : List T.Sorts) :
       Assembly.quotientMap (genNameMap f.name Γ) ≫ genCover N.sorts Γ :=
   genCover_ctxMap f.name f.map f.quotient_map Γ
 
-/-- **Theorem 5.16**, arrows: the internal homomorphism of an arrow. -/
+/-- **Theorem 26.4**, arrows: the internal homomorphism of an arrow. -/
 def toHom (f : GenArrow M N) : Structure.Hom M.toModel.toStructure N.toModel.toStructure where
   map := f.map
   op ω := by
@@ -1162,7 +1162,7 @@ instance GenModel.category : Category (GenModel.{u, v} p T) where
         Category.assoc])
 
 variable (p T) in
-/-- **Theorem 5.16**, the internalization functor into all internal models. -/
+/-- **Theorem 26.4**, the internalization functor into all internal models. -/
 def internalizeGen : GenModel.{u, v} p T ⥤ InternalModel.{u, v} p T where
   obj M := M.toModel
   map {M N} := Quotient.lift (fun f => f.toHom) fun f g h =>
@@ -1194,8 +1194,8 @@ theorem genCover_left_right {S : Type} (sorts : S → GenSort.{u, v} p) (Γ : Li
 
 /-- Fullness: an internal homomorphism lifts on the carrier covers. Extensionality and
 operation preservation are effectiveness of the quotients, relation preservation lifts on the
-premise proof covers (Corollary 5.12), and positive preservation is support inclusion
-(Lemma 5.3). -/
+premise proof covers (Corollary 25.4), and positive preservation is support inclusion
+(Lemma 4.6). -/
 theorem exists_genArrow_of_hom {M N : GenModel.{u, v} p T}
     (h : Structure.Hom M.toModel.toStructure N.toModel.toStructure) :
     ∃ f : GenArrow M N, ∀ s, f.map s = h.map s := by
@@ -1255,7 +1255,7 @@ end GenEquivalence
 
 section GenExternalize
 
-/-- §5.4.2: a projective carrier cover has a partitioned equality proof cover presenting its
+/-- §26.2: a projective carrier cover has a partitioned equality proof cover presenting its
 kernel pair. Reflexivity, symmetry and transitivity are tracked lifts of the kernel-pair
 operations through the projective cover of the kernel pair. -/
 theorem exists_kernelCover {X : RealizabilityObject.{u, max u v} p} (c : CoverOf X) :
@@ -1390,7 +1390,7 @@ theorem exists_genPosStream (R : T.PosRel) :
 /-- The general external data of an internal model on presented carriers: operations lifted
 on the projective product of the source covers, projective proof covers of the ordinary
 relations with their equality transport, classifiers lifted to streams, and witnessed search
-(Lemma 5.15) for the overt sorts. -/
+(Lemma 26.3) for the overt sorts. -/
 def genData : GenData.{u, v} p T where
   sorts := sorts
   opName ω := (exists_genOpName sorts K e ω).choose
@@ -1434,7 +1434,7 @@ theorem exists_genAxiomProof (a : T.Axiom) :
   exact hv
 
 /-- The general external model of an internal model on presented carriers. The axiom
-transformations are extracted from validity by Corollary 5.12. -/
+transformations are extracted from validity by Corollary 25.4. -/
 def genModel : GenModel.{u, v} p T where
   toGenData := genData sorts K e
   axiomProof a := (exists_genAxiomProof sorts K e a).choose
@@ -1458,7 +1458,7 @@ instance internalizeGen_essSurj {T : Theory} : (internalizeGen p T).EssSurj wher
     obtain ⟨M, ⟨i⟩⟩ := exists_genModel K
     exact ⟨M, ⟨i⟩⟩
 
-/-- **Theorem 5.16** (General relative presentation theorem). Internalization is an
+/-- **Theorem 26.4** (General relative presentation theorem). Internalization is an
 equivalence between general external models (partitioned carrier presentations with
 equality proof covers, relation proof covers with equality transport, tracked operations,
 saturated finite-hit streams, witnessed search and tracked axiom transformations, modulo

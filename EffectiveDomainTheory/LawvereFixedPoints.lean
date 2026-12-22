@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.ModelPrinciples
 
 /-!
-# Lawvere fixed points (§6.6.1), decisions (Lemma 6.36) and relational transport (§6.8)
+# Lawvere fixed points (§35.1), decisions (Lemma 36.1) and relational transport (§37)
 
 Let `D` be an object of a topos.
 
@@ -13,17 +13,17 @@ Let `D` be an object of a topos.
 * **Fixed-point operators.** A chosen operator is a section of `p_D`
   (`FixedPoints.operatorEquiv`). Leastness is a further property of such a section, which then is
   unique (`FixedPoints.IsLeastOperator.unique`).
-* **Theorem 6.31 (Lawvere, internal form).** If `e : Q ↠ D^Q` is epic then so is `p_D`
+* **Theorem 35.1 (Lawvere, internal form).** If `e : Q ↠ D^Q` is epic then so is `p_D`
   (`FixedPoints.lawvere`). The displayed diagonal composite is `FixedPoints.diagonal`. No section
   of `e` is chosen: a local representative `a` of the diagonal has `e(a)(a) = f(e(a)(a))`.
   `FixedPoints.lawvere_of_locally` is the same statement for an enumeration which exists only
   locally.
-* **Lemma 6.36.** An inhabited object with the fixed-point property has only constant maps to `2`,
+* **Lemma 36.1.** An inhabited object with the fixed-point property has only constant maps to `2`,
   in every context (`FixedPoints.decision_eq`, `FixedPoints.decision_constant`).
-* **§6.8.** A relation `R ⊆ D × D` with parameters is total when its first projection is epic
+* **§37.** A relation `R ⊆ D × D` with parameters is total when its first projection is epic
   (`Relational.IsTotal`, `Relational.isTotal_iff_epi`); its fixed-point object `Fix(R)` is the
   pullback of `R` along the diagonal (`Relational.fixedPoints`, `Relational.isPullback`).
-* **Proposition 6.41.** If total relations on `D` have fixed points and `q : C ↠ D`, then for
+* **Proposition 37.1.** If total relations on `D` have fixed points and `q : C ↠ D`, then for
   `h : C → D` there is internally `c` with `q(c) = h(c)` (`Relational.transport`), in particular
   `q(c) = q(t(c))` for `t : C → C` (`Relational.transport_endo`). The relation used is the regular
   image of `(q, h)` (`Relational.graphImage`).
@@ -228,7 +228,7 @@ theorem lift_diagonal (e : Q ⟶ (ihom Q).obj D) (f : D ⊗ Γ ⟶ D) (x : T ⟶
   congr 2
   simp only [← Category.assoc, comp_lift, Category.comp_id, lift_whiskerRight, lift_snd, lift_fst]
 
-/-- **Theorem 6.31 (Lawvere, internal form).** If `e : Q ↠ D^Q` is an epimorphism, then `p_D` is
+/-- **Theorem 35.1 (Lawvere, internal form).** If `e : Q ↠ D^Q` is an epimorphism, then `p_D` is
 epic. -/
 theorem lawvere (ρ : SubobjectRepresentableBy Ω) (e : Q ⟶ (ihom Q).obj D) [Epi e] :
     HasFixedPoints D := by
@@ -259,7 +259,7 @@ theorem lawvere_of_locally (ρ : SubobjectRepresentableBy Ω) {A : C} [IsRegular
 
 end FixedPoints
 
-/-! ## Lemma 6.36: decisions -/
+/-! ## Lemma 36.1: decisions -/
 
 namespace Two
 
@@ -289,7 +289,7 @@ namespace FixedPoints
 
 variable {D : C}
 
-/-- **Lemma 6.36, in a context**: if `D` has the fixed-point property, a decision `d : D → 2`
+/-- **Lemma 36.1, in a context**: if `D` has the fixed-point property, a decision `d : D → 2`
 with a parameter takes the same value at any two elements. The endomap takes `z` to `y` when
 `d(z) = d(x)` and to `x` otherwise. -/
 theorem decision_eq (hD : HasFixedPoints D) (d : D ⊗ Γ ⟶ (Two.obj ρ).carrier)
@@ -321,7 +321,7 @@ theorem decision_eq (hD : HasFixedPoints D) (d : D ⊗ Γ ⟶ (Two.obj ρ).carri
     rw [comp_lift, hP', ← hz']
     simp only [Category.assoc]
 
-/-- **Lemma 6.36.** Internally, an inhabited object with the fixed-point property has only
+/-- **Lemma 36.1.** Internally, an inhabited object with the fixed-point property has only
 constant maps to `2`: a decision `D × Γ → 2` factors through the projection to `Γ`. -/
 theorem decision_constant (hD : HasFixedPoints D) [IsRegularEpi (toUnit D)]
     (d : D ⊗ Γ ⟶ (Two.obj ρ).carrier) : ∃! c : Γ ⟶ (Two.obj ρ).carrier, d = snd D Γ ≫ c := by
@@ -336,7 +336,7 @@ theorem decision_constant (hD : HasFixedPoints D) [IsRegularEpi (toUnit D)]
 
 end FixedPoints
 
-/-! ## §6.8: relational fixed points -/
+/-! ## §37: relational fixed points -/
 
 namespace Relational
 
@@ -431,7 +431,7 @@ theorem HasFixedPoints.functional (hD : HasFixedPoints D) (f : D ⊗ Γ ⟶ D) :
   · simpa only [holds_pull, comp_lift, comp_lift_assoc, lift_fst_assoc, lift_fst, lift_snd,
       factors_graph_id] using hx
 
-/-! ### Proposition 6.41 -/
+/-! ### Proposition 37.1 -/
 
 variable {B : C}
 
@@ -465,7 +465,7 @@ theorem isTotal_graphImage (q : B ⟶ D) [IsRegularEpi q] (h : B ⊗ Γ ⟶ D) :
   exact Locally.here ⟨r.representative, by rw [r.comm, Category.id_comp], by
     rw [Category.id_comp, Category.id_comp]⟩
 
-/-- **Proposition 6.41 (Relational transport).** Let `q : B ↠ D` be epic and `h : B → D`, with a
+/-- **Proposition 37.1 (Relational transport).** Let `q : B ↠ D` be epic and `h : B → D`, with a
 parameter. If total relations on `D` have fixed points, there is internally `b : B` with
 `q(b) = h(b)`. -/
 theorem transport (ρ : SubobjectRepresentableBy Ω) (hD : HasFixedPoints D) (q : B ⟶ D) [Epi q]

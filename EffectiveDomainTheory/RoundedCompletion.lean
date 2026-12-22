@@ -7,29 +7,29 @@ import EffectiveDomainTheory.Overtness
 import EffectiveDomainTheory.UpperPredicates
 
 /-!
-# Approximation presentations and the rounded completion (§4.9: Definition 4.35, Theorem 4.36)
+# Approximation presentations and the rounded completion (§19: Definition 19.1, Theorem 19.2)
 
 A Kleisli arrow `m : B → Idl(C)` is a monotone family of ideals, and its extension and
-Kleisli composite are (4.10)
+Kleisli composite are (8.2)
 
   `m♯(I)(c) ⇔ ∃b [I(b) ∧ m(b, c)]`,     `(n ⋆ m)(b, d) ⇔ ∃c [m(b, c) ∧ n(c, d)]`.
 
-These are `Ideal.extend` and `Ideal.kleisliMatrix_comp` of §3, and every Scott-continuous map
+These are `Ideal.extend` and `Ideal.kleisliMatrix_comp` of §§7–9, and every Scott-continuous map
 `Idl B → Idl C` is the extension of its restriction to principal ideals
 (`Ideal.kleisliToFree_fullyFaithful`).
 
-*Definition 4.35.* An approximation presentation is an internal preorder `B` with a Kleisli
+*Definition 19.1.* An approximation presentation is an internal preorder `B` with a Kleisli
 endomorphism `r : B → Idl(B)` such that `r ≤ y_B` and `r ⋆ r = r`. Write `ρ(a, b) ⇔ a ∈ r(b)`.
-The defining equations are refinement and interpolation (4.11):
+The defining equations are refinement and interpolation (19.1):
 
   `ρ(a, b) ⇒ a ≤ b`,     `ρ(a, b) ⇔ ∃c [ρ(a, c) ∧ ρ(c, b)]`.
 
 The presentation is searchable when `B` is `Σ`-overt and `ρ` factors through `Σ`. Neither the
 order of `B` nor inclusion of completed ideals is required to be `Σ`-classified.
 
-*Theorem 4.36.* The fixed object `D_r = {I ∈ Idl B | r♯ I = I}` is a continuous dcpo whose
+*Theorem 19.2.* The fixed object `D_r = {I ∈ Idl B | r♯ I = I}` is a continuous dcpo whose
 directed suprema are unions. It is the splitting `j_r q_r = r♯`, `q_r j_r = id` of the Scott
-idempotent `r♯`. The basic family `κ(b) = r(b)` reconstructs every rounded ideal (4.12),
+idempotent `r♯`. The basic family `κ(b) = r(b)` reconstructs every rounded ideal (19.2),
 
   `I = ⋁_{b ∈ I} r(b)`,     `I(b) ⇒ r(b) ≪ I`,
 
@@ -59,7 +59,7 @@ open EffectiveTopos.Partiality IndexedLogic InternalLogic
 variable {C : Type u} [Category.{v} C] [Regular C] [CartesianMonoidalCategory C]
 variable [MonoidalClosed C] {Ω Γ Δ : C} {ρ : SubobjectRepresentableBy Ω} {σ : Subobject Ω}
 
-/-- **Definition 4.35.** An approximation presentation: an internal preorder `B` and a Kleisli
+/-- **Definition 19.1.** An approximation presentation: an internal preorder `B` and a Kleisli
 endomorphism `r : B → Idl(B)` with `r ≤ y_B` and `r ⋆ r = r`. -/
 structure ApproximationPresentation (ρ : SubobjectRepresentableBy Ω) where
   /-- The basis preorder. -/
@@ -75,7 +75,7 @@ namespace ApproximationPresentation
 
 variable (R : ApproximationPresentation ρ)
 
-/-! ## The approximation relation and (4.11) -/
+/-! ## The approximation relation and (19.1) -/
 
 /-- `ρ(a, b) ⇔ a ∈ r(b)`. -/
 abbrev Approx (a b : Γ ⟶ R.B.carrier) : Prop := Ideal.Mem R.B a (b ≫ R.r.arrow)
@@ -97,7 +97,7 @@ theorem Approx.reflect {a b : Γ ⟶ R.B.carrier} (e : Δ ⟶ Γ) [IsRegularEpi 
     (h : R.Approx (e ≫ a) (e ≫ b)) : R.Approx a b :=
   Ideal.mem_reflect R.B e (by simpa only [Approx, Category.assoc] using h)
 
-/-- (4.11), refinement: `ρ(a, b) ⇒ a ≤ b`. -/
+/-- (19.1), refinement: `ρ(a, b) ⇒ a ≤ b`. -/
 theorem Approx.le {a b : Γ ⟶ R.B.carrier} (h : R.Approx a b) : R.B.relates a b :=
   (Ideal.mem_yoneda R.B a b).mp (Ideal.mem_mono (R.le_yoneda b) h)
 
@@ -119,14 +119,14 @@ theorem mem_extend_iff (I : Γ ⟶ (Ideal.obj R.B).carrier) (a : Γ ⟶ R.B.carr
 theorem idempotent_arrow : R.r.arrow ≫ (Ideal.extend R.r).arrow = R.r.arrow :=
   congrArg OmegaFunctor.arrow R.idempotent
 
-/-- (4.11), interpolation, the composite direction: `ρ(a, c) ∧ ρ(c, b) ⇒ ρ(a, b)`. -/
+/-- (19.1), interpolation, the composite direction: `ρ(a, c) ∧ ρ(c, b) ⇒ ρ(a, b)`. -/
 theorem Approx.trans {a b c : Γ ⟶ R.B.carrier} (h : R.Approx a c) (h' : R.Approx c b) :
     R.Approx a b := by
   have hm : Ideal.Mem R.B a ((b ≫ R.r.arrow) ≫ (Ideal.extend R.r).arrow) :=
     Ideal.extend_intro h' h
   rwa [Category.assoc, idempotent_arrow] at hm
 
-/-- (4.11), interpolation: `ρ(a, b) ⇒ ∃c [ρ(a, c) ∧ ρ(c, b)]`, with a local witness. -/
+/-- (19.1), interpolation: `ρ(a, b) ⇒ ∃c [ρ(a, c) ∧ ρ(c, b)]`, with a local witness. -/
 theorem Approx.interpolate {a b : Γ ⟶ R.B.carrier} (h : R.Approx a b) :
     Locally Γ (fun T e => ∃ c : T ⟶ R.B.carrier, R.Approx (e ≫ a) c ∧ R.Approx c (e ≫ b)) := by
   have hm : Ideal.Mem R.B a ((b ≫ R.r.arrow) ≫ (Ideal.extend R.r).arrow) := by
@@ -134,7 +134,7 @@ theorem Approx.interpolate {a b : Γ ⟶ R.B.carrier} (h : R.Approx a b) :
   refine ((mem_extend_iff _ a).mp hm).map fun T e ⟨c, hc, hac⟩ => ⟨c, hac, ?_⟩
   simpa only [Approx, Category.assoc] using hc
 
-/-- Both directions of the interpolation clause of (4.11). -/
+/-- Both directions of the interpolation clause of (19.1). -/
 theorem approx_iff_interpolate (a b : Γ ⟶ R.B.carrier) :
     R.Approx a b ↔ Locally Γ (fun T e =>
       ∃ c : T ⟶ R.B.carrier, R.Approx (e ≫ a) c ∧ R.Approx c (e ≫ b)) :=
@@ -154,7 +154,7 @@ theorem row_directed {a a' b : Γ ⟶ R.B.carrier} (h : R.Approx a b) (h' : R.Ap
 
 variable (R)
 
-/-- Definition 4.35: the presentation is searchable when `B` is `Σ`-overt and `ρ` factors
+/-- Definition 19.1: the presentation is searchable when `B` is `Σ`-overt and `ρ` factors
 through `Σ`. -/
 structure IsSearchable (σ : Subobject Ω) : Prop where
   overt : Overt ρ σ R.B.carrier
@@ -169,7 +169,7 @@ theorem IsSearchable.admissible (h : R.IsSearchable σ) (a b : Γ ⟶ R.B.carrie
 
 variable (R)
 
-/-! ## The rounded completion (Theorem 4.36) -/
+/-! ## The rounded completion (Theorem 19.2) -/
 
 /-- The Kleisli extension `r♯ : Idl B → Idl B`. -/
 abbrev ext : Ideal.obj R.B ⟶ Ideal.obj R.B := Ideal.extend R.r
@@ -232,7 +232,7 @@ theorem rounded_ext {I J : Γ ⟶ R.rounded.carrier}
   R.rounded_separated ((R.rounded_relates I J).mpr fun _ e b => (h e b).mp)
     ((R.rounded_relates J I).mpr fun _ e b => (h e b).mpr)
 
-/-- A rounded ideal is rounded in the sense of (4.12): `I(b) ⇔ ∃a [I(a) ∧ ρ(b, a)]`. -/
+/-- A rounded ideal is rounded in the sense of (19.2): `I(b) ⇔ ∃a [I(a) ∧ ρ(b, a)]`. -/
 theorem mem_iff_rounded (I : Γ ⟶ R.rounded.carrier) (b : Γ ⟶ R.B.carrier) :
     R.Mem b I ↔ Locally Γ (fun T e => ∃ a : T ⟶ R.B.carrier, R.Mem a (e ≫ I) ∧
       R.Approx (e ≫ b) a) := by
@@ -292,7 +292,7 @@ def completionLaws : Ideal.Algebra ρ :=
   Ideal.algebraOfSup R.sup (Ideal.retract_yoneda_recognition R.sup R.yoneda_sup).1
     (Ideal.retract_yoneda_recognition R.sup R.yoneda_sup).2
 
-/-- **Theorem 4.36.** The rounded completion `D_r` as an internal dcpo. Its carrier and
+/-- **Theorem 19.2.** The rounded completion `D_r` as an internal dcpo. Its carrier and
 supremum are definitionally `rounded` and `sup`. -/
 abbrev completion : Ideal.Algebra ρ where
   A := R.rounded
@@ -304,7 +304,7 @@ abbrev completion : Ideal.Algebra ρ where
 
 @[simp] theorem completion_a : R.completion.a = R.sup := rfl
 
-/-- Theorem 4.36: directed suprema in `D_r` are unions. -/
+/-- Theorem 19.2: directed suprema in `D_r` are unions. -/
 theorem mem_sup (K : Γ ⟶ (Ideal.obj R.rounded).carrier) (b : Γ ⟶ R.B.carrier) :
     R.Mem b (K ≫ R.sup.arrow) ↔ Locally Γ (fun T e => ∃ I : T ⟶ R.rounded.carrier,
       Ideal.Mem R.rounded I (e ≫ K) ∧ R.Mem (e ≫ b) I) := by
@@ -337,24 +337,24 @@ def projScott : Ideal.completionMonad.free.obj R.B ⟶ R.completion where
     rw [Category.assoc, sup_incl, ← Category.assoc, ← Functor.map_comp, proj_incl,
       Category.assoc, proj_incl, flatten_ext]
 
-/-- Theorem 4.36: `q_r j_r = id`. -/
+/-- Theorem 19.2: `q_r j_r = id`. -/
 theorem inclScott_projScott : R.inclScott ≫ R.projScott = 𝟙 R.completion := by
   apply Monad.Algebra.Hom.ext
   apply OmegaCat.inductionMap_cancel
   change (R.incl ≫ R.proj) ≫ R.incl = 𝟙 R.rounded ≫ R.incl
   rw [Category.assoc, proj_incl, incl_ext, Category.id_comp]
 
-/-- Theorem 4.36: `j_r q_r = r♯`. -/
+/-- Theorem 19.2: `j_r q_r = r♯`. -/
 theorem projScott_inclScott : R.projScott ≫ R.inclScott = Ideal.extendScott R.r := by
   apply Monad.Algebra.Hom.ext
   rw [Ideal.extendScott_f]
   exact R.proj_incl
 
-/-- Theorem 4.36: `D_r` is a continuous dcpo. -/
+/-- Theorem 19.2: `D_r` is a continuous dcpo. -/
 theorem continuous : Ideal.IsContinuous R.completion :=
   Ideal.continuous_of_free_retract R.inclScott_projScott
 
-/-! ## The basic family and (4.12) -/
+/-! ## The basic family and (19.2) -/
 
 /-- The basic family `κ(b) = r(b)`: each row is rounded because `r ⋆ r = r`. -/
 def basic : R.B ⟶ R.rounded :=
@@ -373,7 +373,7 @@ theorem yoneda_proj : Ideal.yoneda R.B ≫ R.proj = R.basic := by
   apply OmegaCat.inductionMap_cancel
   rw [Category.assoc, proj_incl, basic_incl, Ideal.yoneda_extend]
 
-/-- (4.12): `I = ⋁_{b ∈ I} r(b)`, the supremum of the lower image of `I` under `κ`. -/
+/-- (19.2): `I = ⋁_{b ∈ I} r(b)`, the supremum of the lower image of `I` under `κ`. -/
 theorem reconstruct : R.incl ≫ Ideal.completionFunctor.map R.basic ≫ R.sup = 𝟙 R.rounded := by
   apply OmegaCat.inductionMap_cancel
   rw [Category.assoc, Category.assoc, sup_incl, ← Category.assoc
@@ -382,12 +382,12 @@ theorem reconstruct : R.incl ≫ Ideal.completionFunctor.map R.basic ≫ R.sup =
     (Ideal.completionMonad (ρ := ρ)).μ.app R.B = R.incl
   rw [Ideal.map_mul_eq_extend, incl_ext]
 
-/-- (4.12) at a generalized element. -/
+/-- (19.2) at a generalized element. -/
 theorem reconstruct_apply (I : Γ ⟶ R.rounded.carrier) :
     I ≫ (R.incl ≫ Ideal.completionFunctor.map R.basic ≫ R.sup).arrow = I := by
   rw [reconstruct, OmegaFunctor.arrow_id, Category.comp_id]
 
-/-- (4.12): `I(b) ⇒ r(b) ≪ I` in `D_r`. -/
+/-- (19.2): `I(b) ⇒ r(b) ≪ I` in `D_r`. -/
 theorem basic_wayBelow {b : Γ ⟶ R.B.carrier} {I : Γ ⟶ R.rounded.carrier} (h : R.Mem b I) :
     (Ideal.wayBelow R.completion).Holds (b ≫ R.basic.arrow) I := by
   have hw := Ideal.retract_basic_wayBelow R.inclScott_projScott (x := I) (p := b) h
@@ -402,7 +402,7 @@ theorem mem_iff_basic (I : Γ ⟶ R.rounded.carrier) (a : Γ ⟶ R.B.carrier) :
   simp only [mem_basic]
   exact mem_iff_rounded I a
 
-/-! ## Every continuous dcpo is a rounded completion (Theorem 4.36, last clause) -/
+/-! ## Every continuous dcpo is a rounded completion (Theorem 19.2, last clause) -/
 
 section Continuous
 
@@ -439,7 +439,7 @@ theorem approximation_idempotent :
     · rw [Ideal.mem_approximation]
       exact hap
 
-/-- Theorem 4.36: every continuous dcpo has an approximation presentation, with `B = D` and
+/-- Theorem 19.2: every continuous dcpo has an approximation presentation, with `B = D` and
 `r(x) = ⇓x`. -/
 def ofContinuous : ApproximationPresentation ρ where
   B := D.A
@@ -473,7 +473,7 @@ theorem ofRounded_toRounded : ofRounded D h ≫ toRounded D h = 𝟙 _ := by
         congrArg ((ofContinuous D h).incl ≫ ·) (Ideal.map_mul_eq_extend _)
     _ = _ := (ofContinuous D h).incl_ext
 
-/-- Theorem 4.36: a continuous dcpo is isomorphic to the rounded completion of its
+/-- Theorem 19.2: a continuous dcpo is isomorphic to the rounded completion of its
 presentation `r(x) = ⇓x`. Supremum and `x ↦ ⇓x` are the two Scott-continuous inverses. -/
 def continuousIso : D ≅ (ofContinuous D h).completion where
   hom :=

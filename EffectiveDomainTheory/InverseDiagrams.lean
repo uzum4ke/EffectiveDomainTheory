@@ -2,7 +2,7 @@ import EffectiveDomainTheory.TraceHistories
 import Mathlib.CategoryTheory.Adjunction.Limits
 
 /-!
-# Internal inverse diagrams on the numerals (§6.5.6)
+# Internal inverse diagrams on the numerals (§34.6)
 
 The order `m ≤ n ⇔ ∃d. d + m = n` on numerals (`NumeralObject.le`) has zero as least element, and
 `m + 1 ≤ n` holds exactly when `n = k + 1` with `m ≤ k` (`NumeralObject.exists_pred_of_succ_le`).

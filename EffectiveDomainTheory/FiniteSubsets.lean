@@ -2,9 +2,9 @@ import EffectiveDomainTheory.NumeralObjects
 import EffectiveDomainTheory.DecidableLogic
 
 /-!
-# Finite subsets (§6.1)
+# Finite subsets (§30)
 
-The finite data of §6.1 are finite partial graphs `N ⇀ N` and finite subsets of `N`. With a
+The finite data of §30 are finite partial graphs `N ⇀ N` and finite subsets of `N`. With a
 natural numbers object both are finite subsets in the sense of Kuratowski. For an object `X`,
 the codes `A : P X` reachable from `∅` in `n` steps of adjoining one element form
 

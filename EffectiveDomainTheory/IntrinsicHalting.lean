@@ -5,7 +5,7 @@ import EffectiveDomainTheory.PredicateTransformers
 import EffectiveDomainTheory.AlgebraRecursion
 
 /-!
-# Halting as observation of evaluation, and intrinsic Rice (§6.7.1, Theorem 6.37)
+# Halting as observation of evaluation, and intrinsic Rice (§36.1, Theorem 36.2)
 
 * **Termination.** `Partial.definedness : LΣ Y → Σ` is the classified domain. For a partial
   computation `f : D ⇀ E` the observation `Partial.termination f = f⋄(⊤)` of `D` holds at `x`
@@ -15,9 +15,9 @@ import EffectiveDomainTheory.AlgebraRecursion
   `Partial.haltingOf_eq_observe`).
 * **On the typed function object** it is `H : P × N → Σ`, `H(f, n) = def(f(n))`
   (`FunctionObject.halting`, `FunctionObject.holds_halting`). The descriptions agree: `H` is
-  `H_{N,N}` for the evaluation of `F` (`FunctionObject.haltingOf_ev`), and under (6.2) it is
+  `H_{N,N}` for the evaluation of `F` (`FunctionObject.haltingOf_ev`), and under (30.2) it is
   evaluation `(LΣ N)^N × N → LΣ N` followed by `def` (`FunctionObject.halting_partialFunctions`).
-* **Theorem 6.37.** Under the model principles of §6.6.2:
+* **Theorem 36.2.** Under the model principles of §35.2:
   * every decision `P → 2` and every decision `W → 2`, with parameters, is constant
     (`ModelPrinciples.decision_computation`, `ModelPrinciples.decision_subsets`), so that the
     constants are an isomorphism `2 ≅ 2^P` (`ModelPrinciples.isIso_constants`);
@@ -349,7 +349,7 @@ theorem haltingOf_ev :
         Partial.lambda (numeralsObs σ 𝒩 hD) hD L ≫ k)
     (Partial.map_definedness (L := L) hD (pts (numeralsObs σ 𝒩 hD)).arrow).symm
 
-/-- **The two descriptions agree under (6.2)**: for `f ∈ (LΣ N)^N`, `H(f, n) = def(f(n))`. -/
+/-- **The two descriptions agree under (30.2)**: for `f ∈ (LΣ N)^N`, `H(f, n) = def(f(n))`. -/
 theorem halting_partialFunctions :
     ((pointsIso σ 𝒩 hD L hbot hN).hom ▷ 𝒩.N) ≫
         lift (snd _ _) (fst _ _) ≫ MonoidalClosed.uncurry (𝟙 ((ihom 𝒩.N).obj (L 𝒩.N).obj)) ≫
@@ -404,7 +404,7 @@ theorem mem_constantFn (n m k : T ⟶ 𝒩.N) :
 
 end FunctionObject
 
-/-! ## Theorem 6.37 -/
+/-! ## Theorem 36.2 -/
 
 namespace ModelPrinciples
 
@@ -448,13 +448,13 @@ theorem decidable_iff (hD : 𝒩.IsCountablyGenerated D) {P : Subobject (D.carri
   have k := FixedPoints.decision_eq (hM.hasFixedPoints hD) (Two.ofDecidable hP) x y γ
   rw [← Two.support_ofDecidable hP, Two.holds_support, Two.holds_support, k]
 
-/-- **Theorem 6.37: every internal decision `P → 2` is constant.** -/
+/-- **Theorem 36.2: every internal decision `P → 2` is constant.** -/
 theorem decision_computation
     (d : (FunctionObject.computation σ 𝒩 hM.dominance).carrier ⊗ Γ ⟶ (Two.obj ρ).carrier) :
     ∃! c : Γ ⟶ (Two.obj ρ).carrier, d = snd _ Γ ≫ c :=
   hM.decision_constant hM.isDomain_computation.isCountablyGenerated d
 
-/-- **Theorem 6.37: every internal decision `W → 2` is constant.** -/
+/-- **Theorem 36.2: every internal decision `W → 2` is constant.** -/
 theorem decision_subsets
     (d : (EnumerableSubsets.computation σ 𝒩 hM.dominance).carrier ⊗ Γ ⟶ (Two.obj ρ).carrier) :
     ∃! c : Γ ⟶ (Two.obj ρ).carrier, d = snd _ Γ ≫ c :=
@@ -492,7 +492,7 @@ private theorem degenerate_of_atZero
 
 /-! ### Definedness on `LΣ N` -/
 
-/-- **Theorem 6.37: definedness on `LΣ N` is not decidable.** A classifier pulls back along
+/-- **Theorem 36.2: definedness on `LΣ N` is not decidable.** A classifier pulls back along
 evaluation at a numeral to a classifier for `H` at that numeral. -/
 theorem defined_not_decidable
     (h : Truth.IsDecidable ρ (pull (fst (L 𝒩.N).obj Γ) (Subobject.mk (L 𝒩.N).defined))) :
@@ -521,7 +521,7 @@ theorem defined_neg_not_admissible
 
 /-! ### Halting -/
 
-/-- **Theorem 6.37: halting is not decidable.** -/
+/-- **Theorem 36.2: halting is not decidable.** -/
 theorem halting_not_decidable (h : Truth.IsDecidable ρ
     (pull (fst ((pts (observed σ 𝒩 hM.dominance) : C) ⊗ 𝒩.N) Γ)
       (Partial.extent (L := L) (usem σ 𝒩 hM.dominance hM.bot_mem hM.overt L)))) :

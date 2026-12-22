@@ -1,14 +1,14 @@
 import EffectiveDomainTheory.NumericalWitnesses
 
 /-!
-# Finite approximations of programs, and the pullback of a finite trace (§7.4, Theorem 7.24)
+# Finite approximations of programs, and the pullback of a finite trace (§41, Theorem 43.3)
 
-§7.4: "Bounded simulation of all pairs `(n, s)` gives, uniformly in `e`, an increasing sequence of
-finite graphs `g_{e,s}` whose union is `graph(φ_e)`. The sequence can be chosen total and
+§41: "Simulating all pairs `(n, s)` gives, uniformly in `e`, an increasing sequence of finite
+graphs `g_{e,s}` whose union is `graph(φ_e)`. The sequence can be chosen total and
 primitive recursive in `(e, s)` by restricting inputs and running times to `s`. It yields a map
-`q : N → PC`, `q(e) = {g ∈ G | g ⊆ graph(φ_e)}` (7.6)."
+`q : N → PC`, `q(e) = {g ∈ G | g ⊆ graph(φ_e)}` (41.1)."
 
-Theorem 7.24, proof: "Conversely an upper positive trace pulls back along `q` to an extensional
+Theorem 43.3, proof: "Conversely an upper positive trace pulls back along `q` to an extensional
 c.e. predicate, by joint search for its finite graph and the corresponding computation
 witnesses."
 
@@ -43,7 +43,7 @@ namespace Registers
 
 open Oracle (fstN sndN PrimrecIn)
 
-/-- **The finite approximation `g_{e,s}`** (§7.4): the pairs `(n, m)` with `n < s` such that the
+/-- **The finite approximation `g_{e,s}`** (§41): the pairs `(n, m)` with `n < s` such that the
 run of `e` on `n` has halted after `s` steps with output `m`. -/
 noncomputable def approx (o : Syntax) (e s : ℕ) : Finset (ℕ × ℕ) :=
   ((Finset.range s).filter fun n => haltsC o e n s = 0).image fun n => (n, outC o e n s)
@@ -130,7 +130,7 @@ namespace CodeData
 
 variable {R : RegisterRealization p o} (D : CodeData.{v} R)
 
-/-- **The pullback of a c.e. trace along `q`** (Theorem 7.24, proof): for a staged semidecision
+/-- **The pullback of a c.e. trace along `q`** (Theorem 43.3, proof): for a staged semidecision
 `σ` of finite graphs, with parameter name `a`, the joint search for a code `c` accepted by `σ` and
 the stage witnesses of `ν(c) ⊆ φ_e` is a staged semidecision of `∃c ∈ S_a (ν(c) ⊆ φ_e)`, total
 recursive in the oracle. Stage `s` searches the triples `⟨c, ⟨t, u⟩⟩ < s`: stage `t` of `σ`

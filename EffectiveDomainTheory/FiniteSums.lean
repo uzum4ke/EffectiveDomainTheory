@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.DecidableLogic
 
 /-!
-# Finite sums of objects (§6.5.2, preliminaries)
+# Finite sums of objects (§34.2, preliminaries)
 
-Section 6.5.2 onwards uses the finite sums of the ambient topos `E`: the branches
+§34.2 onwards uses the finite sums of the ambient topos `E`: the branches
 `P = P_Y + P_X` of a partial map into `Y + X`, disjoint sums of internal posets, and case analysis
 on generalized elements of a sum. They are constructed here from the truth values and powers of
 `E`; nothing is assumed about colimits.

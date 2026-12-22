@@ -2,7 +2,7 @@ import EffectiveDomainTheory.RelativeFormulas
 import EffectiveDomainTheory.PartialMapClassifier
 
 /-!
-# Names for partial elements (Part I, §5.5.1, the presentation step of Theorem 5.20)
+# Names for partial elements (§27.1, the presentation step of Theorem 27.1)
 
 Over a partitioned parameter object `P`, a presentation of a map into `LΣ X_τ`
 (`PartialPresentation τ P`) consists of a tracked stream `θ` and a tracked map
@@ -48,7 +48,7 @@ theorem exists_desc_of_regularEpi {C : Type*} [Category C] {E U Z : C} (e : E �
 
 variable (τ : PER A) (P : Assembly.{u, max u v} p)
 
-/-- §5.5.1: a presentation of a partial element of `X_τ` over `P`. A tracked stream `θ` gives
+/-- §27.1: a presentation of a partial element of `X_τ` over `P`. A tracked stream `θ` gives
 the domain and a tracked value `v : H_θ → P_τ` is `τ`-extensional on hits over the same
 parameter. -/
 structure PartialPresentation where
@@ -168,7 +168,7 @@ theorem test_transfer [Assembly.IsPartitioned P] (R R' : PartialPresentation τ 
   exact ⟨w ≫ Subobject.ofLE _ _ hle, by rw [Category.assoc, Subobject.ofLE_arrow, hw₁],
     by rw [Category.assoc, hdv, hw₂]⟩
 
-/-- **§5.5.1**: two presentations present the same partial element iff their hit supports
+/-- **§27.1**: two presentations present the same partial element iff their hit supports
 agree and their values are `τ`-equivalent on pairs of hits over the same parameter. -/
 theorem toPartial_eq_iff [Assembly.IsPartitioned P] (R R' : PartialPresentation τ P) :
     R.toPartial L = R'.toPartial L ↔ Hit R.stream = Hit R'.stream ∧
@@ -204,7 +204,7 @@ theorem toPartial_eq_iff [Assembly.IsPartitioned P] (R R' : PartialPresentation 
     exact ⟨test_transfer L R R' hHit hval x y, test_transfer L R' R hHit.symm
       (fun h' h hh => τ.symm (hval h h' hh.symm)) x y⟩
 
-/-- **§5.5.1**: every map `P → LΣ X_τ` from a partitioned `P` is presented. -/
+/-- **§27.1**: every map `P → LΣ X_τ` from a partitioned `P` is presented. -/
 theorem toPartial_surjective [Assembly.IsPartitioned P] :
     Function.Surjective (toPartial (τ := τ) (P := P) L) := by
   intro a
@@ -260,7 +260,7 @@ theorem toPartial_surjective [Assembly.IsPartitioned P] :
     · rw [Category.assoc, ← hJm, J.inv_hom_id_assoc, hw₁]
     · rw [Category.assoc, ← hJv, J.inv_hom_id_assoc, hw₂]
 
-/-- **§5.5.1**: presentation classes over a partitioned parameter correspond to maps
+/-- **§27.1**: presentation classes over a partitioned parameter correspond to maps
 `P → LΣ X_τ`. Two presentations are identified exactly when `toPartial_eq_iff` holds. -/
 def equiv [Assembly.IsPartitioned P] :
     Quotient (Setoid.ker (toPartial (τ := τ) (P := P) L)) ≃
@@ -296,7 +296,7 @@ def reindex (f : P' ⟶ P) (R : PartialPresentation τ P) : PartialPresentation 
   value := hitReindex f R.stream ≫ R.value
   extensional _ _ hh := R.extensional _ _ (congrArg (fun x => f x) hh)
 
-/-- **§5.5.1**: the correspondence is natural in the parameter. Reindexing a presentation
+/-- **§27.1**: the correspondence is natural in the parameter. Reindexing a presentation
 along `f : P' → P` presents the composite `P' → P → LΣ X_τ`. -/
 theorem toPartial_reindex (f : P' ⟶ P) (R : PartialPresentation τ P) :
     (R.reindex f).toPartial L = Assembly.quotientMap f ≫ R.toPartial L := by

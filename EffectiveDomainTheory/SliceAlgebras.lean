@@ -2,7 +2,7 @@ import EffectiveDomainTheory.SliceAdmitted
 import EffectiveDomainTheory.DoctrineProducts
 
 /-!
-# Computational algebras in slices: reindexing and dependent products (§6.4.1, §6.5.6)
+# Computational algebras in slices: reindexing and dependent products (§33.2, §34.6)
 
 The doctrine `JΣ` is constructed in every slice `E/S`, and `u* JΣ,S(P) ≅ JΣ,T(u* P)` for
 `u : T ⟶ S` (`Slice.admittedOmegaIso`). An algebra of the doctrine of `E/S` is an internal family

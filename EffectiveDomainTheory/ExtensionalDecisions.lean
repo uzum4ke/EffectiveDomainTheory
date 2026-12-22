@@ -2,13 +2,13 @@ import EffectiveDomainTheory.IntrinsicModels
 import EffectiveDomainTheory.PresentationFibration
 
 /-!
-# Conservativity of extensional decisions (Part I, §§7.2.4–7.2.5)
+# Conservativity of extensional decisions (§39.3)
 
 Let `q : B ↠ P` be a regular epimorphism, read as an interpretation of names.
 
 * `Respects q u`: the arrow `u : B × Γ → V` has equal values on names of equal denotation.
   `respects_iff_kernelPair` is the equation on the kernel pair of `q`.
-* **Proposition 7.10.** `existsUnique_descent`: `u` descends to `P × Γ` exactly when it respects
+* **Proposition 39.3.** `existsUnique_descent`: `u` descends to `P × Γ` exactly when it respects
   denotation. `descentEquiv` and `descend_reindex`: pullback and descent are inverse, naturally in
   the parameter. `descentIsLimit` is the internal form: `V^P` is the equalizer of the two
   restrictions `V^B ⇉ V^(B ×_P B)`. With `V = 2` and `V = Σ` these are the two kinds of classifier.
@@ -17,7 +17,7 @@ Let `q : B ↠ P` be a regular epimorphism, read as an interpretation of names.
   `IndexTheory.rice_subsets`. No decider of halting on names: `IndexTheory.halting`.
 * **Positive saturated predicates** are the finite-information observations:
   `indexObservationEquiv`, `factors_iff_finite_index`.
-* **§7.2.5.** For `t : B → B` the regular image of `(q, t ≫ q)` is a total relation
+* **§39.3.** For `t : B → B` the regular image of `(q, t ≫ q)` is a total relation
   (`nameRelation_isTotal`). It is the graph of a map exactly when `t ≫ q` respects denotation
   (`graphImage_functional_iff`). In the models it has a fixed point
   (`IndexTheory.fixedPoint`).
@@ -76,7 +76,7 @@ theorem Respects.reindex {q : B ⟶ P} {u : B ⊗ Γ ⟶ V} (h : Respects q u) (
 
 variable (q : B ⟶ P) [IsRegularEpi q]
 
-/-- **Proposition 7.10**: an arrow on names descends to `P`, uniquely, exactly when it respects
+/-- **Proposition 39.3**: an arrow on names descends to `P`, uniquely, exactly when it respects
 denotation. The codomain is unchanged, so a 2-classifier descends to a 2-classifier and a
 `Σ`-classifier to a `Σ`-classifier. -/
 theorem existsUnique_descent (u : B ⊗ Γ ⟶ V) :
@@ -111,14 +111,14 @@ theorem lift_descend (u : B ⊗ Γ ⟶ V) (h : Respects q u) (b : T ⟶ B) (γ :
     lift (b ≫ q) γ ≫ descend q u h = lift b γ ≫ u := by
   rw [← lift_whiskerRight, Category.assoc, whisker_descend]
 
-/-- **Proposition 7.10**: pullback and descent are inverse. -/
+/-- **Proposition 39.3**: pullback and descent are inverse. -/
 def descentEquiv (Γ V : C) : (P ⊗ Γ ⟶ V) ≃ {u : B ⊗ Γ ⟶ V // Respects q u} where
   toFun c := ⟨q ▷ Γ ≫ c, respects_comp q c⟩
   invFun u := descend q u.1 u.2
   left_inv _ := (descend_unique q _ _ rfl).symm
   right_inv u := Subtype.ext (whisker_descend q u.1 u.2)
 
-/-- **Proposition 7.10**, parameters: descent commutes with substitution. -/
+/-- **Proposition 39.3**, parameters: descent commutes with substitution. -/
 theorem descend_reindex (u : B ⊗ Γ ⟶ V) (h : Respects q u) (t : Δ ⟶ Γ) :
     descend q (B ◁ t ≫ u) (h.reindex t) = P ◁ t ≫ descend q u h := by
   refine (descend_unique q _ _ ?_).symm
@@ -133,7 +133,7 @@ theorem pre_kernelPair (V : C) : Code.pre (Z := V) q ≫ Code.pre (pullback.fst 
     Code.pre q ≫ Code.pre (pullback.snd q q) := by
   rw [Code.pre_comp, Code.pre_comp, pullback.condition]
 
-/-- **Proposition 7.10, internally**: `V^P` is the equalizer of the two restrictions of `V^B` to the
+/-- **Proposition 39.3, internally**: `V^P` is the equalizer of the two restrictions of `V^B` to the
 kernel pair of `q`. -/
 def descentIsLimit (V : C) : IsLimit (Fork.ofι (Code.pre (Z := V) q) (pre_kernelPair q V)) :=
   Fork.IsLimit.mk' _ fun s => by
@@ -213,7 +213,7 @@ theorem admissible_pull_cover_iff {X Y : C} (e : X ⟶ Y) [IsRegularEpi e] (D : 
     (holds_of_cover e k)
   rwa [Equiv.apply_symm_apply] at k'
 
-/-- **Proposition 7.10 for `Σ`-predicates**: the positive predicates on `P × Γ` are the positive
+/-- **Proposition 39.3 for `Σ`-predicates**: the positive predicates on `P × Γ` are the positive
 saturated predicates on names. -/
 def positivePredicateEquiv (Γ : C) : {D : Subobject (P ⊗ Γ) // Admissible ρ σ D} ≃
     {K : Subobject (B ⊗ Γ) // Admissible ρ σ K ∧ Saturated q K} where
@@ -238,7 +238,7 @@ theorem isDecidable_pull_cover_iff {X Y : C} (e : X ⟶ Y) [IsRegularEpi e] (D :
   rw [k] at h
   exact holds_of_cover e h
 
-/-- **Proposition 7.10 for decidable predicates**: the decidable predicates on `P × Γ` are the
+/-- **Proposition 39.3 for decidable predicates**: the decidable predicates on `P × Γ` are the
 decidable saturated predicates on names. -/
 def decidablePredicateEquiv (Γ : C) : {D : Subobject (P ⊗ Γ) // Truth.IsDecidable ρ D} ≃
     {K : Subobject (B ⊗ Γ) // Truth.IsDecidable ρ K ∧ Saturated q K} where
@@ -253,7 +253,7 @@ end Decidable
 
 end Descent
 
-/-! ## §7.2.5: the total relation of a name transformation -/
+/-! ## §39.3: the total relation of a name transformation -/
 
 namespace Relational
 
@@ -262,11 +262,11 @@ open Descent
 variable {C : Type u} [Category.{v} C] [Regular C] [CartesianMonoidalCategory C]
 variable {B D T Γ : C}
 
-/-- **§7.2.5**: the regular image of `(q, t ≫ q)` is a total semantic relation. -/
+/-- **§39.3**: the regular image of `(q, t ≫ q)` is a total semantic relation. -/
 theorem nameRelation_isTotal (q : B ⟶ D) [IsRegularEpi q] (t : B ⊗ Γ ⟶ B) :
     IsTotal (graphImage q (t ≫ q)) := isTotal_graphImage q _
 
-/-- **§7.2.5**: the relation is single valued, the graph of a semantic map, exactly when the
+/-- **§39.3**: the relation is single valued, the graph of a semantic map, exactly when the
 transformation respects denotation. -/
 theorem graphImage_functional_iff (q : B ⟶ D) (h : B ⊗ Γ ⟶ D) :
     (∀ ⦃T : C⦄ (x y y' : T ⟶ D) (γ : T ⟶ Γ), (graphImage q h).Factors (lift (lift x y) γ) →
@@ -299,7 +299,7 @@ variable {C : Type u} [Category.{v} C] [Regular C] [CartesianMonoidalCategory C]
 variable [MonoidalClosed C] {Ω : C} {ρ : SubobjectRepresentableBy Ω} {σ : Subobject Ω}
 variable [HasFiniteCoproducts C] {𝒩 : NumeralObject C}
 
-/-- **§7.2.4**, the consequences of Proposition 7.10 for every presentation `q : B ↠ P` of the
+/-- **§39.3**, the consequences of Proposition 39.3 for every presentation `q : B ↠ P` of the
 object of partial functions and every presentation of the object `W` of enumerable subsets. -/
 structure IndexTheory (hM : ModelPrinciples ρ σ 𝒩)
     (L : ∀ A : C, PartialMapClassifier ρ σ A) : Prop where
@@ -338,7 +338,7 @@ structure IndexTheory (hM : ModelPrinciples ρ σ 𝒩)
         ∀ ⦃T : C⦄ (c : T ⟶ B) (γ : T ⟶ Γ), lift (γ ≫ U) (c ≫ q) ≫ Points.observe σ
           (underlying (EnumerableSubsets.observed σ 𝒩 hM.dominance)).carrier
             (underlying (EnumerableSubsets.observed σ 𝒩 hM.dominance)).obs = lift c γ ≫ u
-  /-- **§7.2.5**: every name transformation has a fixed point after denotation. -/
+  /-- **§39.3**: every name transformation has a fixed point after denotation. -/
   fixedPoint : ∀ ⦃B : C⦄ (q : B ⟶ (pts (observed σ 𝒩 hM.dominance) : C)) [IsRegularEpi q]
     ⦃Γ : C⦄ (t : B ⊗ Γ ⟶ B),
       Locally Γ (fun S e => ∃ b : S ⟶ B, b ≫ q = (lift b e ≫ t) ≫ q)
@@ -413,7 +413,7 @@ def indexObservationEquiv {B : C} (q : B ⟶ (pts (observed σ 𝒩 hM.dominance
   (descentEquiv q Γ (σ : C)).symm.trans
     ((ihom.adjunction _).homEquiv _ _ |>.trans hM.computationObsIso.symm.homToEquiv)
 
-/-- **Finite information for indices** (the index form of Theorem 6.38). A positive saturated
+/-- **Finite information for indices** (the index form of Theorem 36.3). A positive saturated
 predicate holds at a name `c` exactly when it holds at the names of the principal ideal `↓g` of some
 finite graph `g` in the graph of `q(c)`. -/
 theorem factors_iff_finite_index {B : C} (q : B ⟶ (pts (observed σ 𝒩 hM.dominance) : C))
@@ -453,7 +453,7 @@ end Models
 
 namespace NativeComparison
 
-/-- **§§7.2.4–7.2.5 in the effective topos.** -/
+/-- **§39.3 in the effective topos.** -/
 theorem indexTheory : IndexTheory modelPrinciples.{v} partialMaps :=
   modelPrinciples.indexTheory partialMaps
 
@@ -461,7 +461,7 @@ end NativeComparison
 
 namespace Oracle
 
-/-- **§§7.2.4–7.2.5 in the oracle-effective toposes.** -/
+/-- **§39.3 in the oracle-effective toposes.** -/
 theorem indexTheory (Z : Set ℕ) : IndexTheory (modelPrinciples.{v} Z) (partialMaps Z) :=
   (modelPrinciples Z).indexTheory (partialMaps Z)
 

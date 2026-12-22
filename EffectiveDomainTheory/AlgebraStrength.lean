@@ -5,10 +5,10 @@ import EffectiveDomainTheory.LiftedAlgebras
 import EffectiveDomainTheory.DoctrineExponentials
 
 /-!
-# Strength and parameterized copairing in computational algebras (§6.5.4)
+# Strength and parameterized copairing in computational algebras (§34.4)
 
-The proof of Theorem 6.20 forms `Φ(f, a) = [η_Y, a]⋆ f` as an algebra morphism from Cartesian
-closure, the lifted monad and the copairing of Lemma 6.16. This file supplies the ingredients.
+The proof of Theorem 34.10 forms `Φ(f, a) = [η_Y, a]⋆ f` as an algebra morphism from Cartesian
+closure, the lifted monad and the copairing of Lemma 34.6. This file supplies the ingredients.
 
 * **Kleisli extension** in `AΣ` has the underlying arrow of Kleisli extension in `E`
   (`AlgebraLift.kleisliExt_arrow`).
@@ -257,7 +257,7 @@ def strength (X Y : (doctrine ρ σ).Algebra) :
 
 section Tensor
 
-/-- The finite products of `AΣ`, chosen (Theorem 4.9). -/
+/-- The finite products of `AΣ`, chosen (Theorem 13.2). -/
 local instance : CartesianMonoidalCategory (doctrine ρ σ).Algebra := algebraCartesian ρ σ
 
 /-- A morphism into a product is determined on carriers by its projections. -/
@@ -384,7 +384,7 @@ variable [HasFiniteCoproducts C] [HasBinaryCoproducts (doctrine ρ σ).Algebra]
 variable (hb : σ.Factors (Truth.bot ρ))
 
 include hb in
-/-- The injections of a sum of algebras exhibit its carrier as a disjoint union (Lemma 6.16). -/
+/-- The injections of a sum of algebras exhibit its carrier as a disjoint union (Lemma 34.6). -/
 theorem coprod_isDisjointUnion (Y X : (doctrine ρ σ).Algebra) : FiniteSums.IsDisjointUnion ρ
     (coprod.inl : Y ⟶ Y ⨿ X).f.arrow (coprod.inr : X ⟶ Y ⨿ X).f.arrow :=
   (isDisjointSum_of_isColimit hb Y X (coprodIsCoprod Y X)).union

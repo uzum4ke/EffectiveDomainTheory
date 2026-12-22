@@ -1,49 +1,51 @@
 import EffectiveDomainTheory.NumericalRice
 
 /-!
-# Effective continuous operators: Myhill–Shepherdson (Theorem 7.27, Corollary 7.28)
+# Effective continuous operators: Myhill–Shepherdson (Theorem 44.2, Corollary 44.3)
 
-Theorem 7.27 (Myhill–Shepherdson): "Let `t : N → N` be total recursive and extensional in the
-sense that `φ_e = φ_d ⇒ φ_{t(e)} = φ_{t(d)}`. The induced operation on partial recursive functions
+Theorem 44.2 (Myhill–Shepherdson): "Let `t : N → N` be total computable and extensional in the
+sense that `φ_e = φ_d ⇒ φ_{t(e)} = φ_{t(d)}`. The induced operation on partial computable functions
 extends uniquely to an effective Scott-continuous operation on the dcpo of all partial functions
-`N ⇀ N`. Categorically, restriction induces a bijection `EDcpoΣ(Eff)(F, F) ≅ Eff(PC, PC)` (7.13)."
+`N ⇀ N`. Categorically, restriction induces a bijection `EDcpoΣ(Eff)(F, F) ≅ Eff(PC, PC)` (44.1)."
 
-## The bijection (7.13)
+## The bijection (44.1)
 
 * `restrictEquiv`: **restriction to effective points is a bijection** `EDcpoΣ(F, F) ≅ (PC → PC)`,
-  by Corollary 6.39 (`IntrinsicTheory.extension`); `restrictEquiv_subsets` for `W`.
-* "An internal arrow `PC → PC` lifts on the projective cover `q : N ↠ PC` to a total recursive
-  `t : N → N`. Equality after `q` is exactly its extensionality": `exists_index_lift`,
-  `ext_of_index_lift`, and conversely `exists_unique_descent_index`, for every cover with a
-  given kernel pair (`programCover`, and `subsetsCover` for Corollary 7.28).
-* `myhillShepherdson`: **Theorem 7.27**, the unique effective Scott-continuous extension of the
-  operation induced by `t`; `myhillShepherdson_subsets`: **Corollary 7.28**.
+  by Corollary 36.4 (`IntrinsicTheory.extension`); `restrictEquiv_subsets` for `W`.
+* Theorem 44.2, proof: "The extensional map `qt` descends through the kernel pair of `q` to
+  `f : PC → PC`; conversely a map of effective points lifts through the modest program-name cover
+  by Lemma 4.2": `exists_unique_descent_index`, and conversely `exists_index_lift`, a lift to a
+  total `t : N → N` which is extensional (`ext_of_index_lift`), for every cover with a given
+  kernel pair (`programCover`, and `subsetsCover` for Corollary 44.3). The lift here uses
+  projectivity of the program cover, not the choice-free lift of Lemma 4.2.
+* `myhillShepherdson`: **Theorem 44.2**, the unique effective Scott-continuous extension of the
+  operation induced by `t`; `myhillShepherdson_subsets`: **Corollary 44.3**.
 
-## The finite-information matrix (7.14)–(7.15)
+## The finite-information matrix (44.2)–(44.3)
 
 For an extensional total recursive `t` (`CodeData`, finite graphs by list codes `ν(l)`):
 
 * `matrixStages`: **`c ⊆ F(φ_e)` is c.e. uniformly in `(e, c)`** (a staged semidecision of
   `ν(c) ⊆ φ_{t(e)}`), and **extensional in `e`** (`extensional_matrix`).
-* `progSub_apply`: **`F` is monotone on partial recursive functions** (Lemma 7.22 for the
+* `progSub_apply`: **`F` is monotone on partial recursive functions** (Lemma 43.1 for the
   matrix predicates).
-* **(7.14)** `M(b, c) ⇔ c ⊆ F(b)` at `j(b)`: rows are ideals of finite subgraphs (`matrix_lower`,
+* **(44.2)** `M(b, c) ⇔ c ⊆ F(b)` at `j(b)`: rows are ideals of finite subgraphs (`matrix_lower`,
   `matrix_empty`, `matrix_directed`) and the family is monotone in `b` (`matrix_mono`).
-* **(7.15) on effective programs** (`matrix_iff`): `c ⊆ F(f) ⇔ ∃b ⊆fin f (c ⊆ F(b))`, by
-  Theorem 7.24, with **the matrix witness transformations** (`matrixFreezeWitness_spec`,
+* **(44.3) on effective programs** (`matrix_iff`): `c ⊆ F(f) ⇔ ∃b ⊆fin f (c ⊆ F(b))`, by
+  Theorem 43.3, with **the matrix witness transformations** (`matrixFreezeWitness_spec`,
   `matrixExtendWitness_spec`): freezing and switching for the matrix predicates, uniform in `c`.
-* **(7.15) on ideals of finite graphs** (`extIdeal`): `F(I)(c) ⇔ ∃b [I(b) ∧ M(b, c)]` preserves
+* **(44.3) on ideals of finite graphs** (`extIdeal`): `F(I)(c) ⇔ ∃b [I(b) ∧ M(b, c)]` preserves
   unions (`extIdeal_iUnion`), sends ideals to ideals (`isIdeal_extIdeal`), agrees with `F` on
   effective programs (`extIdeal_eval`, the ideal of finite subgraphs of `φ_e`: `isIdeal_idealOf`,
   where finite unions of compatible finite input subgraphs supply directedness), and is the
   unique such operation determined by its values on finite principal ideals (`extIdeal_unique`).
-* **The external formula** `F(f) = ⋃_{b ⊆fin f} F(b)` (`extOp`), the union of the ideal (7.15)
+* **The external formula** `F(f) = ⋃_{b ⊆fin f} F(b)` (`extOp`), the union of the ideal (44.3)
   (`extOp_iff_extIdeal`): it agrees with `φ_{t(e)}` on
   `φ_e` (`extOp_eval`), is monotone (`extOp_mono`), and **its values are functional even for
   noncomputable `f`** (`extOp_functional`): two finite input subgraphs have a finite compatible
   union `b`, and monotonicity places both output pieces in `F(b)`.
-* **Corollary 7.28**, externally (`extOpSubsets`): `F(A) = ⋃{T(F) | F ⊆fin A}` agrees with
-  `W_{t(e)}` on `W_e` (`extOpSubsets_eval`), by Corollary 7.25 applied to the finite output
+* **Corollary 44.3**, externally (`extOpSubsets`): `F(A) = ⋃{T(F) | F ⊆fin A}` agrees with
+  `W_{t(e)}` on `W_e` (`extOpSubsets_eval`), by Corollary 43.5 applied to the finite output
   observations `n ∈ T(−)` (`memberStages`); it is monotone (`extOpSubsets_mono`) and unique
   by finite subset density (`extOpSubsets_unique`).
 -/
@@ -70,7 +72,7 @@ open Descent
 variable {p : RelativePCA ℕ} {o : Registers.Syntax}
 variable (R : RegisterRealization p o)
 
-/-! ## (7.13): effective maps are point maps -/
+/-! ## (44.1): effective maps are point maps -/
 
 /-- `F` of `RT(p)` as an observed dcpo. -/
 abbrev FObs : ObservedDcpo truthRepresentation (sigmaTruth.{0, v} p) :=
@@ -82,8 +84,8 @@ abbrev WObs : ObservedDcpo truthRepresentation (sigmaTruth.{0, v} p) :=
   EnumerableSubsets.observed (sigmaTruth.{0, v} p) (modelNumerals.{0, v} p)
     R.numerical.modelPrinciples.dominance
 
-/-- **(7.13)**: restriction to effective points is a bijection `EDcpoΣ(F, F) ≅ Eff(PC, PC)`
-(Corollary 6.39). -/
+/-- **(44.1)**: restriction to effective points is a bijection `EDcpoΣ(F, F) ≅ Eff(PC, PC)`
+(Corollary 36.4). -/
 def restrictEquiv : (FObs.{v} R ⟶ FObs.{v} R) ≃ (PC.{v} R ⟶ PC.{v} R) where
   toFun F := ptMap' F
   invFun f :=
@@ -95,7 +97,7 @@ def restrictEquiv : (FObs.{v} R ⟶ FObs.{v} R) ≃ (PC.{v} R ⟶ PC.{v} R) wher
   right_inv f :=
     ((R.numerical.modelPrinciples.intrinsicTheory (partialMaps R)).extension f).exists.choose_spec
 
-/-- **(7.13) for `W`**: `EDcpoΣ(W, W) ≅ Eff(PtΣ W, PtΣ W)`. -/
+/-- **(44.1) for `W`**: `EDcpoΣ(W, W) ≅ Eff(PtΣ W, PtΣ W)`. -/
 def restrictEquiv_subsets : (WObs.{v} R ⟶ WObs.{v} R) ≃ (PW.{v} R ⟶ PW.{v} R) where
   toFun F := ptMap' F
   invFun f := ((R.numerical.modelPrinciples.intrinsicTheory (partialMaps R)).extension_subsets
@@ -154,7 +156,7 @@ theorem ext_of_index_lift (hker : KernelPair q E) {t : ℕ → ℕ} (ht : Tracke
   exact (hker _ _).mp h₂ PUnit.unit
 
 /-- **An extensional total recursive `t` descends uniquely to an arrow `P → P`** (Proposition
-7.10, with the trivial parameter). -/
+39.3, with the trivial parameter). -/
 theorem exists_unique_descent_index [IsRegularEpi q] (hker : KernelPair q E) {t : ℕ → ℕ}
     (ht : Tracked p t) (hext : ∀ e d, E e d → E (t e) (t d)) :
     ∃! f : P ⟶ P, q ≫ f = numQ (numeralsMap.{v} t ht) ≫ q := by
@@ -184,9 +186,9 @@ theorem exists_unique_descent_index [IsRegularEpi q] (hker : KernelPair q E) {t 
 
 end Index
 
-/-! ## Theorem 7.27 and Corollary 7.28, internally -/
+/-! ## Theorem 44.2 and Corollary 44.3, internally -/
 
-/-- **Theorem 7.27 (Myhill–Shepherdson).** For a total recursive `t` that is extensional,
+/-- **Theorem 44.2 (Myhill–Shepherdson).** For a total recursive `t` that is extensional,
 `φ_e = φ_d ⇒ φ_{t(e)} = φ_{t(d)}`, the induced operation on partial recursive functions extends
 uniquely to an effective Scott-continuous operation `F → F`: its restriction to effective points
 satisfies `F(q(e)) = q(t(e))`. -/
@@ -204,7 +206,7 @@ theorem myhillShepherdson {t : ℕ → ℕ} (ht : Tracked p t)
   · rw [Equiv.eq_symm_apply]
     exact hfu _ hF
 
-/-- **Corollary 7.28.** Every tracked operation on indices of c.e. sets that respects `W_e = W_d`
+/-- **Corollary 44.3.** Every tracked operation on indices of c.e. sets that respects `W_e = W_d`
 has a unique effective Scott-continuous extension `W → W`. -/
 theorem myhillShepherdson_subsets {t : ℕ → ℕ} (ht : Tracked p t)
     (hext : ∀ e d, DomEq o e d → DomEq o (t e) (t d)) :
@@ -266,7 +268,7 @@ theorem extensional_matrix (ht : TotalIn o.oracle t)
 
 include D in
 /-- **`F` is monotone on partial recursive functions**: every finite piece of `F(f)` is a finite
-positive observation and persists under `f ⊆ g` (Lemma 7.22 for the matrix predicates). -/
+positive observation and persists under `f ⊆ g` (Lemma 43.1 for the matrix predicates). -/
 theorem progSub_apply (ht : TotalIn o.oracle t)
     (hext : ∀ e d, ProgEq o e d → ProgEq o (t e) (t d)) {e e' : ℕ}
     (hee : ProgSub o e e') : ProgSub o (t e) (t e') := by
@@ -276,10 +278,10 @@ theorem progSub_apply (ht : TotalIn o.oracle t)
     ((D.accepts_matrixStages ht c e).mpr hc)
   exact (D.accepts_matrixStages ht c e').mp k n m hnm
 
-/-! ### (7.14): `M(b, c) ⇔ c ⊆ F(b)` -/
+/-! ### (44.2): `M(b, c) ⇔ c ⊆ F(b)` -/
 
 variable (t) in
-/-- **The matrix (7.14)** on codes of finite graphs, `b` read through its canonical index
+/-- **The matrix (44.2)** on codes of finite graphs, `b` read through its canonical index
 `j(b)`. -/
 def Matrix (b c : ℕ) : Prop :=
   ∀ n m, D.δ ((n, m), c) = true → Registers.Eval o (t (D.code b)) n m
@@ -312,7 +314,7 @@ theorem matrix_mono (ht : TotalIn o.oracle t)
   D.progSub_apply ht hext (fun x y hxy => (D.eval_code b' x y).mpr
     (hbb x y ((D.eval_code b x y).mp hxy))) n m (h n m hnm)
 
-/-- **(7.15) on effective programs**: `c ⊆ F(f) ⇔ ∃b ⊆fin f (c ⊆ F(b))`, by Theorem 7.24 for the
+/-- **(44.3) on effective programs**: `c ⊆ F(f) ⇔ ∃b ⊆fin f (c ⊆ F(b))`, by Theorem 43.3 for the
 matrix predicate. -/
 theorem matrix_iff (ht : TotalIn o.oracle t)
     (hext : ∀ e d, ProgEq o e d → ProgEq o (t e) (t d)) (c e : ℕ) :
@@ -431,7 +433,7 @@ theorem extOp_functional (ht : TotalIn o.oracle t)
   exact (D.progSub_apply ht hext (D.progSub_code h₁₃) n m k₁).det
     (D.progSub_apply ht hext (D.progSub_code h₂₃) n m' k₂)
 
-/-! ### (7.15) on ideals of finite graphs -/
+/-! ### (44.3) on ideals of finite graphs -/
 
 /-- **An ideal of finite partial graphs**, as a predicate on list codes. -/
 structure IsIdeal (I : ℕ → Prop) : Prop where
@@ -465,10 +467,10 @@ theorem principal_eq_idealOf (b : ℕ) : D.principal b = D.idealOf (Registers.Ev
     fun h x y hxy => (D.eval_code b x y).mp (h x y hxy)⟩
 
 variable (t) in
-/-- **(7.15)**: the extension of the matrix to ideals, `F(I)(c) ⇔ ∃b [I(b) ∧ M(b, c)]`. -/
+/-- **(44.3)**: the extension of the matrix to ideals, `F(I)(c) ⇔ ∃b [I(b) ∧ M(b, c)]`. -/
 def extIdeal (I : ℕ → Prop) (c : ℕ) : Prop := ∃ b, I b ∧ D.Matrix t b c
 
-/-- **(7.15) agrees with `F` on effective programs**: `F(q(e))(c) ⇔ c ⊆ φ_{t(e)}`. -/
+/-- **(44.3) agrees with `F` on effective programs**: `F(q(e))(c) ⇔ c ⊆ φ_{t(e)}`. -/
 theorem extIdeal_eval (ht : TotalIn o.oracle t)
     (hext : ∀ e d, ProgEq o e d → ProgEq o (t e) (t d)) (e c : ℕ) :
     D.extIdeal t (D.idealOf (Registers.Eval o e)) c ↔
@@ -480,12 +482,12 @@ theorem extIdeal_mono {I I' : ℕ → Prop} (hII : ∀ b, I b → I' b) {c : ℕ
   let ⟨b, hb, hbc⟩ := h
   ⟨b, hII b hb, hbc⟩
 
-/-- **(7.15) preserves unions**, in particular directed unions of ideals. -/
+/-- **(44.3) preserves unions**, in particular directed unions of ideals. -/
 theorem extIdeal_iUnion {ι : Sort*} (I : ι → ℕ → Prop) (c : ℕ) :
     D.extIdeal t (fun b => ∃ k, I k b) c ↔ ∃ k, D.extIdeal t (I k) c :=
   ⟨fun ⟨b, ⟨k, hk⟩, hbc⟩ => ⟨k, b, hk, hbc⟩, fun ⟨k, b, hk, hbc⟩ => ⟨b, ⟨k, hk⟩, hbc⟩⟩
 
-/-- **The values of (7.15) are ideals**: rows of the matrix are ideals and the family is monotone,
+/-- **The values of (44.3) are ideals**: rows of the matrix are ideals and the family is monotone,
 so directedness of the input ideal gives directedness of the output. -/
 theorem isIdeal_extIdeal (ht : TotalIn o.oracle t)
     (hext : ∀ e d, ProgEq o e d → ProgEq o (t e) (t d)) {I : ℕ → Prop} (hI : D.IsIdeal I) :
@@ -502,7 +504,7 @@ theorem isIdeal_extIdeal (ht : TotalIn o.oracle t)
 
 /-- **Uniqueness of the extension**: an operation on ideals that is determined by its values on
 finite principal ideals (every ideal is the directed union of its finite principal ideals, and
-the operation preserves directed unions) and agrees with `F` on effective programs is (7.15). -/
+the operation preserves directed unions) and agrees with `F` on effective programs is (44.3). -/
 theorem extIdeal_unique {G : (ℕ → Prop) → ℕ → Prop}
     (hcont : ∀ I, D.IsIdeal I → ∀ c, G I c ↔ ∃ b, I b ∧ G (D.principal b) c)
     (hpts : ∀ e c, G (D.idealOf (Registers.Eval o e)) c ↔
@@ -513,7 +515,7 @@ theorem extIdeal_unique {G : (ℕ → Prop) → ℕ → Prop}
   rw [D.principal_eq_idealOf, hpts]
   rfl
 
-/-- **The external formula** `F(f) = ⋃_{b ⊆fin f} F(b)` is the union of the ideal (7.15). -/
+/-- **The external formula** `F(f) = ⋃_{b ⊆fin f} F(b)` is the union of the ideal (44.3). -/
 theorem extOp_iff_extIdeal (f : ℕ → ℕ → Prop) (n m : ℕ) :
     D.extOp t f n m ↔ ∃ c, D.δ ((n, m), c) = true ∧ D.extIdeal t (D.idealOf f) c := by
   constructor
@@ -525,7 +527,7 @@ theorem extOp_iff_extIdeal (f : ℕ → ℕ → Prop) (n m : ℕ) :
 
 end CodeData
 
-/-! ### Corollary 7.28, externally -/
+/-! ### Corollary 44.3, externally -/
 
 section Members
 
@@ -579,8 +581,8 @@ union of its values on the finite subsets `dom ν(b)` of the argument. -/
 def extOpSubsets (A : Set ℕ) : Set ℕ :=
   {n | ∃ b, (∀ x y, D.δ ((x, y), b) = true → x ∈ A) ∧ ∃ m, Registers.Eval o (t (D.code b)) n m}
 
-/-- **Corollary 7.28: the extension agrees with `T` on c.e. sets**, `T̂(W_e) = W_{t(e)}`, by
-Corollary 7.25 for each finite output observation. -/
+/-- **Corollary 44.3: the extension agrees with `T` on c.e. sets**, `T̂(W_e) = W_{t(e)}`, by
+Corollary 43.5 for each finite output observation. -/
 theorem extOpSubsets_eval (ht : TotalIn o.oracle t)
     (hext : ∀ e d, DomEq o e d → DomEq o (t e) (t d)) (e n : ℕ) :
     n ∈ D.extOpSubsets t {x | ∃ m, Registers.Eval o e x m} ↔ ∃ m, Registers.Eval o (t e) n m := by

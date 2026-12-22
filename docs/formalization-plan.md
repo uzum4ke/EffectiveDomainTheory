@@ -138,9 +138,24 @@ End the index with an **Extensions** section. It lists the Lean results that hav
 
 **Exit:** Every statement has a row, and every gap row names the milestone that closes it. Every identifier resolves. The module docstrings cite the new numbers. The root build passes.
 
+**Outcome.** [`docs/standalone-index.md`](standalone-index.md) has 261 rows for the 222 statements and a row for each of the 71 displays. 187 statement rows are complete. Each open row names its milestone.
+
+- **Folded gaps.** The rows found six gaps that no milestone covered. Each is now listed above or below:
+  - 5.4 (`Par(E)`), 6.2 (the restricted universal quantifier), 19.12 (the bijection) and (41.4) go to S9;
+  - 19.13 goes to S8;
+  - 38.17 goes to S5;
+  - S4 now also covers the modest-target clauses of 27.3 and 39.2, and S2 the `Eff` instance of 38.18(iv).
+- **Identifiers.** Every identifier in the index resolves at the commit of the index. Two upstream declarations live in upstream modules that the root does not import.
+- **Re-citation.** The module and declaration docstrings were re-cited by a script driven by the index's Earlier column, with a manual section map:
+  - where an earlier item maps to several standalone items, the declaration's own index row decides;
+  - two wrong earlier citations were corrected first (Definition 4.36 for 4.35, §3.9 for Proposition 3.9);
+  - "Bauer's Proposition 3.1" refers to the literature and was left unchanged;
+  - quoted manuscript text was brought into line with the standalone's wording.
+- **Extensions.** The modules listed under Extensions keep their earlier numbers. Each says so in its module docstring, and earlier citations in other modules name the earlier manuscript.
+
 ### S2 — Theorems A–C in `Eff`
 
-**Covers:** Theorems A, B and C. **Depends on:** S1 for A and B; S3, S4 and S6 for the full Theorem C.
+**Covers:** Theorems A, B and C, and the `Eff` instance of 38.18(iv). **Depends on:** S1 for A and B; S3, S4 and S6 for the full Theorem C.
 
 - **Three declarations.** State `theoremA_eff`, `theoremB_eff` and `theoremC_eff` in `Eff`, following the manuscript's wording sentence by sentence. Obtain them by specializing the generic and relative bundles through the native model (`NativeComparison`, in [`RelativeNative`](../EffectiveDomainTheory/RelativeNative.lean)). Use the intrinsic instance too: `NativeComparison.syntheticModel` and `NativeComparison.intrinsicTheory` in [`IntrinsicModels`](../EffectiveDomainTheory/IntrinsicModels.lean).
 - **Theorem A.** Keep the existing finite-return, Elgot and guarded-completion results. Obtain the recursion clauses in `Eff` from `Relative.theoremA_realizability` at `RT(K₁, K₁)`.
@@ -157,6 +172,7 @@ End the index with an **Extensions** section. It lists the Lean results that hav
   - detection of equality by effective points on the searchable comparison (`effectivePoints_map_injective`);
   - tracked substitution and quotation for finite descriptions (S6);
   - the delayed compiler.
+- **38.18(iv) in `Eff`.** Instantiate `CovPresOver.proj_isEquivalence` in [`CoveredSpans`](../EffectiveDomainTheory/CoveredSpans.lean) (S3) at `EffectiveDcpo.pointsFunctor` over the domains of 38.18, with the `Eff` instances `EffectiveToposModel.eff_*`.
 - **Extensions.** List the oracle and other relative results in the Extensions section of the index.
 
 **Exit:** The three declarations typecheck in `Eff`, and every sentence of each main theorem maps to a clause of them.
@@ -219,7 +235,7 @@ The root build passes. The axiom audit of all 364 declarations in the five modul
 
 ### S4 — Theorem C: fixed-carrier lifts without external choice
 
-**Covers:** 4.1, 4.2, 4.7–4.8, 25.5–25.6, 26.2, 27.1–27.2, 39.1(4). **Depends on:** S1.
+**Covers:** 4.1, 4.2, 4.7–4.8, 25.5–25.6, 26.2, 27.1–27.3, 39.1(4), 39.2. **Depends on:** S1.
 
 - **4.1 · The dependence on external choice.** Upstream's general projectivity proof is `exists_lift_of_partitioned` in [`Topos/Projective`](https://github.com/uzum4ke/EffectiveTopos/blob/b037068f0bdd7b4e9591458f12b909f8901ad632/EffectiveTopos/Topos/Projective.lean). It passes through `Assembly.realizer` in [`Assemblies/Partitioned`](https://github.com/uzum4ke/EffectiveTopos/blob/b037068f0bdd7b4e9591458f12b909f8901ad632/EffectiveTopos/Assemblies/Partitioned.lean), which selects witnesses with `Classical.choose`. Keep that route for arbitrary fixed targets. Formalize the converse that 4.1 states: give an external surjection constant names, and a projective lift of the identity splits it.
 - **4.2 · The lift by uniqueness.** Take a partitioned assembly `C`, a modest assembly cover `r : D ↠ Y` and a map `f : C → Y`.
@@ -235,6 +251,7 @@ The root build passes. The axiom audit of all 364 declarations in the five modul
   3. Run first-hit search.
 
   Prove termination exactly on `q⁻¹(dom f)`, and prove the value equation there. Compare with `exists_adequate` in [`RelativeEnhancement`](../EffectiveDomainTheory/RelativeEnhancement.lean), which uses projectivity.
+- **27.3, 39.2 · The modest-target clauses.** S3 represents each operation on arbitrary names (`CovPres.represents_hits`, `PCovPres.hom_denote_iterateHom`, `PCovPres.hom_denote_traceHom`). Lift the semantic domain classifier of 27.3 to a stream through the modest stream object by 4.2. Lift the squares of 39.2 to modest targets in the same way.
 - **25.5–25.6, 26.2 · Proof names.** For an ordinary relation, take the PER support cover of the pulled-back relation. Prove its modesty through the formula constructors. Reuse it for:
   - transport (`ProofCover.transport` in [`RelativeFormulas`](../EffectiveDomainTheory/RelativeFormulas.lean));
   - sequent witnesses;
@@ -252,7 +269,7 @@ Record the remaining classical dependencies against the commit tested, separatel
 
 ### S5 — Tracked assemblies, exposure and recursion
 
-**Covers:** 38.11–38.16, 41.2, 42.3. **Depends on:** S1.
+**Covers:** 38.11–38.17, 41.2, 42.3. **Depends on:** S1.
 
 - **38.11–38.16 · The P-category of tracked assemblies, before extensional equality.** The current `ImplementedMap` in [`RelativeCompilers`](../EffectiveDomainTheory/RelativeCompilers.lean) keeps a code evaluated on a designated name.
   - *Arrows.* Define arrows `(f, r)` satisfying the tracking law for every `a ⊩_X x`. Set `(f, r) ∼ (g, s)` when `f = g`.
@@ -266,6 +283,7 @@ Record the remaining classical dependencies against the commit tested, separatel
     - quotation.
   - *Covers.* Identify the PER support cover, and prove compatibility with refinement.
 - **38.15 · The test case.** Take the singleton realized by every numeral. The constant-zero and constant-one trackers have the same underlying map but different exposed maps. This rules out defining `Q` on the quotient by `∼`. Prove the terminal comparison with the chosen single-realizer terminal object.
+- **38.17 · Implemented presentations with trackers.** `ImplementedPresentation` in [`PresentationEnhancement`](../EffectiveDomainTheory/PresentationEnhancement.lean) keeps name maps but no trackers. Retain each carrier map with its tracker as an arrow of `TrAsm`, and restate `Relative.exists_implementedPresentation` in [`RelativeEnhancement`](../EffectiveDomainTheory/RelativeEnhancement.lean) with it.
 - **41.2, 42.3 · Exposure through the program cover.**
   - *The isomorphism.* Start from the program PER (`programNames_realizes_iff` in [`NumericalNames`](../EffectiveDomainTheory/NumericalNames.lean)). Prove that `e ↦ (q(e), e)` is a tracked isomorphism `ℕ ≅ Q(PC)` over `PC`, translating numeral representations explicitly.
   - *No section.* A section of the counit would decide equality by comparing indices. Testing equality with bottom would then separate bottom from the constant-zero function. That contradicts intrinsic Rice (`decision_computation` in [`IntrinsicHalting`](../EffectiveDomainTheory/IntrinsicHalting.lean)).
@@ -315,7 +333,7 @@ Record the remaining classical dependencies against the commit tested, separatel
 
 ### S8 — Effective-topos statements in place of results in sets
 
-**Covers:** 16.3, 16.6, 19.4, 20.4, 31.1, 31.4, the remark after 20.2, and every index row whose model is `Set`, `one-element` or `external`. **Depends on:** S1.
+**Covers:** 16.3, 16.6, 19.4, 19.13, 20.4, 31.1, 31.4, the remark after 20.2, and every index row whose model is `Set`, `one-element` or `external`. **Depends on:** S1.
 
 The earlier manuscript proved several examples and remarks in sets, where Σ = Ω. This manuscript states them in `Eff`. Keep the results in sets as extensions, and prove each statement in `Eff`.
 
@@ -330,6 +348,7 @@ The earlier manuscript proved several examples and remarks in sets, where Σ = �
   4. Test way-below at the top with the two chains. Only bottom passes both tests.
   5. Equip the internal dcpo with the constant observations.
 - **19.4.** Extend `coHalting_not_overt` in [`RelativeCountable`](../EffectiveDomainTheory/RelativeCountable.lean) to rule out every searchable presentation of the discrete nonhalting object. Every rounded ideal locally contains a basis element whose basic point lies below it, and discreteness forces equality. So the basic-point map is regular epic, and it would transfer overtness.
+- **19.13.** For an external real `α`, form the rounded ideal `I_α` as the regular image of the partitioned assembly `C_α = {(q, r) : q < r < α}`. It is a global element of `D` with support `{q : q < α}`. When the lower cut of `α` is not c.e., `I_α` does not factor through `Pt D`, by 19.12. Such `α` exist because there are only countably many programs.
 - **31.1.** On `Ω`, compare the constant observations with the Sierpiński observations. Suppose the naturality square for the terminal map were cartesian. It would identify Σ with Ω, which would make nonhalting semidecidable, contrary to 42.2. Pair this with the positive result 15.4 (S9).
 - **20.4.** [`RedundantBases`](../EffectiveDomainTheory/RedundantBases.lean) shows in sets that, for a redundant presentation, `r(b) ≪ I` need not imply `I(b)`. The witness is finite: two basis elements, with every row `{false}`. Prove it in `Eff`, or prove it in the generic interface together with its `Eff` instance.
 - **The remark after Proposition 20.2.** [`UnpresentedAlgebraic`](../EffectiveDomainTheory/UnpresentedAlgebraic.lean) argues in sets (σ = ⊤) that an effective algebraic object need not have the algebraic searchable presentation. Example 19.4 gives the `Eff` witness. The discrete nonhalting object is algebraic, since every element is compact, and it has no searchable presentation at all. Record that as the `Eff` proof.
@@ -347,9 +366,12 @@ The earlier manuscript proved several examples and remarks in sets, where Σ = �
 
 | Items | Work |
 | --- | --- |
-| 2.3, 6.4 | Package the factorization `factors_iff_arrow` in `InternalLogic` as `Σ_m ⊣ m*` for a mono `m`. Prove full faithfulness, maximality of the counit and coherent pasting. Apply the result to the maximal positive domain of each quantifier. Complete the pullback, composition and cover laws for relative compactness, alongside those for overtness in [`Overtness`](../EffectiveDomainTheory/Overtness.lean). |
+| 2.3, 6.2, 6.4 | Package the factorization `factors_iff_arrow` in `InternalLogic` as `Σ_m ⊣ m*` for a mono `m`. Prove full faithfulness, maximality of the counit and coherent pasting. Apply the result to the maximal positive domain of each quantifier. Complete the pullback, composition and cover laws for relative compactness, alongside those for overtness in [`Overtness`](../EffectiveDomainTheory/Overtness.lean). Define the universal quantifier restricted to positive maps, and prove its Beck–Chevalley equation (6.2). |
+| 5.4 | Name the restriction category `Par(E)` of partial maps with arbitrary mono domains in `Eff`. Instantiate `PartialMapClassifier.restriction` in [`Restriction`](../EffectiveDomainTheory/Restriction.lean) at σ = ⊤, through upstream `Partiality.all_isDominance` and `PartialSingleton.classifier`. |
 | 6.5–6.6 | Transfer finite-subset conjunction ([`FiniteQuantifiers`](../EffectiveDomainTheory/FiniteQuantifiers.lean)) to the internal family `Fin(n)`, with `n` varying over the base. Prove positivity for both quantifiers. Iterate the projection laws for finite products and dependent sums. |
 | 5.3, 33.1 | Compare classified partiality ([`PartialMapClassifier`](../EffectiveDomainTheory/PartialMapClassifier.lean)) with the option calculation in sets. An extent-preserving option representation would decide every semidecidable extent, including diagonal halting. Prove the output test by existential quantification over the domain witness. Show that substitution has the composite extent (5.2), and that it agrees with the observed calculation (`mem_diamondUp` in [`PredicateTransformers`](../EffectiveDomainTheory/PredicateTransformers.lean)). |
+| 19.12 | Prove the bijection `ED(1, D) ≅ Eff(1, Pt D)`: effective maps from the terminal observed dcpo (`ObservedDcpo.terminal` in [`EffectiveLimits`](../EffectiveDomainTheory/EffectiveLimits.lean)) are the global effective points `effGlobalPoints` of [`RationalPoints`](../EffectiveDomainTheory/RationalPoints.lean). |
+| 41.4 | Prove the remark after display (41.4): each row of the composition matrix (`FunctionObject.compMatrix` in [`CompositionMatrix`](../EffectiveDomainTheory/CompositionMatrix.lean)) is a principal ideal of finite graphs. |
 | 15.4 | Apply generator testing ([`EffectivePoints`](../EffectiveDomainTheory/EffectivePoints.lean)) to all `f_i*V` in the initial observation structure. A generalized element is effective exactly when each of its components is. This gives the pullback for a finite family, including the empty family. |
 | 4.9, 40.11 | Implement the finite-list run verifier `V` on coded steps and halting (`codes_next` in [`RegisterRecursion`](../EffectiveDomainTheory/RegisterRecursion.lean)). Reject invalid programs, empty or malformed runs, incorrect steps and wrong outputs. Check the initial configuration, and require every nonfinal configuration to be running. Translate to the step bound (`T` in [`RegisterPrograms`](../EffectiveDomainTheory/RegisterPrograms.lean)) by counting transitions. Translate back by keeping the prefix up to the first halt. Prove that `V` is primitive recursive and that its existential support is exactly the domain of universal evaluation. Keep the specified domain of a represented operation separate from raw convergence of its tracker. |
 | 43.4 | Extend the numeral-parameter result (`factors_iff_exists_code` in [`NumericalSemidecisions`](../EffectiveDomainTheory/NumericalSemidecisions.lean)) to every partitioned parameter object. Run switching and freezing uniformly on valid names. Show that the resulting classifiers agree on the kernel pair of the parameter cover. Descend them, and prove compatibility with reindexing. |

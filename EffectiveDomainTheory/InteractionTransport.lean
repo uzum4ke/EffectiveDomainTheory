@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.InteractionCategory
 
 /-!
-# Transport of the interaction category along a functor (Part I, Theorem 7.9)
+# Transport of the interaction category along a functor (Theorem 39.2)
 
 `SumComparison F S S'` is a comparison of the chosen finite coproducts of two categories along a
 functor `F : K ⥤ K'`. The functor preserves iteration when `F(f‡) = (F f)‡` along the comparison.
@@ -196,7 +196,7 @@ instance mapFunctor_essSurj [F.EssSurj] : (mapFunctor h).EssSurj where
   mem_essImage A := ⟨⟨F.objPreimage A.pos, F.objPreimage A.neg⟩,
     ⟨diagIso (F.objObjPreimageIso A.pos) (F.objObjPreimageIso A.neg).symm⟩⟩
 
-/-- **Theorem 7.9, last clause, general form.** An equivalence that preserves coproducts and
+/-- **Theorem 39.2, last clause, general form.** An equivalence that preserves coproducts and
 iteration induces an equivalence of interaction categories. -/
 instance mapFunctor_isEquivalence [F.IsEquivalence] : (mapFunctor h).IsEquivalence where
 

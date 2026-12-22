@@ -3,7 +3,7 @@ import EffectiveDomainTheory.IndexedLogic
 import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 
 /-!
-# Subobjects in a slice (§6.4.1)
+# Subobjects in a slice (§33.2)
 
 A subobject of `X → S` in `E/S` is the same as a subobject of `X` in `E`: monomorphisms over
 `S` are those with monic underlying map, and a generalized element over `S` factors through a

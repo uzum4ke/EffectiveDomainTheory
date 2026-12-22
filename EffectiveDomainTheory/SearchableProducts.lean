@@ -2,7 +2,7 @@ import EffectiveDomainTheory.RoundedSeparation
 import EffectiveDomainTheory.PositiveSpectra
 
 /-!
-# Products of searchable presentations (Appendix C.4)
+# Products of searchable presentations (§20.1)
 
 Let `(B, r)` and `(C, s)` be searchable presentations. On the product preorder `B × C` put
 
@@ -13,11 +13,11 @@ Each row is a product of ideals, hence an ideal. Interpolation follows by pairin
 intermediate witnesses (`prodR_idempotent`). This gives a searchable presentation
 (`IsSearchable.prod`).
 
-*Proposition C.4.1* (`prodIso`, `prodIsLimit`, `effectiveProdIsLimit`): the effective
+*Proposition 20.3* (`prodIso`, `prodIsLimit`, `effectiveProdIsLimit`): the effective
 dcpo of `r × s` is canonically the categorical product of `(D_r, O_r)` and `(D_s, O_s)`.
 
 * The projections are the effective maps of the matrices `(b, c) ↦ r(b)` and
-  `(b, c) ↦ s(c)` (Theorem 4.46). On a rounded ideal `K` of `B × C` they take the two
+  `(b, c) ↦ s(c)` (Theorem 20.1). On a rounded ideal `K` of `B × C` they take the two
   lower projections (`mem_fstHom`, `mem_sndHom`).
 * An ideal `K` equals the product of its two lower projections, by directedness and lower
   closure. Inhabitedness makes the projections of `I × J` recover `I` and `J`. Hence
@@ -28,7 +28,7 @@ dcpo of `r × s` is canonically the categorical product of `(D_r, O_r)` and `(D_
   This is an overt union of rectangle observations, the union being over the
   `Σ`-subfamily `{(b, c) | S(b, c)}` of the overt basis. Conversely the rectangles pull
   back to observations of `r × s`. So the observation structure of `r × s` is exactly
-  the one of Proposition 4.19 (`obs_iff`).
+  the one of Proposition 15.5 (`obs_iff`).
 -/
 
 noncomputable section
@@ -137,7 +137,7 @@ theorem prod_approx (p x : Γ ⟶ (R.prod S).B.carrier) :
 
 variable {R S}
 
-/-- Appendix C.4: the product of searchable presentations is searchable. The carrier is
+/-- §20.1: the product of searchable presentations is searchable. The carrier is
 overt, and `ρ × σ` is a conjunction of two `Σ`-valued relations. -/
 theorem IsSearchable.prod (hD : IsDominance ρ σ) (hR : R.IsSearchable σ)
     (hS : S.IsSearchable σ) : (R.prod S).IsSearchable σ where
@@ -260,7 +260,7 @@ theorem sndMatrix_admissible (hS : S.IsSearchable σ) :
 variable (hD : IsDominance ρ σ)
 
 /-- The first projection `D_{r×s} → D_r`, the effective map of `(b, c) ↦ r(b)`
-(Theorem 4.46). -/
+(Theorem 20.1). -/
 def fstHom (hR : R.IsSearchable σ) : (R.prod S).observed hD ⟶ R.observed hD :=
   ⟨(R.prod S).mapOf R (R.fstMatrix S),
     isEffectiveMap_mapOf hD hR fstMatrix_isRoundedArrow (fstMatrix_admissible hR)⟩
@@ -328,7 +328,7 @@ theorem mem_sndHom (hS : S.IsSearchable σ) (K : Γ ⟶ (R.prod S).rounded.carri
 
 end Projections
 
-/-! ## Proposition C.4.1 -/
+/-! ## Proposition 20.3 -/
 
 section Product
 
@@ -488,7 +488,7 @@ def roundedProdIso : (R.prod S).rounded ≅ R.rounded.product S.rounded where
   hom_inv_id := OmegaFunctor.ext (projPair_pairArrow hD hR hS)
   inv_hom_id := OmegaFunctor.ext (pairArrow_projPair hD hR hS)
 
-/-- Proposition C.4.1: `D_{r×s} ≅ D_r × D_s` as internal dcpos, with coordinatewise directed
+/-- Proposition 20.3: `D_{r×s} ≅ D_r × D_s` as internal dcpos, with coordinatewise directed
 suprema. -/
 def completionProdIso : (R.prod S).completion ≅ Ideal.productDcpo R.completion S.completion :=
   Monad.Algebra.isoMk (roundedProdIso hD hR hS) (projPair hD hR hS).map.h
@@ -521,7 +521,7 @@ theorem coordinate_comap_pair :
 
 include hR hS in
 /-- The rectangles of coordinate observations are among the generators of the product
-observation structure of Proposition 4.19. -/
+observation structure of Proposition 15.5. -/
 theorem rectMap_mem (x : Γ ⟶ R.B.carrier ⊗ S.B.carrier) :
     (ObservedDcpo.prod (R.observed hD) (S.observed hD)).obs.Factors (x ≫ R.rectMap S) := by
   have e : x ≫ R.rectMap S = (x ≫ lift (fst _ _ ≫
@@ -578,7 +578,7 @@ theorem mem_extension_pair {T : C} (t : T ⟶ (Upper.obj (R.prod S).B).carrier)
 
 include hR hS in
 /-- Every observation of `r × s` pulls back along `(I, J) ↦ I × J` to an observation of the
-product of Proposition 4.19. Its trace `S` is `Σ`-valued, so `{(b, c) | S(b, c)}` is an overt
+product of Proposition 15.5. Its trace `S` is `Σ`-valued, so `{(b, c) | S(b, c)}` is an overt
 subfamily of the overt basis. The pulled-back open is the union of rectangles over it. -/
 theorem pairMap_preserves {T : C} (V : T ⟶ (Upper.obj (R.prod S).rounded).carrier)
     (hV : ((R.prod S).obs σ).Factors V) :
@@ -612,8 +612,8 @@ theorem pairMap_preserves {T : C} (V : T ⟶ (Upper.obj (R.prod S).rounded).carr
   exact h
 
 include hR hS in
-/-- Proposition C.4.1: the observation structure of `r × s` is exactly the one of
-Proposition 4.19, read through `(I, J) ↦ I × J`. -/
+/-- Proposition 20.3: the observation structure of `r × s` is exactly the one of
+Proposition 15.5, read through `(I, J) ↦ I × J`. -/
 theorem obs_iff {T : C} (V : T ⟶ (Upper.obj (R.prod S).rounded).carrier) :
     ((R.prod S).obs σ).Factors V ↔
       (ObservedDcpo.prod (R.observed hD) (S.observed hD)).obs.Factors
@@ -630,8 +630,8 @@ theorem obs_iff {T : C} (V : T ⟶ (Upper.obj (R.prod S).rounded).carrier) :
 /-! ### The product -/
 
 include hR hS in
-/-- **Proposition C.4.1.** The effective dcpo of `r × s` is canonically the product of
-`(D_r, O_r)` and `(D_s, O_s)` (Proposition 4.19). The isomorphism is `K ↦ (π₁ K, π₂ K)`,
+/-- **Proposition 20.3.** The effective dcpo of `r × s` is canonically the product of
+`(D_r, O_r)` and `(D_s, O_s)` (Proposition 15.5). The isomorphism is `K ↦ (π₁ K, π₂ K)`,
 with inverse `(I, J) ↦ I × J`. -/
 def prodIso : (R.prod S).observed hD ≅ ObservedDcpo.prod (R.observed hD) (S.observed hD) where
   hom := projPair hD hR hS
@@ -647,7 +647,7 @@ def prodIso : (R.prod S).observed hD ≅ ObservedDcpo.prod (R.observed hD) (S.ob
     (prodIso hD hR hS).hom ≫ ObservedDcpo.prodSnd _ _ = sndHom hD hS :=
   ObservedDcpo.Hom.ext (Ideal.productLift_second _ _)
 
-/-- **Proposition C.4.1.** `D_{r×s}` with its two projections is a product of `D_r` and `D_s`
+/-- **Proposition 20.3.** `D_{r×s}` with its two projections is a product of `D_r` and `D_s`
 in effective dcpos with specified observations. -/
 def prodIsLimit : IsLimit (BinaryFan.mk (fstHom hD hR) (sndHom hD hS)) :=
   (ObservedDcpo.prodIsLimit (R.observed hD) (S.observed hD)).ofIsoLimit
@@ -657,7 +657,7 @@ def prodIsLimit : IsLimit (BinaryFan.mk (fstHom hD hR) (sndHom hD hS)) :=
       (by rw [BinaryFan.mk_snd, BinaryFan.mk_snd, Iso.symm_hom, ← prodIso_hom_snd hD hR hS,
         Iso.inv_hom_id_assoc]))
 
-/-- **Proposition C.4.1**, for effective dcpos (Theorem 4.14): `D_{r×s}` with its two
+/-- **Proposition 20.3**, for effective dcpos (Theorem 14.5): `D_{r×s}` with its two
 projections is a product of `D_r` and `D_s`. -/
 def effectiveProdIsLimit :
     IsLimit (BinaryFan.mk (EffectiveDcpo.ofObservedDcpo.map (fstHom hD hR))

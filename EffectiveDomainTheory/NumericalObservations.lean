@@ -2,21 +2,23 @@ import EffectiveDomainTheory.NumericalOperators
 import EffectiveDomainTheory.FiniteBounds
 
 /-!
-# Worked observations (§7.7.1)
+# Worked observations (§44.1)
 
-§7.7.1: "For fixed numerals `n, m`, the observation `V_{n,m}(I) = I({(n, m)})` tests whether a
-partial function returns `m` at `n`. Its code predicate is the c.e. set of indices for which that
+§44.1: "Begin with the test that a partial function takes the value `m` at `n`. For fixed
+numerals `n, m`, the corresponding observation `V_{n,m}(I) = I({(n, m)})` asks for a finite
+witness consisting of just one pair. Its code predicate is the c.e. set of indices for which that
 computation terminates with that value. Its upper finite trace is the decidable family of graphs
 containing `(n, m)`. The observation of being defined at `n` is `⋁_{m:N} V_{n,m}`; overtness of `N`
 supplies its semidecision. A conjunction of finitely many such tests records one finite graph,
-provided their outputs are consistent. In contrast, being undefined at a fixed input is not an
-effective Scott observation [...]. Nor is totality an extensional c.e. property. If it were,
-Lemma 7.23 applied to any total recursive function would produce a finite partial function that
-was total, which is impossible on `N`. [...] On the enumerable-set domain `W`, the basic test at a
-finite set `F` is `F ⊆ A`. A semidecision runs the finitely many membership searches in parallel
-until each has a hit. A general observation searches for one finite `F` in its c.e. trace and
+provided their outputs are consistent. Undefinedness at a fixed input fails upper closure: the
+empty function satisfies it, while its extension defined at that input does not. Consequently the
+predicate is not upward closed. Nor is totality an extensional c.e. property. If it were,
+Lemma 43.2 applied to any total computable function would produce a finite partial function that
+was total, which is impossible on `N`. [...] On the subset domain `W`, the basic test at a finite
+set `F` is `F ⊆ A`. A semidecision runs the finitely many membership searches in parallel until
+each has a hit. A general observation searches for one finite `F` in its c.e. trace and
 simultaneously verifies `F ⊆ A`. The witness is the finite set together with its membership hits,
-exactly as predicted by Corollary 7.25."
+exactly as predicted by Corollary 43.5."
 
 ## Finite graphs are finite
 
@@ -38,16 +40,16 @@ exactly as predicted by Corollary 7.25."
   tests `V_{n,m}` over `(n, m) ∈ ν(c)` is the staged semidecision of `ν(c) ⊆ φ_e`; inconsistent
   outputs are never jointly observed (`not_pointStages_inconsistent`).
 * `not_undefined_observation`: **undefinedness at `n` is not an effective Scott observation**: it
-  is not upward closed (Lemma 7.22, from the empty function to a function defined at `n`).
-* `not_totality_observation`: **totality is not an extensional c.e. property** (Lemma 7.23 and
+  is not upward closed (Lemma 43.1, from the empty function to a function defined at `n`).
+* `not_totality_observation`: **totality is not an extensional c.e. property** (Lemma 43.2 and
   `exists_undefined`).
 * `subsetStages`: **the basic test `F ⊆ A` of `W`** at `F = dom ν(l)`, a staged semidecision with
   parameter `l` whose stages verify the finitely many membership searches of the program
   `sharp(e, l)` (`eval_sharp`: it returns `ν(l)(n)` once `e` halts at `n`);
   `accepts_iff_exists_subsetStages`: **a general extensional observation of `W` searches for one
-  finite `F` in its trace and verifies `F ⊆ A`**, with the witnesses of Corollary 7.25
+  finite `F` in its trace and verifies `F ⊆ A`**, with the witnesses of Corollary 43.5
   (`freezeWitness_spec_dom`, `extendWitness_spec_dom`).
-* `extOpSubsets_iUnion`, `extOp_iUnion`: the external formulas of Corollary 7.28 and Theorem 7.27
+* `extOpSubsets_iUnion`, `extOp_iUnion`: the external formulas of Corollary 44.3 and Theorem 44.2
   preserve directed unions, since finite input subsets meet a directed union in one member.
 -/
 
@@ -260,7 +262,7 @@ theorem not_pointStages_inconsistent {n m m' e : ℕ} (hm : m ≠ m')
 
 /-- **Being undefined at `n` is not an effective Scott observation**: the empty function has the
 property, but a function defined at `n` extends it, so the property is not upward closed and no
-extensional semidecision accepts it (Lemma 7.22). -/
+extensional semidecision accepts it (Lemma 43.1). -/
 theorem not_undefined_observation (n : ℕ) {θ : ℕ → ℕ} (hθ : TotalIn o.oracle θ) {a : ℕ}
     (hext : Extensional o θ a) : ¬ ∀ e, Accepts θ a e ↔ ∀ m, ¬ Registers.Eval o e n m := by
   intro h
@@ -270,7 +272,7 @@ theorem not_undefined_observation (n : ℕ) {θ : ℕ → ℕ} (hθ : TotalIn o.
     (fun x y hxy => absurd hxy (not_eval_emptyIndex x y)) h₀
   exact (h c).mp h₁ 0 ((hc n 0).mp rfl)
 
-/-- **Totality is not an extensional c.e. property**: Lemma 7.23 applied to a total recursive
+/-- **Totality is not an extensional c.e. property**: Lemma 43.2 applied to a total recursive
 function would produce a finite partial function that was total. -/
 theorem not_totality_observation (R : RegisterRealization p o) {θ : ℕ → ℕ}
     (hθ : TotalIn o.oracle θ) {a : ℕ} (hext : Extensional o θ a) :
@@ -375,7 +377,7 @@ theorem extensionalDom_subsetStages (l : ℕ) : ExtensionalDom o D.subsetStages 
     (hed x).mp ((D.accepts_subsetStages l e).mp he x hx)
 
 /-- **A general observation of `W` searches for one finite `F` in its c.e. trace and verifies
-`F ⊆ A`** (Corollary 7.25, with the basic tests); the witnesses are the freezing and extension
+`F ⊆ A`** (Corollary 43.5, with the basic tests); the witnesses are the freezing and extension
 witness transformations `freezeWitness_spec_dom`, `extendWitness_spec_dom`. -/
 theorem accepts_iff_exists_subsetStages {θ : ℕ → ℕ} (hθ : TotalIn o.oracle θ) {a : ℕ}
     (hext : ExtensionalDom o θ a) (e : ℕ) :
@@ -385,7 +387,7 @@ theorem accepts_iff_exists_subsetStages {θ : ℕ → ℕ} (hθ : TotalIn o.orac
 
 /-! ## Directed continuity of the external formulas -/
 
-/-- **The external formula of Corollary 7.28 preserves directed unions**: a finite input subset of
+/-- **The external formula of Corollary 44.3 preserves directed unions**: a finite input subset of
 a directed union lies in one member. -/
 theorem extOpSubsets_iUnion (t : ℕ → ℕ) {ι : Type*} [Nonempty ι] {A : ι → Set ℕ}
     (hA : Directed (· ⊆ ·) A) : D.extOpSubsets t (⋃ i, A i) = ⋃ i, D.extOpSubsets t (A i) := by
@@ -400,7 +402,7 @@ theorem extOpSubsets_iUnion (t : ℕ → ℕ) {ι : Type*} [Nonempty ι] {A : ι
   · rintro ⟨i, b, hb, hm⟩
     exact ⟨b, fun x y h => Set.mem_iUnion.mpr ⟨i, hb x y h⟩, hm⟩
 
-/-- **The external formula of Theorem 7.27 preserves directed unions of graphs.** -/
+/-- **The external formula of Theorem 44.2 preserves directed unions of graphs.** -/
 theorem extOp_iUnion (t : ℕ → ℕ) {ι : Type*} [Nonempty ι] {f : ι → ℕ → ℕ → Prop}
     (hf : Directed (· ≤ ·) f) (n m : ℕ) :
     D.extOp t (fun x y => ∃ i, f i x y) n m ↔ ∃ i, D.extOp t (f i) n m := by

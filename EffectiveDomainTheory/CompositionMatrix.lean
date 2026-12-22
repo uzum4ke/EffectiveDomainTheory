@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.TotalityExample
 
 /-!
-# The finite-information matrix of composition (§6.1.1)
+# The finite-information matrix of composition (§30.1)
 
-§6.1.1 checks the composite `f ∘ g` of two elements of `F` by its finite-information matrix:
+§30.1 checks the composite `f ∘ g` of two elements of `F` by its finite-information matrix:
 "a finite output graph is produced precisely when a finite graph of the inner function and a
 finite graph of the outer function contain all the required intermediate values. The
 intermediate-value witnesses form an overt finite-data object."
@@ -141,7 +141,7 @@ theorem admissible_compMatrix : Admissible ρ σ (compMatrix ρ 𝒩) := by
   rw [← Truth.name_pull, Truth.sigma_iff_admissible, Truth.homEquiv_name] at h
   exact h
 
-/-- **§6.1.1: the matrix computes composition.** A finite graph `c` lies below `f ∘ g` exactly
+/-- **§30.1: the matrix computes composition.** A finite graph `c` lies below `f ∘ g` exactly
 when finite graphs `a ∈ g` and `b ∈ f` contain all the required intermediate values. -/
 theorem mem_comp_iff (f g : T ⟶ carrier ρ 𝒩) (c : T ⟶ (FiniteGraph.obj ρ 𝒩).carrier) :
     (pres ρ 𝒩).Mem c (lift f g ≫ (comp σ 𝒩 hD hbot hN).map.f.arrow) ↔

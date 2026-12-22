@@ -2,7 +2,7 @@ import EffectiveDomainTheory.IdealDoctrine
 import EffectiveDomainTheory.Dcpo
 
 /-!
-# Algebras of an ideal doctrine (§4.2, Definition 4.5)
+# Algebras of an ideal doctrine (§12, Definition 12.1)
 
 For an ideal doctrine `D` (for instance `JΣ`), an algebra is an Ω-category `A` with a
 structure map `a : D A → A` satisfying the unit and multiplication laws. The KZ property
@@ -10,7 +10,7 @@ identifies `a` with the supremum of the selected ideals: `a ⊣ η_A`. Conversel
 Ω-category whose selected ideals have suprema, in the sense of this adjunction, is an
 algebra. Algebra maps are the maps preserving the selected suprema, ordered pointwise.
 
-These are the arguments of §3.2.2 for ordinary ideals, carried out for the restricted
+These are the arguments of §8.2 for ordinary ideals, carried out for the restricted
 monad: only the unit and multiplication formulas and the KZ inequality are used.
 -/
 
@@ -30,7 +30,7 @@ variable {C : Type u} [Category.{v} C] [Regular C] [CartesianMonoidalCategory C]
 variable [MonoidalClosed C] {Ω Γ : C} {ρ : SubobjectRepresentableBy Ω}
 variable (D : IdealDoctrine ρ) {P Q R : OmegaCat ρ}
 
-/-- Definition 4.5: algebras of the doctrine, with algebra maps as morphisms. For `JΣ`
+/-- Definition 12.1: algebras of the doctrine, with algebra maps as morphisms. For `JΣ`
 these are the computational domains `AΣ`. -/
 abbrev Algebra := Monad.Algebra D.monad
 
@@ -99,7 +99,7 @@ theorem retract_unit_recognition (a : D.obj P ⟶ P) (unit : D.unit P ≫ a = �
       rw [value] at h'
       exact h'
 
-/-- Every algebra is separated (Lemma 4.3). -/
+/-- Every algebra is separated (Lemma 11.3). -/
 theorem algebra_separated (X : D.Algebra) : X.A.IsSeparated :=
   (D.retract_unit_recognition X.a X.unit).1
 

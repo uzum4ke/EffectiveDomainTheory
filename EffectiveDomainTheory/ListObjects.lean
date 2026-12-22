@@ -1,16 +1,16 @@
 import EffectiveDomainTheory.FiniteReturns
 
 /-!
-# Internal finite lists (§6.5.5)
+# Internal finite lists (§34.5)
 
-The witness comparisons of Lemma 6.23 are finite-list operations. This file constructs the object
+The witness comparisons of Lemma 34.13 are finite-list operations. This file constructs the object
 `A*` of finite lists of a topos with a natural numbers object, with its recursion principle.
 
 * A sequence is an element `s` of `(A + 1)ᴺ`. It has a first entry and a tail, and
   `a :: s` puts `a` in front (`ListObject.headSeq`, `ListObject.tailSeq`, `ListObject.consSeq`).
   A **finite list** is a pair `(n, s)` such that after the removal of `n` entries in `A` the
   sequence `s` is empty (`ListObject.obj`). This is an exact return in the sense of
-  Definition 6.18, so it is defined by recursion on `n`.
+  Definition 34.8, so it is defined by recursion on `n`.
 * `A*` has the empty list and `a :: l` (`ListObject.nil`, `ListObject.cons`), induction
   (`ListObject.induction`) and **recursion with parameters** (`ListObject.recP`, with the equations
   `recP_nil` and `recP_cons`; unique by `ListObject.induction_eq`).

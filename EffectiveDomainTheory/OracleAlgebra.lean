@@ -5,6 +5,10 @@ import Mathlib.Tactic.IntervalCases
 /-!
 # The oracle Kleene algebra `K₁^Z` (§C.1)
 
+This file is an extension: the standalone manuscript, *Synthetic Computability via Effective Domain
+Theory*, has no counterpart (see the Extensions section of `docs/standalone-index.md`). Its numbers
+refer to the earlier manuscript *Synthetic Algorithmic Information and Randomness*.
+
 Fix an external oracle `Z ⊆ ℕ`. §C.1 takes "the first Kleene pca with oracle application
 `e · n ≃ φ_e^Z(n)`". This file constructs it. A program is a number `e = ⟨t, a⟩`, where the tag
 `t` selects an instruction and `a` holds its arguments: constants, the identity, the successor,

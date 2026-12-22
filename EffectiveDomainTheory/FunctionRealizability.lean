@@ -5,6 +5,10 @@ import EffectiveDomainTheory.RelativeSearch
 /-!
 # Raw application in function realizability (Part I, Proposition C.3.1)
 
+This file is an extension: the standalone manuscript, *Synthetic Computability via Effective Domain
+Theory*, has no counterpart (see the Extensions section of `docs/standalone-index.md`). Its numbers
+refer to the earlier manuscript *Synthetic Algorithmic Information and Randomness*.
+
 Let `p` be a relative algebra over `K₂`: the absolute one, or the Kleene–Vesley pair `(K₂rec, K₂)`.
 The Baire assembly is the assembly of ambient names: each sequence is named by itself.
 

@@ -3,14 +3,14 @@ import EffectiveDomainTheory.RelativePrinciples
 import EffectiveDomainTheory.SearchableSquareCompat
 
 /-!
-# Domain lifting in the adequacy square of `RT(B, A)` (Corollary 5.18, Theorem 5.22)
+# Domain lifting in the adequacy square of `RT(B, A)` (Corollary 26.6, Theorem 29.1)
 
 "Lifting uses the tagged carrier": the presentation of `(D_r)⊥` has the basis `1 + B`
-(Theorem 4.53). In `RT(B, A)` the hypotheses `⊥ ∈ Σ` and overtness of `2` hold
+(Theorem 22.2). In `RT(B, A)` the hypotheses `⊥ ∈ Σ` and overtness of `2` hold
 (`Relative.bot_mem_sigma`, `Relative.two_overt`). The remaining one is that `1 + B` is modest when
 `B` is (`Relative.IsModestObject.onePlus`): it embeds into the assembly of tagged names
 `Relative.tagged X`, with names `⟨K I, K⟩` for the new point and `⟨K, c⟩` for the element named
-by `c`. As in Lemma 5.7, the algebra must have two distinct elements: over the one-element algebra
+by `c`. As in Lemma 24.1, the algebra must have two distinct elements: over the one-element algebra
 modest objects are subterminal, and `1 + 1` is not.
 
 * `Relative.liftedPresentation Y` is a tracked presentation of the lifted domain of a tracked
@@ -194,14 +194,14 @@ theorem not_degenerate_tensorUnit :
     PUnit.unit
 
 /-- Over the one-element algebra, `1 + B` is not modest when `B` has a global point: the new
-point and the old one are distinct, while a modest object is subterminal (Lemma 5.7). -/
+point and the old one are distinct, while a modest object is subterminal (Lemma 24.1). -/
 theorem not_modest_onePlus [Subsingleton A] {P : OmegaCat (truthRepresentation.{u, v} (p := p))}
     (b : 𝟙_ (RealizabilityObject.{u, max u v} p) ⟶ P.carrier) :
     ¬ IsModestObject (OnePlus.obj P).carrier := fun h =>
   not_degenerate_tensorUnit ((OnePlus.isDisjointUnion P).disjoint (𝟙 _) b
     (IsModestObject.subterminal h _ _))
 
-/-- **The lifting clause of Corollary 5.18 and Theorem 5.22 needs a nondegenerate pca.** Over the
+/-- **The lifting clause of Corollary 26.6 and Theorem 29.1 needs a nondegenerate pca.** Over the
 one-element algebra the one-point basis is modest, but its lift `1 + 1` is not. So `A_Σ,sp` is not
 closed under `L̃Σ` there, and the hypothesis `[Nontrivial A]` below cannot be dropped. -/
 theorem not_modest_onePlus_unit [Subsingleton A] :
@@ -218,7 +218,7 @@ variable [Nontrivial A]
 abbrev onePlusMod (P : ApMod.{u, v} p) : ApMod.{u, v} p :=
   ⟨SearchablePresentation.onePlus _ bot_mem_sigma two_overt P.obj, P.property.onePlus⟩
 
-/-- **Corollary 5.18 and Theorem 5.22**, domain lifting: a tracked presentation of the lifted
+/-- **Corollary 26.6 and Theorem 29.1**, domain lifting: a tracked presentation of the lifted
 domain. -/
 def liftedPresentation (Y : ApTrk.{u, v} p) : ApTrk.{u, v} p :=
   (trackedApprox.{u, v} p).objPreimage (onePlusMod ((trackedApprox.{u, v} p).obj Y))
@@ -230,7 +230,7 @@ def liftedPresentationIso (Y : ApTrk.{u, v} p) :
   (ObjectProperty.ι _).mapIso ((trackedApprox.{u, v} p).objObjPreimageIso
     (onePlusMod ((trackedApprox.{u, v} p).obj Y)))
 
-/-- **Corollary 5.18**, domain lifting: its completion is `(D_r)⊥`. -/
+/-- **Corollary 26.6**, domain lifting: its completion is `(D_r)⊥`. -/
 def liftedSemanticIso (Y : ApTrk.{u, v} p) :
     (toEffective (rosoliniDominance.{u, v} (p := p))).obj (interpretAp p (liftedPresentation Y)) ≅
       EffectiveDcpo.ofObservedDcpo.obj
@@ -241,7 +241,7 @@ def liftedSemanticIso (Y : ApTrk.{u, v} p) :
 variable (L : ∀ Y : RealizabilityObject.{u, max u v} p,
   PartialMapClassifier truthRepresentation.{u, v} (sigmaTruth.{u, v} p) Y)
 
-/-- **Theorem 5.22**, domain lifting in `RT(B, A)`: its Kleisli splitting is `L̃Σ A_r`. -/
+/-- **Theorem 29.1**, domain lifting in `RT(B, A)`: its Kleisli splitting is `L̃Σ A_r`. -/
 def liftedSplittingIso (Y : ApTrk.{u, v} p) :
     (kleisliSplitting (rosoliniDominance.{u, v} (p := p))).obj
         (interpretAp p (liftedPresentation Y)) ≅
@@ -269,7 +269,7 @@ def liftSplit : SplitMod.{u, v} p ⥤ SplitMod.{u, v} p :=
 def liftTracked : ApTrk.{u, v} p ⥤ ApTrk.{u, v} p :=
   (trackedSplittingEquiv.{u, v} p).functor ⋙ liftSplit L ⋙ (trackedSplittingEquiv.{u, v} p).inverse
 
-/-- **Theorem 5.22**, domain lifting on arrows: the presentation of domains carries lifting of
+/-- **Theorem 29.1**, domain lifting on arrows: the presentation of domains carries lifting of
 tracked presentations to `L̃Σ`, naturally in tracked rounded relations. -/
 def trackedLiftComparison : liftTracked.{u, v} L ⋙ (trackedSplittingEquiv.{u, v} p).functor ≅
     (trackedSplittingEquiv.{u, v} p).functor ⋙ liftSplit L :=

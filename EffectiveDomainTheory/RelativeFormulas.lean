@@ -2,11 +2,11 @@ import EffectiveDomainTheory.RelativeModels
 import EffectiveDomainTheory.IndexedLogic
 
 /-!
-# Witness presentations of positive relations (Part I, §5.3.2: Lemma 5.11, Corollary 5.12)
+# Witness presentations of positive relations (§25.2: Lemma 25.3, Corollary 25.4)
 
 Fix a context: a partitioned assembly `P` of names, an object `X` and a regular epimorphism
 `q : P ↠ X`. For a positive-geometric formula `φ` put `Q_φ = P ×_X ⟦φ⟧`. We construct a
-partitioned proof-name assembly `P_φ` over `P` by the clauses of §5.3.2:
+partitioned proof-name assembly `P_φ` over `P` by the clauses of §25.2:
 
 * equality: the subset of `P` on which the two evaluated names agree (`ProofCover.equality`);
 * an ordinary relation: the pullback of its proof-name endpoint along the term evaluators
@@ -24,13 +24,13 @@ Contexts are `NameContext`s, extended by a presented sort with `NameContext.exte
 (`Formula`) are built from these atoms and connectives, with `Formula.interp` the interpretation
 and `Formula.proofCover` the clause-by-clause proof object.
 
-* **Lemma 5.11**: every clause gives a `ProofCover`, so `P_φ → Q_φ` is regular epic for every
+* **Lemma 25.3**: every clause gives a `ProofCover`, so `P_φ → Q_φ` is regular epic for every
   formula (`Formula.cover_regularEpi`). For a context presented by an assembly cover, as with PER
   presentations of modest carriers, covers admit tracked equality transport
-  (`ProofCover.transport`, through Proposition 5.9). Any two covers of the same relation are
+  (`ProofCover.transport`, through Proposition 25.1). Any two covers of the same relation are
   compared by maps over the names (`ProofCover.compare`). In particular the substituted cover is
   compared with any cover of the pulled-back relation (`Formula.substitute_compare`).
-* **Corollary 5.12**: a sequent `φ ⊢ ψ` is valid iff there is a tracked map `P_φ → P_ψ` over
+* **Corollary 25.4**: a sequent `φ ⊢ ψ` is valid iff there is a tracked map `P_φ → P_ψ` over
   `P` (`Formula.sequent_valid_iff`). Existence is independent of the selected covers.
 -/
 
@@ -271,7 +271,7 @@ attribute [instance] ProofCover.partitioned
 
 variable {q : Assembly.quotientObject P ⟶ X}
 
-/-- **Lemma 5.11**: the canonical map `P_R → Q_R = P ×_X R` of a proof cover, a regular
+/-- **Lemma 25.3**: the canonical map `P_R → Q_R = P ×_X R` of a proof cover, a regular
 epimorphism from a projective object. -/
 def ProofCover.toProofNames {R : Subobject X} (N : ProofCover q R) : ProofNames q R where
   obj := Assembly.quotientObject N.obj
@@ -284,7 +284,7 @@ def ProofCover.toProofNames {R : Subobject X} (N : ProofCover q R) : ProofNames 
     N.toProofNames.endpoint = Assembly.quotientMap N.endpoint := by
   simp [ProofNames.endpoint, ProofCover.toProofNames, Subobject.isoOfEq]
 
-/-- Lemma 5.11 and Corollary 5.12: proof covers of `R ≤ S` are related by tracked maps over the
+/-- Lemma 25.3 and Corollary 25.4: proof covers of `R ≤ S` are related by tracked maps over the
 names exactly when `R ≤ S`. -/
 theorem ProofCover.le_iff [IsRegularEpi q] {R S : Subobject X} (N : ProofCover q R)
     (M : ProofCover q S) : R ≤ S ↔ ∃ t : N.obj ⟶ M.obj, t ≫ M.endpoint = N.endpoint := by
@@ -296,7 +296,7 @@ theorem ProofCover.le_iff [IsRegularEpi q] {R S : Subobject X} (N : ProofCover q
   · rintro ⟨t, ht⟩
     exact ⟨t, by rw [← quotientMap_comp, ht]⟩
 
-/-- Lemma 5.11: any two covers of the same interpreted relation are compared by tracked maps
+/-- Lemma 25.3: any two covers of the same interpreted relation are compared by tracked maps
 over the names in both directions. -/
 theorem ProofCover.compare [IsRegularEpi q] {R : Subobject X} (N M : ProofCover q R) :
     (∃ t : N.obj ⟶ M.obj, t ≫ M.endpoint = N.endpoint) ∧
@@ -431,7 +431,7 @@ def ProofCover.sup {R S : Subobject X} (N : ProofCover q R) (M : ProofCover q S)
     · rw [← sumInr_desc N.endpoint M.endpoint, quotientMap_comp]
       exact imageSubobject_comp_le _ _
 
-/-- **Lemma 5.11**: the canonical map `P_R → Q_R = P ×_X R` of a proof cover is regular epic. -/
+/-- **Lemma 25.3**: the canonical map `P_R → Q_R = P ×_X R` of a proof cover is regular epic. -/
 theorem ProofCover.cover_regularEpi {R : Subobject X} (N : ProofCover q R) :
     ∃ c : Assembly.quotientObject N.obj ⟶
         ((Subobject.pullback q).obj R : RealizabilityObject.{u, max u v} p),
@@ -441,7 +441,7 @@ theorem ProofCover.cover_regularEpi {R : Subobject X} (N : ProofCover q R) :
 
 end Covers
 
-/-- **Lemma 5.11**, equality transport. For a context presented by an assembly cover
+/-- **Lemma 25.3**, equality transport. For a context presented by an assembly cover
 `q : P ↠ X`, every proof cover admits a tracked equality-transport operation: a proof over a
 name `a` together with an equality name `(a, a')` yields a proof over `a'`. -/
 theorem ProofCover.transport {P X : Assembly.{u, max u v} p} [Assembly.IsPartitioned P]
@@ -557,7 +557,7 @@ def Formula.interp : {Γ : NameContext.{u, v} p} → Formula Γ → Subobject Γ
   | _, .disj φ ψ => φ.interp ⊔ ψ.interp
   | _, .ex S φ => (Subobject.«exists» (fst _ S.obj)).obj φ.interp
 
-/-- The proof-name object `P_φ` over `P⃗x`, built clause by clause (§5.3.2). -/
+/-- The proof-name object `P_φ` over `P⃗x`, built clause by clause (§25.2). -/
 def Formula.proofCover : {Γ : NameContext.{u, v} p} → (φ : Formula Γ) →
     ProofCover Γ.cover φ.interp
   | _, .eq a b f g hf hg => ProofCover.equality a b f g hf hg
@@ -571,7 +571,7 @@ def Formula.proofCover : {Γ : NameContext.{u, v} p} → (φ : Formula Γ) →
   | _, .disj φ ψ => φ.proofCover.sup ψ.proofCover
   | _, .ex _ φ => φ.proofCover.exists
 
-/-- **Lemma 5.11** (Formula covers). For every formula, the canonical map `P_φ → Q_φ`, from the
+/-- **Lemma 25.3** (Formula covers). For every formula, the canonical map `P_φ → Q_φ`, from the
 proof-name object to `Q_φ = P⃗x ×_{X⃗x} ⟦φ⟧` over `P⃗x`, is regular epic. -/
 theorem Formula.cover_regularEpi {Γ : NameContext.{u, v} p} (φ : Formula Γ) :
     ∃ c : Assembly.quotientObject φ.proofCover.obj ⟶
@@ -580,7 +580,7 @@ theorem Formula.cover_regularEpi {Γ : NameContext.{u, v} p} (φ : Formula Γ) :
         Assembly.quotientMap φ.proofCover.endpoint :=
   φ.proofCover.cover_regularEpi
 
-/-- **Lemma 5.11**, substitution. Substituting the cover of `φ` along a tracked context map and
+/-- **Lemma 25.3**, substitution. Substituting the cover of `φ` along a tracked context map and
 any cover of the substituted relation are compared by tracked maps over the names, in both
 directions. -/
 theorem Formula.substitute_compare {Γ Δ : NameContext.{u, v} p} (φ : Formula Δ)
@@ -593,14 +593,14 @@ theorem Formula.substitute_compare {Γ Δ : NameContext.{u, v} p} (φ : Formula 
         s ≫ (φ.proofCover.substitute t t' ht).endpoint = M.endpoint :=
   (φ.proofCover.substitute t t' ht).compare M
 
-/-- **Corollary 5.12** (Lifting inclusions of presented relations). The sequent `φ ⊢ ψ` is valid
+/-- **Corollary 25.4** (Lifting inclusions of presented relations). The sequent `φ ⊢ ψ` is valid
 internally iff there is a tracked map `P_φ → P_ψ` over `P⃗x`. -/
 theorem Formula.sequent_valid_iff {Γ : NameContext.{u, v} p} (φ ψ : Formula Γ) :
     φ.interp ≤ ψ.interp ↔ ∃ t : φ.proofCover.obj ⟶ ψ.proofCover.obj,
       t ≫ ψ.proofCover.endpoint = φ.proofCover.endpoint :=
   φ.proofCover.le_iff ψ.proofCover
 
-/-- **Corollary 5.12**, independence of the selected covers: for any proof covers of `⟦φ⟧` and
+/-- **Corollary 25.4**, independence of the selected covers: for any proof covers of `⟦φ⟧` and
 `⟦ψ⟧`, the existence of a tracked map over `P⃗x` is equivalent to validity. -/
 theorem Formula.sequent_valid_iff_of_covers {Γ : NameContext.{u, v} p} (φ ψ : Formula Γ)
     (N : ProofCover Γ.cover φ.interp) (M : ProofCover Γ.cover ψ.interp) :

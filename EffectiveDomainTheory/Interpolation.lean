@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.Approximation
 
 /-!
-# Interpolation and compact free generators (§3.3)
+# Interpolation and compact free generators (§9)
 
 Scott preservation by ⇓ identifies the union of the ideals ⇓b for
 b ∈ ⇓x with ⇓x. Taking a member of this union gives a local

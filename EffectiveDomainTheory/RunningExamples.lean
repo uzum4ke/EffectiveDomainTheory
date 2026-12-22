@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.GuardedExecution
 
 /-!
-# A loop and its temporal information (Example 6.29)
+# A loop and its temporal information (Example 34.20)
 
 * **The loop which always continues**, `f = η ι_X : X → L_Σ(Y + X)` (`FiniteReturns.loop`). Every
   `H_n` is `X` (`loop_survive`) and every `R_n` is `0` (`loop_returns_isInitial`,

@@ -3,7 +3,7 @@ import EffectiveDomainTheory.ChainSuprema
 import EffectiveDomainTheory.Rosolini
 
 /-!
-# The model principles of the synthetic model theorem (§6.6.2)
+# The model principles of the synthetic model theorem (§35.2)
 
 The manuscript uses Bauer's development through one cited theorem, and isolates the principles on
 which that development rests: *Countable Choice*, *Markov's principle* and the *Enumeration axiom*.
@@ -18,7 +18,7 @@ numerals object `N` and a class `Σ ⊆ Ω`.
 * `IsRosolini`: the elements of `Σ` are the truth values `∃n. D(n)` with `D` decidable, so `Σᴺ` is
   the object of countable subsets of `N`.
 
-`ModelPrinciples` collects them. Consequences that are used in §6.6–6.7:
+`ModelPrinciples` collects them. Consequences that are used in §§35–36:
 
 * `ModelPrinciples.bot_mem`, `ModelPrinciples.overt_two`: `⊥ ∈ Σ`, and the chain `2` is overt.
 * `ModelPrinciples.stable`: the members of `Σ` are `¬¬`-stable.
@@ -76,7 +76,7 @@ def IsRosolini (𝒩 : NumeralObject C) : Prop :=
       pull e P = existsOn 𝒩.N D)
 
 variable (ρ σ) in
-/-- The model principles of §6.6.2, for the dominance `Σ` of a topos with numerals `N`. -/
+/-- The model principles of §35.2, for the dominance `Σ` of a topos with numerals `N`. -/
 structure ModelPrinciples (𝒩 : NumeralObject C) : Prop where
   /-- `Σ` is a dominance. -/
   dominance : IsDominance ρ σ

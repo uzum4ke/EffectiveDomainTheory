@@ -8,39 +8,40 @@ import EffectiveDomainTheory.RecursionWitnesses
 import EffectiveDomainTheory.IntrinsicModels
 
 /-!
-# Theorem A (dominance-selected completion)
+# Theorem A (admitted completion and execution)
 
-Part I of *Synthetic Algorithmic Information and Randomness* says that the proof of Theorem A is
-given in Theorems 4.2, 4.9, 4.55, 6.20, 6.22 and 6.28 and Propositions 4.4 and 4.6. This file
-collects those results. Each conjunct restates a declaration proved earlier. Nothing new is
-constructed here.
+The standalone manuscript, *Synthetic Computability via Effective Domain Theory*, constructs the
+completion of Theorem A in Theorem 11.2 and proves its algebra and execution clauses in
+Propositions 11.4 and 12.2 and Theorems 13.2, 23.1, 34.10, 34.12 and 34.19. This file collects
+those results. Each conjunct restates a declaration proved earlier. Nothing new is constructed
+here.
 
 * `theoremA`. This holds for any dominance `Σ`.
   * The admitted ideals define a locally monotone KZ monad `JΣ` whose values are posets, with a
-    monad morphism `j : JΣ ↪ Idl` that is monic in each component (Theorem 4.2).
+    monad morphism `j : JΣ ↪ Idl` that is monic in each component (Theorem 11.2).
   * `JΣ` is the largest internal submonad of ideal completion for which `Σ` has the admitted
-    suprema computed through `i`. It is terminal among them over `Idl` (Proposition 4.4).
-  * `AΣ = Alg(JΣ)` is cartesian closed (Theorem 4.9).
-  * Free algebras on posets are algebraic (Definition 4.5, `isAlgebraic_free`).
+    suprema computed through `i`. It is terminal among them over `Idl` (Proposition 11.4).
+  * `AΣ = Alg(JΣ)` is cartesian closed (Theorem 13.2).
+  * Free algebras on posets are algebraic (Definition 12.1, `isAlgebraic_free`).
   * Continuous algebras are those with `t_A ⊣ a_A`, and `a_A ⊣ η_A` always holds. The adjoint
-    satisfies the equations of Proposition 4.6. `Spl(AΣ) ≃ Kar Kl(JΣ)` as locally ordered
-    categories (Proposition 4.6).
+    satisfies the equations of Proposition 12.2. `Spl(AΣ) ≃ Kar Kl(JΣ)` as locally ordered
+    categories (Proposition 12.2).
   * There is a distributive law `JΣ LΣ ⇒ LΣ JΣ`. The monad it induces on `AΣ` lies over `LΣ`
-    (Theorem 4.55, Corollary 4.56).
-* `TheoremARecursion`. These are the clauses that hold in the recursion setting of §6.5, a
+    (Theorem 23.1, Corollary 23.2).
+* `TheoremARecursion`. These are the clauses that hold in the recursion setting of §34, a
   Rosolini-dominant topos with overt `N`. `theoremA_recursion` proves them there.
   * Complete Elgot iteration on `LΣ` over `E` and on its lift to `AΣ` is given by exact finite
-    returns. The same operation supplies both structures (Theorem 6.20).
+    returns. The same operation supplies both structures (Theorem 34.10).
   * Iteration is the least solution. On the function algebras it is the intrinsic
-    least-fixed-point operator of Proposition 6.17, and it agrees with semantic lifting
-    (Theorem 6.20).
-  * The Kleisli category `KΣ` carries the coproduct execution trace (6.17) (Theorem 6.22).
+    least-fixed-point operator of Proposition 34.7, and it agrees with semantic lifting
+    (Theorem 34.10).
+  * The Kleisli category `KΣ` carries the coproduct execution trace (34.9) (Theorem 34.12).
   * The finite returns are the completed strata of `Run(f)`, and the guarded entering process
-    has its normal form (Proposition 6.26). Finite completion gives `f‡` and the trace
-    (Theorem 6.28). For algebra morphisms the completions are the operations of `AΣ`.
+    has its normal form (Proposition 34.17). Finite completion gives `f‡` and the trace
+    (Theorem 34.19). For algebra morphisms the completions are the operations of `AΣ`.
 * `Relative.theoremA_realizability`. The clauses of `TheoremARecursion` hold in every relative
   realizability model `RT(B, A)`. There `Σ` is a dominance containing `⊥` and `N` is overt
-  (Theorem 5.5). `L` is the constructed partial-map classifier, and the finite coproducts of `E`
+  (Theorem 4.8). `L` is the constructed partial-map classifier, and the finite coproducts of `E`
   and of `AΣ` are those constructed in `FiniteSums` and `AlgebraSums`.
 -/
 
@@ -61,15 +62,15 @@ variable [MonoidalClosed C] {Ω : C} {ρ : SubobjectRepresentableBy Ω} {σ : Su
 
 /-- **Theorem A, the completion clauses.**
 * `JΣ` is a locally monotone KZ monad on internal posets. The inclusions `j_P : JΣ P ↪ Idl P`
-  form a monad morphism (Theorem 4.2).
+  form a monad morphism (Theorem 11.2).
 * It is the largest submonad of ideal completion for which `Σ` has the admitted suprema
-  computed through `i`, and it is terminal among them (Proposition 4.4).
-* `AΣ` is cartesian closed (Theorem 4.9). Free algebras are algebraic.
+  computed through `i`, and it is terminal among them (Proposition 11.4).
+* `AΣ` is cartesian closed (Theorem 13.2). Free algebras are algebraic.
 * Continuous algebras are characterized by `t_A ⊣ a_A ⊣ η_A`, and
-  `Spl(AΣ) ≃ Kar Kl(JΣ)` as locally ordered categories (Proposition 4.6): the comparison
+  `Spl(AΣ) ≃ Kar Kl(JΣ)` as locally ordered categories (Proposition 12.2): the comparison
   functor `karoubiToSplit` is an equivalence and preserves and reflects the order on arrows.
 * There is a distributive law `JΣ LΣ ⇒ LΣ JΣ`, which lifts partiality to `AΣ`
-  (Theorem 4.55, Corollary 4.56). -/
+  (Theorem 23.1, Corollary 23.2). -/
 theorem theoremA (hD : IsDominance ρ σ) (L : ∀ A : C, PartialMapClassifier ρ σ A) :
     (∀ {P Q : OmegaCat ρ} {f g : P ⟶ Q}, f ≤ g →
       (Admitted.monad ρ σ).map f ≤ (Admitted.monad ρ σ).map g) ∧
@@ -134,21 +135,21 @@ variable [HasFiniteCoproducts C] [HasFiniteCoproducts (Admitted.doctrine ρ σ).
 /-- **Theorem A, the recursion clauses**, for a dominance `Σ` with `⊥ ∈ Σ`, overt numerals `N`
 and partial-map classifiers `L`.
 * `LΣ` is a complete Elgot monad on `E` whose iteration is the classifying map of the exact
-  finite returns (Theorem 6.20, (6.13)–(6.16)). It is the least solution of `[η, b]⋆ f ≤ b`.
+  finite returns (Theorem 34.10, (34.5)–(34.8)). It is the least solution of `[η, b]⋆ f ≤ b`.
 * The lift of `LΣ` to `AΣ` is a complete Elgot monad whose iteration has the iteration in `E` as
-  underlying arrow (Theorem 6.20: the same finite-return operation supplies both structures).
+  underlying arrow (Theorem 34.10: the same finite-return operation supplies both structures).
 * On the function algebras, `(−)‡ : [X, LΣ(Y + X)]Σ → [X, LΣ Y]Σ` is the algebra morphism given
-  by the least-fixed-point operator of Proposition 6.17. It is the least solution, and its values
-  are the iteration by finite returns (Theorem 6.20).
-* Iteration agrees with semantic lifting through `K(D⊥) ≅ LΣ(K D)` (Theorem 6.20).
-* `KΣ = Kl(LΣ on AΣ)` carries a trace for `+`, given by (6.17) (Theorem 6.22).
+  by the least-fixed-point operator of Proposition 34.7. It is the least solution, and its values
+  are the iteration by finite returns (Theorem 34.10).
+* Iteration agrees with semantic lifting through `K(D⊥) ≅ LΣ(K D)` (Theorem 34.10).
+* `KΣ = Kl(LΣ on AΣ)` carries a trace for `+`, given by (34.9) (Theorem 34.12).
 * The running object is the guarded fixed object `Run(f) ≅ ▷_X Ψ_f(Run(f))`, unique up to the
-  unique isomorphism of fixed objects (Proposition 6.26). The finite returns are the completed
+  unique isomorphism of fixed objects (Proposition 34.17). The finite returns are the completed
   strata of `Run(f)`, and the finite completion of `Run(f)` is `f‡`. The guarded entering
   process `GExec_U(h)` has its normal form, and its finite completion is `Tr^U(h)`
-  (Proposition 6.26, Theorem 6.28, (6.20)).
+  (Proposition 34.17, Theorem 34.19, (34.12)).
 * For algebra morphisms these finite completions are the underlying arrows of `f‡` and of the
-  trace of `KΣ` (Theorem 6.28). -/
+  trace of `KΣ` (Theorem 34.19). -/
 def TheoremARecursion (hD : IsDominance ρ σ) (hb : σ.Factors (Truth.bot ρ))
     {𝒩 : NumeralObject C} (hN : Overt ρ σ 𝒩.N) (L : ∀ A : C, PartialMapClassifier ρ σ A) :
     Prop :=
@@ -200,8 +201,8 @@ def TheoremARecursion (hD : IsDominance ρ σ) (hb : σ.Factors (Truth.bot ρ))
   (∀ {X Y U : (Admitted.doctrine ρ σ).Algebra} (h : X ⨿ U ⟶ (algebraMonad hD L).obj (Y ⨿ U)),
     (execFamily 𝒩 hD hb (carrierMap hD hb h)).finComp L hN = (traceHom hD hb hN h).f.arrow)
 
-/-- **Theorem A, the recursion clauses** hold in the recursion setting of §6.5 (Theorems 6.20,
-6.22 and 6.28, Proposition 6.26). -/
+/-- **Theorem A, the recursion clauses** hold in the recursion setting of §34 (Theorems 34.10,
+34.12 and 34.19, Proposition 34.17). -/
 theorem theoremA_recursion (hD : IsDominance ρ σ) (hb : σ.Factors (Truth.bot ρ))
     {𝒩 : NumeralObject C} (hN : Overt ρ σ 𝒩.N) (L : ∀ A : C, PartialMapClassifier ρ σ A) :
     TheoremARecursion hD hb hN L :=
@@ -233,7 +234,7 @@ open CategoryTheory CategoryTheory.Limits
 variable {A : Type u} (p : RelativePCA A)
 
 /-- **Theorem A, the recursion clauses in `RT(B, A)`.** In every relative realizability model
-`Σ` is a dominance with `⊥ ∈ Σ` and `N` is overt (Theorem 5.5), so the complete Elgot
+`Σ` is a dominance with `⊥ ∈ Σ` and `N` is overt (Theorem 4.8), so the complete Elgot
 structure, the execution trace and finite completion of guarded running processes of
 `TheoremARecursion` exist there. `L` is the constructed partial-map classifier. -/
 theorem theoremA_realizability :

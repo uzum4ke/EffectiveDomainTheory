@@ -1,11 +1,11 @@
 import EffectiveDomainTheory.NumericalOperatorExamples
 
 /-!
-# The matrix of the internal Myhill–Shepherdson extension ((7.14), (7.15), Corollary 7.28)
+# The matrix of the internal Myhill–Shepherdson extension ((44.2), (44.3), Corollary 44.3)
 
-The proof of Theorem 7.27 defines the semidecidable relation `M(b, c) ⇔ c ⊆ F(b)` on finite
-graphs (7.14), where `b` is read through its canonical index `j(b)`, and extends it by Theorem 4.46
-to the effective map `F(I)(c) ⇔ ∃b [I(b) ∧ M(b, c)]` (7.15). Corollary 7.28 says that the unique
+The proof of Theorem 44.2 defines the semidecidable relation `M(b, c) ⇔ c ⊆ F(b)` on finite
+graphs (44.2), where `b` is read through its canonical index `j(b)`, and extends it by Theorem 20.1
+to the effective map `F(I)(c) ⇔ ∃b [I(b) ∧ M(b, c)]` (44.3). Corollary 44.3 says that the unique
 extension "is given by the union of its values on finite subsets of the argument". This file
 proves these statements for the internal extensions of `NumericalOperators`, at every ideal of
 finite data and in every context. The Set-level operators `CodeData.extIdeal`, `CodeData.extOp`
@@ -13,16 +13,16 @@ and `CodeData.extOpSubsets` of that file are the same formulas read on external 
 
 * `ApproximationPresentation.mem_map_iff_basic`: a Scott-continuous map out of a rounded
   completion is the union of its values on the basic points, `c ∈ F(I) ⇔ ∃b [I(b) ∧ c ∈ F(r(b))]`.
-  The proof uses (4.12), `I = ⋁_{b ∈ I} r(b)`, preservation of this supremum, and Theorem 4.36:
+  The proof uses (19.2), `I = ⋁_{b ∈ I} r(b)`, preservation of this supremum, and Theorem 19.2:
   directed suprema of rounded ideals are unions.
 * `mem_map_iff_principal`: for every effective map `F → F`, `c ⊆ F(I) ⇔ ∃b [I(b) ∧ c ⊆ F(↓b)]`,
   and `mem_map_iff_principal_subsets` for `W → W`.
-* `myhillShepherdson_mem_iff`: **(7.14)–(7.15) for the extension of Theorem 7.27**. If `F`
+* `myhillShepherdson_mem_iff`: **(44.2)–(44.3) for the extension of Theorem 44.2**. If `F`
   restricts to `t` on the program cover, then `c ⊆ F(I) ⇔ ∃b [I(b) ∧ c ⊆ φ_{t(j(b))}]`. Its
   matrix is `M(b, c) ⇔ c ⊆ F(b)` at the canonical index `j(b)`.
-* `myhillShepherdson_matrix`: **Theorem 7.27 with its matrix**. The unique extension exists, and
-  it satisfies (7.15) with the matrix (7.14).
-* `myhillShepherdson_subsets_union`: **Corollary 7.28 as stated**. The unique effective
+* `myhillShepherdson_matrix`: **Theorem 44.2 with its matrix**. The unique extension exists, and
+  it satisfies (44.3) with the matrix (44.2).
+* `myhillShepherdson_subsets_union`: **Corollary 44.3 as stated**. The unique effective
   Scott-continuous extension of a tracked extensional operation on indices of c.e. sets is the
   union of its values on the finite subsets of the argument.
 -/
@@ -52,8 +52,8 @@ namespace ApproximationPresentation
 variable {R R' : ApproximationPresentation ρ}
 
 /-- **A Scott-continuous map is the union of its values on basic points**:
-`c ∈ F(I) ⇔ ∃b [I(b) ∧ c ∈ F(r(b))]`. By (4.12) `I = ⋁_{b ∈ I} r(b)`; `F` preserves this
-supremum, and directed suprema of rounded ideals are unions (Theorem 4.36). -/
+`c ∈ F(I) ⇔ ∃b [I(b) ∧ c ∈ F(r(b))]`. By (19.2) `I = ⋁_{b ∈ I} r(b)`; `F` preserves this
+supremum, and directed suprema of rounded ideals are unions (Theorem 19.2). -/
 theorem mem_map_iff_basic (F : R.completion ⟶ R'.completion) (I : Γ ⟶ R.rounded.carrier)
     (c : Γ ⟶ R'.B.carrier) :
     R'.Mem c (I ≫ F.f.arrow) ↔ Locally Γ (fun T e => ∃ b : T ⟶ R.B.carrier,
@@ -126,7 +126,7 @@ theorem graphCode_graphPrincipal (D : CodeData.{v} R) :
     graphCode R D.tracked_δ D.enumEqDecision D.tracked_E ≫ programCover R = graphPrincipal R :=
   graphCode_principal R D.graphDecision D.tracked_δ D.enumEqDecision D.tracked_E
 
-/-- **(7.15) for every effective map `F → F`**: `c ⊆ F(I) ⇔ ∃b [I(b) ∧ c ⊆ F(↓b)]`, for every
+/-- **(44.3) for every effective map `F → F`**: `c ⊆ F(I) ⇔ ∃b [I(b) ∧ c ⊆ F(↓b)]`, for every
 ideal `I` of finite graphs, in every context. -/
 theorem mem_map_iff_principal (F : FObs.{v} R ⟶ FObs.{v} R) {T : RealizabilityObject.{0, v} p}
     (I : T ⟶ FunctionObject.carrier truthRepresentation (modelNumerals.{0, v} p))
@@ -171,12 +171,12 @@ theorem mem_map_iff_principal_subsets (F : WObs.{v} R ⟶ WObs.{v} R)
   rw [ApproximationPresentation.mem_map_iff_basic F.map]
   exact Iff.of_eq (congrArg (Locally T) (funext fun S => funext fun e => by simp only [hb]))
 
-/-! ## Theorem 7.27 and Corollary 7.28 with their matrices -/
+/-! ## Theorem 44.2 and Corollary 44.3 with their matrices -/
 
-/-- **(7.14)–(7.15) for the Myhill–Shepherdson extension.** If an effective map `F : F → F`
+/-- **(44.2)–(44.3) for the Myhill–Shepherdson extension.** If an effective map `F : F → F`
 restricts to `t` on the program cover, `F(q(e)) = q(t(e))`, then
 `c ⊆ F(I) ⇔ ∃b [I(b) ∧ M(b, c)]` for every ideal `I`, where `M(b, c) ⇔ c ⊆ φ_{t(j(b))}` is the
-matrix (7.14) at the canonical index `j(b)` of the finite graph `b`. -/
+matrix (44.2) at the canonical index `j(b)` of the finite graph `b`. -/
 theorem myhillShepherdson_mem_iff (D : CodeData.{v} R) {t : ℕ → ℕ} (ht : Tracked p t)
     {F : FObs.{v} R ⟶ FObs.{v} R}
     (hF : programCover R ≫ ptMap' F = numQ (numeralsMap.{v} t ht) ≫ programCover R)
@@ -199,9 +199,9 @@ theorem myhillShepherdson_mem_iff (D : CodeData.{v} R) {t : ℕ → ℕ} (ht : T
   rw [mem_map_iff_principal R F]
   exact Iff.of_eq (congrArg (Locally T) (funext fun S => funext fun e => by simp only [hb]))
 
-/-- **Theorem 7.27 with its finite-information matrix.** For a total recursive `t` that is
+/-- **Theorem 44.2 with its finite-information matrix.** For a total recursive `t` that is
 extensional, the induced operation on partial recursive functions has a unique effective
-Scott-continuous extension `F → F`. The extension is given by (7.15) with the matrix (7.14):
+Scott-continuous extension `F → F`. The extension is given by (44.3) with the matrix (44.2):
 `c ⊆ F(I) ⇔ ∃b [I(b) ∧ c ⊆ φ_{t(j(b))}]`, for every ideal `I` of finite graphs. -/
 theorem myhillShepherdson_matrix (D : CodeData.{v} R) {t : ℕ → ℕ} (ht : Tracked p t)
     (hext : ∀ e d, ProgEq o e d → ProgEq o (t e) (t d)) :
@@ -220,7 +220,7 @@ theorem myhillShepherdson_matrix (D : CodeData.{v} R) {t : ℕ → ℕ} (ht : Tr
   obtain ⟨F, hF, hu⟩ := myhillShepherdson R ht hext
   exact ⟨F, ⟨hF, fun I c => myhillShepherdson_mem_iff R D ht hF I c⟩, fun G hG => hu G hG.1⟩
 
-/-- **Corollary 7.28 as stated.** Every tracked operation on indices of c.e. sets that respects
+/-- **Corollary 44.3 as stated.** Every tracked operation on indices of c.e. sets that respects
 `W_e = W_d` has a unique effective Scott-continuous extension `W → W`. It is given by the union
 of its values on the finite subsets of the argument: `c ⊆ F(A) ⇔ ∃b [A(b) ∧ c ⊆ F(↓b)]`, for
 every ideal `A` of finite subsets. -/

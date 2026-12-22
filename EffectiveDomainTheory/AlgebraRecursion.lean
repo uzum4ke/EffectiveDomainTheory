@@ -5,7 +5,7 @@ import EffectiveDomainTheory.RoundedPoints
 import EffectiveDomainTheory.LiftedAlgebras
 
 /-!
-# Recursion in computational algebras (§6.5.2, Proposition 6.17)
+# Recursion in computational algebras (§34.2, Proposition 34.7)
 
 Let `A` be a pointed algebra of `JΣ` and let `N` be overt. The powers `fⁿ(⊥)` of `f ∈ [A, A]Σ`
 form an increasing sequence (`powers`), whose lower ideal is admitted, so its supremum exists:
@@ -23,9 +23,9 @@ form an increasing sequence (`powers`), whose lower ideal is admitted, so its su
 * **Parameterized Conway iteration.** For `F : X × A → A` put `F† = lfp_A ∘ Λ(F)` (`dagger`). It
   is the least solution of `F(x, a) = a` (`dagger_isLeast`), and it is a Conway operator on
   pointed algebras (`PointedAlgebra.conway`), which gives a trace (`PointedAlgebra.trace`).
-* **Comparison.** The comparison `K : EDcpoΣ(E) → AΣ` of Theorem 4.32 preserves products
+* **Comparison.** The comparison `K : EDcpoΣ(E) → AΣ` of Theorem 18.1 preserves products
   (`pointProductIso`) and least elements (`comparisonPoint`), and it carries the operator of
-  Theorems 6.11 and 6.13 to this one: `K(F†) = (K F)†` (`comparison_dagger`).
+  Theorems 34.1 and 34.3 to this one: `K(F†) = (K F)†` (`comparison_dagger`).
 -/
 
 noncomputable section
@@ -185,7 +185,7 @@ theorem lfp_preservesSup : (doctrine ρ σ).map (lfpFunctor b hN) ≫ A.a =
     have hle := (doctrine ρ σ).le_sup A hk'
     simpa only [M, Category.assoc, lfpFunctor_arrow] using hle
 
-/-- **Proposition 6.17: `lfp_A : [A, A]Σ → A` is an algebra morphism.** -/
+/-- **Proposition 34.7: `lfp_A : [A, A]Σ → A` is an algebra morphism.** -/
 def lfp : (doctrine ρ σ).functionAlgebra A A ⟶ A where
   f := lfpFunctor b hN
   h := lfp_preservesSup b hN
@@ -415,7 +415,7 @@ theorem whiskerRight_eq {X Y : PointedAlgebra ρ σ} (h : Y ⟶ X) (A : PointedA
 /-- The symmetry of the cartesian product. -/
 instance braided : BraidedCategory (PointedAlgebra ρ σ) := .ofCartesianMonoidalCategory
 
-/-- **Proposition 6.17: parameterized Conway iteration on pointed algebras.** -/
+/-- **Proposition 34.7: parameterized Conway iteration on pointed algebras.** -/
 def conway (hN : Overt ρ σ 𝒩.N) : ConwayOperator (PointedAlgebra ρ σ) where
   dagger {X A} F := dagger hN (X := X.obj) (A := A.obj) F A.bottom
   fixed {X A} F := dagger_fixed hN (X := X.obj) (A := A.obj) F A.bottom
@@ -554,8 +554,8 @@ theorem comparisonMap_value (F : ObservedDcpo.prod X D ⟶ D) (x : T ⟶ (pts X 
 
 variable (hN : Overt ρ σ 𝒩.N)
 
-/-- **Proposition 6.17, last clause.** Under the semantic comparison, the parameterized iteration
-of algebras is the operator of Theorems 6.11 and 6.13: `K(F†) = (K F)†`. -/
+/-- **Proposition 34.7, last clause.** Under the semantic comparison, the parameterized iteration
+of algebras is the operator of Theorems 34.1 and 34.3: `K(F†) = (K F)†`. -/
 theorem comparison_dagger (F : ObservedDcpo.prod X D ⟶ D) (hb : HasEffectiveBottom D) :
     (pointAlgebra hD).map (ObservedDcpo.dagger hN F hb) =
       dagger hN (comparisonMap hD F) (comparisonPoint hD hb) := by

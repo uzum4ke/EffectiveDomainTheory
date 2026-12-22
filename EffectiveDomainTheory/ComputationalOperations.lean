@@ -3,7 +3,7 @@ import EffectiveDomainTheory.DiscreteDecisions
 import EffectiveDomainTheory.AdmittedUniversal
 
 /-!
-# The typed computational operations (Part I, Theorem 7.8(2) and §7.2.2)
+# The typed computational operations (Theorem 39.1(2) and §39.1)
 
 The operations of a computational signature, as morphisms of `JΣ`-algebras on the actual function
 objects.
@@ -16,7 +16,7 @@ objects.
   discrete poset is principal (`discrete_principal`), so the structure is canonical
   (`discrete_structure_unique`), and every arrow out of `C` is an algebra map (`discreteDesc`).
 * `Operations.test`: the positive observation `Σ ⇀ 1`, defined exactly on the true values.
-* `evaluator_value`, `specialization_code`, `constant_code`: the same operations on names (§7.2.2).
+* `evaluator_value`, `specialization_code`, `constant_code`: the same operations on names (§39.1).
 * `CompSort`, `compSignature`, `compModel`: the computational signature with typed evaluation,
   composition, specialization, observations, least solutions, Elgot iteration and feedback, and its
   semantic model over any family of domains and parameter objects.
@@ -472,7 +472,7 @@ inductive PartialOp (ι κ : Type) : Type
   | observe (a : CompSort ι κ)
 
 open CompSort in
-/-- **The computational signature** of Theorem 7.8(2). -/
+/-- **The computational signature** of Theorem 39.1(2). -/
 def compSignature {ι κ : Type} (base : ι → Prop) : ComputationalSignature where
   Sorts := CompSort ι κ
   Total := TotalOp (κ := κ) base

@@ -1,18 +1,20 @@
 import EffectiveDomainTheory.OracleAlgebra
 
 /-!
-# Register programs (§7.4)
+# Register programs (§3.1)
 
-§7.4 opens: "Fix a finite register-program syntax with instructions for increment, zero test with
-decrement, jumps, and halt. Finite instruction lists have primitive-recursive codes. Invalid codes
-are interpreted as a permanently looping program." §7.8 adds "register programs with an
-oracle-query instruction". This file fixes both syntaxes and their semantics.
+§3.1: "We fix a finite register-program syntax with instructions for increment, zero test with
+decrement, jumps, and halt. Finite instruction lists have primitive recursive codes. Invalid codes
+are interpreted as a permanently looping program." The earlier manuscript, *Synthetic Algorithmic
+Information and Randomness*, adds in its §7.8 "register programs with an oracle-query
+instruction"; the standalone manuscript has no counterpart. This file fixes both syntaxes and
+their semantics.
 
 * `Instr`: `inc r`, `dec r l` (if register `r` is zero jump to `l`, else decrement it), `jump l`,
   `halt`, and the oracle query `query r`, which replaces the contents `x` of register `r` by
   `χ_Z(x)`.
-* `Syntax`: `none` is the plain syntax of §7.4, where `query` is not an instruction; `some Z` is the
-  syntax with oracle `Z` of §7.8.
+* `Syntax`: `none` is the plain syntax of §3.1, where `query` is not an instruction; `some Z` is the
+  syntax with oracle `Z` of the earlier §7.8.
 * Codes: an instruction has a code `⟨tag, arguments⟩` (`Instr.code`), and a program is a list of
   instruction codes (`Program.code`). Every number is the code of a list of numbers (`decodeList`,
   a bijection). A number is a valid program code when each entry decodes to an instruction of the
@@ -20,7 +22,7 @@ oracle-query instruction". This file fixes both syntaxes and their semantics.
 * Semantics: a configuration is a program counter and a register file. Registers not mentioned
   contain `0`. The input is placed in register `0` and the output is read from register `0`. A
   configuration has halted when the counter reaches a `halt` instruction or leaves the program.
-* `T o e n s m` (display (7.5)): the code `e` is valid and its program, started on `n`, has halted
+* `T o e n s m` (display (3.1)): the code `e` is valid and its program, started on `n`, has halted
   after `s` steps with output `m`. `Eval o e n m` is `∃ s, T o e n s m`, the graph of `φ_e`, and it
   is functional (`Eval.det`). `T` is monotone in `s` (`T.mono`).
 * `phi o e` is the partial function `φ_e`. An invalid code loops (`phi_invalid`).
@@ -54,8 +56,8 @@ inductive Instr where
 /-- Programs are finite instruction lists. -/
 abbrev Program := List Instr
 
-/-- A syntax: `none` is the plain register syntax of §7.4, `some Z` the syntax with an oracle-query
-instruction for `Z` (§7.8). -/
+/-- A syntax: `none` is the plain register syntax of §3.1, `some Z` the syntax with an oracle-query
+instruction for `Z` (the earlier §7.8). -/
 abbrev Syntax := Option (Set ℕ)
 
 /-- The oracle consulted by a syntax. The plain syntax never consults it. -/
@@ -290,7 +292,7 @@ theorem halted_steps {Z : Set ℕ} {P : Program} {c : Config} {s t : ℕ} (hst :
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hst
   rw [steps_add, steps_of_halted h]
 
-/-- **The Kleene predicate (7.5).** The code `e` is valid, and its program, started on `n`, has
+/-- **The Kleene predicate (3.1).** The code `e` is valid, and its program, started on `n`, has
 halted after `s` steps with output `m`. -/
 def T (o : Syntax) (e n s m : ℕ) : Prop :=
   ∃ P, ofCode? o e = some P ∧ Halted o.oracle P (steps o.oracle P s (init n)) ∧

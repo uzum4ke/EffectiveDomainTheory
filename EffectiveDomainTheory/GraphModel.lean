@@ -5,6 +5,10 @@ import EffectiveDomainTheory.IntrinsicModels
 /-!
 # Scott's graph model (Part I, Proposition C.3.2)
 
+This file is an extension: the standalone manuscript, *Synthetic Computability via Effective Domain
+Theory*, has no counterpart (see the Extensions section of `docs/standalone-index.md`). Its numbers
+refer to the earlier manuscript *Synthetic Algorithmic Information and Randomness*.
+
 Elements are the subsets of `ℕ`. Application is `U · V = {n | ∃ m, e_m ⊆ V ∧ ⟨m, n⟩ ∈ U}`, where
 `e_m` enumerates the finite subsets of `ℕ`.
 

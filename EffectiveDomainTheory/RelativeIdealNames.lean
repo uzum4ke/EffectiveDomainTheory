@@ -2,7 +2,7 @@ import EffectiveDomainTheory.RelativeEnhancement
 import EffectiveDomainTheory.RelativeGeneralPresentation
 
 /-!
-# The canonical names of effective rounded ideals (Part I, Theorem 5.8 and §7.2.1)
+# The canonical names of effective rounded ideals (Theorem 24.2 and §39)
 
 Let `X` be a tracked searchable approximation presentation with basis names `P_ρ`. A *valid name* of
 an effective rounded ideal consists of
@@ -395,7 +395,7 @@ theorem streamName_decide {s b c : A} (hc : c ∈ p.app s b) {f : ℕ → Bool}
 
 variable (X : TrackedApprox.{u, v} p)
 
-/-- **§7.2.1**: the components of a valid name of an effective rounded ideal. -/
+/-- **§39**: the components of a valid name of an effective rounded ideal. -/
 structure ValidName (s i l d r : A) : Prop where
   /-- `s` tracks a family of binary streams on the basis names. -/
   total : ∀ b : basisNames X, ∃ c, c ∈ p.app s b.down.val ∧ ∃ f, StreamName p c f
@@ -454,7 +454,7 @@ def IdealName.SameSupport (N N' : IdealName X) : Prop :=
 
 variable (X)
 
-/-- **§7.2.1**: the canonical PER of the effective rounded ideals of `X`. -/
+/-- **§39**: the canonical PER of the effective rounded ideals of `X`. -/
 def idealPER : PER A where
   rel a a' := ∃ N N' : IdealName X, N.code = a ∧ N'.code = a' ∧ N.SameSupport N'
   symm := fun ⟨N, N', h, h', hs⟩ => ⟨N', N, h', h, fun b => (hs b).symm⟩
@@ -730,7 +730,7 @@ abbrev idealPointsArrow : idealPoints X ⟶ (interpretAp p X).pres.rounded.carri
   (Points.points (sigmaTruth.{u, v} p) (interpretAp p X).pres.rounded
     ((interpretAp p X).pres.obs (sigmaTruth.{u, v} p))).arrow
 
-/-- **Theorem 4.41** for `X`: a rounded ideal is an effective point exactly when its membership
+/-- **Theorem 19.9** for `X`: a rounded ideal is an effective point exactly when its membership
 predicate is semidecidable. -/
 theorem factors_idealPoints_iff {T : RealizabilityObject.{u, max u v} p}
     (J : T ⟶ (interpretAp p X).pres.rounded.carrier) :
@@ -758,7 +758,7 @@ theorem mem_nameRounded {T : RealizabilityObject.{u, max u v} p} (b : T ⟶ basi
   rw [Category.assoc, nameRounded, Subobject.factorThru_arrow]
   exact Ideal.mem_encode _ _ _ _ _
 
-/-- **Theorem 5.8**, **§7.2.1**: every valid name denotes an effective rounded ideal. -/
+/-- **Theorem 24.2**, **§39**: every valid name denotes an effective rounded ideal. -/
 def idealPoint : Assembly.quotientObject (idealNames X) ⟶ idealPoints X :=
   Subobject.factorThru _ (nameRounded X) (by
     rw [factors_idealPoints_iff]
@@ -980,7 +980,7 @@ theorem hitAt_curry {W : Assembly.{u, max u v} p}
   · intro h
     exact ⟨c, by rwa [p.app_curryPairAt], by rw [hcs n, h]⟩
 
-/-- **Theorem 5.8**, **§7.2.1**, local names: over a partitioned context every family of effective
+/-- **Theorem 24.2**, **§39**, local names: over a partitioned context every family of effective
 rounded ideals has a tracked family of valid names. The stream is the abstracted membership
 classifier; the four realizers are extracted by projectivity. -/
 theorem exists_idealName {W : Assembly.{u, max u v} p} [Assembly.IsPartitioned W]
@@ -1048,7 +1048,7 @@ theorem exists_idealName {W : Assembly.{u, max u v} p} [Assembly.IsPartitioned W
 
 variable (X)
 
-/-- **Theorem 5.8**, **§7.2.1**: the canonical support cover is regular epic. -/
+/-- **Theorem 24.2**, **§39**: the canonical support cover is regular epic. -/
 instance idealPoint_regularEpi : IsRegularEpi (idealPoint X) := by
   obtain ⟨W, _, q, _⟩ := exists_partitioned_cover (idealPoints X)
   obtain ⟨n, hn⟩ := exists_idealName q
@@ -1057,7 +1057,7 @@ instance idealPoint_regularEpi : IsRegularEpi (idealPoint X) := by
 
 variable {X}
 
-/-- **Theorem 5.8**, **§7.2.1**: two families of names denote the same ideals exactly when they are
+/-- **Theorem 24.2**, **§39**: two families of names denote the same ideals exactly when they are
 equivalent for the canonical PER. -/
 theorem idealPoint_eq_iff {V : Assembly.{u, max u v} p} [Assembly.IsPartitioned V]
     (m m' : V ⟶ idealNames X) :
@@ -1137,7 +1137,7 @@ theorem exists_idealNamesIso : ∃ e : Assembly.quotientObject
   exists_iso_of_same_names _ _ fun _ _ m m' =>
     (perQuotient_map_eq_iff m m').trans (idealPoint_eq_iff m m').symm
 
-/-- **Theorem 5.8**, **§7.2.1**: the quotient of the canonical PER is the object of effective
+/-- **Theorem 24.2**, **§39**: the quotient of the canonical PER is the object of effective
 rounded ideals. -/
 def idealNamesIso : Assembly.quotientObject (perAssembly.{u, v} (p := p) (idealPER X)) ≅
     idealPoints X := (exists_idealNamesIso X).choose

@@ -2,7 +2,7 @@ import EffectiveDomainTheory.HistoryEquations
 import EffectiveDomainTheory.ListOperations
 
 /-!
-# Vanishing at a sum, on complete histories (§6.5.5, Lemma 6.23)
+# Vanishing at a sum, on complete histories (§34.5, Lemma 34.13)
 
 Let `f : X + (U + V) ⇀ Y + (U + V)`, and let `g : (X + U) + V ⇀ (Y + U) + V` be the same partial
 map with the other bracketing (`regroup`). The inner trace `Tr^V(g) : X + U ⇀ Y + U` is traced

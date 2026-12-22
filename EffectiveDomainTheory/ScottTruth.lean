@@ -2,7 +2,7 @@ import EffectiveDomainTheory.ScottTrace
 import EffectiveDomainTheory.TruthDcpo
 import EffectiveDomainTheory.IdealCharacters
 
-/-! # Scott opens and maps to the truth-value dcpo (§3.2.3) -/
+/-! # Scott opens and maps to the truth-value dcpo (§8.3) -/
 
 noncomputable section
 

@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.OmegaCpos
 
 /-!
-# Synthetic continuity (Theorem 6.32, second half)
+# Synthetic continuity (Theorem 35.2, second half)
 
-Let the model principles of §6.6.2 hold.
+Let the model principles of §35.2 hold.
 
 * **`Σ`-predicates on an ω-cpo are Scott open for sequences.** Let `X` be an ω-cpo and let
   `P ⊆ X × Γ` be `Σ`-classified. Then `P` is upper (`ModelPrinciples.sigma_upper`), and
@@ -14,7 +14,7 @@ Let the model principles of §6.6.2 hold.
   hit and then stops (`ModelPrinciples.exists_freeze`). If the conclusion failed, the value of `P`
   at its supremum would be `¬s`, so `Σ` would be closed under complements. This is impossible, and
   the conclusion follows by Markov's principle.
-* **Theorem 6.32, continuity.** Every internal map from an ω-cpo to a domain is monotone
+* **Theorem 35.2, continuity.** Every internal map from an ω-cpo to a domain is monotone
   (`ModelPrinciples.monotone`) and preserves the suprema of increasing sequences
   (`ModelPrinciples.preserves_sup`). The map may have parameters. For a compact `b` of the base,
   `b ≤ f(x)` is `Σ`-classified in `x` (`ModelPrinciples.admissible_basic_le`).
@@ -474,7 +474,7 @@ private theorem admissible_below {B : Subobject D.carrier}
   simp only [holds_pull, comp_lift, comp_lift_assoc, lift_fst, lift_snd_assoc, lift_snd,
     lift_fst_assoc, Category.assoc]
 
-/-- **Theorem 6.32, monotonicity.** Every internal map from an ω-cpo to a domain is monotone, in
+/-- **Theorem 35.2, monotonicity.** Every internal map from an ω-cpo to a domain is monotone, in
 every parameter context. -/
 theorem monotone (hX : 𝒩.IsOmegaCpo X) (hD : 𝒩.IsDomain D) (f : X.carrier ⊗ Γ ⟶ D.carrier)
     {x x' : T ⟶ X.carrier} (h : X.relates x x') (γ : T ⟶ Γ) :
@@ -492,7 +492,7 @@ theorem monotone (hX : 𝒩.IsOmegaCpo X) (hD : 𝒩.IsDomain D) (f : X.carrier 
     rw [← Category.assoc] at k
     simpa only [comp_lift_assoc, Category.assoc] using k
 
-/-- **Theorem 6.32, continuity.** Every internal map from an ω-cpo to a domain preserves the
+/-- **Theorem 35.2, continuity.** Every internal map from an ω-cpo to a domain preserves the
 suprema of increasing sequences, in every parameter context. -/
 theorem preserves_sup (hX : 𝒩.IsOmegaCpo X) (hD : 𝒩.IsDomain D)
     (f : X.carrier ⊗ Γ ⟶ D.carrier) {a : 𝒩.N ⊗ T ⟶ X.carrier} (ha : 𝒩.IsIncreasing X a)

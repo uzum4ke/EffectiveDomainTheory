@@ -1,17 +1,17 @@
 import EffectiveDomainTheory.ScottFunctionObjects
 
 /-!
-# Internal submonads of ordinary ideal completion (§4.1)
+# Internal submonads of ordinary ideal completion (§11)
 
 An ideal doctrine selects, for every Ω-category `P`, a subobject of the object of ideals
 of `P`. The selection is internal: it is a subobject, tested at generalized elements, so
 membership of a family of ideals is a statement in the parameter context. It contains the
 principal ideals, is stable under lower images, under unions and under passing to a
 parameter (the slice ideal `I × {a}` of `P × disc A`). These are the internal,
-parameter-stable submonads of ordinary ideal completion in the sense of Proposition 4.4.
+parameter-stable submonads of ordinary ideal completion in the sense of Proposition 11.4.
 
 Restricting the ideal monad along the inclusions gives a monad whose laws are reflected
-by those monomorphisms (proof of Theorem 4.2). The completed order is the inclusion
+by those monomorphisms (proof of Theorem 11.2). The completed order is the inclusion
 order inherited from the ideal object; it remains Ω-valued.
 -/
 

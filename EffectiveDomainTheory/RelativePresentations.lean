@@ -1,10 +1,10 @@
 import EffectiveDomainTheory.RelativeFormulas
 
 /-!
-# Transport of exact-completion presentations (Part I, Proposition 5.19)
+# Transport of exact-completion presentations (Proposition 26.7)
 
 Choose exact-completion presentations of objects of `RT(B, A)`: partitioned name assemblies
-with regular epic covers (`CoverOf X`). Proposition 5.19 says that tracked lifts of maps, taken
+with regular epic covers (`CoverOf X`). Proposition 26.7 says that tracked lifts of maps, taken
 modulo equality after the quotient maps, present the same category. Equations hold iff the
 lifted pairs factor through the target kernel pairs, and the conclusion does not depend on the
 selected covers.
@@ -149,7 +149,7 @@ def setoid : Setoid (TrackedLift PX PY) where
   iseqv := ⟨fun _ => rfl, Eq.symm, Eq.trans⟩
 
 variable (PX PY) in
-/-- **Proposition 5.19**: tracked lifts modulo equality after the quotient maps have precisely
+/-- **Proposition 26.7**: tracked lifts modulo equality after the quotient maps have precisely
 the original hom-sets. -/
 def interpretEquiv : Quotient (setoid PX PY) ≃ (X ⟶ Y) where
   toFun := Quotient.lift interpret fun l l' h => (interpret_eq_iff l l').mpr h
@@ -177,7 +177,7 @@ theorem ProofCover.nonempty {P : Assembly.{u, max u v} p} [Assembly.IsPartitione
   rw [show Assembly.quotientMap d = _ from hd, imageSubobject_regularEpi_comp,
     Subobject.mk_arrow, Subobject.pullback_id]
 
-/-- **Proposition 5.19**, equations. For any selected proof cover `E` of the kernel pair of the
+/-- **Proposition 26.7**, equations. For any selected proof cover `E` of the kernel pair of the
 target cover, two lifts have the same interpretation iff their pair has a tracked proof-name
 map into `E`. -/
 theorem interpret_eq_iff_proofNames (E : ProofCover (𝟙 _) (kernelRelation PY))
@@ -198,7 +198,7 @@ theorem interpret_eq_iff_proofNames (E : ProofCover (𝟙 _) (kernelRelation PY)
 
 end TrackedLift
 
-/-- **Proposition 5.19**, independence. Two presentations of `X` are compared by tracked lifts
+/-- **Proposition 26.7**, independence. Two presentations of `X` are compared by tracked lifts
 of the identity in both directions, and their composites interpret identities. -/
 theorem CoverOf.exists_comparison (PX PX' : CoverOf X) :
     ∃ (l : TrackedLift PX PX') (l' : TrackedLift PX' PX), l.interpret = 𝟙 X ∧

@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.NumericalHalting
 
 /-!
-# The completed order of `F` is not `Σ`-classified (Corollary 7.20)
+# The completed order of `F` is not `Σ`-classified (Corollary 42.2)
 
-Corollary 7.20, second assertion: "Uniformly in `e`, compile the partial function `f_e` which is
+Corollary 42.2, second assertion: "Uniformly in `e`, compile the partial function `f_e` which is
 defined with value `0` at input `0` exactly when the computation `φ_e(e)` halts, and is undefined
 at every other input. Its finite graph ideal is an effective point of `F`, uniformly in `e`. If the
 completed order were `Σ`-classified, pulling it back along `(f_e, ⊥)` would classify
@@ -263,7 +263,7 @@ theorem pull_order_eq_neg :
     exact factors_diagonalHalting_of_halts R γ fun w =>
       ((eval_zeroIndex _ _ _).mp (k' w)).1
 
-/-- **Corollary 7.20**: the order relation on the completed function domain `F` is not
+/-- **Corollary 42.2**: the order relation on the completed function domain `F` is not
 `Σ`-classified. -/
 theorem order_not_admissible :
     ¬ Admissible truthRepresentation (sigmaTruth.{0, v} p)

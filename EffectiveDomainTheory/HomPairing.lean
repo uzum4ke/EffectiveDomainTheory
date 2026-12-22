@@ -1,13 +1,13 @@
 import EffectiveDomainTheory.PointsObservations
 
 /-!
-# Families of effective maps into a product (Proposition 4.19, §6.5)
+# Families of effective maps into a product (Proposition 15.5, §34)
 
 Families `F : Γ → C(B, X)` and `G : Γ → C(B, Y)` of effective maps pair to a family
 `⟨F, G⟩ : Γ → C(B, X × Y)` (`ObservedDcpo.pairFamily`, `ObservedDcpo.valueAt_pairFamily`), and
-this is the internal universal property of the product (Proposition 4.19):
+this is the internal universal property of the product (Proposition 15.5):
 `C(B, X × Y) ≅ C(B, X) × C(B, Y)` as Ω-categories (`ObservedDcpo.homProductIso`). Pairing,
-composition and recursion over `N` are the operations that make the iterates of §6.5 effective
+composition and recursion over `N` are the operations that make the iterates of §34 effective
 uniformly in the iteration number.
 -/
 
@@ -148,7 +148,7 @@ theorem pairFamily_eta (H : Γ ⟶ (homObject B (prod X Y)).carrier) :
     exact lift_comp_fst_snd _
 
 variable (B X Y) in
-/-- **Proposition 4.19, internally: `C(B, X × Y) ≅ C(B, X) × C(B, Y)`.** The universal property
+/-- **Proposition 15.5, internally: `C(B, X × Y) ≅ C(B, X) × C(B, Y)`.** The universal property
 of the product effective dcpo holds for hom-objects. -/
 def homProductIso :
     homObject B (prod X Y) ≅ (homObject B X).product (homObject B Y) where

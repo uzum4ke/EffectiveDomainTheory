@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.SyntheticContinuity
 
 /-!
-# The fixed-point theorem for countably generated ω-cppos (Theorem 6.32, first half)
+# The fixed-point theorem for countably generated ω-cppos (Theorem 35.2, first half)
 
-Let the model principles of §6.6.2 hold and let `D` be a countably generated ω-cppo.
+Let the model principles of §35.2 hold and let `D` be a countably generated ω-cppo.
 
 * **The sequences of `D` are enumerated by `N`** (`ModelPrinciples.exists_sequence_enumeration`).
   An index `i` names a `Σ`-subset of `N × N`, by the Enumeration axiom. Its member `(n, m)`
@@ -12,9 +12,9 @@ Let the model principles of §6.6.2 hold and let `D` be a countably generated ω
   `g : N → D` a family `c(k, n)` of basic elements, increasing in `k`, with `g(n) = ⋁ₖ c(k, n)`. The
   set of pairs `(n, m)` such that the `m`-th basic element is some `c(k, n)` is in `Σ`, so it has
   an index `i`, and then `E(i, n) = g(n)`.
-* **Theorem 6.32, fixed points** (`ModelPrinciples.hasFixedPoints`): `D` has the internal
+* **Theorem 35.2, fixed points** (`ModelPrinciples.hasFixedPoints`): `D` has the internal
   fixed-point property, by Lawvere's theorem for `N ↠ Dᴺ`.
-* **Theorem 6.32, relations** (`ModelPrinciples.relational_hasFixedPoints`): every total relation
+* **Theorem 35.2, relations** (`ModelPrinciples.relational_hasFixedPoints`): every total relation
   on `D`, with parameters, has a fixed point. Countable Choice gives `f` with `R(E(n, n), f(n))`,
   and an index `i` of `f` gives `E(i, i) = f(i)`.
 -/
@@ -235,7 +235,7 @@ theorem exists_sequence_enumeration (hD : 𝒩.IsCountablyGenerated D) :
   have k := IsChainSup.unique hD.cpo.separated key' (by simpa only [hf, Category.assoc] using key)
   exact k
 
-/-- **Theorem 6.32, fixed points.** A countably generated ω-cppo has the internal fixed-point
+/-- **Theorem 35.2, fixed points.** A countably generated ω-cppo has the internal fixed-point
 property. -/
 theorem hasFixedPoints (hD : 𝒩.IsCountablyGenerated D) :
     FixedPoints.HasFixedPoints D.carrier := by
@@ -250,7 +250,7 @@ theorem hasFixedPoints (hD : 𝒩.IsCountablyGenerated D) :
   simp only [h, comp_lift_assoc, comp_lift, lift_fst, lift_snd, lift_snd_assoc]
   rw [← Category.assoc s d φ, ← k]
 
-/-- **Theorem 6.32, relations.** Every total relation on a countably generated ω-cppo has a fixed
+/-- **Theorem 35.2, relations.** Every total relation on a countably generated ω-cppo has a fixed
 point, in every parameter context. -/
 theorem relational_hasFixedPoints (hD : 𝒩.IsCountablyGenerated D) :
     Relational.HasFixedPoints D.carrier := fun Γ R hR => by

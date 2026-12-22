@@ -1,22 +1,22 @@
 import EffectiveDomainTheory.RoundedComparison
 
 /-!
-# The adequacy square of searchable presentations (Part I, Theorem 5.22)
+# The adequacy square of searchable presentations (Theorem 29.1)
 
 *Kleisli splitting.* A searchable presentation `(B, r)` has the Kleisli idempotent
 `r_J : B → JΣ B`. Splitting it in `AΣ` gives the fixed algebra `A_r = {I ∈ JΣ B | r# I = I}`.
-A positive rounded matrix `m` is a rounded `JΣ`-Kleisli arrow (Proposition 4.43); on fixed
+A positive rounded matrix `m` is a rounded `JΣ`-Kleisli arrow (Proposition 20.2); on fixed
 algebras it gives the restriction of its extension (`splitMap`). This is defined without the
 semantic completion. It is the functor `kleisliSplitting`.
 
-*The comparison.* Proposition 4.43 identifies `splitMap m` with `PtΣ(D_m)` through the
-identification `A_r ≅ PtΣ D_r` of Lemma 4.42 (`splitMap_comm`). Hence `kleisliSplitting` is a
+*The comparison.* Proposition 20.2 identifies `splitMap m` with `PtΣ(D_m)` through the
+identification `A_r ≅ PtΣ D_r` of Lemma 19.10 (`splitMap_comm`). Hence `kleisliSplitting` is a
 functor, and the square
 
   `kleisliSplitting ≅ D_(-) ⋙ PtΣ`
 
 commutes up to its canonical comparison isomorphism (`splittingComparison`). Both composites
-are fully faithful (Theorem 4.46 and Proposition 4.43).
+are fully faithful (Theorem 20.1 and Proposition 20.2).
 
 *The four corners.* Fix a property `M` of basis carriers (in `RT(B, A)`, modesty).
 - `ApOf hD M`: searchable presentations with basis in `M`, and positive rounded matrices.
@@ -75,7 +75,7 @@ def splitMap {P Q : SearchablePresentation hD} (m : P ⟶ Q) :
       ((roundedKleisliEquiv P.pres Q.pres hD P.searchable Q.searchable).symm m).1 ≫
     (fixedSplitting hD Q.searchable).project
 
-/-- Proposition 4.43: the algebra map of a matrix is the one attached to its completed map. -/
+/-- Proposition 20.2: the algebra map of a matrix is the one attached to its completed map. -/
 theorem splitMap_eq_fixedEquiv {P Q : SearchablePresentation hD} (m : P ⟶ Q) :
     splitMap hD m =
       P.pres.fixedEquiv Q.pres hD P.searchable Q.searchable ((toEffective hD).map m) := by
@@ -85,7 +85,7 @@ theorem splitMap_eq_fixedEquiv {P Q : SearchablePresentation hD} (m : P ⟶ Q) :
   rw [h]
   rfl
 
-/-- **Proposition 4.43**, through Lemma 4.42: the algebra map of a matrix `m` is `PtΣ(D_m)`. -/
+/-- **Proposition 20.2**, through Lemma 19.10: the algebra map of a matrix `m` is `PtΣ(D_m)`. -/
 theorem splitMap_comm {P Q : SearchablePresentation hD} (m : P ⟶ Q) :
     splitMap hD m ≫ (fixedAlgebraIso hD Q.searchable).hom =
       (fixedAlgebraIso hD P.searchable).hom ≫
@@ -116,8 +116,8 @@ def kleisliSplitting : SearchablePresentation hD ⥤ (Admitted.monad ρ σ).Alge
 @[simp] theorem kleisliSplitting_map {P Q : SearchablePresentation hD} (m : P ⟶ Q) :
     (kleisliSplitting hD).map m = splitMap hD m := rfl
 
-/-- **Theorem 5.22**, commutativity: Kleisli splitting is `PtΣ ∘ D_(-)` up to the canonical
-comparison `A_r ≅ PtΣ D_r` of Lemma 4.42. -/
+/-- **Theorem 29.1**, commutativity: Kleisli splitting is `PtΣ ∘ D_(-)` up to the canonical
+comparison `A_r ≅ PtΣ D_r` of Lemma 19.10. -/
 def splittingComparison : kleisliSplitting hD ≅ toEffective hD ⋙ pointComparison hD :=
   NatIso.ofComponents (fun P => fixedAlgebraIso hD P.searchable) fun m => splitMap_comm hD m
 
@@ -211,7 +211,7 @@ instance : (splittingOf hD M).EssSurj where
 
 instance : (splittingOf hD M).IsEquivalence where
 
-/-- **Theorem 5.22**, the square on presentations with basis in `M`: Kleisli splitting is the
+/-- **Theorem 29.1**, the square on presentations with basis in `M`: Kleisli splitting is the
 semantic completion followed by `PtΣ`, up to the canonical comparison `A_r ≅ PtΣ D_r`. -/
 def squareComparison : splittingOf hD M ≅ semanticOf hD M ⋙ pointsOf hD M :=
   NatIso.ofComponents (fun P => ObjectProperty.isoMk _ ((splittingComparison hD).app P.obj))
@@ -226,14 +226,14 @@ instance : (pointsOf hD M).IsEquivalence := by
         Functor.leftUnitor _
   exact Functor.isEquivalence_of_iso e
 
-/-- **Theorem 5.22**, left edge: completion identifies presentations with basis in `M` with
-`Search_Σ,M` (Theorem 4.46). -/
+/-- **Theorem 29.1**, left edge: completion identifies presentations with basis in `M` with
+`Search_Σ,M` (Theorem 20.1). -/
 def semanticEquiv : ApOf hD M ≌ SearchOf hD M := (semanticOf hD M).asEquivalence
 
-/-- **Theorem 5.22**, right edge: Kleisli splitting identifies them with `A_Σ,sp`. -/
+/-- **Theorem 29.1**, right edge: Kleisli splitting identifies them with `A_Σ,sp`. -/
 def splittingEquiv : ApOf hD M ≌ SplitOf hD M := (splittingOf hD M).asEquivalence
 
-/-- **Theorem 5.22**, lower edge: `PtΣ` identifies `Search_Σ,M` with `A_Σ,sp`. -/
+/-- **Theorem 29.1**, lower edge: `PtΣ` identifies `Search_Σ,M` with `A_Σ,sp`. -/
 def pointsEquiv : SearchOf hD M ≌ SplitOf hD M := (pointsOf hD M).asEquivalence
 
 end SearchablePresentation

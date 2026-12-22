@@ -3,7 +3,7 @@ import EffectiveDomainTheory.HomObjects
 import EffectiveDomainTheory.Overtness
 
 /-!
-# The two-element chain and the semantic Sierpiński domain (§4.8, after Proposition 4.34)
+# The two-element chain and the semantic Sierpiński domain (§18, after Proposition 18.3)
 
 The manuscript derives `O_D ≅ Alg(JΣ)(PtΣ D, Σ)` from three facts about the ordered
 two-element chain `2`:
@@ -23,8 +23,8 @@ case analysis (`Two.cases`), with `0 = ⊥ ≤ 1 = ⊤` and `1 ≰ 0`.
 * `JΣ 2 ≅ Σ` as `JΣ`-algebras. The isomorphism is the algebra map extending the inclusion
   `2 ↪ Σ`, so it uses `⊥ ∈ Σ`. Its inverse sends `s` to `{x | x ⇒ s}`, which is admitted when
   `2` is `Σ`-overt, since `χ_I(u) = ∃x : 2 [I(x) ∧ u(x)]`. The finite-hit dominance contains
-  `⊥` and is closed under binary joins (§2), which makes `2` overt.
-* `PtΣ(FΣ 2) ≅ JΣ 2 ≅ Σ` (Theorem 4.32), over the inclusions into `Idl 2 ≅ Ω`.
+  `⊥` and is closed under binary joins (§3), which makes `2` overt.
+* `PtΣ(FΣ 2) ≅ JΣ 2 ≅ Σ` (Theorem 18.1), over the inclusions into `Idl 2 ≅ Ω`.
 -/
 
 noncomputable section
@@ -614,7 +614,7 @@ variable (ρ σ) in
 /-- **The carrier of `FΣ 2` is `Ω`.** -/
 def sierpinskiCarrierIso : (sierpinski ρ σ).A.carrier ≅ Truth.obj ρ := idealIso ρ
 
-/-- **The effective points of `FΣ 2` are `Σ`:** `PtΣ(FΣ 2) ≅ JΣ 2 ≅ Σ` (Theorem 4.32). -/
+/-- **The effective points of `FΣ 2` are `Σ`:** `PtΣ(FΣ 2) ≅ JΣ 2 ≅ Σ` (Theorem 18.1). -/
 def sierpinskiPointsIso (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ))
     (hover : Overt ρ σ (obj ρ).carrier) :
     (effectivePoints ρ σ).obj (sierpinski ρ σ) ≅ Positive.sigma ρ σ :=
@@ -641,7 +641,7 @@ def sierpinskiComparisonIso (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.b
 
 /-! ## The Rosolini setting
 
-The finite-hit dominance contains `⊥` and is closed under binary joins (§2, `finiteHit_bot`,
+The finite-hit dominance contains `⊥` and is closed under binary joins (§3, `finiteHit_bot`,
 `finiteHit_sup`). These give the two hypotheses used above.
 -/
 

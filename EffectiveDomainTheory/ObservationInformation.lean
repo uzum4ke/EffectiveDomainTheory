@@ -4,11 +4,11 @@ import EffectiveDomainTheory.ScottTruth
 import EffectiveDomainTheory.SetModel
 
 /-!
-# Observation information beyond effective points (Example 4.22)
+# Observation information beyond effective points (Example 16.3)
 
 An internal dcpo `D` can carry several observation structures. Two of them are always
-available: the least one, `clΣ(∅)`, and all Scott opens, `Sc(D)` (Proposition 4.19). Both
-give effective dcpos (Theorem 4.14). The identity `(D, Sc(D)) → (D, clΣ(∅))` is effective.
+available: the least one, `clΣ(∅)`, and all Scott opens, `Sc(D)` (Proposition 15.5). Both
+give effective dcpos (Theorem 14.5). The identity `(D, Sc(D)) → (D, clΣ(∅))` is effective.
 
 When every predicate is admissible (`Σ = Ω`, as in Set), every point of every observed
 preorder is effective. So `PtΣ` sends this identity to the identity of `D`, and `K` sends
@@ -22,7 +22,7 @@ open `{p | p}` would then satisfy `p ⇔ ⊥`. In Set this fails at `p = ⊤`. T
 conservative: effective points alone do not recover the observation structure.
 
 In Set, where `Σ = Ω = 2` and `JΣ = Idl`, the two-element chain is the truth-value dcpo
-`Ω` (Theorem 3.7).
+`Ω` (Theorem 8.4).
 -/
 
 noncomputable section
@@ -247,7 +247,7 @@ theorem holdsPredicate_not_least (b : 𝟙_ C ⟶ Ω) (hb : ¬ Truth.Holds ρ b)
     rw [← Category.assoc, toUnit_unique (Truth.top ρ ≫ toUnit Ω) (𝟙 _), Category.id_comp]
   rwa [hc] at hm
 
-/-! ## Example 4.22 in Set -/
+/-! ## Example 16.3 in Set -/
 
 namespace SetModel
 
@@ -273,18 +273,18 @@ abbrev chainConstant : EffectiveDcpo truthRepresentation.{u} sigma.{u} :=
 abbrev chainIdentity : chainScott.{u} ⟶ chainConstant.{u} :=
   EffectiveDcpo.ofObservedDcpo.map (ObservedDcpo.scottToLeast _)
 
-/-- **Example 4.22**, points: every point of each structure is effective. -/
+/-- **Example 16.3**, points: every point of each structure is effective. -/
 theorem chain_points :
     chainScott.{u}.A.points = ⊤ ∧ chainConstant.{u}.A.points = ⊤ :=
   ⟨points_eq_top sigma_eq_top _, points_eq_top sigma_eq_top _⟩
 
-/-- **Example 4.22**, algebras: the effective-point algebras agree, through `K` of the
+/-- **Example 16.3**, algebras: the effective-point algebras agree, through `K` of the
 identity. -/
 theorem isIso_pointComparison_chainIdentity :
     IsIso ((pointComparison dominance.{u}).map chainIdentity.{u}) :=
   isIso_pointComparison_scottToLeast dominance sigma_eq_top _
 
-/-- **Example 4.22**, observations: the identity from the constant observations to all
+/-- **Example 16.3**, observations: the identity from the constant observations to all
 Scott opens is not effective. So the two effective dcpos are not isomorphic through the
 identity, although `K` identifies them. -/
 theorem not_isIso_chainIdentity : ¬ IsIso chainIdentity.{u} := by

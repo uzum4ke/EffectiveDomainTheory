@@ -1,11 +1,11 @@
 import EffectiveDomainTheory.LiftedDcpo
 
 /-!
-# Domain lifting as a monad on dcpos (§4.12, Theorem 4.53)
+# Domain lifting as a monad on dcpos (§22, Theorem 22.2)
 
-The ordinary free-pointed construction (Lemma 4.52) supplies the monad `liftMonad ρ` on
+The ordinary free-pointed construction (Lemma 22.1) supplies the monad `liftMonad ρ` on
 dcpos and Scott-continuous maps. Its unit, functor and multiplication are those of the
-lifting monad of Section 2 on carriers, for the dominance `⊤`:
+lifting monad of §5 on carriers, for the dominance `⊤`:
 
 * `η_D` is `η` (`Partial.liftMonad_η_arrow`);
 * `f⊥ = (η_E ∘ f)⊥` is `L f` (`Partial.liftMonad_map_arrow`);
@@ -198,7 +198,7 @@ end Continuity
 /-! ## The monad -/
 
 variable (ρ) in
-/-- Theorem 4.53: domain lifting is a monad on dcpos, supplied by the free-pointed
+/-- Theorem 22.2: domain lifting is a monad on dcpos, supplied by the free-pointed
 construction. -/
 def liftMonad : Monad (Ideal.Algebra ρ) := (freePointedAdjunction ρ).toMonad
 

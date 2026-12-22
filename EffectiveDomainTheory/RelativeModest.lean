@@ -1,20 +1,20 @@
 import EffectiveDomainTheory.RelativeDominance
 
 /-!
-# Modest objects, PER presentations and finite-hit classification (§5.1–5.2)
+# Modest objects, PER presentations and finite-hit classification (§4 and §24)
 
 * `PER`: partial equivalence relations on the ambient algebra `A`. Each one has a modest
   assembly `perAssembly ρ`, written `X_ρ`, and a canonical partitioned cover
   `perCover ρ ↠ X_ρ`, written `P_ρ`, carried by the names `|ρ|`.
-* Proposition 5.1. `modest_iso_perAssembly`: every modest assembly is isomorphic to the
+* Proposition 4.3. `modest_iso_perAssembly`: every modest assembly is isomorphic to the
   assembly of its kernel PER. `perMap`: a map `X_ρ → X_τ` is represented by an extensional
   tracker `b ∈ B` (`perMap_surjective`). Two trackers represent the same map exactly when
   they are `τ`-equivalent on `|ρ|` (`perMap_eq_iff`). In `RT(B, A)` this holds through the
   full embedding.
-* Lemma 5.6. `IsModest.product`, `IsModest.exponential` and `IsModest.of_mono`, with their
+* Lemma 4.4. `IsModest.product`, `IsModest.exponential` and `IsModest.of_mono`, with their
   versions for objects of `RT(B, A)`. `functionPER` is the manuscript's function PER, and
   `kernelPER_exponential` identifies it with the kernel PER of the exponential.
-* Theorem 5.4. `finiteHitClassification`: maps `X_ρ → Σ` correspond to tracked streams on
+* Theorem 4.7. `finiteHitClassification`: maps `X_ρ → Σ` correspond to tracked streams on
   `P_ρ` with `ρ`-invariant support, modulo equality of supports.
 -/
 
@@ -152,7 +152,7 @@ theorem perQuotient_eq_iff (ρ : PER A) (a b : perCover.{u, v} (p := p) ρ) :
   · intro h
     exact congrArg ULift.up (Quotient.sound h)
 
-/-! ## Proposition 5.1 -/
+/-! ## Proposition 4.3 -/
 
 /-- The kernel PER of an assembly: two names denote the same element. -/
 def kernelPER (X : Assembly.{u, v} p) [X.IsModest] : PER A where
@@ -162,7 +162,7 @@ def kernelPER (X : Assembly.{u, v} p) [X.IsModest] : PER A where
     obtain rfl := Assembly.IsModest.eq_of_realizes _ _ _ hb hb'
     exact ⟨x, ha, hc⟩
 
-/-- **Proposition 5.1**, objects: a modest assembly is isomorphic to its PER quotient. -/
+/-- **Proposition 4.3**, objects: a modest assembly is isomorphic to its PER quotient. -/
 def modest_iso_perAssembly (X : Assembly.{u, max u v} p) [X.IsModest] :
     X ≅ perAssembly.{u, v} (kernelPER X) where
   hom :=
@@ -220,7 +220,7 @@ theorem trackerValue_rel (h : PER.Tracker p ρ τ b) {a a' : ρ.support} (r : ρ
 
 end PER
 
-/-- **Proposition 5.1**, maps: the map `X_ρ → X_τ` represented by an extensional tracker. -/
+/-- **Proposition 4.3**, maps: the map `X_ρ → X_τ` represented by an extensional tracker. -/
 def perMap (ρ τ : PER A) (b : A) (h : PER.Tracker p ρ τ b) :
     perAssembly.{u, v} (p := p) ρ ⟶ perAssembly τ where
   toFun x := ULift.up (Quotient.map (PER.trackerValue h) (fun _ _ r => PER.trackerValue_rel h r)
@@ -292,7 +292,7 @@ theorem perMap_quotient_surjective {ρ τ : PER A}
   obtain ⟨b, h, rfl⟩ := perMap_surjective g
   exact ⟨b, h, rfl⟩
 
-/-! ## Lemma 5.6 -/
+/-! ## Lemma 4.4 -/
 
 instance Assembly.IsModest.product (X Y : Assembly.{u, v} p) [X.IsModest] [Y.IsModest] :
     (Assembly.product X Y).IsModest where
@@ -329,7 +329,7 @@ theorem Assembly.IsModest.of_mono {X Y : Assembly.{u, v} p} (m : X ⟶ Y) [Mono 
     exact (Assembly.mono_iff_injective m).mp inferInstance
       (Assembly.IsModest.eq_of_realizes _ _ _ hcx hcy)
 
-/-- **Lemma 5.6**: finite products of modest objects are modest. -/
+/-- **Lemma 4.4**: finite products of modest objects are modest. -/
 theorem IsModestObject.prod {Y Z : RealizabilityObject.{u, max u v} p} (hY : IsModestObject Y)
     (hZ : IsModestObject Z) : IsModestObject (product Y Z) := by
   obtain ⟨X, _, ⟨e⟩⟩ := hY
@@ -337,7 +337,7 @@ theorem IsModestObject.prod {Y Z : RealizabilityObject.{u, max u v} p} (hY : IsM
   exact ⟨Assembly.product X W, inferInstance,
     ⟨Assembly.productComparisonIso X W ≪≫ MonoidalCategory.tensorIso e f⟩⟩
 
-/-- **Lemma 5.6**: exponentials between modest objects are modest. -/
+/-- **Lemma 4.4**: exponentials between modest objects are modest. -/
 theorem IsModestObject.exponential {Y Z : RealizabilityObject.{u, max u v} p}
     (hY : IsModestObject Y) (hZ : IsModestObject Z) :
     IsModestObject ((CategoryTheory.ihom Y).obj Z) := by
@@ -346,7 +346,7 @@ theorem IsModestObject.exponential {Y Z : RealizabilityObject.{u, max u v} p}
   exact ⟨Assembly.exponential X W, inferInstance, ⟨Assembly.embeddedExponentialIso X W ≪≫
     (CategoryTheory.ihom _).mapIso f ≪≫ (MonoidalClosed.internalHom.mapIso e.symm.op).app Z⟩⟩
 
-/-- **Lemma 5.6**: subobjects of modest objects are modest. -/
+/-- **Lemma 4.4**: subobjects of modest objects are modest. -/
 theorem IsModestObject.of_mono {U Y : RealizabilityObject.{u, max u v} p} (m : U ⟶ Y) [Mono m]
     (hY : IsModestObject Y) : IsModestObject U := by
   obtain ⟨X, _, ⟨e⟩⟩ := hY
@@ -355,7 +355,7 @@ theorem IsModestObject.of_mono {U Y : RealizabilityObject.{u, max u v} p} (m : U
   have : Mono c := Assembly.embedding.mono_of_mono_map this
   exact ⟨C, Assembly.IsModest.of_mono c, ⟨i⟩⟩
 
-/-- The function PER of Lemma 5.6. Its support consists of names defined and `τ`-valid on
+/-- The function PER of Lemma 4.4. Its support consists of names defined and `τ`-valid on
 `|ρ|` that respect `ρ`. Two names are related when they agree up to `τ` on every valid
 input. -/
 def functionPER (ρ τ : PER A) : PER A where
@@ -371,7 +371,7 @@ def functionPER (ρ τ : PER A) : PER A where
     rw [Part.mem_unique hc' hd] at r
     exact ⟨c, d', hc, hd', τ.trans r r'⟩⟩
 
-/-! ## Theorem 5.4: finite-hit classification -/
+/-! ## Theorem 4.7: finite-hit classification -/
 
 section Classification
 
@@ -421,7 +421,7 @@ theorem pullback_exists_streamClassifier {θ : perCover.{u, v} (p := p) ρ ⟶ s
     rintro _ b ⟨_, c, rfl, rfl, hc⟩
     exact ⟨_, by simp, b, rfl, _, c, rfl, rfl, hc⟩
 
-/-- Theorem 5.4: every map `X_ρ → Σ` is presented by an invariant stream family on `P_ρ`. -/
+/-- Theorem 4.7: every map `X_ρ → Σ` is presented by an invariant stream family on `P_ρ`. -/
 theorem exists_stream_of_map (f : Assembly.quotientObject (perAssembly.{u, v} (p := p) ρ) ⟶
     sigmaObject.{u, v} p) :
     ∃ θ : perCover.{u, v} (p := p) ρ ⟶ streams.{u, v} p, SupportInvariant ρ θ ∧
@@ -441,7 +441,7 @@ theorem exists_stream_of_map (f : Assembly.quotientObject (perAssembly.{u, v} (p
   rw [streamClassifier_eq_pred θ Q hcl] at ha ⊢
   rwa [← hq]
 
-/-- Theorem 5.4: an invariant stream family descends to a map `X_ρ → Σ`. -/
+/-- Theorem 4.7: an invariant stream family descends to a map `X_ρ → Σ`. -/
 theorem exists_map_of_stream {θ : perCover.{u, v} (p := p) ρ ⟶ streams.{u, v} p}
     (hθ : SupportInvariant ρ θ) :
     ∃ f : Assembly.quotientObject (perAssembly.{u, v} (p := p) ρ) ⟶ sigmaObject.{u, v} p,
@@ -461,7 +461,7 @@ theorem exists_map_of_stream {θ : perCover.{u, v} (p := p) ρ ⟶ streams.{u, v
     (truthRepresentation.homEquiv.symm S)) = _
   rw [Equiv.apply_symm_apply, pullback_exists_streamClassifier hθ]
 
-/-- Theorem 5.4: descended maps are equal exactly when the supports are equal. -/
+/-- Theorem 4.7: descended maps are equal exactly when the supports are equal. -/
 theorem map_eq_iff_hit_eq {θ η : perCover.{u, v} (p := p) ρ ⟶ streams.{u, v} p}
     {f g : Assembly.quotientObject (perAssembly.{u, v} (p := p) ρ) ⟶ sigmaObject.{u, v} p}
     (hf : Assembly.quotientMap (perQuotient ρ) ≫ f = Assembly.quotientMap θ ≫ presentStream p)
@@ -488,7 +488,7 @@ def invariantStreamSetoid : Setoid {θ : perCover.{u, v} (p := p) ρ ⟶ streams
   iseqv := ⟨fun _ => rfl, Eq.symm, Eq.trans⟩
 
 variable (ρ) in
-/-- **Theorem 5.4** (finite-hit classification). Maps `X_ρ → Σ` correspond to tracked streams
+/-- **Theorem 4.7** (finite-hit classification). Maps `X_ρ → Σ` correspond to tracked streams
 on `P_ρ` with `ρ`-invariant hit support, modulo equality of supports. A map corresponds to a
 stream presenting it: `θ ≫ e = q ≫ f`. -/
 def finiteHitClassification :

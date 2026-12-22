@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.Dcpo
 
 /-!
-# Approximation as a right extension (§3.3)
+# Approximation as a right extension (§9)
 
 The way-below distributor is the right extension of ideal membership
 along the companion of the supremum map. Its source argument is the

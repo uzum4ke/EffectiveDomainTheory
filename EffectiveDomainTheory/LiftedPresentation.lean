@@ -3,7 +3,7 @@ import EffectiveDomainTheory.SierpinskiDomain
 import EffectiveDomainTheory.SearchableProducts
 
 /-!
-# Lifting a searchable presentation by a new basis point (Theorem 4.53, last assertion)
+# Lifting a searchable presentation by a new basis point (Theorem 22.2, last assertion)
 
 For a searchable presentation `(B, r)` put `B̃ = 1 + B`, with a new least element `∗`, and
 
@@ -14,17 +14,17 @@ it is built inside the lift `B⊥` as the partial elements with a *decidable* ex
 (`OnePlus.obj`): `∗` is the element with false extent and `b̄ = η b` (`OnePlus.star`,
 `OnePlus.bar`). This is the dependent sum `Σ_{p : 2} B^p`; no option type is used. A
 generalized element of `B̃` is `∗` or some `b̄` by case analysis on the decidable extent
-(`OnePlus.cases`), as for the two-element chain `2` (§4.8).
+(`OnePlus.cases`), as for the two-element chain `2` (§18).
 
 * `Partial.liftRel` lifts a relation `M ⊆ Y × Z` to `L Y × L Z`. Restricted to `B̃`, the
   rows `r̃(z) = {u | ∀a. u = ā ⇒ ∃b. z = b̄ ∧ ρ(a, b)}` are the displayed relation
   (`mem_onePlusRows`, `onePlus_approx_star`, `onePlus_approx_bar_star`,
   `onePlus_approx_bar_bar`). Every row is an ideal, and interpolation follows by cases and
-  (4.11) (`ApproximationPresentation.onePlus`).
-* The carrier is overt when `2` and `B` are (Lemma 2.13, `onePlus_overt`), and the relation
+  (19.1) (`ApproximationPresentation.onePlus`).
+* The carrier is overt when `2` and `B` are (Lemma 6.1, `onePlus_overt`), and the relation
   is `Σ`-classified when `⊥ ∈ Σ`, by cases (`onePlus_classified`); together
   `IsSearchable.onePlus`. With binary coproducts in `C` and `Σ` closed under binary joins
-  (Lemma 2.4), `2` is overt (`Two.overt_two`).
+  (Lemma 3.2), `2` is overt (`Two.overt_two`).
 * A rounded ideal `J` of `B̃` determines the extent `p = ∃b J(b̄)` and, under `p`, the value
   `{b | J(b̄)} ∈ D_r` (`toLift`, `toLift_value`). Conversely a partial ideal `(p, x)` gives
   `J(∗) = ⊤` and `J(b̄) = ∃a : p. x(a)(b)` (`ofLift`, `bar_mem_ofLift`). These are inverse
@@ -545,7 +545,7 @@ theorem onePlusRows_trans {u w z : Γ ⟶ (OnePlus.obj R.B).carrier}
 
 variable (R)
 
-/-- Each row lies below the principal ideal: `ρ̃ ⊆ ≤`, by (4.11) for `ρ`. -/
+/-- Each row lies below the principal ideal: `ρ̃ ⊆ ≤`, by (19.1) for `ρ`. -/
 theorem onePlusRows_le_yoneda : R.onePlusRows ≤ Ideal.yoneda (OnePlus.obj R.B) := by
   intro T z
   apply (Ideal.relates_iff ..).mpr
@@ -559,7 +559,7 @@ theorem onePlusRows_le_yoneda : R.onePlusRows ≤ Ideal.yoneda (OnePlus.obj R.B)
   have k := (incl_eq_defined_iff (d ≫ e ≫ z) b).mpr (by simpa only [Category.assoc] using hb)
   simpa only [Category.assoc] using k
 
-/-- Interpolation for `ρ̃`, by cases and (4.11): `∗` interpolates below every row, and
+/-- Interpolation for `ρ̃`, by cases and (19.1): `∗` interpolates below every row, and
 `ρ(a, b)` is interpolated by some `ρ(a, c) ∧ ρ(c, b)`. -/
 theorem onePlusRows_idempotent : R.onePlusRows ≫ Ideal.extend R.onePlusRows = R.onePlusRows := by
   apply OmegaFunctor.ext
@@ -603,7 +603,7 @@ theorem onePlusRows_idempotent : R.onePlusRows ≫ Ideal.extend R.onePlusRows = 
       rw [hd]
       exact star_mem_onePlusRows _
 
-/-- **Theorem 4.53**, last assertion: the presentation `B̃ = 1 + B` with a new least basis
+/-- **Theorem 22.2**, last assertion: the presentation `B̃ = 1 + B` with a new least basis
 point `∗` and the relation `ρ̃` (`onePlus_approx_star`, `onePlus_approx_bar_star`,
 `onePlus_approx_bar_bar`). -/
 abbrev onePlus : ApproximationPresentation ρ where
@@ -651,7 +651,7 @@ theorem onePlus_approx_bar_bar (a b : Γ ⟶ R.B.carrier) :
 
 section Searchable
 
-/-- **Theorem 4.53:** `ρ̃` is `Σ`-classified, by cases: `ρ̃(∗, z) = ⊤`, `ρ̃(ā, ∗) = ⊥` and
+/-- **Theorem 22.2:** `ρ̃` is `Σ`-classified, by cases: `ρ̃(∗, z) = ⊤`, `ρ̃(ā, ∗) = ⊥` and
 `ρ̃(ā, b̄) = ρ(a, b)`. -/
 theorem onePlus_classified (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ))
     (hR : R.IsSearchable σ) : Admissible ρ σ R.onePlus.relation := by
@@ -700,7 +700,7 @@ theorem onePlus_classified (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bo
     rw [h]
     exact hD.total S
 
-/-- **Theorem 4.53:** the carrier `1 + B` is overt when `2` and `B` are (Lemma 2.13: a finite
+/-- **Theorem 22.2:** the carrier `1 + B` is overt when `2` and `B` are (Lemma 6.1: a finite
 sum of overt objects). An existential over `1 + B` splits along the decidable extent. -/
 theorem onePlus_overt (hover : Overt ρ σ (Two.obj ρ).carrier) (hB : Overt ρ σ R.B.carrier) :
     Overt ρ σ (OnePlus.obj R.B).carrier := by
@@ -772,7 +772,7 @@ theorem onePlus_overt (hover : Overt ρ σ (Two.obj ρ).carrier) (hB : Overt ρ 
     rw [h]
     exact admissible_pullback ρ σ _ hP
 
-/-- **Theorem 4.53:** `(1 + B, ρ̃)` is a searchable presentation. The carrier is overt and the
+/-- **Theorem 22.2:** `(1 + B, ρ̃)` is a searchable presentation. The carrier is overt and the
 relation is `Σ`-classified. -/
 theorem IsSearchable.onePlus (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ))
     (hover : Overt ρ σ (Two.obj ρ).carrier) (hR : R.IsSearchable σ) :
@@ -851,7 +851,7 @@ theorem ofLiftIdeal_rounded : R.onePlus.locus.Factors R.ofLiftIdeal := by
       onePlus_approx_star _⟩
 
 variable (R) in
-/-- **Theorem 4.53:** a partial ideal `(p, x)` gives the rounded ideal `J` of `1 + B` with
+/-- **Theorem 22.2:** a partial ideal `(p, x)` gives the rounded ideal `J` of `1 + B` with
 `J(∗) = ⊤` and `J(b̄) = ∃a : p. x(a)(b)`. -/
 def ofLift : (omegaLift ρ R.rounded.carrier).obj ⟶ R.onePlus.rounded.carrier :=
   R.onePlus.locus.factorThru _ ofLiftIdeal_rounded
@@ -976,7 +976,7 @@ theorem mem_value (c : Γ ⟶ R.B.carrier) (j : Γ ⟶ (R.extentSub : C)) :
   rw [Category.assoc, value, Subobject.factorThru_arrow, mem_valueIdeal]
 
 variable (R) in
-/-- **Theorem 4.53:** a rounded ideal `J` of `1 + B` determines the extent `p = ∃b J(b̄)` and,
+/-- **Theorem 22.2:** a rounded ideal `J` of `1 + B` determines the extent `p = ∃b J(b̄)` and,
 under `p`, the value `{b | J(b̄)} ∈ D_r`. -/
 def toLift : R.onePlus.rounded.carrier ⟶ (omegaLift ρ R.rounded.carrier).obj :=
   (omegaLift ρ R.rounded.carrier).name R.extentSub.arrow R.value (admissible_all _ _)
@@ -1090,7 +1090,7 @@ theorem ofLift_toLift : R.ofLift ≫ R.toLift = 𝟙 _ := by
       fun V d c => (bar_mem_ofLift_defined c d I).symm⟩
 
 variable (R) in
-/-- **Theorem 4.53**, last assertion, on carriers: the rounded ideals of `1 + B` are the partial
+/-- **Theorem 22.2**, last assertion, on carriers: the rounded ideals of `1 + B` are the partial
 elements of `D_r`. The two constructions are inverse order maps. -/
 def roundedIso : R.onePlus.rounded ≅ Partial.obj (omegaLift ρ) R.rounded :=
   OmegaCat.isoOfArrows R.toLift R.ofLift (fun _ _ _ h => toLift_monotone h)
@@ -1127,7 +1127,7 @@ namespace ApproximationPresentation
 
 variable (R : ApproximationPresentation ρ)
 
-/-- **Theorem 4.53**, last assertion: `D_r̃ ≅ (D_r)⊥` as dcpos. Order isomorphisms preserve
+/-- **Theorem 22.2**, last assertion: `D_r̃ ≅ (D_r)⊥` as dcpos. Order isomorphisms preserve
 directed unions. -/
 def completionIso : R.onePlus.completion ≅ Partial.dcpo R.completion :=
   Ideal.algebraIsoOfIso R.roundedIso
@@ -1227,7 +1227,7 @@ theorem mem_trace_toLift_star (U : Γ ⟶ (Upper.obj R.rounded).carrier) :
   rw [← Category.assoc, Partial.bot_value] at hx
   exact hx
 
-/-- **Theorem 4.53**, observations: each generator `U⁺` of the lift pulls back along `φ` to
+/-- **Theorem 22.2**, observations: each generator `U⁺` of the lift pulls back along `φ` to
 an observation of `1 + B`. It is Scott open, and its trace is `Σ`-valued: `⊥` at `∗` and the
 trace of `U` at `b̄`. -/
 theorem positive_comap_toLift_mem (hbot : σ.Factors (Truth.bot ρ)) {T : C}
@@ -1345,7 +1345,7 @@ theorem comap_ofLift_extension {T : C} (t : T ⟶ (Upper.obj (OnePlus.obj R.B)).
       simpa only [Mem, roundedIso_inv_arrow, Category.assoc] using hz
     · simpa only [Category.assoc] using hzt
 
-/-- **Theorem 4.53**, observations: every observation of `1 + B` pulls back along `ψ` to an
+/-- **Theorem 22.2**, observations: every observation of `1 + B` pulls back along `ψ` to an
 observation of the lift. Its trace `S` is `Σ`-valued, so `{z | S(z)}` is an overt subfamily
 of the overt basis `1 + B`, and the pulled-back open is the union of the observations
 `δ_z ∘ ψ` over it. -/
@@ -1380,7 +1380,7 @@ theorem ofLift_preserves (hD : IsDominance ρ σ) (hover : Overt ρ σ (Two.obj 
 /-! ### The observed isomorphism -/
 
 variable (R) in
-/-- **Theorem 4.53**, last assertion: for a searchable presentation `(B, r)`, the observed
+/-- **Theorem 22.2**, last assertion: for a searchable presentation `(B, r)`, the observed
 lift `((D_r)⊥, ⟨O_r⁺⟩)` is the rounded completion of `1 + B` with its observations. On
 carriers the isomorphism is `J ↦ (∃b J(b̄), {b | J(b̄)})`, with inverse
 `(p, x) ↦ {∗} ∪ {b̄ | ∃a : p. x(a)(b)}`. -/

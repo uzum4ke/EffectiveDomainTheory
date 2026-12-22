@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.RoundedComparison
 
 /-!
-# Positive trace objects and their two spectra (§4.11.1)
+# Positive trace objects and their two spectra (§21.1)
 
 Let `(B, r)` be a searchable approximation presentation. The *positive trace object* is
 
@@ -19,7 +19,7 @@ structure `O`, since the construction uses only the operations of `O`.
 
 * `Spec_Ω(O)` (`spec`) is a subobject of `Ω^O`. It is cut out by a bounded formula
   (`condition`) whose join clause quantifies internally over `OvertΣ ⊆ P(O)` of
-  Appendix C.6. Its generalized elements are exactly the families satisfying
+  §14. Its generalized elements are exactly the families satisfying
   `IsSpectral`.
 * `Spec_Σ(O)` (`sigmaSpec`) is the subobject of `Σ^O` whose composite with `i` lies in
   `Spec_Ω(O)`. The map `i ∘ − : Spec_Σ(O) → Spec_Ω(O)` is `postcompose`, the restriction
@@ -28,22 +28,22 @@ structure `O`, since the construction uses only the operations of `O`.
   existential of `Σ`-values is computed in `Σ`. A `Σ`-valued map therefore preserves the
   operations in `Σ` exactly when its composite with `i` preserves them in `Ω`.
 
-*Theorem 4.50* (`specIso`, `sigmaSpecIso`, `sigmaSpecIso_comm`):
+*Theorem 21.2* (`specIso`, `sigmaSpecIso`, `sigmaSpecIso_comm`):
 `Spec_Ω(Γ_r) ≅ D_r` and `Spec_Σ(Γ_r) ≅ PtΣ D_r`, compatibly with `i ∘ −` and the
 effective-point inclusion. The maps are `χ_I(u) = ∃b [I(b) ∧ u(b)]` and
-`I_χ(a) = χ(δ_a)`. The identities (4.18)–(4.20) and the trace expansion
+`I_χ(a) = χ(δ_a)`. The identities (21.1)–(21.3) and the trace expansion
 `u = ⋁_b u(b) ∧ δ_b` are `deltaJoin_top`, `deltaJoin_approx`, `deltaJoin_pair` and
 `deltaJoin_expand`. Each is written as the join of the overt family
 `{δ_b | φ(b)}` with `φ` a `Σ`-subfamily of the overt basis.
 
-*Corollary 4.51* (`positiveDuality`): effective Scott maps `D_r → D_s` are in bijection
+*Corollary 21.3* (`positiveDuality`): effective Scott maps `D_r → D_s` are in bijection
 with the maps `Γ_s → Γ_r` that preserve finite meets, overt joins and `Σ`-constants
 (`IsHom`). The forward map is inverse image on observations, transported through
-Definition 4.38 (`inverseImage`). The backward map takes `h` to the ideal extension of
+Definition 19.6 (`inverseImage`). The backward map takes `h` to the ideal extension of
 the matrix `m(b, c) = h(δ_c)(b)` (`matrix`, `mem_matrix`). The correspondence is
 contravariantly functorial (`positiveDuality_id`, `positiveDuality_comp`). Composition
 is composition of inverse images. On matrices it is the overt relational convolution of
-Theorem 4.46 (`matrix_comp`, with `positiveDuality_matrix` and `effectiveEquiv_comp`).
+Theorem 20.1 (`matrix_comp`, with `positiveDuality_matrix` and `effectiveEquiv_comp`).
 A trace homomorphism recovers the matrix of its map (`positiveDuality_matrix`).
 
 The hypothesis that `Γ_r` is an observation structure is carried as a parameter `hO`. It
@@ -719,7 +719,7 @@ theorem roundedLocus_isObservation : IsObservation σ R.B (globalFamily R.rounde
 
 variable {R}
 
-/-- §4.11.1: `Γ_r` is closed under `Σ`-constants, finite meets and overt-indexed joins, so
+/-- §21.1: `Γ_r` is closed under `Σ`-constants, finite meets and overt-indexed joins, so
 it is an observation structure on `B`. Directedness of the rows gives the meets; row
 inhabitation and interchange of existentials give the rest. -/
 theorem traceLocus_isObservation (hD : IsDominance ρ σ) :
@@ -857,7 +857,7 @@ theorem IsSpectral.deltaJoin {F : Subobject ((R.traceLocus σ : C) ⊗ Γ)} (hF 
   · intro h
     exact h.map fun _ e ⟨a, hSa, hFa⟩ => ⟨a ≫ delta hR, Family.image_intro _ hSa, hFa⟩
 
-/-- (4.18): `⊤ = ⋁_b δ_b`. -/
+/-- (21.1): `⊤ = ⋁_b δ_b`. -/
 theorem deltaJoin_top {T : C} :
     deltaJoin hD hR hO (⊤ : Subobject (R.B.carrier ⊗ T)) (hD.total _) = toUnit T ≫ top hO := by
   apply upper_ext
@@ -880,7 +880,7 @@ theorem admissible_approxFamily {T : C} (a : T ⟶ R.B.carrier) :
     Admissible ρ σ (approxFamily (R := R) a) :=
   admissible_pullback ρ σ _ hR.classified
 
-/-- (4.19): `δ_a = ⋁_c ρ(a, c) ∧ δ_c`. -/
+/-- (21.2): `δ_a = ⋁_c ρ(a, c) ∧ δ_c`. -/
 theorem deltaJoin_approx {T : C} (a : T ⟶ R.B.carrier) :
     deltaJoin hD hR hO (approxFamily a) (admissible_approxFamily hR a) = a ≫ delta hR := by
   apply upper_ext
@@ -906,7 +906,7 @@ theorem admissible_pairApproxFamily {T : C} (a b : T ⟶ R.B.carrier) :
     Admissible ρ σ (pairApproxFamily (R := R) a b) :=
   admissible_inf hD (admissible_approxFamily hR a) (admissible_approxFamily hR b)
 
-/-- (4.20): `δ_a ∧ δ_b = ⋁_c ρ(a, c) ∧ ρ(b, c) ∧ δ_c`. Interpolate `ρ(a, x)` and `ρ(b, x)`
+/-- (21.3): `δ_a ∧ δ_b = ⋁_c ρ(a, c) ∧ ρ(b, c) ∧ δ_c`. Interpolate `ρ(a, x)` and `ρ(b, x)`
 once and take a common upper member in `r(x)`; the reverse is transitivity. -/
 theorem deltaJoin_pair {T : C} (a b : T ⟶ R.B.carrier) :
     deltaJoin hD hR hO (pairApproxFamily a b) (admissible_pairApproxFamily hD hR a b) =
@@ -944,7 +944,7 @@ theorem deltaJoin_expand {T : C} (u : T ⟶ (R.traceLocus σ : C)) :
     exact (trace_rounded u e hb).map fun _ d ⟨a, ha, hab⟩ =>
       ⟨a, by simpa only [Category.assoc] using ha, hab⟩
 
-/-! ## Theorem 4.50 -/
+/-! ## Theorem 21.2 -/
 
 theorem rounded_inhabited (I : Γ ⟶ R.rounded.carrier) :
     Locally Γ (fun _ e => ∃ b : _ ⟶ R.B.carrier, R.Mem b (e ≫ I)) := by
@@ -1063,8 +1063,8 @@ theorem specHolds_iff (u : Δ ⟶ (R.traceLocus σ : C)) (e : Δ ⟶ Γ) (χ : �
   Family.holds_changeParam ..
 
 include hD in
-/-- `I_χ(a) = χ(δ_a)` is an ideal: lower because rows of `r` are lower, inhabited by (4.18),
-directed by (4.20). -/
+/-- `I_χ(a) = χ(δ_a)` is an ideal: lower because rows of `r` are lower, inhabited by (21.1),
+directed by (21.3). -/
 theorem isIdeal_charFamily : Ideal.IsIdeal R.B (charFamily hR hO) where
   lower j a b hab hb := by
     rw [holds_charFamily] at hb ⊢
@@ -1093,7 +1093,7 @@ theorem isIdeal_charFamily : Ideal.IsIdeal R.B (charFamily hR hO) where
       rw [holds_charFamily]
       simpa only [specHolds_iff, Category.comp_id] using hχ
 
-/-- `I_χ` is rounded, by (4.19). -/
+/-- `I_χ` is rounded, by (21.2). -/
 theorem charIdeal_rounded :
     R.locus.Factors (Ideal.encode R.B (charFamily hR hO) (isIdeal_charFamily hD hR hO)) := by
   rw [factors_locus_iff_rounded]
@@ -1175,7 +1175,7 @@ theorem toSpecArrow_mono {I J : Γ ⟶ R.rounded.carrier} (h : R.rounded.relates
     simpa only [Category.assoc] using (R.rounded_relates I J).mp h (d ≫ e) b
       (by simpa only [Category.assoc] using hb), hub⟩
 
-/-- **Theorem 4.50**, first isomorphism: `Spec_Ω(Γ_r) ≅ D_r`, by `χ ↦ I_χ`,
+/-- **Theorem 21.2**, first isomorphism: `Spec_Ω(Γ_r) ≅ D_r`, by `χ ↦ I_χ`,
 `I_χ(a) = χ(δ_a)`, with inverse `I ↦ χ_I`, `χ_I(u) = ∃b [I(b) ∧ u(b)]`. -/
 def specIso : spec hO ≅ R.rounded :=
   OmegaCat.isoOfArrows (fromSpecArrow hD hR hO) (toSpecArrow hO)
@@ -1245,7 +1245,7 @@ theorem sigmaToSpec_mono {x y : Γ ⟶ (ptLocus (R := R) (σ := σ) : C)}
       ((y ≫ sigmaToSpec hD hR hO) ≫ postcomposeArrow hO) := by
   simpa only [Category.assoc, sigmaToSpec_postcompose] using toSpecArrow_mono hO h
 
-/-- **Theorem 4.50**, second isomorphism: `Spec_Σ(Γ_r) ≅ PtΣ(D_r)`. A `Σ`-valued character
+/-- **Theorem 21.2**, second isomorphism: `Spec_Σ(Γ_r) ≅ PtΣ(D_r)`. A `Σ`-valued character
 gives an ideal with `Σ`-valued membership, and conversely `χ_I` is `Σ`-valued by
 overtness of `B`. -/
 def sigmaSpecIso : sigmaSpec hO ≅ ObservedPreorder.ptCat (R.effective hD).A :=
@@ -1263,14 +1263,14 @@ def sigmaSpecIso : sigmaSpec hO ≅ ObservedPreorder.ptCat (R.effective hD).A :=
       rw [Category.assoc, sigmaFromSpec_arrow, sigmaToSpec_postcompose_assoc,
         toSpecArrow_fromSpecArrow, Category.comp_id, Category.id_comp])
 
-/-- **Theorem 4.50**, compatibility: under the two isomorphisms, `i ∘ − : Spec_Σ(Γ_r) →
+/-- **Theorem 21.2**, compatibility: under the two isomorphisms, `i ∘ − : Spec_Σ(Γ_r) →
 Spec_Ω(Γ_r)` is the effective-point inclusion `PtΣ(D_r) ↪ D_r`. -/
 theorem sigmaSpecIso_comm :
     (sigmaSpecIso hD hR hO).hom ≫ ObservedPreorder.ptIncl (R.effective hD).A =
       postcompose hO ≫ (specIso hD hR hO).hom :=
   OmegaFunctor.ext (sigmaFromSpec_arrow hD hR hO)
 
-/-! ## Corollary 4.51 -/
+/-! ## Corollary 21.3 -/
 
 /-- A trace is the join of the `δ_a` below it: `u(b) ⇔ ∃a [u(a) ∧ ρ(a, b)]`. -/
 theorem mem_trace_iff (u : Γ ⟶ (R.traceLocus σ : C)) (b : Γ ⟶ R.B.carrier) :
@@ -1288,7 +1288,7 @@ theorem mem_trace_iff (u : Γ ⟶ (R.traceLocus σ : C)) (b : Γ ⟶ R.B.carrier
 variable {S : ApproximationPresentation ρ} (hS : S.IsSearchable σ)
 variable (hOS : IsObservationStructure σ S.B (S.traceLocus σ))
 
-/-- Definition 4.38: the extension `⟨v⟩` of a positive trace is an observation of `D_s`. -/
+/-- Definition 19.6: the extension `⟨v⟩` of a positive trace is an observation of `D_s`. -/
 theorem extensionMap_obs (v : Γ ⟶ (S.traceLocus σ : C)) :
     (S.obs σ).Factors (v ≫ (S.traceLocus σ).arrow ≫ S.extensionMap.arrow) := by
   have h₀ := S.scottLocus_extensionMap (v ≫ (S.traceLocus σ).arrow)
@@ -1300,14 +1300,14 @@ theorem extensionMap_obs (v : Γ ⟶ (S.traceLocus σ : C)) :
   rw [e]
   exact traceLocus_positive v
 
-/-- Definition 4.38: the trace of an observation of `D_r` is a positive trace. -/
+/-- Definition 19.6: the trace of an observation of `D_r` is a positive trace. -/
 theorem traceMap_traceLocus {U : Γ ⟶ (Upper.obj R.rounded).carrier} (hU : (R.obs σ).Factors U) :
     (R.traceLocus σ).Factors (U ≫ R.traceMap.arrow) := by
   have h := (R.factors_obs_iff U).mp hU
   rw [traceLocus, holds_inf]
   exact ⟨R.roundedLocus_traceMap ((Upper.factors_scottLocus _).mpr h.1), h.2⟩
 
-/-- An effective Scott map acts by inverse image on observations. Through Definition 4.38 this
+/-- An effective Scott map acts by inverse image on observations. Through Definition 19.6 this
 is `f* : Γ_s → Γ_r`, `v ↦ tr_r(f⁻¹⟨v⟩_s)`. -/
 def inverseImage (f : R.effective hD ⟶ S.effective hD) :
     (S.traceLocus σ : C) ⟶ (R.traceLocus σ : C) :=
@@ -1321,7 +1321,7 @@ def inverseImage (f : R.effective hD ⟶ S.effective hD) :
       (S.traceLocus σ).arrow ≫ S.extensionMap.arrow ≫ Upper.comap f.f.map ≫ R.traceMap.arrow :=
   Subobject.factorThru_arrow ..
 
-/-- (4.17) for positive traces: `f*(v)(b) = ∃c [F(r(b))(c) ∧ v(c)]`. -/
+/-- (20.2) for positive traces: `f*(v)(b) = ∃c [F(r(b))(c) ∧ v(c)]`. -/
 theorem mem_inverseImage (f : R.effective hD ⟶ S.effective hD) (b : Δ ⟶ R.B.carrier)
     (v : Δ ⟶ (S.traceLocus σ : C)) :
     Upper.Mem R.B b (v ≫ inverseImage hD f ≫ (R.traceLocus σ).arrow) ↔
@@ -1363,14 +1363,14 @@ theorem mem_hom_iff {h : (S.traceLocus σ : C) ⟶ (R.traceLocus σ : C)} (hh : 
   simp only [familyOf, Family.holds_changeParam, Category.comp_id]
 
 variable {hOS} in
-/-- `F_h : D_r → D_s`: `I ↦ I_{χ_I ∘ h}`, through the two instances of Theorem 4.50. -/
+/-- `F_h : D_r → D_s`: `I ↦ I_{χ_I ∘ h}`, through the two instances of Theorem 21.2. -/
 def matrixMap {h : (S.traceLocus σ : C) ⟶ (R.traceLocus σ : C)} (hh : IsHom hOS hO h) :
     R.rounded ⟶ S.rounded :=
   (specIso hD hR hO).inv ≫ specMap hO hh ≫ (specIso hD hS hOS).hom
 
 variable {hOS} in
-/-- Corollary 4.51: the matrix `m(b, c) = h(δ_c)(b)` of a map `h : Γ_s → Γ_r`. Each row is
-the ideal `I_{ev_b ∘ h}` of Theorem 4.50. -/
+/-- Corollary 21.3: the matrix `m(b, c) = h(δ_c)(b)` of a map `h : Γ_s → Γ_r`. Each row is
+the ideal `I_{ev_b ∘ h}` of Theorem 21.2. -/
 def matrix {h : (S.traceLocus σ : C) ⟶ (R.traceLocus σ : C)} (hh : IsHom hOS hO h) :
     R.B ⟶ Ideal.obj S.B :=
   R.mapKleisli S (matrixMap hD hR hO hS hh)
@@ -1389,7 +1389,7 @@ theorem mem_matrix {h : (S.traceLocus σ : C) ⟶ (R.traceLocus σ : C)} (hh : I
   simp only [← Category.assoc, mem_basic]
 
 variable {hOS} in
-/-- Corollary 4.51: `m = s ⋆ m ⋆ r`. Rounding in the target holds because the rows are in
+/-- Corollary 21.3: `m = s ⋆ m ⋆ r`. Rounding in the target holds because the rows are in
 `D_s`; rounding in the source holds because each `h(δ_c)` lies in `Γ_r`. -/
 theorem matrix_isRoundedArrow {h : (S.traceLocus σ : C) ⟶ (R.traceLocus σ : C)}
     (hh : IsHom hOS hO h) : R.IsRoundedArrow S (matrix hD hR hO hS hh) := by
@@ -1411,7 +1411,7 @@ theorem matrix_isRoundedArrow {h : (S.traceLocus σ : C) ⟶ (R.traceLocus σ : 
         using ha, hm⟩
 
 variable {hOS} in
-/-- Corollary 4.51: the rows of `m` are semidecidable, since `h(δ_c) ∈ Γ_r` is `Σ`-valued. -/
+/-- Corollary 21.3: the rows of `m` are semidecidable, since `h(δ_c) ∈ Γ_r` is `Σ`-valued. -/
 theorem matrix_admissible {h : (S.traceLocus σ : C) ⟶ (R.traceLocus σ : C)}
     (hh : IsHom hOS hO h) :
     Admissible ρ σ (Ideal.kleisliMatrix (matrix hD hR hO hS hh)).relation := by
@@ -1460,7 +1460,7 @@ theorem inverseImage_matrix {h : (S.traceLocus σ : C) ⟶ (R.traceLocus σ : C)
   · exact fun h' => h'.map fun _ d ⟨c, hv, hc⟩ => ⟨c, by
       have := (key (d ≫ b) c).mpr hc; simpa only [Category.assoc] using this, hv⟩
 
-/-- **Corollary 4.51 (positive observation duality).** For searchable presentations,
+/-- **Corollary 21.3 (positive observation duality).** For searchable presentations,
 effective Scott maps `D_r → D_s` are in bijection with the maps `Γ_s → Γ_r` preserving
 finite meets, overt joins and `Σ`-constants. The forward map is inverse image on
 observations. The backward map sends `h` to the ideal extension of
@@ -1489,13 +1489,13 @@ theorem effectiveEquiv_positiveDuality_symm
   rw [Equiv.apply_symm_apply]
 
 /-- A trace homomorphism recovers the matrix: the matrix `m(b, c) = h(δ_c)(b)` of the trace
-homomorphism of `f` is the Kleisli matrix of Theorem 4.46. -/
+homomorphism of `f` is the Kleisli matrix of Theorem 20.1. -/
 theorem positiveDuality_matrix (f : R.effective hD ⟶ S.effective hD) :
     matrix hD hR hO hS (positiveDuality hD hR hO hS hOS f).property =
       (R.effectiveEquiv S hD hR hS f).val :=
   matrix_inverseImage hD hR hO hS hOS f
 
-/-- Corollary 4.51, functoriality: identities go to identities. -/
+/-- Corollary 21.3, functoriality: identities go to identities. -/
 theorem inverseImage_id : inverseImage hD (𝟙 (R.effective hD)) = 𝟙 _ := by
   apply upper_ext
   intro T e b
@@ -1506,7 +1506,7 @@ theorem inverseImage_id : inverseImage hD (𝟙 (R.effective hD)) = 𝟙 _ := by
 theorem comp_f_map {T : ApproximationPresentation ρ} (f : R.effective hD ⟶ S.effective hD)
     (g : S.effective hD ⟶ T.effective hD) : (f ≫ g).f.map = f.f.map ≫ g.f.map := rfl
 
-/-- Corollary 4.51, functoriality: `(f ; g)* = g* ; f*`, composition of inverse images. -/
+/-- Corollary 21.3, functoriality: `(f ; g)* = g* ; f*`, composition of inverse images. -/
 theorem inverseImage_comp {T : ApproximationPresentation ρ} (f : R.effective hD ⟶ S.effective hD)
     (g : S.effective hD ⟶ T.effective hD) :
     inverseImage hD (f ≫ g) = inverseImage hD g ≫ inverseImage hD f := by
@@ -1524,12 +1524,12 @@ theorem inverseImage_comp {T : ApproximationPresentation ρ} (f : R.effective hD
   simp only [← Category.assoc] at hU ⊢
   rw [hU]
 
-/-- Corollary 4.51: the duality sends identities to identities. -/
+/-- Corollary 21.3: the duality sends identities to identities. -/
 theorem positiveDuality_id :
     (positiveDuality hD hR hO hR hO (𝟙 (R.effective hD))).val = 𝟙 _ :=
   inverseImage_id hD
 
-/-- Corollary 4.51: the duality is contravariantly functorial. Composition of effective maps
+/-- Corollary 21.3: the duality is contravariantly functorial. Composition of effective maps
 is composition of inverse images. Under `positiveDuality_matrix` it is also the overt
 relational convolution of matrices (`effectiveEquiv_comp`). -/
 theorem positiveDuality_comp {T : ApproximationPresentation ρ} (hT : T.IsSearchable σ)
@@ -1546,7 +1546,7 @@ theorem matrix_congr {h k : (S.traceLocus σ : C) ⟶ (R.traceLocus σ : C)} (hh
   rfl
 
 variable {hO hOS} in
-/-- Corollary 4.51: composition of trace homomorphisms is the overt relational convolution
+/-- Corollary 21.3: composition of trace homomorphisms is the overt relational convolution
 of their matrices, `m_{h₂ ; h₁} = m_{h₁} ⋆ m_{h₂}`. -/
 theorem matrix_comp {T : ApproximationPresentation ρ} (hT : T.IsSearchable σ)
     {hOT : IsObservationStructure σ T.B (T.traceLocus σ)}

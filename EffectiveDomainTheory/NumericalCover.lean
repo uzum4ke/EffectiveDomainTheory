@@ -4,16 +4,16 @@ import EffectiveDomainTheory.ExtensionalDecisions
 import EffectiveDomainTheory.RelativeIdealNames
 
 /-!
-# The numerical presentation of partial functions (§7.4, (7.5)–(7.6), Proposition 7.17)
+# The numerical presentation of partial functions (§41, (3.1)–(41.1), Proposition 41.1)
 
 Fix a register realization `R : RegisterRealization p o`: the numerical algebra `p` and the register
 syntax `o` present the same computations. In `RT(p)`:
 
 * `universalStreams R`: the tracked stream family on triples of numerals with bits
-  `T(e, n, s, m)` (7.5). Its hit support is `φ_e(n) = m`.
+  `T(e, n, s, m)` (3.1). Its hit support is `φ_e(n) = m`.
 * `universalFamily R ⊆ (N × N) × N`: the `Σ`-classified family `{((n, m), e) | φ_e(n) = m}`. It is
   single valued (`singleValued_universalFamily`).
-* **(7.6)** `programCover R : N ⟶ PC`, `q(e) = {g ∈ G | g ⊆ graph(φ_e)}`. Finite graph
+* **(41.1)** `programCover R : N ⟶ PC`, `q(e) = {g ∈ G | g ⊆ graph(φ_e)}`. Finite graph
   containment is a finite conjunction of convergence tests, so `q(e)` is an effective point,
   uniformly in `e` (`FunctionObject.ofFamily_points`).
 * `usem_programCover`: **universal numerical evaluation is the pullback of semantic evaluation**,
@@ -103,7 +103,7 @@ theorem lift_tripleMap {V : Assembly.{0, v} p} (α β γ : V ⟶ numerals.{0, v}
   rw [tripleMap, ← Category.assoc, comp_lift, lift_fst_assoc, lift_snd, lift_numPair,
     lift_numRight]
 
-/-! ## The universal stream family (7.5) -/
+/-! ## The universal stream family (3.1) -/
 
 theorem _root_.EffectiveDomainTheory.Programs.Tracked.beqNat :
     Tracked p (fun z : ℕ × ℕ => z.1 == z.2) := by
@@ -208,14 +208,14 @@ theorem singleValued_universalFamily :
   refine (cancel_epi c).mp ?_
   rw [← hβ, ← hβ', e]
 
-/-! ## The numerical presentation (7.6) -/
+/-! ## The numerical presentation (41.1) -/
 
 /-- The object `PC = PtΣ(F)` of `RT(p)`. -/
 abbrev PC : RealizabilityObject.{0, v} p :=
   (pts (observed (sigmaTruth.{0, v} p) (modelNumerals.{0, v} p)
     R.numerical.modelPrinciples.dominance) : RealizabilityObject.{0, v} p)
 
-/-- **The numerical presentation (7.6)**: `q(e) = {g ∈ G | g ⊆ graph(φ_e)}`. -/
+/-- **The numerical presentation (41.1)**: `q(e) = {g ∈ G | g ⊆ graph(φ_e)}`. -/
 def programCover : (modelNumerals.{0, v} p).N ⟶ PC.{v} R :=
   ofFamilyPt (sigmaTruth.{0, v} p) R.numerical.modelPrinciples.dominance
     R.numerical.modelPrinciples.bot_mem R.numerical.modelPrinciples.overt (universalFamily R)

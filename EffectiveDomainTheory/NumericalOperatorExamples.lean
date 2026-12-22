@@ -1,26 +1,26 @@
 import EffectiveDomainTheory.NumericalObservations
 
 /-!
-# Example 7.29: a direct-image operator and a finite trigger
+# Example 44.4: a direct-image operator and a finite trigger
 
-Example 7.29: "Let `R ⊆ N × N` be c.e., and define on arbitrary subsets
+Example 44.4: "Let `R ⊆ N × N` be c.e., and define on arbitrary subsets
 `T_R(A) = {m | ∃n [n ∈ A ∧ R(n, m)]}`. This is monotone and preserves directed unions by
 interchange of existential quantifiers. Its finite trace matrix is
 `M_R(F, G) ⇔ ∀m ∈ G ∃n ∈ F R(n, m)`. Both quantifiers displayed here range over finite sets, so
 this is a c.e. predicate of finite codes. Its rows are ideals of finite subsets of `T_R(F)`, and
 its dependence on `F` is monotone. Hence it is an effective map by the algebraic instance of
-Theorem 4.46. On a name enumerating `A`, a program dovetails that enumeration with the enumeration
+Theorem 20.1. On a name enumerating `A`, a program dovetails that enumeration with the enumeration
 of `R`, outputting `m` when a matching pair is discovered. The resulting compiler is an
 implementation of `PtΣ(T_R)` over the enumeration cover of `PtΣ(W)`. Its adequacy follows from the
-same existential formula.
+same existential formula."
 
-Finite-information operators need not preserve arbitrary unions. For example, define
-`T(A) = {n ∈ N | n = 0 ∧ 0 ∈ A ∧ 1 ∈ A}`. This positive formula defines an effective operator. It
-preserves directed unions [...]. It does not preserve the union of `{0}` and `{1}` [...]. Its single
-nontrivial finite input trigger is `{0, 1}`."
+§44.1, after the example: "Finite-information operators need not preserve arbitrary unions. For
+example, define `T(A) = {n ∈ N | n = 0 ∧ 0 ∈ A ∧ 1 ∈ A}`. This positive formula defines an
+effective operator. It preserves directed unions [...]. It does not preserve the union of `{0}` and
+`{1}` [...]. Its single nontrivial finite input trigger is `{0, 1}`."
 
 The c.e. relation is `R(n, m) ⇔ ⟨n, m⟩ ∈ W_r` for an index `r`; finite subsets are presented as
-`dom ν(b)` (§7.6.2).
+`dom ν(b)` (§43.2).
 
 ## The direct image
 
@@ -29,13 +29,13 @@ The c.e. relation is `R(n, m) ⇔ ⟨n, m⟩ ∈ W_r` for an index `r`; finite s
 * `directCompiler`: **the compiler** `e ↦ t_R(e)`, dovetailing the enumeration `W_e` with the
   enumeration of `R`; **adequacy** `W_{t_R(e)} = T_R(W_e)` (`dom_directCompiler`), hence
   extensionality, and `myhillShepherdson_directImage`: **the compiler implements the unique
-  effective Scott-continuous operator** over the enumeration cover of `PtΣ(W)` (Corollary 7.28).
+  effective Scott-continuous operator** over the enumeration cover of `PtΣ(W)` (Corollary 44.3).
 * `DirectMatrix`: **the finite trace matrix** `M_R(F, G)`; it is **c.e.** as the basic test
   `G ⊆ W_{t_R(j(F))}` (`directMatrix_iff_accepts`); **rows are ideals** of finite subsets of
   `T_R(F)` (`directMatrix_lower`, `directMatrix_empty`, `directMatrix_directed`, using finite
   unions of finite subsets, `exists_unionDomCode`), and **monotone in `F`** (`directMatrix_mono`).
 * `directImage_eq_extOpSubsets`: **`T_R` is the union of its values on finite subsets**, the
-  extension formula of Corollary 7.28.
+  extension formula of Corollary 44.3.
 
 ## The finite trigger
 
@@ -157,7 +157,7 @@ theorem domEq_directCompiler (r : ℕ) {e d : ℕ} (h : DomEq o e d) :
   rw [this]
 
 /-- **The compiler implements `PtΣ(T_R)` over the enumeration cover of `PtΣ(W)`**: it induces the
-unique effective Scott-continuous operator `W → W` with `T_R(W_e) = W_{t_R(e)}` (Corollary 7.28). -/
+unique effective Scott-continuous operator `W → W` with `T_R(W_e) = W_{t_R(e)}` (Corollary 44.3). -/
 theorem myhillShepherdson_directImage (R : RegisterRealization p o) (r : ℕ) :
     ∃! F : WObs.{v} R ⟶ WObs.{v} R, subsetsCover R ≫ ptMap' F =
       numQ (numeralsMap.{v} (directCompiler o r) (R.tracked (totalIn_directCompiler r))) ≫
@@ -169,7 +169,7 @@ namespace CodeData
 variable {R : RegisterRealization p o} (D : CodeData.{v} R)
 
 /-- **`T_R` is the union of its values on finite subsets** of the argument, the extension formula
-of Corollary 7.28: the singleton `{n}` is a finite subset. -/
+of Corollary 44.3: the singleton `{n}` is a finite subset. -/
 theorem directImage_eq_extOpSubsets (r : ℕ) (A : Set ℕ) :
     directImage (ceRel o r) A = D.extOpSubsets (directCompiler o r) A := by
   ext m

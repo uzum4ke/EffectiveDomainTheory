@@ -1,13 +1,13 @@
 import EffectiveDomainTheory.IntrinsicInformation
 
 /-!
-# Automatic effective extension (§6.7.2, Corollary 6.39)
+# Automatic effective extension (§36.2, Corollary 36.4)
 
 Let `B` and `B'` be finite data (`NumeralObject.IsFiniteData`) with effective domains `FΣ B`,
-`FΣ B'` and effective points `P_B`, `P_B'`, and assume the model principles of §6.6.2.
+`FΣ B'` and effective points `P_B`, `P_B'`, and assume the model principles of §35.2.
 
 * For `f : P_B → P_B'`, inverse image `Σ^f` conjugated by the observation isomorphisms of
-  Theorem 6.38 is a map of observations satisfying the evaluation square, so Theorem 6.5 gives an
+  Theorem 36.3 is a map of observations satisfying the evaluation square, so Theorem 31.3 gives an
   effective Scott map `FΣ B → FΣ B'` extending `f`, and only one
   (`ModelPrinciples.exists_unique_extension`, `ModelPrinciples.extension`).
 * Internally, restriction to effective points is an isomorphism
@@ -19,7 +19,7 @@ Let `B` and `B'` be finite data (`NumeralObject.IsFiniteData`) with effective do
   composition and identities (`ModelPrinciples.extendFamily_comp`,
   `ModelPrinciples.extendFamily_id`, `ModelPrinciples.extension_comp`,
   `ModelPrinciples.extension_id`).
-* **Corollary 6.39** is the case where `B` and `B'` are the finite partial graphs or the finite
+* **Corollary 36.4** is the case where `B` and `B'` are the finite partial graphs or the finite
   subsets: maps `P → P`, `W → W`, `P → W` and `W → P`
   (`ModelPrinciples.automatic_extension`, `ModelPrinciples.automatic_extension_subsets`,
   `ModelPrinciples.automatic_extension_computation_subsets`,
@@ -79,7 +79,7 @@ theorem isSearchable_idealDomain :
 include hB hB' in
 /-- **Automatic effective extension.** A map `f : P_B → P_B'` is the restriction of a unique
 effective Scott map `FΣ B → FΣ B'`. The observation transpose is `Σ^f` conjugated by the
-isomorphisms of Theorem 6.38. -/
+isomorphisms of Theorem 36.3. -/
 theorem exists_unique_extension
     (f : (hM.idealPoints B).carrier ⟶ (hM.idealPoints B').carrier) :
     ∃! F : hM.idealDomain B ⟶ hM.idealDomain B', ptMap' F = f := by
@@ -192,7 +192,7 @@ theorem valueAt_extendCode
   rw [ChuSpace.fval, e₁] at h
   exact h
 
-/-- **Corollary 6.39, internally**: restriction to effective points is an isomorphism
+/-- **Corollary 36.4, internally**: restriction to effective points is an isomorphism
 `EDcpoΣ(FΣ B, FΣ B') ≅ P_B'^{P_B}`. -/
 @[simps] def extensionIso : (homObject (hM.idealDomain B) (hM.idealDomain B')).carrier ≅
     (ihom (hM.idealPoints B).carrier).obj (hM.idealPoints B').carrier where
@@ -260,9 +260,9 @@ theorem extendFamily_id :
 
 end Internal
 
-/-! ## Corollary 6.39 -/
+/-! ## Corollary 36.4 -/
 
-/-- **Corollary 6.39 (Automatic effective extension).** Every internal map `P → P` extends
+/-- **Corollary 36.4 (Automatic effective extension).** Every internal map `P → P` extends
 uniquely to an effective Scott map `F → F`. -/
 theorem automatic_extension
     (f : ((underlying (FunctionObject.observed σ 𝒩 hM.dominance)).points : C) ⟶
@@ -271,7 +271,7 @@ theorem automatic_extension
       ptMap' F = f :=
   hM.exists_unique_extension 𝒩.isFiniteData_graphs 𝒩.isFiniteData_graphs f
 
-/-- **Corollary 6.39** for `W → W`. -/
+/-- **Corollary 36.4** for `W → W`. -/
 theorem automatic_extension_subsets
     (f : ((underlying (EnumerableSubsets.observed σ 𝒩 hM.dominance)).points : C) ⟶
       ((underlying (EnumerableSubsets.observed σ 𝒩 hM.dominance)).points : C)) :
@@ -279,7 +279,7 @@ theorem automatic_extension_subsets
       EnumerableSubsets.observed σ 𝒩 hM.dominance, ptMap' F = f :=
   hM.exists_unique_extension 𝒩.isFiniteData_subsets 𝒩.isFiniteData_subsets f
 
-/-- **Corollary 6.39** for `P → W`. -/
+/-- **Corollary 36.4** for `P → W`. -/
 theorem automatic_extension_computation_subsets
     (f : ((underlying (FunctionObject.observed σ 𝒩 hM.dominance)).points : C) ⟶
       ((underlying (EnumerableSubsets.observed σ 𝒩 hM.dominance)).points : C)) :
@@ -287,7 +287,7 @@ theorem automatic_extension_computation_subsets
       EnumerableSubsets.observed σ 𝒩 hM.dominance, ptMap' F = f :=
   hM.exists_unique_extension 𝒩.isFiniteData_graphs 𝒩.isFiniteData_subsets f
 
-/-- **Corollary 6.39** for `W → P`. -/
+/-- **Corollary 36.4** for `W → P`. -/
 theorem automatic_extension_subsets_computation
     (f : ((underlying (EnumerableSubsets.observed σ 𝒩 hM.dominance)).points : C) ⟶
       ((underlying (FunctionObject.observed σ 𝒩 hM.dominance)).points : C)) :

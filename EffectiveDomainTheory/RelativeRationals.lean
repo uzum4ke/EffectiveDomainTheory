@@ -9,11 +9,11 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 
 /-!
-# Rounded rational cuts in a relative realizability topos (Example 4.45, Example 7.30)
+# Rounded rational cuts in a relative realizability topos (Example 19.12, Example 44.5)
 
-Example 4.45 works in a relative realizability topos with the rationals `Q`, their usual order,
+Example 19.12 works in a relative realizability topos with the rationals `Q`, their usual order,
 and `ρ(a, b) ⇔ a < b`. `RationalCuts` proves the example for every `RationalOrder`. This file
-constructs that structure in `RT(B, A)` for every relative PCA, and then proves Example 7.30 for
+constructs that structure in `RT(B, A)` for every relative PCA, and then proves Example 44.5 for
 every rational order.
 
 **The rationals of `RT(B, A)`.**
@@ -38,7 +38,7 @@ compact elements and the domain is not algebraic (the global context is not dege
 The effective points are the semidecidable inhabited lower cuts, and `δ_a(I)` is the positive test
 `a ∈ I` (`ratCuts_example_4_45`).
 
-**Example 7.30**, for every rational order.
+**Example 44.5**, for every rational order.
 
 * `mem_iff_lowerBound`: the finite information of the basic test `a ∈ I` is a rational lower
   bound witnessed in the cut: some `b ∈ I` with `a < b`. `lowerBound_wayBelow`: the witness gives
@@ -47,7 +47,7 @@ The effective points are the semidecidable inhabited lower cuts, and `δ_a(I)` i
   `(−∞, b)` is `a < b`. It is rounded: `a < b` exactly when some rational `c` has `a < c < b`
   (`lt_iff_exists_between`).
 * `mem_map_iff`, `transport_cut`, `matrixCalculus`: a semidecidable cut is transported by the
-  matrix calculus of Theorem 4.46. The image of a cut under an effective map is read from the
+  matrix calculus of Theorem 20.1. The image of a cut under an effective map is read from the
   matrix `m_F(b, c) ⇔ c ∈ F((−∞, b))`, and it is again a semidecidable cut.
 -/
 
@@ -64,7 +64,7 @@ open CategoryTheory CategoryTheory.Limits
 open CategoryTheory.MonoidalCategory CategoryTheory.CartesianMonoidalCategory
 open EffectiveTopos.Partiality IndexedLogic InternalLogic
 
-/-! ## Example 7.30 for every rational order -/
+/-! ## Example 44.5 for every rational order -/
 
 namespace RationalOrder
 
@@ -74,7 +74,7 @@ variable {C : Type u} [Category.{v} C] [Regular C] [CartesianMonoidalCategory C]
 variable [MonoidalClosed C] {Ω Γ : C} {ρ : SubobjectRepresentableBy Ω} {σ : Subobject Ω}
 variable (O : RationalOrder ρ σ)
 
-/-- **Example 7.30.** The finite information of the basic test `a ∈ I` is a rational lower bound
+/-- **Example 44.5.** The finite information of the basic test `a ∈ I` is a rational lower bound
 witnessed in the cut: `a ∈ I` exactly when some `b ∈ I` has `a < b`. -/
 theorem mem_iff_lowerBound (I : Γ ⟶ O.presentation.rounded.carrier) (a : Γ ⟶ O.Q.carrier) :
     O.presentation.Mem a I ↔ Locally Γ (fun T e => ∃ b : T ⟶ O.Q.carrier,
@@ -83,21 +83,21 @@ theorem mem_iff_lowerBound (I : Γ ⟶ O.presentation.rounded.carrier) (a : Γ �
   exact ⟨fun h => h.map fun _ _ ⟨b, hb, hab⟩ => ⟨b, hb, (O.approx_iff ..).mp hab⟩,
     fun h => h.map fun _ _ ⟨b, hb, hab⟩ => ⟨b, hb, (O.approx_iff ..).mpr hab⟩⟩
 
-/-- **Example 7.30.** A witness `b ∈ I` is finite information about `I`, `(−∞, b) ≪ I`, although
+/-- **Example 44.5.** A witness `b ∈ I` is finite information about `I`, `(−∞, b) ≪ I`, although
 the domain has no compact elements (`compactLocus_eq_falsum`). -/
 theorem lowerBound_wayBelow {b : Γ ⟶ O.Q.carrier} {I : Γ ⟶ O.presentation.rounded.carrier}
     (h : O.presentation.Mem b I) :
     (Ideal.wayBelow O.presentation.completion).Holds (b ≫ O.presentation.basic.arrow) I :=
   O.presentation.basic_wayBelow h
 
-/-- **Example 7.30.** The coordinate trace: `δ_a((−∞, b))` holds exactly when `a < b`. -/
+/-- **Example 44.5.** The coordinate trace: `δ_a((−∞, b))` holds exactly when `a < b`. -/
 theorem coordinate_trace (a b : Γ ⟶ O.Q.carrier) :
     Upper.Mem O.presentation.rounded (b ≫ O.presentation.basic.arrow)
         (a ≫ O.presentation.coordinate) ↔ O.lt.Factors (lift a b) := by
   rw [ApproximationPresentation.mem_coordinate, O.mem_basic]
 
 omit [MonoidalClosed C] in
-/-- **Example 7.30.** `a < b` exactly when some rational `c` satisfies `a < c < b`. -/
+/-- **Example 44.5.** `a < b` exactly when some rational `c` satisfies `a < c < b`. -/
 theorem lt_iff_exists_between (a b : Γ ⟶ O.Q.carrier) :
     O.lt.Factors (lift a b) ↔ Locally Γ (fun T e => ∃ c : T ⟶ O.Q.carrier,
       O.lt.Factors (lift (e ≫ a) c) ∧ O.lt.Factors (lift c (e ≫ b))) := by
@@ -106,7 +106,7 @@ theorem lt_iff_exists_between (a b : Γ ⟶ O.Q.carrier) :
   rw [← comp_lift] at h
   exact holds_of_cover e h
 
-/-- **Example 7.30.** The coordinate trace is rounded: `δ_a((−∞, b))` holds exactly when
+/-- **Example 44.5.** The coordinate trace is rounded: `δ_a((−∞, b))` holds exactly when
 `δ_a((−∞, c))` holds for some `c < b`. -/
 theorem coordinate_trace_rounded (a b : Γ ⟶ O.Q.carrier) :
     Upper.Mem O.presentation.rounded (b ≫ O.presentation.basic.arrow)
@@ -116,7 +116,7 @@ theorem coordinate_trace_rounded (a b : Γ ⟶ O.Q.carrier) :
   rw [O.coordinate_trace, O.lt_iff_exists_between]
   simp only [O.coordinate_trace]
 
-/-- **Example 7.30.** The image of a cut under a Scott-continuous map is read from the matrix
+/-- **Example 44.5.** The image of a cut under a Scott-continuous map is read from the matrix
 `m_F(b, c) ⇔ c ∈ F((−∞, b))`: `c ∈ F(I)` exactly when `c ∈ m_F(b)` for some `b ∈ I`. -/
 theorem mem_map_iff (F : O.presentation.completion ⟶ O.presentation.completion)
     (I : Γ ⟶ O.presentation.rounded.carrier) (c : Γ ⟶ O.Q.carrier) :
@@ -132,7 +132,7 @@ theorem mem_map_iff (F : O.presentation.completion ⟶ O.presentation.completion
     Ideal.mem_extend]
   simp only [ApproximationPresentation.incl_arrow, ApproximationPresentation.Mem, Category.assoc]
 
-/-- **Example 7.30.** An effective map transports semidecidable cuts: the image of a
+/-- **Example 44.5.** An effective map transports semidecidable cuts: the image of a
 semidecidable inhabited lower cut is again one. -/
 theorem transport_cut (hD : IsDominance ρ σ)
     {F : O.presentation.completion ⟶ O.presentation.completion}
@@ -147,7 +147,7 @@ theorem transport_cut (hD : IsDominance ρ σ)
   exact holds_precomp (ApproximationPresentation.points_of_isEffectiveMap
     (R := O.presentation) (S := O.presentation) hD hF) _
 
-/-- **Example 7.30, by Theorem 4.46.** The effective endomaps of the rational-cut domain are given
+/-- **Example 44.5, by Theorem 20.1.** The effective endomaps of the rational-cut domain are given
 by the same matrix calculus as in the algebraic examples: rounded `Σ`-classified matrices
 `m : Q → Idl(Q)` with `m = r ⋆ m ⋆ r`, where `m_F(b, c) ⇔ c ∈ F((−∞, b))`. -/
 abbrev matrixCalculus (hD : IsDominance ρ σ) :
@@ -617,8 +617,8 @@ def ratZeroPoint : (rationals.{u, v} p).Point :=
     norm_num⟩
 
 variable (p) in
-/-- **Example 4.45 in a relative realizability topos.** The rationals of `RT(B, A)`, with their
-usual order, satisfy the hypotheses of Example 4.45 for the Rosolini dominance. -/
+/-- **Example 19.12 in a relative realizability topos.** The rationals of `RT(B, A)`, with their
+usual order, satisfy the hypotheses of Example 19.12 for the Rosolini dominance. -/
 def ratOrder : RationalOrder truthRepresentation.{u, v} (sigmaTruth.{u, v} p) where
   Q := ratCat.{u, v} p
   lt := ratLt.{u, v} p
@@ -708,7 +708,7 @@ theorem ratOrder_lt {W : Assembly.{u, max u v} p} (α β : W ⟶ rationals.{u, v
       ∀ w, (α w).down < (β w).down :=
   factors_ratLt α β
 
-/-- **Example 4.45 in `RT(B, A)`.** The rational-cut domain is a searchable presentation and has
+/-- **Example 19.12 in `RT(B, A)`.** The rational-cut domain is a searchable presentation and has
 no compact elements. It is not algebraic. Its effective points are the semidecidable inhabited
 lower cuts, and `δ_a(I)` is the positive test that the cut contains `a`. -/
 theorem ratCuts_example_4_45 :

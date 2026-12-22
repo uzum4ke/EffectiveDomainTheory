@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.SearchableHomObjects
 
 /-!
-# The abstract Rice theorem (Theorem 6.8)
+# The abstract Rice theorem (Theorem 32.2)
 
-*Theorem 6.8.* Let `D` be an effective dcpo with an effective least element `⊥ : 1 → D`, and
+*Theorem 32.2.* Let `D` be an effective dcpo with an effective least element `⊥ : 1 → D`, and
 let `K` be an effective dcpo whose underlying order is discrete. Precomposition with
 `! : D → 1` is an isomorphism of hom-objects `C(1, K) ≅ C(D, K)`. Its inverse is
 precomposition with `⊥`.
@@ -79,7 +79,7 @@ private theorem homPre_bot_homPre (hb : HasEffectiveBottom D) (hK : IsDiscrete K
   exact valueAt_monotone e (hb.bot_le x)
 
 variable (K) in
-/-- **Theorem 6.8 (abstract Rice theorem).** If `D` has an effective least element and `K` is
+/-- **Theorem 32.2 (abstract Rice theorem).** If `D` has an effective least element and `K` is
 discrete, precomposition with `! : D → 1` is an isomorphism of hom-objects
 `C(1, K) ≅ C(D, K)`, with inverse precomposition with `⊥`. -/
 def riceIso (hb : HasEffectiveBottom D) (hK : IsDiscrete K) :
@@ -92,7 +92,7 @@ def riceIso (hb : HasEffectiveBottom D) (hK : IsDiscrete K) :
 @[simp] theorem riceIso_hom (hb : HasEffectiveBottom D) (hK : IsDiscrete K) :
     (riceIso K hb hK).hom = homPre K (toTerminal D) := rfl
 
-/-- **Theorem 6.8**, externally: every effective map from `D` into a discrete effective dcpo is
+/-- **Theorem 32.2**, externally: every effective map from `D` into a discrete effective dcpo is
 constant, `d = d(⊥) ∘ !`. -/
 theorem eq_const_of_discrete (hb : HasEffectiveBottom D) (hK : IsDiscrete K) (d : D ⟶ K) :
     d = toTerminal D ≫ hb.bot ≫ d := by

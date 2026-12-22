@@ -2,11 +2,11 @@ import EffectiveDomainTheory.LiftOrder
 import EffectiveDomainTheory.EffectiveDcpos
 
 /-!
-# The domain lift `D⊥` (§4.12, Lemma 4.52)
+# The domain lift `D⊥` (§22, Lemma 22.1)
 
 For a dcpo `D`, the lift `D⊥ = Σ_{p : Ω} D^p` is the object of partial elements with
 Ω-extents, `(omegaLift ρ D).obj`, ordered by extension (`Partial.obj`). It is built from the
-partial map classifier of Section 2 for the dominance `⊤`, so its elements are dependent
+partial map classifier of §5 for the dominance `⊤`, so its elements are dependent
 extents. No option type is used.
 
 * `Partial.supArrow`: the supremum of an ideal `J` of partial elements. Its extent is
@@ -26,7 +26,7 @@ extents. No option type is used.
   (`Partial.approx_eq_id`). So a strict Scott-continuous map out of `D⊥` is determined by its
   restriction along `η` (`Partial.extArrow_unique`).
 * `Partial.freePointed`, `Partial.freePointedAdjunction`: `D⊥` is the free pointed dcpo on
-  `D` for strict Scott-continuous maps out of it (Lemma 4.52).
+  `D` for strict Scott-continuous maps out of it (Lemma 22.1).
 -/
 
 noncomputable section
@@ -317,7 +317,7 @@ theorem sup_adjoint : OmegaFunctor.IsAdjoint (sup D) (Ideal.yoneda (obj (omegaLi
     imp_congr_right fun _ => ?_
   rw [← Category.assoc, Ideal.mem_yoneda]
 
-/-- Lemma 4.52: `D⊥` is a dcpo. -/
+/-- Lemma 22.1: `D⊥` is a dcpo. -/
 def dcpo : Ideal.Algebra ρ :=
   Ideal.algebraOfSup (P := obj (omegaLift ρ) D.A) (sup D)
     (separated (L := omegaLift ρ) (P := D.A) (Ideal.algebra_separated D)) (sup_adjoint D)
@@ -426,7 +426,7 @@ theorem ext_elim_relates {u : T ⟶ E.carrier} {s : T ⟶ (omegaLift ρ P.carrie
 
 variable {b}
 
-/-- Lemma 4.52: the family `{b} ∪ {f(x(a)) | a : p}` is inhabited and directed. -/
+/-- Lemma 22.1: the family `{b} ∪ {f(x(a)) | a : p}` is inhabited and directed. -/
 theorem ext_isIdeal (hb : IsBottom E b) : Ideal.IsIdeal E (extIdeal f b) where
   lower j a a' haa' ha' := by
     have k := ext_elim f b ha' (pull (lift a j) (extIdeal f b))
@@ -718,7 +718,7 @@ variable (ρ) in
 def freePointedObj (D : Ideal.Algebra ρ) : PointedDcpo ρ :=
   ⟨dcpo D, bot ρ D.A.carrier, bot_isBottom D.A⟩
 
-/-- Lemma 4.52: strict Scott-continuous maps `D⊥ → X` are Scott-continuous maps `D → X`, by
+/-- Lemma 22.1: strict Scott-continuous maps `D⊥ → X` are Scott-continuous maps `D → X`, by
 restriction along `η` and strict extension `f ↦ f⊥`. -/
 def freePointedEquiv (D : Ideal.Algebra ρ) (X : PointedDcpo ρ) :
     (freePointedObj ρ D ⟶ X) ≃ (D ⟶ (PointedDcpo.forget ρ).obj X) where
@@ -752,7 +752,7 @@ def freePointed : Ideal.Algebra ρ ⥤ PointedDcpo ρ :=
     fun X _ _ g h => (Category.assoc (etaHom X) h.map g.map).symm
 
 variable (ρ) in
-/-- Lemma 4.52: `D⊥` is the free pointed dcpo on `D` for strict Scott-continuous maps out of
+/-- Lemma 22.1: `D⊥` is the free pointed dcpo on `D` for strict Scott-continuous maps out of
 it. -/
 def freePointedAdjunction : freePointed ρ ⊣ PointedDcpo.forget ρ :=
   Adjunction.adjunctionOfEquivLeft _ _

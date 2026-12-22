@@ -1,19 +1,19 @@
 import EffectiveDomainTheory.RoundedMaps
 
 /-!
-# The morphisms in the comparison (Proposition 4.43)
+# The morphisms in the comparison (Proposition 20.2)
 
-*Proposition 4.43.* For searchable `(B, r)` and `(C, s)`:
+*Proposition 20.2.* For searchable `(B, r)` and `(C, s)`:
 - The rounded `JΣ`-Kleisli arrows `m : B → JΣ C` are exactly the rounded ideal-valued
   relations whose membership matrix `m(b, c)` is `Σ`-classified (`roundedKleisliEquiv`).
 - Their extensions are exactly the algebra maps between the corresponding fixed algebras
-  (`karoubiHomEquiv`, with the splitting of Proposition 4.6).
+  (`karoubiHomEquiv`, with the splitting of Proposition 12.2).
 - They are exactly the effective Scott maps `D_r → D_s` under passage to effective points
   (`fixedEquiv`, `fixedEquiv_comm`).
 
-The proof applies Lemma 4.42 to the rows of `m`, uses that `JΣ`-Kleisli equations are
+The proof applies Lemma 19.10 to the rows of `m`, uses that `JΣ`-Kleisli equations are
 ordinary equations because `JΣ C ↪ Idl(C)` reflects equality, and then applies
-Theorem 4.46 to the same positive matrix. The result is fullness and faithfulness of
+Theorem 20.1 to the same positive matrix. The result is fullness and faithfulness of
 `PtΣ` on actual morphisms between searchable completions
 (`pointComparison_map_bijective`).
 -/
@@ -52,7 +52,7 @@ variable {R S : ApproximationPresentation ρ}
 
 /-! ## Rounded `JΣ`-Kleisli arrows -/
 
-/-- (4.16) for `JΣ`-Kleisli arrows: `m = s_J ⋆ m ⋆ r_J`. -/
+/-- (20.1) for `JΣ`-Kleisli arrows: `m = s_J ⋆ m ⋆ r_J`. -/
 def IsRoundedJ (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) (hS : S.IsSearchable σ)
     (m : R.B ⟶ (Admitted.doctrine ρ σ).obj S.B) : Prop :=
   rJ hD hR ≫ (Admitted.doctrine ρ σ).extend m ≫ (Admitted.doctrine ρ σ).extend (rJ hD hS) = m
@@ -75,8 +75,8 @@ theorem isRoundedJ_iff (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) (hS : S
   rw [← roundedJ_incl hD hR hS]
   exact ⟨fun h => by rw [h], fun h => (Admitted.doctrine ρ σ).hom_ext h⟩
 
-/-- **Proposition 4.43**, rows: a rounded ideal-valued relation is `JΣ`-valued iff its
-membership matrix is `Σ`-classified (Lemma 4.42 in the context `b : B`). -/
+/-- **Proposition 20.2**, rows: a rounded ideal-valued relation is `JΣ`-valued iff its
+membership matrix is `Σ`-classified (Lemma 19.10 in the context `b : B`). -/
 theorem admitted_iff_classified (hD : IsDominance ρ σ) (hS : S.IsSearchable σ)
     {m : R.B ⟶ Ideal.obj S.B} (hm : R.IsRoundedArrow S m) :
     (Admitted.locus σ S.B).Factors m.arrow ↔ Admissible ρ σ (Ideal.kleisliMatrix m).relation := by
@@ -91,7 +91,7 @@ theorem admitted_iff_classified (hD : IsDominance ρ σ) (hS : S.IsSearchable σ
   rw [e, admitted_iff hD hS, hmat]
 
 variable (R S) in
-/-- **Proposition 4.43.** The rounded `JΣ`-Kleisli arrows `B → JΣ C` are exactly the rounded
+/-- **Proposition 20.2.** The rounded `JΣ`-Kleisli arrows `B → JΣ C` are exactly the rounded
 ideal-valued relations whose membership matrix is `Σ`-classified. -/
 def roundedKleisliEquiv (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) (hS : S.IsSearchable σ) :
     {m : R.B ⟶ (Admitted.doctrine ρ σ).obj S.B // IsRoundedJ hD hR hS m} ≃
@@ -142,7 +142,7 @@ theorem fixedSplitting_inclusion_arrow (hD : IsDominance ρ σ) (hR : R.IsSearch
   rfl
 
 variable (R S) in
-/-- **Proposition 4.43.** Effective maps `D_r → D_s`, rounded `Σ`-classified matrices,
+/-- **Proposition 20.2.** Effective maps `D_r → D_s`, rounded `Σ`-classified matrices,
 rounded `JΣ`-Kleisli arrows, and algebra maps between the fixed algebras of `r♯` and `s♯`
 are in bijection. -/
 def fixedEquiv (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) (hS : S.IsSearchable σ) :
@@ -153,7 +153,7 @@ def fixedEquiv (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) (hS : S.IsSearc
       ((Admitted.doctrine ρ σ).karoubiToSplit_fullyFaithful.homEquiv).trans
         (Admitted.doctrine ρ σ).splitHomEquiv
 
-/-- Proposition 4.43: the algebra map attached to an effective map is the extension of its
+/-- Proposition 20.2: the algebra map attached to an effective map is the extension of its
 `JΣ`-Kleisli arrow, transported between the splittings. -/
 theorem fixedEquiv_apply (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) (hS : S.IsSearchable σ)
     (f : R.effective hD ⟶ S.effective hD) :
@@ -163,8 +163,8 @@ theorem fixedEquiv_apply (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) (hS :
       (fixedSplitting hD hS).project :=
   rfl
 
-/-- **Proposition 4.43**, under passage to effective points: through the identification of
-Lemma 4.42, the algebra map attached to `F` is `PtΣ(F)`. -/
+/-- **Proposition 20.2**, under passage to effective points: through the identification of
+Lemma 19.10, the algebra map attached to `F` is `PtΣ(F)`. -/
 theorem fixedEquiv_comm (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) (hS : S.IsSearchable σ)
     (f : R.effective hD ⟶ S.effective hD) :
     R.fixedEquiv S hD hR hS f ≫ (fixedAlgebraIso hD hS).hom =
@@ -210,7 +210,7 @@ theorem fixedEquiv_comm (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) (hS : 
   rw [fixedAlgebraIso_hom_arrow hD hS, hL', reassoc_of% hR', hF,
     reassoc_of% (fixedAlgebraIso_hom_arrow hD hR)]
 
-/-- **Proposition 4.43**, fullness and faithfulness on actual morphisms: `PtΣ` is a bijection
+/-- **Proposition 20.2**, fullness and faithfulness on actual morphisms: `PtΣ` is a bijection
 on effective maps between searchable completions. -/
 theorem pointComparison_map_bijective (hD : IsDominance ρ σ) (hR : R.IsSearchable σ)
     (hS : S.IsSearchable σ) :

@@ -2,26 +2,26 @@ import EffectiveDomainTheory.IntrinsicHalting
 import EffectiveDomainTheory.ChuRepresentation
 
 /-!
-# Intrinsic finite information (§6.7.2, Theorem 6.38 and Corollary 6.40)
+# Intrinsic finite information (§36.2, Theorem 36.3 and Corollary 36.5)
 
 Let `B` be a pointed poset with an enumeration `N ↠ B` and decidable order
 (`NumeralObject.IsFiniteData`), and let `P_B = PtΣ(Idl B)` be the effective points of its ideal
-completion, `β : B → P_B` the principal ideals. Assume the model principles of §6.6.2.
+completion, `β : B → P_B` the principal ideals. Assume the model principles of §35.2.
 
 * Every `I ∈ P_B` is, locally, the supremum `⋁ₙ ↓gₙ` of an increasing sequence of principal ideals
   (`ModelPrinciples.exists_basic_chain`).
 * **Basis-independent form.** A `Σ`-predicate `u` on `P_B`, with parameters, satisfies
   `u(I) ⇔ ∃g [I(g) ∧ u(↓g)]` (`ModelPrinciples.factors_iff_principal`).
-* **Theorem 6.38.** Restriction `R : O_{Idl B} → Σ^{P_B}` is an isomorphism
+* **Theorem 36.3.** Restriction `R : O_{Idl B} → Σ^{P_B}` is an isomorphism
   (`ModelPrinciples.observationIso`). The inverse of `u` has trace `S_u(g) = u(↓g)`
   (`ModelPrinciples.mem_inverseTrace_basic`) and is `U_u(J) = ∃g [J(g) ∧ S_u(g)]`
   (`ModelPrinciples.mem_inverseTrace`). It is an isomorphism of objects, so it is internal and
   natural in every parameter (`ModelPrinciples.exists_unique_observation`).
 * The instances are `R_F : O_F ≅ Σ^P` (`ModelPrinciples.computationObsIso`) and
   `O_W ≅ Σ^W` (`ModelPrinciples.subsetsObsIso`).
-* **Corollary 6.40.** Totality (`ModelPrinciples.totality_not_admissible`) and the property of
+* **Corollary 36.5.** Totality (`ModelPrinciples.totality_not_admissible`) and the property of
   being the nowhere-defined element (`ModelPrinciples.undefined_not_admissible`) are not
-  `Σ`-classified on `P`. The first is the last assertion of Example 6.3.
+  `Σ`-classified on `P`. The first is the last assertion of Example 30.3.
 -/
 
 noncomputable section
@@ -46,7 +46,7 @@ namespace NumeralObject
 
 variable (𝒩 : NumeralObject C)
 
-/-- The finite data of Proposition 6.35: a pointed poset with an enumeration `N ↠ B` and
+/-- The finite data of Proposition 35.5: a pointed poset with an enumeration `N ↠ B` and
 decidable order. -/
 structure IsFiniteData (B : OmegaCat ρ) : Prop where
   /-- There is a regular-epimorphic enumeration. -/
@@ -125,7 +125,7 @@ theorem mem_of_principal_le (hB : 𝒩.IsFiniteData B) {g : T ⟶ B.carrier}
 
 variable [HasFiniteCoproducts C]
 
-/-- `P_B` is a domain (Proposition 6.35). -/
+/-- `P_B` is a domain (Proposition 35.5). -/
 theorem isDomain_idealPoints (hB : 𝒩.IsFiniteData B) : 𝒩.IsDomain (hM.idealPoints B) := by
   obtain ⟨ν, hν⟩ := hB.enumerated
   exact (hM.isDomain_admitted ν hB.separated hB.decidable hB.pointed).of_iso
@@ -190,7 +190,7 @@ theorem factors_iff_principal (hB : 𝒩.IsFiniteData B)
     rw [comp_lift]
     exact hM.sigma_upper hX hU (hM.principal_le hB (by simpa only [Category.assoc] using hg)) _ hU'
 
-/-! ## Theorem 6.38 -/
+/-! ## Theorem 36.3 -/
 
 section Restriction
 
@@ -247,7 +247,7 @@ theorem factors_roundedObs (w : T ⟶ (Positive.obj σ B).carrier) :
   rw [roundedObs, holds_pull, algebraic_roundedLocus]
   exact holds_top _
 
-/-- **The inverse of restriction**, `u ↦ U_u`, the ideal extension (6.3) of the trace. -/
+/-- **The inverse of restriction**, `u ↦ U_u`, the ideal extension (30.3) of the trace. -/
 def inverseTrace (hB : 𝒩.IsFiniteData B) :
     (ihom (hM.idealPoints B).carrier).obj (σ : C) ⟶ ((hM.idealDomain B).obs : C) :=
   ((algebraic ρ B).roundedObs σ).factorThru (hM.trace hB) (factors_roundedObs _) ≫
@@ -312,7 +312,7 @@ theorem inverseTrace_restrictObs (hB : 𝒩.IsFiniteData B) :
     hM.factors_iff_principal hB hM.applied_admissible]
   simp only [holds_applied, Category.assoc]
 
-/-- **Theorem 6.38 (Intrinsic finite information).** Restriction to effective points is an
+/-- **Theorem 36.3 (Intrinsic finite information).** Restriction to effective points is an
 isomorphism `O_{Idl B} ≅ Σ^{P_B}`; its inverse is `u ↦ U_u`. -/
 @[simps] def observationIso (hB : 𝒩.IsFiniteData B) :
     ((hM.idealDomain B).obs : C) ≅ (ihom (hM.idealPoints B).carrier).obj (σ : C) where
@@ -324,7 +324,7 @@ isomorphism `O_{Idl B} ≅ Σ^{P_B}`; its inverse is `u ↦ U_u`. -/
     rw [Category.assoc, inverseTrace_restrictObs, Category.comp_id, Category.id_comp]
   inv_hom_id := hM.inverseTrace_restrictObs hB
 
-/-- **Theorem 6.38 with parameters**: a `Σ`-predicate `u : P_B × Γ → Σ` is the restriction of a
+/-- **Theorem 36.3 with parameters**: a `Σ`-predicate `u : P_B × Γ → Σ` is the restriction of a
 unique family of observations. -/
 theorem exists_unique_observation (hB : 𝒩.IsFiniteData B)
     (u : (hM.idealPoints B).carrier ⊗ Γ ⟶ (σ : C)) :
@@ -352,7 +352,7 @@ end Restriction
 
 open ObservedDcpo (pts)
 
-/-- **Theorem 6.38: `R_F : O_F ≅ Σ^P`.** -/
+/-- **Theorem 36.3: `R_F : O_F ≅ Σ^P`.** -/
 def computationObsIso : ((FunctionObject.observed σ 𝒩 hM.dominance).obs : C) ≅
     (ihom (pts (FunctionObject.observed σ 𝒩 hM.dominance) : C)).obj (σ : C) :=
   hM.observationIso 𝒩.isFiniteData_graphs
@@ -373,7 +373,7 @@ theorem mem_computationObsIso_inv
               σ.arrow)) :=
   hM.mem_inverseTrace 𝒩.isFiniteData_graphs u J
 
-/-- **Theorem 6.38: `O_W ≅ Σ^W`.** -/
+/-- **Theorem 36.3: `O_W ≅ Σ^W`.** -/
 def subsetsObsIso : ((EnumerableSubsets.observed σ 𝒩 hM.dominance).obs : C) ≅
     (ihom (pts (EnumerableSubsets.observed σ 𝒩 hM.dominance) : C)).obj (σ : C) :=
   hM.observationIso 𝒩.isFiniteData_subsets
@@ -394,7 +394,7 @@ theorem mem_subsetsObsIso_inv
               σ.arrow)) :=
   hM.mem_inverseTrace 𝒩.isFiniteData_subsets u J
 
-/-! ## Corollary 6.40 -/
+/-! ## Corollary 36.5 -/
 
 section NotObservable
 
@@ -410,8 +410,8 @@ theorem chainSup_points : (pts (observed σ 𝒩 hM.dominance)).Factors (chainSu
   rw [toUnit_unique (toUnit (𝟙_ C)) (𝟙 (𝟙_ C))] at k
   exact k
 
-/-- **Corollary 6.40: totality is not a `Σ`-predicate on `P`**, which is the last assertion of
-Example 6.3. By Theorem 6.38, if it held at the total identity function it would hold at a finite
+/-- **Corollary 36.5: totality is not a `Σ`-predicate on `P`**, which is the last assertion of
+Example 30.3. By Theorem 36.3, if it held at the total identity function it would hold at a finite
 graph below some `g_k`. -/
 theorem totality_not_admissible (h : Admissible ρ σ
     (pull (fst (pts (observed σ 𝒩 hM.dominance) : C) Γ)
@@ -461,7 +461,7 @@ theorem holds_isUndefined (I : T ⟶ (pts (observed σ 𝒩 hM.dominance) : C)) 
       I = toUnit T ≫ undefined σ 𝒩 hM.dominance hM.bot_mem hM.overt := by
   rw [isUndefined, holds_pull, comp_lift, factors_graph_id, Category.comp_id, comp_toUnit_assoc]
 
-/-- **Corollary 6.40: being the nowhere-defined element is not a `Σ`-predicate on `P`.** It would
+/-- **Corollary 36.5: being the nowhere-defined element is not a `Σ`-predicate on `P`.** It would
 be an upper predicate containing the least element, hence would hold at a total constant
 function. -/
 theorem undefined_not_admissible (L : ∀ A : C, PartialMapClassifier ρ σ A) (h : Admissible ρ σ

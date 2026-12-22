@@ -1,10 +1,10 @@
 import EffectiveDomainTheory.DoctrineProducts
 
 /-!
-# The product formulas of Lemma 4.8 are natural and compatible with the monad
+# The product formulas of Lemma 13.1 are natural and compatible with the monad
 
-The proof of Lemma 4.8 says: "The formulas are natural and compatible with unit and
-multiplication." For a doctrine closed under products of selected ideals (`JΣ` by Lemma 4.8),
+The proof of Lemma 13.1 says: "The formulas are natural and compatible with unit and
+multiplication." For a doctrine closed under products of selected ideals (`JΣ` by Lemma 13.1),
 the comparison `φ : D(P × Q) ≅ D P × D Q`, `K ↦ (D π₁ K, D π₂ K)`, satisfies:
 
 * `IdealDoctrine.productIso_natural`: `φ ∘ D(f × g) = (D f × D g) ∘ φ`;
@@ -41,7 +41,7 @@ variable {D : IdealDoctrine ρ}
     (productIso h P Q).hom ≫ (D.obj P).second (D.obj Q) = D.map (P.second Q) :=
   OmegaCat.pair_second _ _
 
-/-- **Lemma 4.8, naturality**: `φ ∘ D(f × g) = (D f × D g) ∘ φ`. -/
+/-- **Lemma 13.1, naturality**: `φ ∘ D(f × g) = (D f × D g) ∘ φ`. -/
 theorem productIso_natural (h : D.HasProducts) {P P' Q Q' : OmegaCat ρ} (f : P ⟶ P')
     (g : Q ⟶ Q') :
     D.map (OmegaCat.pair (P.first Q ≫ f) (P.second Q ≫ g)) ≫ (productIso h P' Q').hom =
@@ -56,7 +56,7 @@ theorem productIso_natural (h : D.HasProducts) {P P' Q Q' : OmegaCat ρ} (f : P 
   · rw [Category.assoc, productIso_hom_second, Category.assoc, OmegaCat.pair_second,
       productIso_hom_second_assoc, mc, mc, OmegaCat.pair_second]
 
-/-- **Lemma 4.8, compatibility with multiplication**: `φ ∘ μ = (μ × μ) ∘ φ ∘ D φ`. -/
+/-- **Lemma 13.1, compatibility with multiplication**: `φ ∘ μ = (μ × μ) ∘ φ ∘ D φ`. -/
 theorem mult_productIso (h : D.HasProducts) (P Q : OmegaCat ρ) :
     D.mult (P.product Q) ≫ (productIso h P Q).hom =
       D.map (productIso h P Q).hom ≫ (productIso h (D.obj P) (D.obj Q)).hom ≫

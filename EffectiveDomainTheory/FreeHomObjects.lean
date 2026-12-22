@@ -1,10 +1,10 @@
 import EffectiveDomainTheory.HomObjects
 
 /-!
-# The effective free extension on hom-objects (Proposition 4.15)
+# The effective free extension on hom-objects (Proposition 14.6)
 
-Proposition 4.15 restricts the free-extension bijection of the completion monad to observed
-preorders and effective dcpos. As §4.6.2 uses it, the restriction identifies hom-objects as
+Proposition 14.6 restricts the free-extension bijection of the completion monad to observed
+preorders and effective dcpos. As §16.2 uses it, the restriction identifies hom-objects as
 well as hom-sets: restriction along the unit `y : P → Idl P` is an isomorphism of
 Ω-categories
 
@@ -14,8 +14,8 @@ natural in both arguments. Its inverse sends a family `f` to the family of exten
 `f♯(I) = ⊔ {f(p) | p ∈ I}`.
 
 Both directions come from the external bijection applied with the power `D^Γ` as target: a
-family over `Γ` is a map into `D^Γ` (`HomObjects`), and Proposition 4.15 for `D^Γ` is the
-family version of Proposition 4.15 for `D`. Since the isomorphism is a map of Ω-categories,
+family over `Γ` is a map into `D^Γ` (`HomObjects`), and Proposition 14.6 for `D^Γ` is the
+family version of Proposition 14.6 for `D`. Since the isomorphism is a map of Ω-categories,
 it commutes with substitution in the parameter.
 -/
 
@@ -49,7 +49,7 @@ abbrev underlying : ObservedPreorder ρ σ := ObservedDcpo.toObservedPreorder.ob
 abbrev unitArrow : X.carrier.carrier ⟶ (freeObs X).dcpo.A.carrier :=
   (Ideal.yoneda X.carrier).arrow
 
-/-- Proposition 4.15 (external) for observed dcpos: restriction along the unit is an order
+/-- Proposition 14.6 (external) for observed dcpos: restriction along the unit is an order
 isomorphism `ODcpoΣ(T̂(P, O_P), E) ≅ OPreΣ((P, O_P), (E, O_E))`. -/
 def freeRestrict (E : ObservedDcpo ρ σ) : (freeObs X ⟶ E) ≃o (X ⟶ underlying E) where
   toFun h := EffectiveDcpo.freeExtension X (EffectiveDcpo.ofObservedDcpo.obj E)
@@ -154,7 +154,7 @@ private theorem restrict_reflects ⦃T : C⦄
   rw [toPowerHom_restrict, toPowerHom_restrict] at h'
   exact (OrderIso.le_iff_le _).mp h'
 
-/-- Proposition 4.15 on hom-objects: restriction along the unit is an isomorphism of
+/-- Proposition 14.6 on hom-objects: restriction along the unit is an isomorphism of
 Ω-categories `C(T̂(P, O_P), D) ≅ OPreΣ((P, O_P), (D, O_D))`. -/
 def freeHomIso : ObservedDcpo.homObject (freeObs X) D ≅ homObject X (underlying D) :=
   isoOfSection (restrict X D) (ObservedDcpo.homObject_separated _ _) (extendArrow X D)

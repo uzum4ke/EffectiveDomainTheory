@@ -2,7 +2,7 @@ import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
 /-!
-# Guarded Conway operators and guarded traces (Proposition 6.25)
+# Guarded Conway operators and guarded traces (Theorem 34.16)
 
 Let `D` be a cartesian category with a pointed endofunctor `p : 1 → ▷`. A guarded fixed-point
 operator assigns to `F : X × ▷A → A` an arrow `F† : X → A` with `F† = F ⟨id, p F†⟩`. Here the

@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.LaterFunctor
 
 /-!
-# Constructed guarded fixed points (Proposition 6.25)
+# Constructed guarded fixed points (Theorem 34.16)
 
 For `h : Z × ▷A → A` in inverse diagrams over `X` there is exactly one `h♯ : Z → A` with
 
@@ -400,7 +400,7 @@ theorem eq_sharp {g : Z ⟶ A} (hg : lift (𝟙 Z) (g ≫ next ρ A) ≫ h = g) 
   change g.arrow = sharpGraph ρ h ≫ (snd Z A).arrow
   rw [← e, ← comp_arrow, lift_snd]
 
-/-- **Proposition 6.25.** For `h : Z × ▷A → A` there is a unique `h♯ : Z → A` such that
+/-- **Theorem 34.16.** For `h : Z × ▷A → A` there is a unique `h♯ : Z → A` such that
 `h♯ = h ⟨id, next_A h♯⟩`, in inverse diagrams over every `X`. -/
 theorem guarded_existsUnique : ∃! g : Z ⟶ A, lift (𝟙 Z) (g ≫ next ρ A) ≫ h = g :=
   ⟨sharp ρ h, sharp_equation ρ h, fun _ hg => eq_sharp hg⟩

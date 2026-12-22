@@ -2,13 +2,13 @@ import EffectiveDomainTheory.RoundedTraces
 import EffectiveDomainTheory.ContinuousComparison
 
 /-!
-# Splitting in the lifted doctrine (§4.9: Proposition 4.40)
+# Splitting in the lifted doctrine (§19: Proposition 19.8)
 
 Put `O^Σ_B = Up(B) ∩ Σ^B`. These are the `Σ`-valued upper predicates `UΣ B`. They form an
 observation structure, so `(B, O^Σ_B)` is the canonical observed preorder of `B` and
-`T̂(B, O^Σ_B) = FΣ B` (§4.8).
+`T̂(B, O^Σ_B) = FΣ B` (§18).
 
-*Proposition 4.40.* A searchable approximation `r` is a subidentity idempotent in the Kleisli
+*Proposition 19.8.* A searchable approximation `r` is a subidentity idempotent in the Kleisli
 category of `T̂` on `(B, O^Σ_B)`. The induced idempotent on the free algebra splits
 effectively,
 
@@ -21,7 +21,7 @@ restriction of `U†` along `j` has trace `ρ↑U`, so `j` is effective. For a r
 Moreover every observation of `D_r` is the restriction of `S†` for its own rounded trace `S`.
 Thus the splitting carries exactly `O_r`, not some unrelated observation structure.
 
-As in §4.8, this places every searchable rounded completion in `CΣ`
+As in §18, this places every searchable rounded completion in `CΣ`
 (`isCanonicalRetract`).
 -/
 
@@ -143,7 +143,7 @@ theorem factors_sigmaBasis_obs (hD : IsDominance ρ σ) (U : Γ ⟶ (Upper.obj R
     (R.sigmaBasis σ).obs.Factors U ↔ (Positive.uppers σ R.B).Factors U := by
   rw [Positive.canonical_obs hD]
 
-/-- Prop 4.40: `r` is an effective Kleisli arrow `(B, O^Σ_B) → T̂(B, O^Σ_B)`, since
+/-- Proposition 19.8: `r` is an effective Kleisli arrow `(B, O^Σ_B) → T̂(B, O^Σ_B)`, since
 `r*(U†) = ρ↑ U` is `Σ`-valued and upper for `U ∈ O^Σ_B`. -/
 def kleisliHom (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
     R.sigmaBasis σ ⟶ ObservedPreorder.completionMonad.obj (R.sigmaBasis σ) where
@@ -160,12 +160,12 @@ def kleisliArrow (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
     (Kleisli.mk _ (R.sigmaBasis σ) : ObservedKleisli ρ σ) ⟶ Kleisli.mk _ (R.sigmaBasis σ) :=
   ⟨R.kleisliHom hD hR⟩
 
-/-- Prop 4.40: `r` is a subidentity in `Kl(T̂)`. -/
+/-- Proposition 19.8: `r` is a subidentity in `Kl(T̂)`. -/
 theorem kleisliArrow_le_id (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
     R.kleisliArrow hD hR ≤ 𝟙 _ :=
   R.le_yoneda
 
-/-- Prop 4.40: `r` is idempotent in `Kl(T̂)`. -/
+/-- Proposition 19.8: `r` is idempotent in `Kl(T̂)`. -/
 theorem kleisliArrow_idempotent (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
     R.kleisliArrow hD hR ≫ R.kleisliArrow hD hR = R.kleisliArrow hD hR := by
   apply Kleisli.hom_ext
@@ -185,7 +185,7 @@ theorem freeIdempotent_map (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
 
 /-! ## The effective splitting -/
 
-/-- Prop 4.40: the inclusion `j : (D_r, O_r) → T̂(B, O^Σ_B)` is effective, because the
+/-- Proposition 19.8: the inclusion `j : (D_r, O_r) → T̂(B, O^Σ_B)` is effective, because the
 restriction of `U†` along `j` has trace `ρ↑ U`. -/
 def inclEff (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
     R.effective hD ⟶ R.freeAlgebra σ where
@@ -205,7 +205,7 @@ def inclEff (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
           Upper.comapHom_arrow] using h }
   h := ObservedPreorder.hom_ext R.sup_incl.symm
 
-/-- Prop 4.40: the corestriction `q_r : T̂(B, O^Σ_B) → (D_r, O_r)` of `r♯` is effective,
+/-- Proposition 19.8: the corestriction `q_r : T̂(B, O^Σ_B) → (D_r, O_r)` of `r♯` is effective,
 because `⟨S⟩ ∘ r♯ = S†` for a rounded `Σ`-trace `S`. -/
 def projEff (hD : IsDominance ρ σ) : R.freeAlgebra σ ⟶ R.effective hD where
   f :=
@@ -222,13 +222,13 @@ def projEff (hD : IsDominance ρ σ) : R.freeAlgebra σ ⟶ R.effective hD where
         exact hU'.2 }
   h := ObservedPreorder.hom_ext R.projScott.h
 
-/-- Prop 4.40: `q_r j_r = id`. -/
+/-- Proposition 19.8: `q_r j_r = id`. -/
 theorem inclEff_projEff (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
     R.inclEff hD hR ≫ R.projEff hD = 𝟙 _ :=
   Monad.Algebra.Hom.ext (ObservedPreorder.hom_ext
     (congrArg Monad.Algebra.Hom.f R.inclScott_projScott))
 
-/-- Prop 4.40: `j_r q_r` is the induced idempotent `r♯` on the free algebra. -/
+/-- Proposition 19.8: `j_r q_r` is the induced idempotent `r♯` on the free algebra. -/
 theorem projEff_inclEff (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
     R.projEff hD ≫ R.inclEff hD hR = R.freeIdempotent hD hR := by
   apply Monad.Algebra.Hom.ext
@@ -236,7 +236,7 @@ theorem projEff_inclEff (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
   rw [R.freeIdempotent_map hD hR]
   exact R.proj_incl
 
-/-- **Proposition 4.40.** The induced idempotent on `T̂(B, O^Σ_B)` splits effectively through
+/-- **Proposition 19.8.** The induced idempotent on `T̂(B, O^Σ_B)` splits effectively through
 `(D_r, O_r)`. -/
 def splitting (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
     Splitting (R.freeIdempotent hD hR) where
@@ -246,7 +246,7 @@ def splitting (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
   split := R.inclEff_projEff hD hR
   idempotent := R.projEff_inclEff hD hR
 
-/-- Prop 4.40: every observation of `D_r` is the restriction of `S†` along `j` for its own
+/-- Proposition 19.8: every observation of `D_r` is the restriction of `S†` along `j` for its own
 rounded trace `S = tr U`. -/
 theorem obs_eq_restriction {U : Γ ⟶ (Upper.obj R.rounded).carrier} (hU : (R.obs σ).Factors U) :
     (U ≫ R.traceMap.arrow) ≫ Upper.dagger R.B ≫ Upper.comap R.incl = U := by
@@ -254,7 +254,7 @@ theorem obs_eq_restriction {U : Γ ⟶ (Upper.obj R.rounded).carrier} (hU : (R.o
   exact R.traceMap_extensionMap
     ((Upper.factors_scottLocus (D := R.completion) U).mpr ((R.factors_obs_iff U).mp hU).1)
 
-/-- Prop 4.40: the splitting carries exactly `O_r`. The observations of `D_r` are exactly
+/-- Proposition 19.8: the splitting carries exactly `O_r`. The observations of `D_r` are exactly
 the restrictions along `j` of the observations of `T̂(B, O^Σ_B)`. -/
 theorem factors_obs_iff_restriction (hD : IsDominance ρ σ) (hR : R.IsSearchable σ)
     (U : Γ ⟶ (Upper.obj R.rounded).carrier) :
@@ -272,7 +272,7 @@ theorem factors_obs_iff_restriction (hD : IsDominance ρ σ) (hR : R.IsSearchabl
   · rintro ⟨V, hV, rfl⟩
     exact (R.inclEff hD hR).f.preserves V hV
 
-/-- §4.8: a searchable rounded completion lies in `CΣ`, as a retract of `FΣ B`. -/
+/-- §18: a searchable rounded completion lies in `CΣ`, as a retract of `FΣ B`. -/
 theorem isCanonicalRetract (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
     IsCanonicalRetract ρ σ (R.effective hD) :=
   ⟨R.B, R.inclEff hD hR, R.projEff hD, R.inclEff_projEff hD hR⟩

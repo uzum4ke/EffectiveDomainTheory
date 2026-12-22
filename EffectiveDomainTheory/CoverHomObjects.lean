@@ -1,22 +1,22 @@
 import EffectiveDomainTheory.HomObjects
 
 /-!
-# Directed-cover completion on hom-objects (Lemma 4.28, Theorem 4.29)
+# Directed-cover completion on hom-objects (Lemma 17.2, Theorem 17.3)
 
-Lemma 4.28 and Theorem 4.29 are uniform in parameters: the constructions use power objects,
+Lemma 17.2 and Theorem 17.3 are uniform in parameters: the constructions use power objects,
 images and their slice versions, so all equalities hold in slices. This file states them on
 hom-objects.
 
 The monotone codes `f : P → D` that respect the covers in every context form a subobject of
 `D^P`. The condition is first order: for every index `c` and every bound `z`, if `f(p) ≤ z`
 for all `p ∈ I_c` then `f(ℓ c) ≤ z`. A family over `Γ` satisfies it exactly when the
-corresponding monotone map `P → D^Γ` respects the covers. Lemma 4.28 for the target `D^Γ`
-is therefore the family version of Lemma 4.28 for `D`. Restriction along `η_C` is an
+corresponding monotone map `P → D^Γ` respects the covers. Lemma 17.2 for the target `D^Γ`
+is therefore the family version of Lemma 17.2 for `D`. Restriction along `η_C` is an
 isomorphism of Ω-categories
 
   `Sc(D_C(P), D) ≅ Cov(P, D)`,
 
-natural in the target. The observed version, Theorem 4.29, is
+natural in the target. The observed version, Theorem 17.3, is
 
   `C(D_C(P), E) ≅ {f ∈ Cov(P, E) | V f ∈ O_P uniformly for V ∈ O_E}`.
 -/
@@ -163,7 +163,7 @@ theorem factors_coverLocus_iff (F : Γ ⟶ monoCodes X D) :
     refine D.A.trans (by simpa only [Category.assoc] using h1) ?_
     simpa only [Category.assoc, OmegaFunctor.arrow_comp] using h2
 
-/-- Naturality of Lemma 4.28 (external) in the target: restriction commutes with
+/-- Naturality of Lemma 17.2 (external) in the target: restriction commutes with
 postcomposition. -/
 theorem restrictIso_comp {E : Ideal.Algebra ρ} (g : X.dcpo ⟶ D) (k : D ⟶ E) :
     (X.restrictIso E (g ≫ k)).val = (X.restrictIso D g).val ≫ k.f :=
@@ -283,7 +283,7 @@ theorem toPowerCover_le_iff (F G : Γ ⟶ (coverHomObject X D).carrier) :
   rw [coverHomObject_relates, toPowerCover, toPowerCover, transposeMap_le_iff]
   simp only [coverValue, Category.assoc]
 
-/-! ## Lemma 4.28 on hom-objects -/
+/-! ## Lemma 17.2 on hom-objects -/
 
 variable (X D)
 
@@ -347,7 +347,7 @@ private theorem restrict_reflects ⦃T : C⦄ (F G : T ⟶ (Scott.functionObject
   rw [← toPowerCover_restrict, ← toPowerCover_restrict]
   exact (toPowerCover_le_iff _ _).mpr h
 
-/-- **Lemma 4.28 on hom-objects.** Restriction along `η_C` is an isomorphism of Ω-categories
+/-- **Lemma 17.2 on hom-objects.** Restriction along `η_C` is an isomorphism of Ω-categories
 between the Scott maps `D_C(P) → D` and the monotone maps `P → D` respecting the covers. -/
 def coverHomIso : Scott.functionObject X.dcpo D ≅ coverHomObject X D :=
   isoOfSection (restrict X D) (pointwise_separated (algebra_separated D) _) (homExtendArrow X D)
@@ -386,7 +386,7 @@ def coverPost (k : D ⟶ E) : coverHomObject X D ⟶ coverHomObject X E :=
     coverValue X E (F ≫ (coverPost X k).arrow) x = coverValue X D F x ≫ k.f.arrow :=
   coverValue_coverPostArrow k F x
 
-/-- Naturality of Lemma 4.28 on hom-objects in the target: `(k ∘ g) ∘ η_C = k ∘ (g ∘ η_C)`. -/
+/-- Naturality of Lemma 17.2 on hom-objects in the target: `(k ∘ g) ∘ η_C = k ∘ (g ∘ η_C)`. -/
 theorem coverHomIso_naturality (k : D ⟶ E) :
     Scott.post X.dcpo k ≫ (coverHomIso X E).hom = (coverHomIso X D).hom ≫ coverPost X k := by
   apply OmegaFunctor.ext
@@ -398,7 +398,7 @@ theorem coverHomIso_naturality (k : D ⟶ E) :
 
 end CoverPresentation
 
-/-! ## Theorem 4.29 on hom-objects -/
+/-! ## Theorem 17.3 on hom-objects -/
 
 namespace ObservedPresentation
 
@@ -415,11 +415,11 @@ context. -/
 def obsCoverLocus : Subobject (ObservedPreorder.homLocus (obsBase X) (target E) : C) :=
   pull (ObservedPreorder.homLocus (obsBase X) (target E)).arrow (X.pres.coverLocus E.dcpo)
 
-/-- The code of a member of the hom-object of Theorem 4.29. -/
+/-- The code of a member of the hom-object of Theorem 17.3. -/
 abbrev obsCoverCode : (obsCoverLocus X E : C) ⟶ FunctionSpace X.pres.base E.dcpo.A :=
   (obsCoverLocus X E).arrow ≫ ObservedPreorder.homCode (obsBase X) (target E)
 
-/-- The hom-object of Theorem 4.29: monotone maps `P → E` respecting the covers with
+/-- The hom-object of Theorem 17.3: monotone maps `P → E` respecting the covers with
 `V f ∈ O_P` uniformly for `V ∈ O_E`, ordered pointwise. -/
 abbrev obsCoverHomObject : OmegaCat ρ := pointwise (obsCoverCode X E)
 
@@ -455,7 +455,7 @@ abbrev obsFamily (F : Γ ⟶ (obsCoverHomObject X E).carrier) :
     Γ ⟶ (ObservedPreorder.homObject (obsBase X) (target E)).carrier :=
   F ≫ (obsCoverLocus X E).arrow
 
-/-- The power `E^Γ` as the target of Theorem 4.29. -/
+/-- The power `E^Γ` as the target of Theorem 17.3. -/
 abbrev PowerObsMap (X : ObservedPresentation ρ σ) (Γ : C) (E : ObservedDcpo ρ σ) :=
   {f : X.pres.base ⟶ (ObservedDcpo.powerObs Γ E).dcpo.A // X.IsObsMap (ObservedDcpo.powerObs Γ E) f}
 
@@ -536,7 +536,7 @@ private theorem obsCoverValue_obsRestrictArrow
 
 variable (X E)
 
-/-- Restriction along `η_C` on the hom-objects of Theorem 4.29. -/
+/-- Restriction along `η_C` on the hom-objects of Theorem 17.3. -/
 def obsRestrict : ObservedDcpo.homObject X.completion E ⟶ obsCoverHomObject X E :=
   OmegaFunctor.ofArrow (obsRestrictArrow X E) fun T F G h => (obsCoverHomObject_relates ..).mpr
     fun U e x => by
@@ -584,7 +584,7 @@ private theorem obsRestrict_reflects ⦃T : C⦄
   rw [← toPowerObs_obsRestrict, ← toPowerObs_obsRestrict]
   exact (toPowerObs_le_iff _ _).mpr h
 
-/-- **Theorem 4.29 on hom-objects.** Restriction along `η_C` is an isomorphism of
+/-- **Theorem 17.3 on hom-objects.** Restriction along `η_C` is an isomorphism of
 Ω-categories between the effective maps `D_C(P) → E` and the monotone maps `f : P → E`
 respecting the covers with `V f ∈ O_P` uniformly for `V ∈ O_E`. -/
 def obsCoverHomIso : ObservedDcpo.homObject X.completion E ≅ obsCoverHomObject X E :=
@@ -619,7 +619,7 @@ private theorem obsCoverValue_obsCoverPostArrow (k : E ⟶ E')
   rw [← Category.assoc, powerAt_post, powerAt_toPowerObs, Category.comp_id]
 
 variable (X) in
-/-- Postcomposition with an effective map on the hom-objects of Theorem 4.29. -/
+/-- Postcomposition with an effective map on the hom-objects of Theorem 17.3. -/
 def obsCoverPost (k : E ⟶ E') : obsCoverHomObject X E ⟶ obsCoverHomObject X E' :=
   OmegaFunctor.ofArrow (obsCoverPostArrow X k) fun T F G h => (obsCoverHomObject_relates ..).mpr
     fun U e x => by
@@ -632,7 +632,7 @@ def obsCoverPost (k : E ⟶ E') : obsCoverHomObject X E ⟶ obsCoverHomObject X 
     obsCoverValue X E' (F ≫ (obsCoverPost X k).arrow) x = obsCoverValue X E F x ≫ k.map.f.arrow :=
   obsCoverValue_obsCoverPostArrow k F x
 
-/-- Naturality of Theorem 4.29 on hom-objects in the target. -/
+/-- Naturality of Theorem 17.3 on hom-objects in the target. -/
 theorem obsCoverHomIso_naturality (k : E ⟶ E') :
     ObservedDcpo.homPost X.completion k ≫ (obsCoverHomIso X E').hom =
       (obsCoverHomIso X E).hom ≫ obsCoverPost X k := by

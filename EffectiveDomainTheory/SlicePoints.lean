@@ -2,7 +2,7 @@ import EffectiveDomainTheory.SliceObservations
 import EffectiveDomainTheory.ChuRepresentation
 
 /-!
-# Effective points and observations under reindexing (§6.4.1, Proposition 6.10)
+# Effective points and observations under reindexing (§33.2, Proposition 33.3)
 
 For `u : T → S` and an effective dcpo `D` over `S`, a generalized element `x` of `u* D` is an
 effective point of `u* D` exactly when, read over `S`, it is an effective point of `D`: the
@@ -243,7 +243,7 @@ def ptIso (X : ObservedDcpo (rho ρ S) (sigma σ S)) :
   rfl
 
 variable (ρ σ u) in
-/-- **Proposition 6.10, the Beck–Chevalley square for effective points**:
+/-- **Proposition 33.3, the Beck–Chevalley square for effective points**:
 `P_S ⋙ u* ≅ u* ⋙ P_T`. -/
 def pointsComparison :
     pointsFunctor ⋙ reindex u ≅ observedFunctor ρ σ u ⋙ pointsFunctor :=
@@ -269,7 +269,7 @@ def obsIsoD (X : ObservedDcpo (rho ρ S) (sigma σ S)) :
     Category.assoc, upperIso_natural, observedMap_map, dcpoMap_f]
 
 variable (ρ σ u) in
-/-- **Proposition 6.10 for observations**: `O_S ⋙ u* ≅ (u*)ᵒᵖ ⋙ O_T`. -/
+/-- **Proposition 33.3 for observations**: `O_S ⋙ u* ≅ (u*)ᵒᵖ ⋙ O_T`. -/
 def obsComparison :
     obsFunctor (rho ρ S) (sigma σ S) ⋙ reindex u ≅
       (observedFunctor ρ σ u).op ⋙ obsFunctor (rho ρ T) (sigma σ T) :=

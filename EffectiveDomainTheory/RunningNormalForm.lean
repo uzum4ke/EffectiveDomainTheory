@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.RunningSubstitution
 
 /-!
-# The normal form of a running process (Proposition 6.26, equation (6.19))
+# The normal form of a running process (Proposition 34.17, equation (34.11))
 
 Let `H_n ⊆ X` be the domain of `n` successive continuations of `f : X → L_Σ(Y + X)`
 (`FiniteReturns.survive`), so that `H₀ = X` and `P_X ×_X H_n = H_{n+1}` (`survive_zero`,
@@ -341,7 +341,7 @@ theorem surviveMap_stage : surviveMap 𝒩 hD hb f ≫ (Run L 𝒩 f).stage =
 theorem surviveMap_base : surviveMap 𝒩 hD hb f ≫ (Run L 𝒩 f).base =
     (survive 𝒩 hD hb f).arrow ≫ snd _ _ := (exists_surviveMap 𝒩 hD hb f).choose_spec.2
 
-/-- **The normal form (6.19)**, uniformly in `n`: `G_n` is the disjoint union of
+/-- **The normal form (34.11)**, uniformly in `n`: `G_n` is the disjoint union of
 `∑_{k < n} R_k(f)` and `H_n` over `X`. -/
 theorem normalForm_isDisjointUnion : FiniteSums.IsDisjointUnion ρ (finishedMap 𝒩 hD hb f)
     (surviveMap 𝒩 hD hb f) where
@@ -399,8 +399,8 @@ theorem normalForm_isDisjointUnion : FiniteSums.IsDisjointUnion ρ (finishedMap 
       rw [e₁]
       exact holds_precomp h₂ w
 
-/-- **Proposition 6.26, (6.19)**: `G_n ≅ (∑_{k < n} R_k(f)) +_X H_n`, as an isomorphism of families
-over `N × X`. -/
+/-- **Proposition 34.17, (34.11)**: `G_n ≅ (∑_{k < n} R_k(f)) +_X H_n`, as an isomorphism of
+families over `N × X`. -/
 def normalForm : Over.mk (coprod.desc
       (lift ((finished L 𝒩 f).arrow ≫ fst _ _)
         (((finished L 𝒩 f).arrow ≫ snd _ _) ≫ source L 𝒩 f))

@@ -4,17 +4,17 @@ import EffectiveDomainTheory.FunctionPoints
 import EffectiveDomainTheory.SierpinskiDomain
 
 /-!
-# Identification of the intrinsic function domain (Proposition 6.35)
+# Identification of the intrinsic function domain (Proposition 35.5)
 
 * The effective points of the algebraic dcpo `Idl(B)` are `JΣ B`, as Ω-categories
   (`ApproximationPresentation.algebraicPointsIso`).
 * `FunctionObject.computation` is `P = P_C = PtΣ(F)` with the inclusion order. It is `JΣ G`
   (`FunctionObject.computationIso`) and `(LΣ N)^N` ordered by graph inclusion
-  (`FunctionObject.partialFunctionsIso`, the order form of (6.2)).
+  (`FunctionObject.partialFunctionsIso`, the order form of (30.2)).
 * `EnumerableSubsets.computation` is `W = PtΣ(W)`. It is `JΣ Fin(N)`
   (`EnumerableSubsets.computationIso`) and `Σ^N` ordered by inclusion
   (`EnumerableSubsets.sigmaSubsetsIso`).
-* **Proposition 6.35.** Under the model principles of §6.6.2, `P = JΣ G ≅ (LΣ N)^N` is the
+* **Proposition 35.5.** Under the model principles of §35.2, `P = JΣ G ≅ (LΣ N)^N` is the
   countable-ideal completion `ω Idl(G)` (`ModelPrinciples.computationCountableIso`) and is a domain
   (`ModelPrinciples.isDomain_computation`, `ModelPrinciples.isDomain_partialFunctions`). The same
   holds for `W = JΣ Fin(N) ≅ Σ^N` (`ModelPrinciples.subsetsCountableIso`,
@@ -145,7 +145,7 @@ private theorem mem_pointsInv (p : T ⟶ 𝒩.N ⊗ 𝒩.N) (φ : T ⟶ (ihom �
       Family.Holds (functionGraphs 𝒩 L) p φ := by
   rw [holds_functionGraphs, ← mem_graph_pointsInv 𝒩 hD L hbot hN, lift_comp_fst_snd]
 
-/-- **(6.2) with its order: `P ≅ (LΣ N)^N`** as internal posets. -/
+/-- **(30.2) with its order: `P ≅ (LΣ N)^N`** as internal posets. -/
 def partialFunctionsIso : computation σ 𝒩 hD ≅ partialFunctions 𝒩 L where
   hom := OmegaFunctor.ofArrow (pointsHom σ 𝒩 hD L hbot hN) fun T I J h => by
     refine (Family.inclusion_relates ..).mpr fun S e p hp => ?_
@@ -228,7 +228,7 @@ theorem obj_separated : (obj ρ).IsSeparated := OmegaCat.induced_separated (Trut
 
 end Two
 
-/-! ## Proposition 6.35 -/
+/-! ## Proposition 35.5 -/
 
 namespace ModelPrinciples
 
@@ -242,20 +242,20 @@ theorem isDomain_graphs : 𝒩.IsDomain ((Admitted.doctrine ρ σ).obj (FiniteGr
   hM.isDomain_admitted (FiniteGraph.enumerate ρ 𝒩) (FiniteGraph.obj_separated 𝒩)
     (FiniteGraph.isDecidable_matrix 𝒩) ⟨FiniteGraph.empty ρ 𝒩, fun _ => FiniteGraph.empty_le 𝒩⟩
 
-/-- **Proposition 6.35: `P = ω Idl(G)`.** -/
+/-- **Proposition 35.5: `P = ω Idl(G)`.** -/
 def computationCountableIso : FunctionObject.computation σ 𝒩 hM.dominance ≅
     𝒩.countableCompletion (FiniteGraph.obj ρ 𝒩) :=
   FunctionObject.computationIso 𝒩 hM.dominance hM.bot_mem hM.overt ≪≫
     hM.countableIso (FiniteGraph.enumerate ρ 𝒩) (FiniteGraph.isDecidable_matrix 𝒩)
       (isDecidable_graph_of_order (FiniteGraph.obj_separated 𝒩) (FiniteGraph.isDecidable_matrix 𝒩))
 
-/-- **Proposition 6.35 (Identification of the intrinsic function domain).** The computation object
+/-- **Proposition 35.5 (Identification of the intrinsic function domain).** The computation object
 `P = P_C` is a domain. -/
 theorem isDomain_computation : 𝒩.IsDomain (FunctionObject.computation σ 𝒩 hM.dominance) :=
   hM.isDomain_graphs.of_iso
     (FunctionObject.computationIso 𝒩 hM.dominance hM.bot_mem hM.overt).symm
 
-/-- **Proposition 6.35**: the object `(LΣ N)^N` of effective partial functions is a domain. -/
+/-- **Proposition 35.5**: the object `(LΣ N)^N` of effective partial functions is a domain. -/
 theorem isDomain_partialFunctions (L : ∀ A : C, PartialMapClassifier ρ σ A) :
     𝒩.IsDomain (FunctionObject.partialFunctions 𝒩 L) :=
   hM.isDomain_computation.of_iso
@@ -268,7 +268,7 @@ theorem isDomain_finiteSubsets :
     (EnumerableSubsets.isDecidable_matrix 𝒩)
     ⟨EnumerableSubsets.bot ρ 𝒩, fun _ => EnumerableSubsets.bot_le 𝒩⟩
 
-/-- **Proposition 6.35: `W = ω Idl(Fin N)`.** -/
+/-- **Proposition 35.5: `W = ω Idl(Fin N)`.** -/
 def subsetsCountableIso : EnumerableSubsets.computation σ 𝒩 hM.dominance ≅
     𝒩.countableCompletion (EnumerableSubsets.basis ρ 𝒩) :=
   EnumerableSubsets.computationIso 𝒩 hM.dominance hM.bot_mem hM.overt ≪≫
@@ -276,12 +276,12 @@ def subsetsCountableIso : EnumerableSubsets.computation σ 𝒩 hM.dominance ≅
       (isDecidable_graph_of_order (EnumerableSubsets.basis_separated 𝒩)
         (EnumerableSubsets.isDecidable_matrix 𝒩))
 
-/-- **Proposition 6.35**: the computation object `W` is a domain. -/
+/-- **Proposition 35.5**: the computation object `W` is a domain. -/
 theorem isDomain_subsets : 𝒩.IsDomain (EnumerableSubsets.computation σ 𝒩 hM.dominance) :=
   hM.isDomain_finiteSubsets.of_iso
     (EnumerableSubsets.computationIso 𝒩 hM.dominance hM.bot_mem hM.overt).symm
 
-/-- **Proposition 6.35**: `Σ^N` is a domain. -/
+/-- **Proposition 35.5**: `Σ^N` is a domain. -/
 theorem isDomain_sigmaSubsets : 𝒩.IsDomain (EnumerableSubsets.sigmaSubsets ρ σ 𝒩) :=
   hM.isDomain_subsets.of_iso
     (EnumerableSubsets.sigmaSubsetsIso 𝒩 hM.dominance hM.bot_mem hM.overt)
@@ -291,13 +291,13 @@ theorem isDomain_two : 𝒩.IsDomain ((Admitted.doctrine ρ σ).obj (Two.obj ρ)
   hM.isDomain_admitted (𝒩.isZero ρ) Two.obj_separated Two.isDecidable_matrix
     ⟨Two.zero ρ, fun _ => Two.zero_le⟩
 
-/-- **Proposition 6.35: `Σ ≅ ω Idl(2)`**, where `2` is ordered as a chain. -/
+/-- **Proposition 35.5: `Σ ≅ ω Idl(2)`**, where `2` is ordered as a chain. -/
 def sigmaCountableIso : Positive.sigma ρ σ ≅ 𝒩.countableCompletion (Two.obj ρ) :=
   (Two.freeSigmaIso hM.dominance hM.bot_mem hM.overt_two).symm ≪≫
     hM.countableIso (𝒩.isZero ρ) Two.isDecidable_matrix
       (isDecidable_graph_of_order Two.obj_separated Two.isDecidable_matrix)
 
-/-- **Proposition 6.35**: the object `Σ` of Rosolini truth values is a domain. -/
+/-- **Proposition 35.5**: the object `Σ` of Rosolini truth values is a domain. -/
 theorem isDomain_sigma : 𝒩.IsDomain (Positive.sigma ρ σ) :=
   hM.isDomain_two.of_iso (Two.freeSigmaIso hM.dominance hM.bot_mem hM.overt_two)
 

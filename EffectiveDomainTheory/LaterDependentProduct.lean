@@ -2,7 +2,7 @@ import EffectiveDomainTheory.SliceAlgebras
 import EffectiveDomainTheory.InverseSlices
 
 /-!
-# The later diagram as a dependent product (§6.5.6)
+# The later diagram as a dependent product (§34.6)
 
 An inverse diagram `A` over `X` is a family over `N × X` (`InverseDiagram.family`), with fibre
 `A_{n,x}` at `(n, x)`. Let `s = succ × X : N × X → N × X` (`InverseDiagram.shiftMap`).

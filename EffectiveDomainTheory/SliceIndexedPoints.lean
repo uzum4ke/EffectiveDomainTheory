@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.SliceIndexedFunctors
 
 /-!
-# Effective points and observations as indexed functors (§6.4.1, Proposition 6.10)
+# Effective points and observations as indexed functors (§33.2, Proposition 33.3)
 
 The effective-point functor `P : EDcpoΣ → E` and the observation functor `O : EDcpoΣᵒᵖ → E`
 are indexed functors over `E`. Their comparisons are the Beck–Chevalley isomorphisms
@@ -170,7 +170,7 @@ theorem pt_cmpComp : IndexedFunctor.CmpCompLaw (ptApp ρ σ) (@ptCmp _ _ _ _ _ _
     observedIndexed_mapComp_inv_app]
   exact ptIso_comp u v X
 
-/-- **Proposition 6.10, effective points**: `P` is an indexed functor `EDcpoΣ → E` over `E`,
+/-- **Proposition 33.3, effective points**: `P` is an indexed functor `EDcpoΣ → E` over `E`,
 with comparison `u* P_S D ≅ P_T(u* D)`. -/
 def pointsIndexed : IndexedFunctor (observedIndexed ρ σ) (sliceIndexed.{u} C) :=
   IndexedFunctor.ofComparison (ptApp ρ σ) (@ptCmp _ _ _ _ _ _ ρ σ)
@@ -216,7 +216,7 @@ theorem obs_cmpComp : IndexedFunctor.CmpCompLaw (obsApp ρ σ) (@obsCmp _ _ _ _ 
   apply ULift.ext
   exact obsIsoD_comp u v X.unop
 
-/-- **Proposition 6.10, observations**: `O` is an indexed functor `EDcpoΣᵒᵖ → E` over `E`,
+/-- **Proposition 33.3, observations**: `O` is an indexed functor `EDcpoΣᵒᵖ → E` over `E`,
 with comparison `u* O_S D ≅ O_T(u* D)`. -/
 def observationIndexed : IndexedFunctor (observedIndexed ρ σ).op (sliceIndexed.{u} C) :=
   IndexedFunctor.ofComparison (obsApp ρ σ) (@obsCmp _ _ _ _ _ _ ρ σ)

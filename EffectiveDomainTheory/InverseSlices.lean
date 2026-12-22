@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.InverseExponentials
 
 /-!
-# Slices of the temporal category and substitution (§6.5.6)
+# Slices of the temporal category and substitution (§34.6)
 
 * **Slices** (`InverseDiagram.sliceEquivalence`). `Seq(E)` is the category of inverse diagrams over
   `1`. An inverse diagram over `X` is the same as an object of the slice `Seq(E)/ΔX` over the

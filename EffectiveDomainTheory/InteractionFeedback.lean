@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.InteractionComposition
 
 /-!
-# Duals and feedback for interactions (§6.5.8)
+# Duals and feedback for interactions (§34.8)
 
-The equations behind Corollary 6.30, on the arrows `A⁺ + B⁻ → B⁺ + A⁻` of a category `K` with
+The equations behind Corollary 34.21, on the arrows `A⁺ + B⁻ → B⁺ + A⁻` of a category `K` with
 finite coproducts and an iteration operator.
 
 * `ChosenCoproducts.coev` and `ChosenCoproducts.ev` are **the identity wires with the indicated

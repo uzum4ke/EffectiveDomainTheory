@@ -3,40 +3,40 @@ import EffectiveDomainTheory.RelativeGeneralPresentation
 import EffectiveDomainTheory.CoverHomObjects
 
 /-!
-# Tracked observed directed-cover presentations (Part I, Theorem 5.17)
+# Tracked observed directed-cover presentations (Theorem 26.5)
 
-*Theorem 5.17.* In `RT(B, A)`, tracked observed directed-cover presentations and their
+*Theorem 26.5.* In `RT(B, A)`, tracked observed directed-cover presentations and their
 interpreted completion maps characterize all effective dcpos and effective Scott maps.
 Empty-cover presentations characterize all algebraic effective dcpos. These comparisons
 preserve and reflect equality of maps and commute with parameter substitution and refinement
 of presentations.
 
 A tracked presentation is a split external model of the observed directed-cover theory
-`ocTheory` of §5.4.3, in the sense of Theorem 5.16 (`TrackedCovPresentation`). Its
-interpretation (`interpretCov`) interprets the generating data by Theorem 5.16, takes the
+`ocTheory` of §26.3, in the sense of Theorem 26.4 (`TrackedCovPresentation`). Its
+interpretation (`interpretCov`) interprets the generating data by Theorem 26.4, takes the
 internal observation closure, and forms the observed presentation
 (`OCModel.toObservedPresentation`). Its arrows are the interpreted completion maps, the arrows
 of `Cov_Σ` between the interpretations (`TrackedCov`). Completion (`trackedCompletion`) is an
-equivalence onto the effective dcpos (`trackedCovEquiv`). It is fully faithful by Theorem 4.29
-and essentially surjective by the canonical presentation of Theorem 4.30
-(`ObservedCoverTheory.ofPresentation`) and Theorem 5.16.
+equivalence onto the effective dcpos (`trackedCovEquiv`). It is fully faithful by Theorem 17.3
+and essentially surjective by the canonical presentation of Theorem 17.4
+(`ObservedCoverTheory.ofPresentation`) and Theorem 26.4.
 
 *Arrows* (`TrackedCovArrow`). An arrow is presented by its map from the source generators into
-the completed target, on projective covers (`TrackedLift`, Proposition 5.19). It comes with
-tracked proof-name transformations (`TrackedLE`, Corollary 5.12) for monotonicity, cover
+the completed target, on projective covers (`TrackedLift`, Proposition 26.7). It comes with
+tracked proof-name transformations (`TrackedLE`, Corollary 25.4) for monotonicity, cover
 preservation and observation preservation (`monoRel`, `respectsRel`, `preservesRel`). Their
-regular images give exactly the conditions of the universal property (Theorem 4.29).
+regular images give exactly the conditions of the universal property (Theorem 17.3).
 Conversely every arrow restricts to such a map on generators and lifts with these proofs by
 projectivity. Extension and restriction are inverse on arrows modulo equality of
 interpretations (`TrackedCovArrow.interpretEquiv`).
 
 *Empty covers* (`TrackedIsEmptyCover`). Without cover indices the completion is the free
-algebra `T̂(P, O_P)`, so it is algebraic (Theorem 4.20). Conversely every algebraic effective
+algebra `T̂(P, O_P)`, so it is algebraic (Theorem 16.1). Conversely every algebraic effective
 dcpo is presented without covers. Empty-cover tracked presentations are therefore equivalent
-to `AlgED_Σ` (`emptyCoverEquiv`), and by Theorem 4.21 to the Kleisli category whose arrows are
-the maps of (4.6) (`emptyCoverKleisliEquiv`).
+to `AlgED_Σ` (`emptyCoverEquiv`), and by Theorem 16.2 to the Kleisli category whose arrows are
+the maps of (16.1) (`emptyCoverKleisliEquiv`).
 
-*Parameters and refinement.* The comparison on arrows is Theorem 4.29 on internal hom-objects
+*Parameters and refinement.* The comparison on arrows is Theorem 17.3 on internal hom-objects
 (`trackedHomObjectIso`), natural in the target. It therefore holds for families over every
 parameter and commutes with substitution (`trackedFamilyEquiv`, `trackedFamilyEquiv_subst`).
 Refinements of a presentation, tracked isomorphisms of external models, preserve the
@@ -115,7 +115,7 @@ end Initial
 /-! ## Tracked presentations and their completion -/
 
 /-- **Tracked observed directed-cover presentations**: split external models of the observed
-directed-cover theory, in the sense of Theorem 5.16. -/
+directed-cover theory, in the sense of Theorem 26.4. -/
 abbrev TrackedCovPresentation := GenModel.{u, v} p ocTheory
 
 /-- Observed presentations in `RT(B, A)`. -/
@@ -128,7 +128,7 @@ abbrev RTEffectiveDcpo :=
   EffectiveDcpo (C := RealizabilityObject.{u, max u v} p) truthRepresentation
     (sigmaTruth.{u, v} p)
 
-/-- The interpreted observed presentation: interpret the generating data by Theorem 5.16, take
+/-- The interpreted observed presentation: interpret the generating data by Theorem 26.4, take
 the internal observation closure and the directed-cover data. -/
 def interpretCov (X : TrackedCovPresentation.{u, v} p) : RTObservedPresentation.{u, v} p :=
   OCModel.toObservedPresentation ((internalizeGen.{u, v} p ocTheory).obj X)
@@ -154,8 +154,8 @@ instance : (trackedCompletion.{u, v} p).Faithful := by
   unfold trackedCompletion; infer_instance
 
 /-- Every effective dcpo is the completion of a tracked presentation: take its canonical
-presentation (Theorem 4.30), regard it as an internal model of `ocTheory`, and present that
-model externally (Theorem 5.16). -/
+presentation (Theorem 17.4), regard it as an internal model of `ocTheory`, and present that
+model externally (Theorem 26.4). -/
 instance : (trackedCompletion.{u, v} p).EssSurj where
   mem_essImage D := by
     let X₀ := ObservedPresentation.covEquivEffective.inverse.obj D
@@ -167,7 +167,7 @@ instance : (trackedCompletion.{u, v} p).EssSurj where
 
 instance : (trackedCompletion.{u, v} p).IsEquivalence where
 
-/-- **Theorem 5.17.** Tracked observed directed-cover presentations and their interpreted
+/-- **Theorem 26.5.** Tracked observed directed-cover presentations and their interpreted
 completion maps are equivalent to the effective dcpos and effective Scott maps. -/
 def trackedCovEquiv : TrackedCov.{u, v} p ≌ RTEffectiveDcpo.{u, v} p :=
   (trackedCompletion.{u, v} p).asEquivalence
@@ -233,7 +233,7 @@ abbrev RTAlgebraicEffectiveDcpo :=
     (sigmaTruth.{u, v} p)
 
 variable (p) in
-/-- Completion of empty-cover presentations: algebraic by Theorem 4.20. -/
+/-- Completion of empty-cover presentations: algebraic by Theorem 16.1. -/
 def emptyCoverCompletion : EmptyCoverTrackedCov.{u, v} p ⥤ RTAlgebraicEffectiveDcpo.{u, v} p :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ trackedCompletion.{u, v} p) fun X =>
     ObservedPresentation.isAlgebraic_of_isEmptyCover
@@ -251,7 +251,7 @@ instance : (emptyCoverCompletion.{u, v} p).Faithful := by
   exact ObjectProperty.instFaithfulFullSubcategoryLift _ _ _
 
 /-- Every algebraic effective dcpo is the completion of an empty-cover tracked presentation:
-present it without covers (Theorem 4.20), present that model externally (Theorem 5.16), and
+present it without covers (Theorem 16.1), present that model externally (Theorem 26.4), and
 transport initiality of the index carrier along the model isomorphism. -/
 instance : (emptyCoverCompletion.{u, v} p).EssSurj where
   mem_essImage D := by
@@ -268,7 +268,7 @@ instance : (emptyCoverCompletion.{u, v} p).EssSurj where
 instance : (emptyCoverCompletion.{u, v} p).IsEquivalence where
 
 variable (p) in
-/-- **Theorem 5.17**, algebraic clause: empty-cover tracked presentations are equivalent to the
+/-- **Theorem 26.5**, algebraic clause: empty-cover tracked presentations are equivalent to the
 algebraic effective dcpos. -/
 def emptyCoverEquiv : EmptyCoverTrackedCov.{u, v} p ≌ RTAlgebraicEffectiveDcpo.{u, v} p :=
   (emptyCoverCompletion.{u, v} p).asEquivalence
@@ -279,8 +279,8 @@ theorem emptyCoverCompletion_order {X Y : EmptyCoverTrackedCov.{u, v} p} (f g : 
   trackedCompletion_order f.hom g.hom
 
 variable (p) in
-/-- **Theorem 5.17** with Theorem 4.21: empty-cover tracked presentations are equivalent to the
-Kleisli category of the observed ideal completion, whose arrows are the maps of (4.6). -/
+/-- **Theorem 26.5** with Theorem 16.2: empty-cover tracked presentations are equivalent to the
+Kleisli category of the observed ideal completion, whose arrows are the maps of (16.1). -/
 def emptyCoverKleisliEquiv : EmptyCoverTrackedCov.{u, v} p ≌
     ObservedKleisli (C := RealizabilityObject.{u, max u v} p) truthRepresentation
       (sigmaTruth.{u, v} p) :=
@@ -288,7 +288,7 @@ def emptyCoverKleisliEquiv : EmptyCoverTrackedCov.{u, v} p ≌
 
 end EmptyCovers
 
-/-! ## Tracked inclusions (Corollary 5.12) -/
+/-! ## Tracked inclusions (Corollary 25.4) -/
 
 section TrackedInclusions
 
@@ -296,7 +296,7 @@ variable {p}
 
 /-- A tracked inclusion of a proof-covered relation `R` into a relation `S` over the same
 names: proof names for `S` and a tracked proof-name transformation commuting with the
-endpoints (Corollary 5.12). -/
+endpoints (Corollary 25.4). -/
 structure TrackedLE {P : Assembly.{u, max u v} p} {Z : RealizabilityObject.{u, max u v} p}
     {q : Assembly.quotientObject P ⟶ Z} {R : Subobject Z} (N : ProofCover q R)
     (S : Subobject Z) where
@@ -312,12 +312,12 @@ variable {P : Assembly.{u, max u v} p} {Z : RealizabilityObject.{u, max u v} p}
   {q : Assembly.quotientObject P ⟶ Z} [IsRegularEpi q] {R : Subobject Z} {N : ProofCover q R}
   {S : Subobject Z}
 
-/-- The regular image of a tracked inclusion is the inclusion (Corollary 5.12). -/
+/-- The regular image of a tracked inclusion is the inclusion (Corollary 25.4). -/
 theorem le (t : TrackedLE N S) : R ≤ S :=
   (N.le_iff t.proofs).mpr ⟨t.transform, t.transform_endpoint⟩
 
 variable (N S) in
-/-- Every inclusion is tracked, with any proof names (Corollary 5.12). -/
+/-- Every inclusion is tracked, with any proof names (Corollary 25.4). -/
 theorem nonempty_iff : Nonempty (TrackedLE N S) ↔ R ≤ S := by
   refine ⟨fun ⟨t⟩ => t.le, fun h => ?_⟩
   obtain ⟨M⟩ := ProofCover.nonempty q S
@@ -443,10 +443,10 @@ theorem top_le_preservesRel_iff
     exact h _ (Subobject.factors_comp_arrow e)
 
 variable (X Y) in
-/-- **Tracked arrows** of tracked presentations (Theorem 5.17), relative to chosen covers `PD`
+/-- **Tracked arrows** of tracked presentations (Theorem 26.5), relative to chosen covers `PD`
 of the completed target and `PO` of its observations. A tracked arrow presents its map from
 the source generators into the completed target on projective covers (`TrackedLift`,
-Proposition 5.19). It also carries tracked proof-name transformations (Corollary 5.12) for
+Proposition 26.7). It also carries tracked proof-name transformations (Corollary 25.4) for
 monotonicity, cover preservation and observation preservation. These express the actual
 relations in the completed target and its observation object. -/
 structure TrackedCovArrow (PD : CoverOf (completedDcpo Y).dcpo.A.carrier)
@@ -474,7 +474,7 @@ def map (a : TrackedCovArrow X Y PD PO) :
   OmegaFunctor.ofArrow a.lift.interpret ((le_monoRel_iff _).mp a.monotone.le)
 
 /-- The regular images of the proof-name transformations are the conditions of the universal
-property (Theorem 4.29). -/
+property (Theorem 17.3). -/
 theorem isObsMap (a : TrackedCovArrow X Y PD PO) :
     (interpretCov p X).IsObsMap (completedDcpo Y) a.map :=
   ⟨(top_le_respectsRel_iff a.map).mp a.respects.le,
@@ -491,7 +491,7 @@ def interpret (a : TrackedCovArrow X Y PD PO) : TrackedCovHom p X Y :=
 variable (PD PO) in
 /-- Every interpreted completion map is tracked: restrict it to the generators, lift it on
 the projective covers, and lift its three conditions to proof names by projectivity
-(Corollary 5.12). -/
+(Corollary 25.4). -/
 theorem exists_interpret (g : TrackedCovHom p X Y) :
     ∃ a : TrackedCovArrow X Y PD PO, a.interpret = g := by
   obtain ⟨l, hl⟩ := TrackedLift.exists_interpret_eq (genCoverOf X) PD g.hom.val.arrow
@@ -510,7 +510,7 @@ theorem exists_interpret (g : TrackedCovHom p X Y) :
   exact ⟨⟨l, m, r, o⟩, InducedCategory.hom_ext (Subtype.ext hmap)⟩
 
 /-- Two tracked arrows have the same interpretation iff their generator maps agree after the
-target quotient (Proposition 5.19). -/
+target quotient (Proposition 26.7). -/
 theorem interpret_eq_iff (a b : TrackedCovArrow X Y PD PO) :
     a.interpret = b.interpret ↔
       Assembly.quotientMap a.lift.val ≫ PD.cover = Assembly.quotientMap b.lift.val ≫ PD.cover := by
@@ -522,7 +522,7 @@ theorem interpret_eq_iff (a b : TrackedCovArrow X Y PD PO) :
     exact InducedCategory.hom_ext (Subtype.ext (OmegaFunctor.ext h))
 
 /-- Equality of interpretations is witnessed by tracked proof names of the kernel pair of the
-target cover (Proposition 5.19). -/
+target cover (Proposition 26.7). -/
 theorem interpret_eq_iff_proofNames (E : ProofCover (𝟙 _) (TrackedLift.kernelRelation PD))
     (a b : TrackedCovArrow X Y PD PO) :
     a.interpret = b.interpret ↔ ∃ t : (X.sorts OCSort.gen).names ⟶ E.obj,
@@ -537,7 +537,7 @@ def setoid : Setoid (TrackedCovArrow X Y PD PO) where
   iseqv := ⟨fun _ => rfl, Eq.symm, Eq.trans⟩
 
 variable (X Y PD PO) in
-/-- **Theorem 5.17**, arrows: extension and restriction are inverse correspondences between
+/-- **Theorem 26.5**, arrows: extension and restriction are inverse correspondences between
 tracked arrows modulo equality and the interpreted completion maps. -/
 def interpretEquiv : Quotient (setoid X Y PD PO) ≃ (TrackedCovHom p X Y) where
   toFun := Quotient.lift interpret fun a b h => (interpret_eq_iff a b).mpr h
@@ -568,8 +568,8 @@ section Parameters
 variable {p}
 
 variable (X Y : TrackedCovPresentation.{u, v} p) in
-/-- **Theorem 5.17**, parameters: the comparison on arrows holds on internal hom-objects
-(Theorem 4.29), so it holds for families of arrows over every parameter and commutes with
+/-- **Theorem 26.5**, parameters: the comparison on arrows holds on internal hom-objects
+(Theorem 17.3), so it holds for families of arrows over every parameter and commutes with
 substitution. -/
 def trackedHomObjectIso :
     ObservedDcpo.homObject (interpretCov p X).completion (interpretCov p Y).completion ≅
@@ -613,7 +613,7 @@ theorem trackedHomObjectIso_naturality (X : TrackedCovPresentation.{u, v} p)
         (ObservedPresentation.completionFunctor.map k.hom) :=
   ObservedPresentation.obsCoverHomIso_naturality _
 
-/-- **Theorem 5.17**, refinement: a refinement of a tracked presentation, a tracked isomorphism
+/-- **Theorem 26.5**, refinement: a refinement of a tracked presentation, a tracked isomorphism
 of external models, preserves the interpreted presentation up to isomorphism in `Cov_Σ`. -/
 def refinementIso {X X' : TrackedCovPresentation.{u, v} p} (e : X ≅ X') :
     @Iso (TrackedCov.{u, v} p) _ X X' :=

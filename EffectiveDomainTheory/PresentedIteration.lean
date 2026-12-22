@@ -2,11 +2,11 @@ import EffectiveDomainTheory.PresentedComputations
 import EffectiveDomainTheory.GuardedSubstitution
 
 /-!
-# Codes for iteration and feedback (Part I, Theorem 7.9)
+# Codes for iteration and feedback (Theorem 39.2)
 
 Let `E = [X, L_Σ(Y + X)]Σ`, `P = [X, L_Σ Y]Σ` and `F = [X + U, L_Σ(Y + U)]Σ`.
 
-* `AlgebraIteration.exists_iterCode`, `exists_feedbackCode`: **the two squares of Theorem 7.9**,
+* `AlgebraIteration.exists_iterCode`, `exists_feedbackCode`: **the two squares of Theorem 39.2**,
   with total maps of names over `(−)‡ : E → P` and `Tr^U_+ : F → P`.
 * `iterCode_evaluation`, `feedbackCode_evaluation`: evaluation of either square is an equality of
   partial maps, with their classified extents. `iterCode_returns`, `feedbackCode_returns` identify
@@ -176,7 +176,7 @@ theorem returnsIn_family (a : Adequate hD L (qE ⊗ₘ qX) (coprod.map r qX) f e
 
 end FiniteReturns
 
-/-! ## The codes of Theorem 7.9 -/
+/-! ## The codes of Theorem 39.2 -/
 
 open Admitted IdealDoctrine
 open Partial (algebraMonad)
@@ -195,7 +195,7 @@ section Iteration
 variable (q : N ⟶ (equations L hD X Y).A.carrier) (r : D ⟶ (solutions L hD X Y).A.carrier)
 
 omit [HasFiniteCoproducts C] in
-/-- **Theorem 7.9, the first square.** A projective presentation of the equations has a total map
+/-- **Theorem 39.2, the first square.** A projective presentation of the equations has a total map
 of names over `(−)‡ : [X, L_Σ(Y + X)]Σ → [X, L_Σ Y]Σ`. -/
 theorem exists_iterCode [IsRegularEpi r] (h : RegularProjective N) :
     ∃ iterCode : N ⟶ D, Denotes q r iterCode (iterationMap L hD X Y hb hN).f.arrow :=
@@ -397,7 +397,7 @@ variable (q : N ⟶ (entries L hD (X ⨿ U) Y U).A.carrier)
   (r : D ⟶ (solutions L hD X Y).A.carrier)
 
 omit [HasFiniteCoproducts C] in
-/-- **Theorem 7.9, the second square.** A projective presentation of the entering equations has a
+/-- **Theorem 39.2, the second square.** A projective presentation of the entering equations has a
 total map of names over `Tr^U_+ : [X + U, L_Σ(Y + U)]Σ → [X, L_Σ Y]Σ`. -/
 theorem exists_feedbackCode [IsRegularEpi r] (h : RegularProjective N) :
     ∃ feedbackCode : N ⟶ D, Denotes q r feedbackCode (traceMorphism L hD hb hN X Y U).f.arrow :=

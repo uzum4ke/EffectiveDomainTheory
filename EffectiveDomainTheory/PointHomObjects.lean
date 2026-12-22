@@ -2,9 +2,9 @@ import EffectiveDomainTheory.FreeHomObjects
 import EffectiveDomainTheory.EffectivePointAdjunction
 
 /-!
-# The effective-point adjunction on hom-objects (Theorem 4.32)
+# The effective-point adjunction on hom-objects (Theorem 18.1)
 
-Theorem 4.32 states that `FΣ ⊣ PtΣ` is internally enriched: replacing an arrow by a family
+Theorem 18.1 states that `FΣ ⊣ PtΣ` is internally enriched: replacing an arrow by a family
 over a parameter gives the same two formulas, restriction to principal ideals and directed
 supremum, so the adjunction identifies the internally represented hom-objects.
 
@@ -16,7 +16,7 @@ This is an isomorphism of Ω-categories
   `OPreΣ((P, clΣ(UΣ P)), Y) ≅ Pos(P, PtΣ Y)`,
 
 natural in both variables. Composing it with the free extension on hom-objects
-(Proposition 4.15, `FreeHomObjects`) gives
+(Proposition 14.6, `FreeHomObjects`) gives
 
   `EDcpoΣ(FΣ P, D) ≅ Pos(P, PtΣ D)`.
 
@@ -65,7 +65,7 @@ theorem value_valueAt {X Y : ObservedPreorder ρ σ} (F : Γ ⟶ (homObject X Y)
   eq_of_holds fun _ k => by
     rw [factors_value, factors_value, comp_valueAt, comp_comapAt, mem_comapAt]
 
-/-- Lemma 4.18 in context: every element of `P` is an effective point of `(P, clΣ(UΣ P))`. -/
+/-- Lemma 15.3 in context: every element of `P` is an effective point of `(P, clΣ(UΣ P))`. -/
 theorem canonical_factors_points (hD : IsDominance ρ σ) {P : OmegaCat ρ} (x : Γ ⟶ P.carrier) :
     (canonical (σ := σ) P).points.Factors x := by
   simpa only [Category.comp_id] using Subobject.factors_of_factors_right x (canonical_points hD P)
@@ -203,7 +203,7 @@ variable {P Y}
 
 variable (hD P Y)
 
-/-- Theorem 4.32, first step, on hom-objects:
+/-- Theorem 18.1, first step, on hom-objects:
 `OPreΣ((P, clΣ(UΣ P)), Y) ≅ Pos(P, PtΣ Y)` as Ω-categories. -/
 def canonicalHomIso : homObject (canonical (σ := σ) P) Y ≅ functorObject P (ptCat Y) where
   hom := pointsRestrict hD P Y
@@ -259,7 +259,7 @@ open ObservedPreorder
 
 variable (hD : IsDominance ρ σ) (P : OmegaCat ρ) (D : ObservedDcpo ρ σ)
 
-/-- **Theorem 4.32 (effective-point adjunction), internally enriched.** Restriction to
+/-- **Theorem 18.1 (effective-point adjunction), internally enriched.** Restriction to
 principal ideals followed by corestriction to effective points is an isomorphism of
 Ω-categories `EDcpoΣ(FΣ P, D) ≅ Pos(P, PtΣ D)`. -/
 def effectivePointHomIso :

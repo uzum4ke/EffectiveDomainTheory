@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.RelativeModest
 
 /-!
-# The function PER of Lemma 5.6
+# The function PER of Lemma 4.4
 
-The proof of Lemma 5.6 presents the exponential `X_τ^{X_ρ}` by a function PER. Its support
+The proof of Lemma 4.4 presents the exponential `X_τ^{X_ρ}` by a function PER. Its support
 consists of the names `a ∈ A` that are defined and `τ`-valid on `|ρ|` and respect `ρ`. Two such
 names are related when they agree up to `τ` on every valid input (`functionPER`).
 
@@ -43,7 +43,7 @@ theorem perAssembly_realizes_of_rel (τ : PER A) {c c' : A} {y : perAssembly.{u,
   refine ⟨τ.right_mem r, Eq.trans ?_ e⟩
   exact Quotient.sound (τ.symm r)
 
-/-- **Lemma 5.6**, the function PER: the kernel PER of the exponential `X_τ^{X_ρ}` is the
+/-- **Lemma 4.4**, the function PER: the kernel PER of the exponential `X_τ^{X_ρ}` is the
 function PER of `ρ` and `τ`. -/
 theorem kernelPER_exponential (ρ τ : PER A) (a a' : A) :
     (kernelPER (Assembly.exponential (perAssembly.{u, v} (p := p) ρ)

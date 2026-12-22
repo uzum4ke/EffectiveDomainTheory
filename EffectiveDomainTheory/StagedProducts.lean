@@ -1,10 +1,10 @@
 import EffectiveDomainTheory.StagedShift
 
 /-!
-# Componentwise operations on staged algebras: products (§6.5.6)
+# Componentwise operations on staged algebras: products (§34.6)
 
-"The underlying domain operations can be staged componentwise." For internal sequences of
-computational algebras `𝔸` and `𝔹` on the inverse diagrams `A` and `B` over `X`:
+§34.6: "Domain algebras stage componentwise". For internal sequences of computational algebras
+`𝔸` and `𝔹` on the inverse diagrams `A` and `B` over `X`:
 
 * **The product** (`StagedAlgebra.prod`) is carried by `A × B`. Its algebra is the product of the
   families of algebras in the slice over `N × X`, so at every stage it is the product of the

@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.RelativeCompilers
 
 /-!
-# Tracked functions and finite structural recursion (Part I, §7.3.2)
+# Tracked functions and finite structural recursion (§40.2)
 
 A partitioned assembly is a carrier `X` with a naming map `ε : X → A`. `Named p X` is this data and
 `Tracked p f` says that a permitted `t ∈ B` satisfies `t ε(x) = ε(f x)` on all names. The carriers
@@ -11,7 +11,7 @@ and their labels are arbitrary: nothing is enumerated, and distinct labels may h
   exact domain. `Realized.app`, `Realized.pair`, `Realized.ite` are closure under application,
   pairing and Boolean case distinction. `Realized.natCases`, `Realized.listCases` are case
   distinction on numerals and on lists.
-* `Realized.fix`: recursion with the exact equation `r x ≃ σ (r, x)`, from Theorem 7.15.
+* `Realized.fix`: recursion with the exact equation `r x ≃ σ (r, x)`, from Theorem 40.9.
 * `Tracked.natRec`, `Tracked.listRec`: finite structural recursion, in which the parameter may
   change at the recursive call.
 * `assemblyOf p X`: the partitioned assembly. `homOfTracked`, `tracked_of_hom`: its maps are the
@@ -264,7 +264,7 @@ theorem tracked_nil : Tracked p (fun _ : X => ([] : List Y)) :=
 
 /-! ### Recursion -/
 
-/-- **Recursion with the exact equation** `r x ≃ σ(r, x)`, by the compiler of Theorem 7.15. -/
+/-- **Recursion with the exact equation** `r x ≃ σ(r, x)`, by the compiler of Theorem 40.9. -/
 theorem Realized.fix {σ : Raw p × X → Part A} (h : Realized p σ) :
     ∃ r ∈ p.permitted, ∀ x, p.app r (Programs.name p x) = σ (r, x) := by
   obtain ⟨t, ht, h⟩ := h

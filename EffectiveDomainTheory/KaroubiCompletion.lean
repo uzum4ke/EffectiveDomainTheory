@@ -4,7 +4,7 @@ import EffectiveDomainTheory.FixedAlgebras
 import Mathlib.CategoryTheory.Idempotents.Karoubi
 import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
-/-! # The ordinary continuous completion as a Karoubi envelope (§3.3) -/
+/-! # The ordinary continuous completion as a Karoubi envelope (§9) -/
 
 noncomputable section
 

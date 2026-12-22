@@ -4,11 +4,11 @@ import EffectiveDomainTheory.AlgebraInteraction
 import EffectiveDomainTheory.ExecutionTrace
 
 /-!
-# Presented partial computations (Part I, Theorem 7.9)
+# Presented partial computations (Theorem 39.2)
 
 A *presented sort* is a domain with a projective presentation of its elements. An *implemented
 partial computation* between two presented sorts is a morphism `f : X → L_Σ Y` of the semantic
-model with a partial map `u` of names that satisfies the adequacy square (7.4).
+model with a partial map `u` of names that satisfies the adequacy square (38.4).
 
 * `Implemented`, `Programs`: the category of implemented partial computations.
 * `denRel`, `Presented`: the quotient by denotational equality. `interpretation` is its functor to
@@ -18,8 +18,8 @@ model with a partial map `u` of names that satisfies the adequacy square (7.4).
 * `PresentedSort.sum`, `PresentedSort.zero`: **finite sums of projective presentations** are
   presented by the coproduct of their covers.
 * `Implemented.iterate`, `Implemented.trace`: the wrappers on codes. `returnsIn_iterate` identifies
-  the finite executions of the wrapper with the relations `R_n` of Lemma 6.19, of the same length.
-* `sums`, `iteration`, `interpretation_tr`, `interactionFunctor`: **Theorem 7.9, last clause**. The
+  the finite executions of the wrapper with the relations `R_n` of Lemma 34.9, of the same length.
+* `sums`, `iteration`, `interpretation_tr`, `interactionFunctor`: **Theorem 39.2, last clause**. The
   quotient has coproducts, iteration and trace computed on codes, the interpretation preserves them,
   and it induces an equivalence of the interaction categories.
 -/
@@ -219,7 +219,7 @@ open FiniteReturns AlgebraLift AlgebraIteration
 variable (L : ∀ A : C, PartialMapClassifier ρ σ A) (hD : IsDominance ρ σ)
 
 /-- **An implemented partial computation**: a morphism `X → L_Σ Y` of the semantic model and a
-partial map of names which satisfies the adequacy square (7.4). -/
+partial map of names which satisfies the adequacy square (38.4). -/
 @[ext]
 structure Implemented (P Q : PresentedSort ρ σ) where
   /-- The denotation. -/
@@ -353,7 +353,7 @@ instance interpretation_full [LiftsPartial L hD] : (interpretation L hD).Full wh
     obtain ⟨φ, hφ⟩ := exists_implemented (P := P.as) (Q := Q.as) f.of
     exact ⟨quot φ, Kleisli.hom_ext hφ⟩
 
-/-- **Theorem 7.9**, the interpretation equivalence: projective lifting supplies every partial
+/-- **Theorem 39.2**, the interpretation equivalence: projective lifting supplies every partial
 semantic arrow, and the congruence makes the interpretation faithful. -/
 theorem isEquivalence_interpretation [LiftsPartial L hD] (hC : EnoughRegularProjectives C) :
     (interpretation L hD).IsEquivalence where
@@ -498,7 +498,7 @@ def iterate (φ : Implemented L hD X (Y.sum hb X)) : Implemented L hD X Y where
     exact iterate_adequate hD hb hN (code_equation hb φ)
 
 include hN in
-/-- **The finite executions of the wrapper are the relations `R_n` of Lemma 6.19.** The semantic
+/-- **The finite executions of the wrapper are the relations `R_n` of Lemma 34.9.** The semantic
 loop returns `y` from the element named by `c` after exactly `n` continuing steps if and only if
 the wrapper returns a name of `y` from `c` after exactly `n` continuing steps. -/
 theorem returnsIn_iterate (φ : Implemented L hD X (Y.sum hb X)) {T : C} (n : T ⟶ 𝒩.N)
@@ -642,7 +642,7 @@ def interactionFunctor :
     PresentedInteraction hb L hD hN ⥤ AlgebraInteraction.InteractionAlgebra L hD hb hN :=
   Interaction.mapFunctor (interpretation_preservesIteration hb L hD hN)
 
-/-- **Theorem 7.9, last clause.** The interpretation equivalence induces an equivalence of the
+/-- **Theorem 39.2, last clause.** The interpretation equivalence induces an equivalence of the
 interaction categories. -/
 theorem isEquivalence_interactionFunctor (hC : EnoughRegularProjectives C) :
     (interactionFunctor hb L hD hN).IsEquivalence :=

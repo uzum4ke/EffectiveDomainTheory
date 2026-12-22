@@ -2,25 +2,25 @@ import EffectiveDomainTheory.SearchableSquareProducts
 import EffectiveDomainTheory.LiftedAlgebras
 
 /-!
-# Positive observations and domain lifting in the adequacy square (Theorem 5.22)
+# Positive observations and domain lifting in the adequacy square (Theorem 29.1)
 
 *Positive observations.* The observations of `D_r` are the `Σ`-valued rounded traces `Γ_r`
-(Proposition 4.37, Definition 4.38: `obsTraceIso`). The square identifies them on arrows and on
+(Proposition 19.5, Definition 19.6: `obsTraceIso`). The square identifies them on arrows and on
 points.
 
 * On arrows: a positive rounded matrix `m` acts on observations by the inverse image of `D_m`
   (`traceHom`). This is a trace homomorphism whose matrix `m(b, c) = h(δ_c)(b)` is `m` itself
   (`matrix_traceHom`). Arrows of `Ap_Σ` are in bijection with trace homomorphisms `Γ_s → Γ_r`
-  (`observationEquiv`, Corollary 4.51 composed with Theorem 4.46). The correspondence is
+  (`observationEquiv`, Corollary 21.3 composed with Theorem 20.1). The correspondence is
   contravariantly functorial (`traceHom_id`, `traceHom_comp`).
 * On points: the Kleisli splitting `A_r` is `Spec_Σ(Γ_r)` (`splittingSpecIso`). This is the
-  comparison `A_r ≅ PtΣ D_r` followed by Theorem 4.50. Reading a `Σ`-character through
+  comparison `A_r ≅ PtΣ D_r` followed by Theorem 21.2. Reading a `Σ`-character through
   `i : Σ ↪ Ω` gives the ideal of `D_r` with the same pairings (`splittingSpecIso_comm`). So
-  evaluation of computational points on observations is the pairing of Theorem 4.50.
+  evaluation of computational points on observations is the pairing of Theorem 21.2.
 
-*Domain lifting.* When `⊥ ∈ Σ` and `2` is overt, `1 + B` is searchable (`onePlus`, Theorem 4.53).
+*Domain lifting.* When `⊥ ∈ Σ` and `2` is overt, `1 + B` is searchable (`onePlus`, Theorem 22.2).
 Its completion is the observed lift `(D_r)⊥` (`onePlusEffectiveIso`). Its Kleisli splitting is
-the lifted algebra `L̃Σ A_r` of Corollary 4.56 (`onePlusSplittingIso`). The latter is the
+the lifted algebra `L̃Σ A_r` of Corollary 23.2 (`onePlusSplittingIso`). The latter is the
 transport of the former through the square and through the partiality comparison
 `K(D⊥) ≅ L̃Σ(K D)`. Under these identifications the unit of domain lifting is the unit of
 `L̃Σ` (`onePlusSplittingIso_eta`). The multiplication is carried likewise by
@@ -73,9 +73,9 @@ theorem matrix_traceHom (m : P ⟶ Q) :
     from toEffectiveFullyFaithful.preimage_map m] at h
   exact h
 
-/-- **Theorem 5.22**, positive observations on arrows: positive rounded matrices `P → Q` are in
-bijection with the homomorphisms of positive traces `Γ_s → Γ_r` (Theorem 4.46 and
-Corollary 4.51). -/
+/-- **Theorem 29.1**, positive observations on arrows: positive rounded matrices `P → Q` are in
+bijection with the homomorphisms of positive traces `Γ_s → Γ_r` (Theorem 20.1 and
+Corollary 21.3). -/
 def observationEquiv :
     (P ⟶ Q) ≃ {h : (Q.pres.traceLocus σ : C) ⟶ (P.pres.traceLocus σ : C) //
       IsHom (traceLocus_isObservation hD) (traceLocus_isObservation hD) h} :=
@@ -97,14 +97,14 @@ theorem traceHom_comp (m : P ⟶ Q) (n : Q ⟶ R) :
 
 variable (P)
 
-/-- **Theorem 5.22**, positive observations on points: the Kleisli splitting `A_r` is
-`Spec_Σ(Γ_r)`, through `A_r ≅ PtΣ D_r` (Lemma 4.42) and Theorem 4.50. -/
+/-- **Theorem 29.1**, positive observations on points: the Kleisli splitting `A_r` is
+`Spec_Σ(Γ_r)`, through `A_r ≅ PtΣ D_r` (Lemma 19.10) and Theorem 21.2. -/
 def splittingSpecIso :
     ((kleisliSplitting hD).obj P).A ≅ sigmaSpec (traceLocus_isObservation (R := P.pres) hD) :=
   (Monad.forget _).mapIso ((splittingComparison hD).app P) ≪≫
     (sigmaSpecIso hD P.searchable (traceLocus_isObservation hD)).symm
 
-/-- Evaluation of a computational point on observations is the pairing of Theorem 4.50: its
+/-- Evaluation of a computational point on observations is the pairing of Theorem 21.2: its
 `Σ`-character, read in `Ω`, is the character of the corresponding ideal of `D_r`. -/
 theorem splittingSpecIso_comm :
     (splittingSpecIso hD P).inv ≫ ((splittingComparison hD).hom.app P).f ≫
@@ -129,11 +129,11 @@ section Lifting
 variable (hbot : σ.Factors (Truth.bot ρ)) (hover : Overt ρ σ (Two.obj ρ).carrier)
 variable (P : SearchablePresentation hD)
 
-/-- The searchable presentation `1 + B` with a new least basis point (Theorem 4.53). -/
+/-- The searchable presentation `1 + B` with a new least basis point (Theorem 22.2). -/
 abbrev onePlus : SearchablePresentation hD :=
   ⟨P.pres.onePlus, IsSearchable.onePlus hD hbot hover P.searchable⟩
 
-/-- **Theorem 4.53**, last assertion: the completion of `1 + B` is the observed lift `(D_r)⊥`. -/
+/-- **Theorem 22.2**, last assertion: the completion of `1 + B` is the observed lift `(D_r)⊥`. -/
 def onePlusEffectiveIso :
     (toEffective hD).obj (onePlus hD hbot hover P) ≅
       EffectiveDcpo.ofObservedDcpo.obj (Partial.observed (P.pres.observed hD)) :=
@@ -141,8 +141,8 @@ def onePlusEffectiveIso :
 
 variable (L : ∀ A : C, PartialMapClassifier ρ σ A)
 
-/-- **Theorem 5.22**, domain lifting: the Kleisli splitting of `1 + B` is the lifted algebra
-`L̃Σ A_r` of Corollary 4.56. The isomorphism is the semantic one of Theorem 4.53 carried
+/-- **Theorem 29.1**, domain lifting: the Kleisli splitting of `1 + B` is the lifted algebra
+`L̃Σ A_r` of Corollary 23.2. The isomorphism is the semantic one of Theorem 22.2 carried
 through the square and the partiality comparison `K(D⊥) ≅ L̃Σ(K D)`. -/
 def onePlusSplittingIso :
     (kleisliSplitting hD).obj (onePlus hD hbot hover P) ≅

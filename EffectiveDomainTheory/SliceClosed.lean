@@ -2,7 +2,7 @@ import EffectiveDomainTheory.SliceClassifier
 import EffectiveDomainTheory.Presheaves
 
 /-!
-# Exponentials in a slice (§6.4.1)
+# Exponentials in a slice (§33.2)
 
 The slice `E/S` is cartesian closed. For `p : X → S` and `q : Y → S`, the exponential is the
 object of pairs `(s, R)` with `s : S` and `R ⊆ X × Y` a relation which lives over `s` and is

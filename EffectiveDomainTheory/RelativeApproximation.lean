@@ -3,23 +3,23 @@ import EffectiveDomainTheory.RelativePresentationTheorem
 import EffectiveDomainTheory.RelativeDominance
 
 /-!
-# Tracked searchable approximation presentations (Part I, §5.4.4, §5.4.5, Theorem 5.22)
+# Tracked searchable approximation presentations (§26.4, §26.5, Theorem 29.1)
 
 *The categories.* `ApMod p` is `Ap_Σ,mod`: searchable approximation presentations in `RT(B, A)`
 whose basis is modest, with the positive rounded matrices as arrows. `ApTrk p` is `Ap_trk`. Its
 objects are split external models of the approximation signature (`approxTheory`) in the sense
-of Theorem 5.14. These carry PER presentations of the carrier, proof names for the order, a
-saturated stream for the approximation relation, tracked witnesses of the sequents of §5.4.4,
+of Theorem 26.1. These carry PER presentations of the carrier, proof names for the order, a
+saturated stream for the approximation relation, tracked witnesses of the sequents of §26.4,
 and a split search operation. Its arrows are the interpreted rounded matrices.
 
 *Objects.* Internalization identifies the tracked presentations with the internal ones
 (`trackedApproxEquiv`). Full faithfulness holds by construction. Essential surjectivity applies
-Theorem 5.14 to the model of a presentation (`ApModel.ofDiagram`).
+Theorem 26.1 to the model of a presentation (`ApModel.ofDiagram`).
 
 *Rounded maps.* A tracked rounded relation from `X` to `Y` (`TrackedRoundedRel`) is the
 external data of the rounded-map signature (`roundedMapTheory`) over `X` and `Y`. It consists
 of a saturated stream for `m(b, c)` on pairs of names, together with tracked proof-name
-transformations for the sequents of §5.4.5. The order and approximation sequents of the source
+transformations for the sequents of §26.5. The order and approximation sequents of the source
 and target are those of `X` and `Y` (`pairData`). Its interpretation is the rounded matrix
 classified by the stream (`TrackedRoundedRel.interpret`).
 -/
@@ -42,10 +42,10 @@ variable {A : Type u} (p : RelativePCA A)
 
 /-! ## The signatures -/
 
-/-- The approximation signature of §5.4.4: one carrier, no edges. -/
+/-- The approximation signature of §26.4: one carrier, no edges. -/
 abbrev approxTheory : Theory := apTheory (S := Unit) (E := Empty) Empty.elim Empty.elim
 
-/-- The rounded-map signature of §5.4.5: a source carrier `false`, a target carrier `true`, and
+/-- The rounded-map signature of §26.5: a source carrier `false`, a target carrier `true`, and
 one edge between them. -/
 abbrev roundedMapTheory : Theory :=
   apTheory (S := Bool) (E := Unit) (fun _ => false) (fun _ => true)
@@ -61,7 +61,7 @@ abbrev ApMod :=
   ObjectProperty.FullSubcategory fun P : RTSearchable.{u, v} p => IsModestObject P.pres.B.carrier
 
 /-- **Tracked searchable modest approximation presentations**: split external models of the
-approximation signature (Theorem 5.14). -/
+approximation signature (Theorem 26.1). -/
 abbrev TrackedApprox := ExtModel.{u, v} p approxTheory
 
 /-- The interpreted presentation of a tracked presentation. -/
@@ -88,7 +88,7 @@ instance : (trackedApprox.{u, v} p).Faithful := by
   exact ObjectProperty.instFaithfulFullSubcategoryLift _ _ _
 
 /-- Every modest searchable presentation is the interpretation of a tracked one: regard it as
-an internal model of the approximation signature and present that externally (Theorem 5.14). -/
+an internal model of the approximation signature and present that externally (Theorem 26.1). -/
 instance : (trackedApprox.{u, v} p).EssSurj where
   mem_essImage P := by
     let K : InternalModel.{u, v} p approxTheory :=
@@ -102,7 +102,7 @@ instance : (trackedApprox.{u, v} p).EssSurj where
 
 instance : (trackedApprox.{u, v} p).IsEquivalence where
 
-/-- **Theorem 5.22**, upper equivalence on objects: tracked searchable modest approximation
+/-- **Theorem 29.1**, upper equivalence on objects: tracked searchable modest approximation
 presentations are equivalent to the internal ones. -/
 def trackedApproxEquiv : ApTrk.{u, v} p ≌ ApMod.{u, v} p :=
   (trackedApprox.{u, v} p).asEquivalence
@@ -221,7 +221,7 @@ theorem holds_pairRelation {T : RealizabilityObject.{u, max u v} p}
       ApStructure.Edge (pairData X Y θ hθ).toStructure () b c :=
   ApStructure.factors_edgeMatrix (M := (pairData X Y θ hθ).toStructure) () c b
 
-/-- The sequents of §5.4.5 hold for the combined data exactly when the interpreted relation is a
+/-- The sequents of §26.5 hold for the combined data exactly when the interpreted relation is a
 rounded relation from the presentation of `X` to that of `Y`. -/
 theorem edgeLaws_iff_isRoundedRelation :
     ApStructure.EdgeLaws (pairData X Y θ hθ).toStructure ↔
@@ -262,7 +262,7 @@ theorem edgeLaws_iff_isRoundedRelation :
               ((approx_source θ hθ _ _).mpr hab)) ((holds_pairRelation θ hθ _ _).mpr had))
             (ApproximationPresentation.Approx.le ((approx_target θ hθ _ _).mpr hcd))) }
 
-/-- **Corollary 5.12** for the sequents of §5.4.5: they hold for the combined data exactly when
+/-- **Corollary 25.4** for the sequents of §26.5: they hold for the combined data exactly when
 they have tracked proof-name transformations. -/
 theorem edgeLaws_iff_proofs :
     ApStructure.EdgeLaws (pairData X Y θ hθ).toStructure ↔ ∀ a : EdgeAxiom,
@@ -283,16 +283,16 @@ theorem edgeLaws_iff_proofs :
     exact hv
 
 variable (X Y) in
-/-- **Tracked rounded relations** from `X` to `Y` (§5.4.5): a saturated stream for `m(b, c)` on
-pairs of names, and tracked proof-name transformations (Corollary 5.12) for the sequents of
-§5.4.5 over the data of `X`, `Y` and the stream. Inhabitedness selects a target name from a
+/-- **Tracked rounded relations** from `X` to `Y` (§26.5): a saturated stream for `m(b, c)` on
+pairs of names, and tracked proof-name transformations (Corollary 25.4) for the sequents of
+§26.5 over the data of `X`, `Y` and the stream. Inhabitedness selects a target name from a
 source name, directedness combines two target witnesses, and roundedness returns the
 intermediate source and target names. -/
 structure TrackedRoundedRel where
   /-- The stream of `m(b, c)`. -/
   stream : ctxNames.{u, v} p (pairPer X Y) [true, false] ⟶ streams.{u, v} p
   saturated : IsSaturated X Y stream
-  /-- The tracked proof-name transformations of the sequents of §5.4.5. -/
+  /-- The tracked proof-name transformations of the sequents of §26.5. -/
   proof : ∀ a : EdgeAxiom,
     ((pairData X Y stream saturated).translate
         (roundedMapTheory.premise (.edge a ()))).proofCover.obj ⟶
@@ -314,7 +314,7 @@ theorem isRoundedRelation :
   (edgeLaws_iff_isRoundedRelation _ _).mp
     ((edgeLaws_iff_proofs _ _).mpr fun a => ⟨t.proof a, t.proof_endpoint a⟩)
 
-/-- The interpreted relation is `Σ`-classified (Theorem 5.4). -/
+/-- The interpreted relation is `Σ`-classified (Theorem 4.7). -/
 theorem admissible : Admissible truthRepresentation (sigmaTruth.{u, v} p)
     (pairRelation t.stream t.saturated) :=
   admissible_pullback _ _ _
@@ -332,8 +332,8 @@ def interpret : ApTrkHom p X Y :=
 end TrackedRoundedRel
 
 /-- Every rounded matrix between interpreted presentations is tracked: lift its classifier on
-the pairs of names to a stream (Theorem 5.4), and extract the proof-name transformations from
-validity (Corollary 5.12). -/
+the pairs of names to a stream (Theorem 4.7), and extract the proof-name transformations from
+validity (Corollary 25.4). -/
 theorem TrackedRoundedRel.exists_interpret (f : ApTrkHom p X Y) :
     ∃ t : TrackedRoundedRel X Y, t.interpret = f := by
   let F := SearchablePresentation.relation f.hom
@@ -392,7 +392,7 @@ def setoid : Setoid (TrackedRoundedRel X Y) where
   iseqv := ⟨fun _ => rfl, fun h => h.symm, fun h h' => h.trans h'⟩
 
 variable (X Y) in
-/-- **Theorem 5.22**, upper equivalence on arrows: tracked rounded relations modulo equality of
+/-- **Theorem 29.1**, upper equivalence on arrows: tracked rounded relations modulo equality of
 their interpreted matrices are exactly the arrows of `Ap_trk`, the positive rounded matrices
 between the interpreted presentations. -/
 def interpretEquiv : Quotient (setoid X Y) ≃ ApTrkHom p X Y :=

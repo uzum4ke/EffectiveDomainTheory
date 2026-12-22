@@ -2,19 +2,19 @@ import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
 /-!
-# Conway operators and traces (§6.5.1)
+# Conway operators and traces (§34.1)
 
-The external categorical definitions used by Theorems 6.13, 6.17 and 6.22.
+The external categorical definitions used by Theorem 34.3, Proposition 34.7 and Theorem 34.12.
 
 * `SymmetricTrace`: a trace on a symmetric monoidal category, in the standard sense of Joyal,
   Street and Verity: tightening, sliding, vanishing, superposing and yanking.
 * `ConwayOperator`: a parametrized operator `F ↦ F†` on a cartesian category, for
-  `F : X × A → A`, satisfying the fixed-point and parameter equations, dinaturality (6.11) and the
+  `F : X × A → A`, satisfying the fixed-point and parameter equations, dinaturality (34.3) and the
   double-dagger equation.
 * `ConwayOperator.bekic`: the Bekić identity follows from these equations. Writing the equation for
   `A × B` as a diagonal, the inner and outer recursions are each solved by dinaturality.
 * `ConwayOperator.trace`: **a Conway operator determines a trace for the cartesian product**, by
-  (6.10): `Tr(h) = π_Y h ∘ ⟨id, (π_A h)†⟩`. The operator is recovered from the trace as
+  (34.2): `Tr(h) = π_Y h ∘ ⟨id, (π_A h)†⟩`. The operator is recovered from the trace as
   `F† = Tr(Δ ∘ F)` (`ConwayOperator.trace_diag`).
 -/
 
@@ -58,7 +58,7 @@ structure ConwayOperator (D : Type u) [Category.{v} D] [CartesianMonoidalCategor
   fixed : ∀ {X A : D} (F : X ⊗ A ⟶ A), lift (𝟙 X) (dagger F) ≫ F = dagger F
   /-- The parameter equation `(F ∘ (h × id))† = F† ∘ h`. -/
   param : ∀ {X Y A : D} (h : Y ⟶ X) (F : X ⊗ A ⟶ A), dagger (h ▷ A ≫ F) = h ≫ dagger F
-  /-- Dinaturality (6.11): `(g ∘ ⟨π, f⟩)† = g ∘ ⟨id, (f ∘ ⟨π, g⟩)†⟩`. -/
+  /-- Dinaturality (34.3): `(g ∘ ⟨π, f⟩)† = g ∘ ⟨id, (f ∘ ⟨π, g⟩)†⟩`. -/
   dinatural : ∀ {X A B : D} (f : X ⊗ A ⟶ B) (g : X ⊗ B ⟶ A),
     dagger (lift (fst X A) f ≫ g) = lift (𝟙 X) (dagger (lift (fst X B) g ≫ f)) ≫ g
   /-- The double-dagger equation `(h†)† = (h ∘ (id × Δ))†`. -/
@@ -137,7 +137,7 @@ theorem bekic (f : X ⊗ (A ⊗ B) ⟶ A ⊗ B) :
 
 /-! ## The trace -/
 
-/-- (6.10): `Tr^U(h) = π_Y h ∘ ⟨id_X, (π_U h)†⟩`. -/
+/-- (34.2): `Tr^U(h) = π_Y h ∘ ⟨id_X, (π_U h)†⟩`. -/
 def traceMap (U : D) (h : X ⊗ U ⟶ Y ⊗ U) : X ⟶ Y :=
   lift (𝟙 X) (K.dagger (h ≫ snd Y U)) ≫ h ≫ fst Y U
 
@@ -173,7 +173,7 @@ theorem traceMap_tensor (f : (X ⊗ U) ⊗ V ⟶ (Y ⊗ U) ⊗ V) :
 
 
 
-/-- **A Conway operator determines a trace for the cartesian product** (6.10). -/
+/-- **A Conway operator determines a trace for the cartesian product** (34.2). -/
 def trace [SymmetricCategory D] : SymmetricTrace D where
   trace U h := K.traceMap U h
   tighten_left {X X' Y U} g f := by

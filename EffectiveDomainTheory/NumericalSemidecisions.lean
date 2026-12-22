@@ -1,14 +1,14 @@
 import EffectiveDomainTheory.NumericalWitnesses
 
 /-!
-# Staged semidecisions of `Σ`-predicates on program indices (§7.6.1)
+# Staged semidecisions of `Σ`-predicates on program indices (§43.1)
 
-§7.6.1: "Let `P` be partitioned with numerical naming map `ε`, and let `θ(ε(p), e, s) ∈ {0, 1}`
-be a tracked total stream representing `u : P × PC → Σ` after pullback along `q`. For each valid
-parameter name `a`, let `W_a` be its hit support as a predicate of `e`. It is extensional because
-`u` is defined on denotations."
+Proposition 43.4 (§43.1): "Let `P` be partitioned, with naming map `ε`, and let `θ(ε(p), e, s)` be
+a tracked total stream for the pullback of `u : P × PC → Σ`. [...]" Its proof: "For each valid
+parameter name, the index support is extensional."
 
-Here the parameter names are numerals.
+Here the parameter names are numerals. For a parameter name `a`, `W_a` is the index support: the
+hit support of `θ(a, e, -)` as a predicate of `e`.
 
 * **Every `Σ`-predicate on indices and parameters has a total recursive staged semidecision**
   (`exists_stagedSemidecision`): a `Σ`-classified subobject of `N × N`, pulled back to the
@@ -18,7 +18,7 @@ Here the parameter names are numerals.
 * **`W_a` is extensional** when the predicate is saturated along `q`, i.e. defined on denotations
   (`extensional_of_saturated`); this is the case for the pullback of `u : PC × N → Σ`
   (`saturated_pull`).
-* **(7.11) for the predicate, with uniform witnesses** (`CodeData.factors_iff_exists_code`): the
+* **(43.1) for the predicate, with uniform witnesses** (`CodeData.factors_iff_exists_code`): the
   predicate holds at `(e, a)` exactly when it holds at `(j(g), a)` for a finite subgraph `g ⊆ φ_e`.
   The transformations of positive witnesses are freezing and switching with the parameter name `a`
   (`CodeData.freezeWitness_spec`, `CodeData.extendWitness_spec`).
@@ -128,7 +128,7 @@ namespace CodeData
 
 variable {R} (D : CodeData.{v} R)
 
-/-- **(7.11) for a `Σ`-predicate saturated along `q`, on global indices and parameter names**: it
+/-- **(43.1) for a `Σ`-predicate saturated along `q`, on global indices and parameter names**: it
 holds at `(e, a)` exactly when it holds at `(j(g), a)` for a finite subgraph `g ⊆ φ_e`. -/
 theorem factors_iff_exists_code
     {K : Subobject ((modelNumerals.{0, v} p).N ⊗ (modelNumerals.{0, v} p).N)}

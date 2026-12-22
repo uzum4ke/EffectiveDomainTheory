@@ -1,19 +1,19 @@
 import EffectiveDomainTheory.TraceHistories
 
 /-!
-# Finite evidence for feedback (§6.5.5, Corollary 6.24)
+# Finite evidence for feedback (§34.5, Corollary 34.14)
 
 A **positive observation** of `Y` is a map `u : Y → Σ`, an element of `[Y, Σ] = Σ^Y`
 (`Transformer.Obs`), with `Transformer.Observes y u` for `u(y)`.
 
 * A partial map `g : X ⇀ Y` has the positive inverse-image transformer `g* : [Y, Σ] → [X, Σ]`,
   with `(g*u)(x) ⇔ ∃y. g(x) = η(y) ∧ u(y)` (`Transformer.transformer`, `observes_transformer`).
-  This is the construction of Section 6.4 for partial maps of `E`. **Composition reverses**,
+  This is the construction of §33 for partial maps of `E`. **Composition reverses**,
   `(g f)* = f* g*` (`transformer_bind`), `η* = id` (`transformer_unit`), and **classified
   existential images commute** with `g*` (`transformer_overtJoin`).
 * The transformer of `c bⁿ a` is `a* (b*)ⁿ c*`, where `(b*)ⁿ` is defined by recursion on `n`
   (`observes_iterate`, `observes_loopMap`).
-* **Corollary 6.24**: `(Tr^U(f))* u = d* u ∨ ⋁ₙ a* (b*)ⁿ c* u`, as an equation of predicates on
+* **Corollary 34.14**: `(Tr^U(f))* u = d* u ∨ ⋁ₙ a* (b*)ⁿ c* u`, as an equation of predicates on
   `X`, for every family of observations (`truthSet_traceMap`), and as an equation of arrows
   `[Y, Σ] → [X, Σ]`, with the union classified by overtness of `N` (`transformer_traceMap`).
 * Thus **a positive observation of feedback is witnessed by a finite successful path and a
@@ -318,7 +318,7 @@ theorem observes_iterate (b : U ⟶ (L U).obj) (c : U ⟶ (L Y).obj) (n : T ⟶ 
 
 end Loops
 
-/-! ## Corollary 6.24 -/
+/-! ## Corollary 34.14 -/
 
 section Feedback
 
@@ -346,7 +346,7 @@ theorem observes_loopMap (n : T ⟶ 𝒩.N) (u : T ⟶ Obs σ Y) (x : T ⟶ X) :
     exact ⟨w, hw, (observes_iterate hD _ _ n u w).mpr
       ⟨y, (returnsIn_iff_power hD hb _ n w y).mp hr, h⟩⟩
 
-/-- **Corollary 6.24**: `(Tr^U(f))* u = d* u ∨ ⋁ₙ a* (b*)ⁿ c* u`, for every family `u` of positive
+/-- **Corollary 34.14**: `(Tr^U(f))* u = d* u ∨ ⋁ₙ a* (b*)ⁿ c* u`, for every family `u` of positive
 observations of `Y`. -/
 theorem truthSet_traceMap (u : Γ ⟶ Obs σ Y) :
     truthSet ρ (u ≫ transformer hD (traceMap hD hb hN f)) =
@@ -397,7 +397,7 @@ theorem terms_succ (n : T ⟶ 𝒩.N) (u : T ⟶ Obs σ Y) :
     lift (n ≫ 𝒩.succ) u ≫ terms 𝒩 hD hb f = lift n u ≫ loops 𝒩 hD hb f :=
   𝒩.natCases_succ _ _ n u
 
-/-- **Corollary 6.24, as an equation of transformers** `[Y, Σ] → [X, Σ]`. Overtness of `N`
+/-- **Corollary 34.14, as an equation of transformers** `[Y, Σ] → [X, Σ]`. Overtness of `N`
 classifies the union. -/
 theorem transformer_traceMap : transformer hD (traceMap hD hb hN f) =
     overtJoin hN (terms 𝒩 hD hb f) := by
@@ -466,7 +466,7 @@ variable [HasFiniteCoproducts C] [HasFiniteCoproducts (doctrine ρ σ).Algebra]
 variable {X Y U : (doctrine ρ σ).Algebra}
 variable (f : X ⨿ U ⟶ (algebraMonad hD L).obj (Y ⨿ U))
 
-/-- **Corollary 6.24 for the trace of `KΣ`**, on the carriers. -/
+/-- **Corollary 34.14 for the trace of `KΣ`**, on the carriers. -/
 theorem truthSet_traceHom (u : Γ ⟶ Obs σ Y.A.carrier) :
     truthSet ρ (u ≫ transformer hD (traceHom hD hb hN f).f.arrow) =
       Truth.disj ρ (truthSet ρ (u ≫ transformer hD (branchD hD hb (carrierMap hD hb f))))

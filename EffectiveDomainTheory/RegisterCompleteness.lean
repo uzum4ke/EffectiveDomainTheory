@@ -1,10 +1,10 @@
 import EffectiveDomainTheory.RegisterMacros
 
 /-!
-# Register programs compute the partial recursive functions (§7.4)
+# Register programs compute the partial recursive functions (§3.1)
 
-§7.4: "the standard constructions of composition, primitive recursion, and minimization are
-executable by register programs, and a register computation is expressible by primitive-recursive
+§3.1: "the register-program constructions of composition, primitive recursion, and minimization are
+executable by register programs, and a register computation is expressible by primitive recursive
 stepping followed by minimization." The second half is `Registers.partrecIn_eval`. This file proves
 the first: every partial function recursive in the oracle of a syntax is the partial function of a
 register program of that syntax (`Registers.exists_index`).

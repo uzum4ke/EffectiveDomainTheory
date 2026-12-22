@@ -1,27 +1,27 @@
 import EffectiveDomainTheory.RoundedComparison
 
 /-!
-# Separation and determination by basic points (§4.10.1: Proposition 4.48), and the remark
-after Proposition 4.34
+# Separation and determination by basic points (§20.2: Proposition 20.5), and the remark
+after Proposition 18.3
 
-*Proposition 4.48.* For `I, J ∈ D_r`, `I ⊆ J ⇔ ∀U ∈ O_r [U(I) ⇒ U(J)]`, internally and
+*Proposition 20.5.* For `I, J ∈ D_r`, `I ⊆ J ⇔ ∀U ∈ O_r [U(I) ⇒ U(J)]`, internally and
 uniformly in `I, J` (`relates_iff_obs`). The effective-point functor is faithful on
 searchable completions (`effectivePoints_map_injective`). Every effective map there is
 determined by its values on the basic family (`eq_of_basic`) and by its inverse-image map on
 observations (`eq_of_obsComap`).
 
-*Remark after Proposition 4.34.* For searchable domains, three properties of a monotone
+*Remark after Proposition 18.3.* For searchable domains, three properties of a monotone
 `f : PtΣ D_r → PtΣ D_s` characterize the same extensions (`extension_tfae`):
 - `f` extends to an effective Scott map;
 - `f` preserves `Σ`-admissible ideal suprema, i.e. it is a `JΣ`-algebra map;
 - `f` satisfies the semantic observation-transpose criterion: some `g : O_s → O_r` has
-  `Obs_s(f x, V) = Obs_r(x, g V)`, which is the square (6.6) read at generalized elements.
+  `Obs_s(f x, V) = Obs_r(x, g V)`, which is the square (31.2) read at generalized elements.
 
 The extension is unique, and so is the transpose, which equals `F*` (`transpose_unique`).
-The construction from a transpose follows the sufficiency proof of Theorem 6.5. Write
+The construction from a transpose follows the sufficiency proof of Theorem 31.3. Write
 `β : B → PtΣ(D_r)` for the basic points. The matrix `m(b, c) = δ_c(f(β b))` has target-
 rounded rows. It is source-rounded because it is the trace of the observation `g(δ_c)`.
-Theorem 4.46 then gives `F_m`, and `F_m = f` on effective points because
+Theorem 20.1 then gives `F_m`, and `F_m = f` on effective points because
 `F_m(I)(c) = g(δ_c)(I) = δ_c(f(I))`.
 -/
 
@@ -44,9 +44,9 @@ namespace ApproximationPresentation
 
 variable {R S : ApproximationPresentation ρ}
 
-/-! ## Proposition 4.48 -/
+/-! ## Proposition 20.5 -/
 
-/-- **Proposition 4.48**, order recovery: `I ⊆ J ⇔ ∀U ∈ O_r [U(I) ⇒ U(J)]`, internally and
+/-- **Proposition 20.5**, order recovery: `I ⊆ J ⇔ ∀U ∈ O_r [U(I) ⇒ U(J)]`, internally and
 uniformly in `I, J`. The quantifier over observations remains `Ω`-valued. -/
 theorem relates_iff_obs (hR : R.IsSearchable σ) (I J : Γ ⟶ R.rounded.carrier) :
     R.rounded.relates I J ↔ ∀ ⦃T : C⦄ (e : T ⟶ Γ) (U : T ⟶ (Upper.obj R.rounded).carrier),
@@ -61,7 +61,7 @@ theorem relates_iff_obs (hR : R.IsSearchable σ) (I J : Γ ⟶ R.rounded.carrier
     rw [mem_coordinate, mem_coordinate] at hc
     exact hc hb
 
-/-- **Proposition 4.48**: an effective map between searchable completions is determined by
+/-- **Proposition 20.5**: an effective map between searchable completions is determined by
 its values on the basic family. -/
 theorem eq_of_basic {hD : IsDominance ρ σ} {f g : R.effective hD ⟶ S.effective hD}
     (h : R.basic ≫ f.f.map = R.basic ≫ g.f.map) : f = g := by
@@ -70,7 +70,7 @@ theorem eq_of_basic {hD : IsDominance ρ σ} {f g : R.effective hD ⟶ S.effecti
     rw [← Category.assoc, h, Category.assoc]
   exact effective_hom_ext (congrArg Monad.Algebra.Hom.f (mapKleisli_injective hm))
 
-/-- **Proposition 4.48**: the effective-point functor is faithful on searchable completions. -/
+/-- **Proposition 20.5**: the effective-point functor is faithful on searchable completions. -/
 theorem effectivePoints_map_injective (hD : IsDominance ρ σ) (hR : R.IsSearchable σ)
     {f g : R.effective hD ⟶ S.effective hD}
     (h : (effectivePoints ρ σ).map f = (effectivePoints ρ σ).map g) : f = g := by
@@ -92,13 +92,13 @@ theorem effectivePoints_map_injective (hD : IsDominance ρ σ) (hR : R.IsSearcha
   simp only [← Category.assoc, Subobject.factorThru_arrow] at hc
   exact hc
 
-/-- Proposition 4.48, faithfulness of `PtΣ` into `JΣ`-algebras. -/
+/-- Proposition 20.5, faithfulness of `PtΣ` into `JΣ`-algebras. -/
 theorem pointComparison_map_injective (hD : IsDominance ρ σ) (hR : R.IsSearchable σ)
     {f g : R.effective hD ⟶ S.effective hD}
     (h : (pointComparison hD).map f = (pointComparison hD).map g) : f = g :=
   effectivePoints_map_injective hD hR (congrArg Monad.Algebra.Hom.f h)
 
-/-- **Proposition 4.48**: an effective map between searchable completions is determined by
+/-- **Proposition 20.5**: an effective map between searchable completions is determined by
 its inverse-image map on observations. -/
 theorem eq_of_obsComap {hD : IsDominance ρ σ} (hS : S.IsSearchable σ)
     {f g : R.effective hD ⟶ S.effective hD}
@@ -133,7 +133,7 @@ theorem eq_of_obsComap {hD : IsDominance ρ σ} (hS : S.IsSearchable σ)
 
 variable (σ) in
 /-- The semantic observation-transpose criterion for `f : PtΣ D_r → PtΣ D_s`: a map
-`g : O_s → O_r` with `Obs_s(f x, V) = Obs_r(x, g V)`. This is the square (6.6),
+`g : O_s → O_r` with `Obs_s(f x, V) = Obs_r(x, g V)`. This is the square (31.2),
 `Σ^f ∘ R_s = R_r ∘ g`, read at generalized elements. -/
 def IsObsTranspose (f : (Points.points σ R.rounded (R.obs σ) : C) ⟶
       (Points.points σ S.rounded (S.obs σ) : C))
@@ -152,7 +152,7 @@ def obsTranspose {F : R.completion ⟶ S.completion} (hF : R.IsEffectiveMap S σ
     obsTranspose hF ≫ (R.obs σ).arrow = (S.obs σ).arrow ≫ Upper.comap F.f :=
   Subobject.factorThru_arrow _ _ _
 
-/-- (6.5): an effective map satisfies the transpose square with `g = F*`. -/
+/-- (31.1): an effective map satisfies the transpose square with `g = F*`. -/
 theorem isObsTranspose_of_effective {F : R.completion ⟶ S.completion}
     (hF : R.IsEffectiveMap S σ F) {f : (Points.points σ R.rounded (R.obs σ) : C) ⟶
       (Points.points σ S.rounded (S.obs σ) : C)}
@@ -260,7 +260,7 @@ theorem mem_transposeKleisli (hR : R.IsSearchable σ) {T : C} (b : T ⟶ R.B.car
   rw [transposeKleisli_arrow]
   simp only [Mem, Category.assoc]
 
-/-- The matrix of a transposable `f` satisfies (4.16): its rows are rounded ideals of `C`,
+/-- The matrix of a transposable `f` satisfies (20.1): its rows are rounded ideals of `C`,
 and it is source-rounded because it is the trace of an observation of `D_r`. -/
 theorem transposeKleisli_rounded (hR : R.IsSearchable σ) (hS : S.IsSearchable σ)
     (hg : IsObsTranspose σ f.arrow g) : R.IsRoundedArrow S (transposeKleisli f hR) := by
@@ -386,7 +386,7 @@ theorem effectivePoints_transposeExtension (hR : R.IsSearchable σ) (hS : S.IsSe
     ObservedPreorder.pointsFunctor_map_arrow _
   exact h₁.trans (points_transposeExtension hR hS hg)
 
-/-- Theorem 6.5, uniqueness of the transpose: `g = F*`. -/
+/-- Theorem 31.3, uniqueness of the transpose: `g = F*`. -/
 theorem transpose_unique (hR : R.IsSearchable σ) (hS : S.IsSearchable σ)
     (hg : IsObsTranspose σ f.arrow g) :
     g = ObservedPreorder.obsComap (R.effectiveHom hD (transposeExtension f hR)
@@ -402,11 +402,11 @@ theorem transpose_unique (hR : R.IsSearchable σ) (hS : S.IsSearchable σ)
 
 end Transpose
 
-/-- **Remark after Proposition 4.34.** For searchable `D_r, D_s` and a monotone
+/-- **Remark after Proposition 18.3.** For searchable `D_r, D_s` and a monotone
 `f : PtΣ(D_r) → PtΣ(D_s)`, the following are equivalent:
 1. `f` extends to an effective Scott map `F : D_r → D_s`, `PtΣ(F) = f`;
 2. `f` preserves `Σ`-admissible ideal suprema: it is a `JΣ`-algebra morphism;
-3. `f` satisfies the semantic observation-transpose criterion (6.6).
+3. `f` satisfies the semantic observation-transpose criterion (31.2).
 So the semantic observation-transpose criterion and preservation of `Σ`-admissible ideal
 suprema characterize the same extensions. -/
 theorem extension_tfae (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) (hS : S.IsSearchable σ)
@@ -434,7 +434,7 @@ theorem extension_tfae (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) (hS : S
     ⟨_, effectivePoints_transposeExtension (g := g) hR hS hg⟩
   tfae_finish
 
-/-- Theorem 4.33 / Proposition 4.48: the extension of a map of effective points is unique. -/
+/-- Theorem 18.2 / Proposition 20.5: the extension of a map of effective points is unique. -/
 theorem extension_unique (hD : IsDominance ρ σ) (hR : R.IsSearchable σ)
     {F G : R.effective hD ⟶ S.effective hD}
     (h : (effectivePoints ρ σ).map F = (effectivePoints ρ σ).map G) : F = G :=

@@ -11,19 +11,21 @@ import EffectiveDomainTheory.RelativePartialMaps
 import EffectiveDomainTheory.RelativeLifting
 
 /-!
-# Theorem B (semantic and realizability adequacy)
+# Theorem B (semantic and numerical presentations)
 
-Part I of *Synthetic Algorithmic Information and Randomness* says that Theorem B combines Theorems
-4.21, 4.26, 4.30, 4.32, 4.33, 4.50, 5.17, 5.20 and 5.22, Corollary 5.23 and Propositions 4.7 and
-5.24. This file collects those results into three statements. Each conjunct restates a declaration
-proved earlier. Nothing new is constructed here.
+The standalone manuscript, *Synthetic Computability via Effective Domain Theory*, makes the
+comparison of Theorem B on searchable bases explicit in Theorems 19.2, 19.9 and 20.1, and treats
+arbitrary carriers and the recognition by compact elements in Theorems 26.5 and 29.1 and Corollary
+29.2. This file collects the results behind Theorem B into three statements: Theorems 16.2, 16.7,
+17.4, 18.1, 18.2, 21.2, 26.5, 27.1 and 29.1, Corollary 29.2 and Propositions 12.3 and 29.3. Each
+conjunct restates a declaration proved earlier. Nothing new is constructed here.
 
 * `theoremB_semantic`. The locally ordered equivalences `Kl(T̂) ≃ AlgED_Σ`,
-  `Kar Kl(T̂) ≃ Cont_Σ` and `Cov_Σ ≃ EDcpo_Σ` (Theorems 4.21, 4.26, 4.30). The
-  adjunction `FΣ ⊣ PtΣ` (Theorem 4.32). Its hom-isomorphism is an order isomorphism, and it is
+  `Kar Kl(T̂) ≃ Cont_Σ` and `Cov_Σ ≃ EDcpo_Σ` (Theorems 16.2, 16.7, 17.4). The
+  adjunction `FΣ ⊣ PtΣ` (Theorem 18.1). Its hom-isomorphism is an order isomorphism, and it is
   an isomorphism of internal Ω-categories (`ObservedDcpo.effectivePointHomIso`). The induced
   monad is `JΣ` (`pointMonadIso`). The comparison restricts to `CΣ ≃ Spl(AΣ)`
-  (Theorem 4.33).
+  (Theorem 18.2).
 * `theoremB_searchable`. This is the searchable comparison for any dominance and any class `M`
   of admissible bases.
   * Kleisli splitting is the composite of completion with the point comparison, up to the
@@ -34,7 +36,7 @@ proved earlier. Nothing new is constructed here.
   * Completion and Kleisli splitting preserve finite products. When `M` contains `1` and is
     closed under binary products, so do the edges of the square.
   * Arrows are the trace homomorphisms of the positive observations, and points are the
-    `Σ`-characters (Theorem 4.50).
+    `Σ`-characters (Theorem 21.2).
   * When `⊥ ∈ Σ` and `2` is overt, the splitting of `1 + B` is the lifted algebra, compatibly
     with the unit.
   * On arrows the comparison is an isomorphism of internal Ω-categories
@@ -42,16 +44,16 @@ proved earlier. Nothing new is constructed here.
     commutes with substitution (`SearchableHomObjects`).
 * `theoremB_realizability`. This is the `RT(B, A)` part.
   * Tracked observed directed-cover presentations characterize all effective dcpos and their
-    maps (Theorem 5.17). Tracked partial maps are the modest part of `ParΣ(R)` (Theorem 5.20).
+    maps (Theorem 26.5). Tracked partial maps are the modest part of `ParΣ(R)` (Theorem 27.1).
   * Tracked searchable modest presentations characterize `Search_Σ,mod` and `A_Σ,sp`. The
-    square commutes up to the canonical comparison (Corollary 5.18, Theorem 5.22).
+    square commutes up to the canonical comparison (Corollary 26.6, Theorem 29.1).
   * The edges preserve finite products.
   * In the algebraic fragment, an algebra whose canonical compact part has an overt, modest,
-    positive basis is a tracked Kleisli splitting (Corollary 5.23).
+    positive basis is a tracked Kleisli splitting (Corollary 29.2).
 
-The intrinsic recognition of Corollary 5.23 in general form is
+The intrinsic recognition of Corollary 29.2 in general form is
 `SearchablePresentation.mem_splitOf_of_hasPositiveBasisIn` and `canonicalSplittingIso`.
-Proposition 5.24 is `semanticIsoOfIso`, `splittingIsoOfIso` and `traceIsoOfIso`, with
+Proposition 29.3 is `semanticIsoOfIso`, `splittingIsoOfIso` and `traceIsoOfIso`, with
 `trackedChangeIso` in `RT(B, A)`.
 -/
 
@@ -178,14 +180,14 @@ variable {A : Type u} (p : RelativePCA A)
 
 /-- **Theorem B, realizability adequacy** in `RT(B, A)`.
 * Tracked observed directed-cover presentations characterize all effective dcpos and their maps
-  (Theorem 5.17).
-* Tracked partial maps are the modest part of `ParΣ(R)` (Theorem 5.20).
+  (Theorem 26.5).
+* Tracked partial maps are the modest part of `ParΣ(R)` (Theorem 27.1).
 * Tracked searchable modest presentations characterize `Search_Σ,mod` and `A_Σ,sp`. The square
   commutes up to the canonical comparison, and its edges preserve finite products
-  (Corollary 5.18, Theorem 5.22).
+  (Corollary 26.6, Theorem 29.1).
 * In the algebraic fragment, the presentation is recognized by the canonical compact part
-  (Corollary 5.23), and empty-cover tracked presentations are the algebraic effective dcpos
-  (Theorem 5.17, algebraic clause).
+  (Corollary 29.2), and empty-cover tracked presentations are the algebraic effective dcpos
+  (Theorem 26.5, algebraic clause).
 * The comparisons are compatible with substitution in parameters: for tracked covers
   (`trackedFamilyEquiv_subst`) and for searchable presentations (`familyEquiv_subst`).
 * Positive observations: arrows are trace homomorphisms and points are `Σ`-characters.

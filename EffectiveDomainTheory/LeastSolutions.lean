@@ -1,12 +1,12 @@
 import EffectiveDomainTheory.ChainSuprema
 
 /-!
-# Least solutions of parametrized monotone equations (§6.5)
+# Least solutions of parametrized monotone equations (§34)
 
 For a monotone map `F : P × Q → Q` of internal preorders, `s : P → Q` is the least solution of
 `d = F(x, d)` when, at every generalized element `x`, `F(x, s(x)) = s(x)` and `s(x) ≤ z` for every
 pre-fixed point `F(x, z) ≤ z` (`IsLeastSolution`). This module contains the order-theoretic part of
-§6.5, which applies both to effective dcpos and to the algebras of `JΣ`.
+§34, which applies both to effective dcpos and to the algebras of `JΣ`.
 
 * **Iterates.** `a₀(x) = ⊥`, `aₙ₊₁(x) = F(x, aₙ(x))`, by internal recursion on `n : N`
   (`iterate`, `iterate_zero`, `iterate_succ`, `iterate_unique`). They increase
@@ -15,10 +15,10 @@ pre-fixed point `F(x, z) ≤ z` (`IsLeastSolution`). This module contains the or
   (`isLeastSolution_of_isChainSup`).
 * **Consequences of leastness alone**: uniqueness (`IsLeastSolution.unique`), monotonicity in the
   parameter and in `F` (`IsLeastSolution.monotone`, `IsLeastSolution.mono`), substitution of
-  parameters (`IsLeastSolution.param`), dinaturality (6.11) (`IsLeastSolution.dinatural`), the
+  parameters (`IsLeastSolution.param`), dinaturality (34.3) (`IsLeastSolution.dinatural`), the
   double-dagger equation (`IsLeastSolution.diagonal`) and the Bekić decomposition of
-  Proposition 6.14 (`IsLeastSolution.bekic`).
-* **Strict simulation** (Proposition 6.15) at the level of iterates (`iterate_simulation`).
+  Proposition 34.4 (`IsLeastSolution.bekic`).
+* **Strict simulation** (Proposition 34.5) at the level of iterates (`iterate_simulation`).
 -/
 
 noncomputable section
@@ -106,7 +106,7 @@ theorem param (hs : IsLeastSolution F s) (h : P' ⟶ P) {F' : P'.product Q ⟶ Q
     rw [← Category.assoc]
     exact hs.least _ z hz
 
-/-- **Dinaturality (6.11).** If `a(x) = μd. g(x, f(x, d))` and `b(x) = μe. f(x, g(x, e))`, then
+/-- **Dinaturality (34.3).** If `a(x) = μd. g(x, f(x, d))` and `b(x) = μe. f(x, g(x, e))`, then
 `a(x) = g(x, b(x))`. -/
 theorem dinatural {f : P.product Q ⟶ R} {g : P.product R ⟶ Q}
     {gf : P.product Q ⟶ Q} {fg : P.product R ⟶ R} (sep : Q.IsSeparated)
@@ -148,7 +148,7 @@ theorem diagonal {h : (P.product Q).product Q ⟶ Q} {k : P.product Q ⟶ Q} (se
   -- `h(x, c, c) = c`, so the inner least fixed point at `(x, c)` is at most `c`.
   exact hi.le_of_fixed (x := lift x (x ≫ c)) hfc
 
-/-- **The Bekić decomposition (Proposition 6.14).** With `b(x, d) = μe. g(x, d, e)` and
+/-- **The Bekić decomposition (Proposition 34.4).** With `b(x, d) = μe. g(x, d, e)` and
 `a(x) = μd. f(x, d, b(x, d))`, the least simultaneous solution is `(a(x), b(x, a(x)))`. -/
 theorem bekic {f : (P.product Q).product R ⟶ Q} {g : (P.product Q).product R ⟶ R}
     {fg : P.product (Q.product R) ⟶ Q.product R}
@@ -329,7 +329,7 @@ theorem iterate_param (h : P' ⟶ P) {F' : P'.product Q ⟶ Q}
       rw [← Category.assoc, ← Category.assoc, lift_whiskerLeft, lift_whiskerLeft, iterate_succ,
         hF])
 
-/-- **Strict simulation (Proposition 6.15), on iterates.** If `k ⊥ = ⊥'` and
+/-- **Strict simulation (Proposition 34.5), on iterates.** If `k ⊥ = ⊥'` and
 `k(F(x, d)) = G(x, k(d))`, then `k(aₙᶠ(x)) = aₙᴳ(x)`. -/
 theorem iterate_simulation {H : P.product Q' ⟶ Q'} {b' : 𝟙_ C ⟶ Q'.carrier} (k : Q ⟶ Q')
     (hk : b ≫ k.arrow = b')
@@ -368,7 +368,7 @@ theorem isChainSup_pair {a : 𝒩.N ⊗ Γ ⟶ Q.carrier} {s : Γ ⟶ Q.carrier}
   · refine fun h => ⟨?_, fun S e n => ((hr e n).mp (h e n)).2⟩
     simpa only [Category.id_comp] using ((hr (𝟙 T) (𝒩.zeroAt T)).mp (h _ _)).1
 
-/-- **Theorem 6.11, order-theoretic part.** If `F` preserves suprema of sequences, the supremum
+/-- **Theorem 34.1, order-theoretic part.** If `F` preserves suprema of sequences, the supremum
 of the iterates is the least solution:
 `F(x, ⋁ₙ aₙ(x)) = ⋁ₙ aₙ₊₁(x) = ⋁ₙ aₙ(x)`. -/
 theorem isLeastSolution_of_isChainSup (sep : Q.IsSeparated)
@@ -394,7 +394,7 @@ theorem isLeastSolution_of_isChainSup (sep : Q.IsSeparated)
   least T x z hz := (hs x z).mpr fun _ e n => iterate_le hb hz e n
 
 /-- Suprema of iterates commute with strict simulations that preserve suprema of sequences
-(Proposition 6.15). -/
+(Proposition 34.5). -/
 theorem isChainSup_simulation {H : P.product Q' ⟶ Q'} {b' : 𝟙_ C ⟶ Q'.carrier} (k : Q ⟶ Q')
     (hb : ∀ ⦃T : C⦄ (z : T ⟶ Q.carrier), Q.relates (toUnit T ≫ b) z)
     (hk : b ≫ k.arrow = b') (hk' : 𝒩.PreservesChainSup k)

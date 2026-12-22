@@ -2,9 +2,9 @@ import EffectiveDomainTheory.GuardedConway
 import EffectiveDomainTheory.InverseExponentials
 
 /-!
-# Guarded Conway identities and guarded trace of inverse diagrams (Proposition 6.25)
+# Guarded Conway identities and guarded trace of inverse diagrams (Theorem 34.16)
 
-* The unique guarded fixed points of Proposition 6.25 form a guarded fixed-point operator for
+* The unique guarded fixed points of Theorem 34.16 form a guarded fixed-point operator for
   `next : 1 → ▷`, in inverse diagrams over every `X` (`InverseDiagram.guardedFixedPoints`). So the
   guarded Conway identities hold: they are the theorems of `GuardedFixedPoints`.
 * The guarded cartesian trace is `InverseDiagram.guardedTrace`.

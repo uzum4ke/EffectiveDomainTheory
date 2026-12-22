@@ -1,14 +1,14 @@
 import EffectiveDomainTheory.FiniteCompletion
 
 /-!
-# Completed strata of an inverse diagram (§6.5.7)
+# Completed strata of an inverse diagram (§34.7)
 
 Let `(C_n → X, w_n : C_n → Y)` be a running family and `A` an inverse diagram over `X`. The `C_n`
 are the **completed strata** of `A`, with unfinished part `H ⊆ N × X`, when
 
 `A_n ≅ (∑_{k < n} C_k) +_X H_n`   (`RunningFamily.IsNormalForm`).
 
-This is the form of (6.19).
+This is the form of (34.11).
 
 * The isomorphism is over `N × X` (`IsNormalForm.isDisjointUnion`, `IsNormalForm.iso`), and it holds
   at each stage (`IsNormalForm.stage`).
@@ -17,7 +17,7 @@ This is the form of (6.19).
   stage `n` (`IsNormalForm.strata_iff`). So `C_0` is the first completed stratum of `A`, and `C_n`
   is the `(n + 1)`-st. The stratum `C_n` enters the diagram at stage `n + 1`
   (`IsNormalForm.completedPoint`).
-* Proposition 6.26 says that the finite returns `R_n(f)` are the completed strata of `Run(f)`, with
+* Proposition 34.17 says that the finite returns `R_n(f)` are the completed strata of `Run(f)`, with
   the unfinished part `H_n(f)` (`FiniteReturns.run_isNormalForm`).
 
 The extent of `▷_X B` is the shift of the extent of `B` (`InverseDiagram.shift`,
@@ -384,7 +384,7 @@ theorem completedBy_runFamily : (runFamily 𝒩 hD hb f).completedBy = finishedB
       change 𝒩.lt.Factors (lift (mkReturn hr ≫ length L 𝒩 f) n)
       rwa [mkReturn_length]
 
-/-- **The completed strata of `Run(f)` are exactly the `R_k(f)`**, by (6.19). -/
+/-- **The completed strata of `Run(f)` are exactly the `R_k(f)`**, by (34.11). -/
 theorem run_isNormalForm :
     (runFamily 𝒩 hD hb f).IsNormalForm (Run L 𝒩 f) (survive 𝒩 hD hb f) where
   extent := by

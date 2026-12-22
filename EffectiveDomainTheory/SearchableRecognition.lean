@@ -2,20 +2,20 @@ import EffectiveDomainTheory.SearchableSquareCompat
 import EffectiveDomainTheory.SearchableBases
 
 /-!
-# Canonical algebraic recognition and change of presentation (Corollary 5.23, Proposition 5.24)
+# Canonical algebraic recognition and change of presentation (Corollary 29.2, Proposition 29.3)
 
-*Corollary 5.23.* Fix a class `M` of basis carriers closed under isomorphism (in `RT(B, A)`,
+*Corollary 29.2.* Fix a class `M` of basis carriers closed under isomorphism (in `RT(B, A)`,
 modesty). An algebraic computational domain `A` (with its left adjoint `t ⊣ a`) has an overt,
 positively ordered algebraic basis in `M` exactly when its canonical compact part `K(A)` is
 overt, positively ordered and in `M` (`Admitted.hasPositiveBasisIn_iff`). The proof combines
-Propositions 4.7 and 4.49: the compact part of `JΣ B` is `B`. The canonical presentation is
+Propositions 12.3 and 21.1: the compact part of `JΣ B` is `B`. The canonical presentation is
 `JΣ K(A) ≅ A`. As a searchable presentation it is the algebraic presentation `(K(A), y)`
 (`SearchablePresentation.algebraic`). Its Kleisli splitting is `JΣ K(A)`, since `y♯ = id`
 (`algebraicSplittingIso`). So `A` lies in `A_Σ,sp` through its canonical presentation
 (`canonicalSplittingIso`, `mem_splitOf_of_hasPositiveBasisIn`). These constructions are
 invariant under isomorphism, and they do not depend on a choice of generators.
 
-*Proposition 5.24.* Inverse rounded maps `P ≅ Q` induce inverse semantic maps `D_P ≅ D_Q`
+*Proposition 29.3.* Inverse rounded maps `P ≅ Q` induce inverse semantic maps `D_P ≅ D_Q`
 (`semanticIsoOfIso`), inverse computational maps `A_P ≅ A_Q` (`splittingIsoOfIso`), and
 inverse positive-observation maps `Γ_Q ≅ Γ_P` (`traceIsoOfIso`). They agree under the comparison
 of the square (`splittingIsoOfIso_comm`). The clause on fibres of the presentation fibration
@@ -37,7 +37,7 @@ open EffectiveTopos.Partiality IndexedLogic InternalLogic
 variable {C : Type u} [Category.{v} C] [Regular C] [CartesianMonoidalCategory C]
 variable [MonoidalClosed C] {Ω Γ : C} {ρ : SubobjectRepresentableBy Ω} {σ : Subobject Ω}
 
-/-! ## Corollary 5.23 -/
+/-! ## Corollary 29.2 -/
 
 namespace Admitted
 
@@ -50,9 +50,9 @@ def HasPositiveBasisIn (X : (doctrine ρ σ).Algebra) : Prop :=
 
 variable {M} {X : (doctrine ρ σ).Algebra} {t : X.A ⟶ (doctrine ρ σ).obj X.A}
 
-/-- **Corollary 5.23**: an algebraic computational domain has an overt, positively ordered
+/-- **Corollary 29.2**: an algebraic computational domain has an overt, positively ordered
 algebraic basis in `M` exactly when its canonical compact part has these properties
-(Propositions 4.7 and 4.49). -/
+(Propositions 12.3 and 21.1). -/
 theorem hasPositiveBasisIn_iff (hM : ∀ {Y Z : C}, (Y ≅ Z) → M Y → M Z)
     (h : OmegaFunctor.IsAdjoint t X.a) :
     HasPositiveBasisIn M X ↔ (doctrine ρ σ).IsAlgebraic X ∧
@@ -108,21 +108,21 @@ def algebraicSplittingIso (B : OmegaCat ρ) (hB : IsPositiveBasis σ B) :
 variable {M : ObjectProperty C} {X : (Admitted.doctrine ρ σ).Algebra}
   {t : X.A ⟶ (Admitted.doctrine ρ σ).obj X.A}
 
-/-- **Corollary 5.23**: the canonical searchable presentation `(K(A), y)` of an algebraic
+/-- **Corollary 29.2**: the canonical searchable presentation `(K(A), y)` of an algebraic
 computational domain with a positive basis in `M`. -/
 abbrev canonical (h : OmegaFunctor.IsAdjoint t X.a) (hX : Admitted.HasPositiveBasisIn M X) :
     SearchablePresentation hD :=
   algebraic hD ((Admitted.doctrine ρ σ).compacts X t)
     ((Admitted.hasPositiveBasis_iff h).mp hX.hasPositiveBasis).2
 
-/-- **Corollary 5.23**: the canonical presentation is `JΣ K(A) ≅ A`. Its Kleisli splitting
+/-- **Corollary 29.2**: the canonical presentation is `JΣ K(A) ≅ A`. Its Kleisli splitting
 recovers `A`. -/
 def canonicalSplittingIso (h : OmegaFunctor.IsAdjoint t X.a)
     (hX : Admitted.HasPositiveBasisIn M X) :
     (kleisliSplitting hD).obj (canonical hD h hX) ≅ X :=
   algebraicSplittingIso hD _ _ ≪≫ Admitted.canonicalPresentation h hX.hasPositiveBasis
 
-/-- **Corollary 5.23**: an algebraic computational domain with a positive basis in `M` lies in
+/-- **Corollary 29.2**: an algebraic computational domain with a positive basis in `M` lies in
 `A_Σ,sp` for `M`, through its canonical presentation. -/
 theorem mem_splitOf_of_hasPositiveBasisIn (hM : ∀ {Y Z : C}, (Y ≅ Z) → M Y → M Z)
     (h : OmegaFunctor.IsAdjoint t X.a) (hX : Admitted.HasPositiveBasisIn M X) :
@@ -131,21 +131,21 @@ theorem mem_splitOf_of_hasPositiveBasisIn (hM : ∀ {Y Z : C}, (Y ≅ Z) → M Y
   ⟨canonical hD h hX, ((Admitted.hasPositiveBasisIn_iff hM h).mp hX).2.2,
     ⟨canonicalSplittingIso hD h hX⟩⟩
 
-/-! ## Proposition 5.24 -/
+/-! ## Proposition 29.3 -/
 
 section Change
 
 variable {P Q : SearchablePresentation hD}
 
-/-- **Proposition 5.24**: inverse rounded maps induce inverse semantic maps. -/
+/-- **Proposition 29.3**: inverse rounded maps induce inverse semantic maps. -/
 def semanticIsoOfIso (e : P ≅ Q) : (toEffective hD).obj P ≅ (toEffective hD).obj Q :=
   (toEffective hD).mapIso e
 
-/-- **Proposition 5.24**: inverse rounded maps induce inverse computational maps. -/
+/-- **Proposition 29.3**: inverse rounded maps induce inverse computational maps. -/
 def splittingIsoOfIso (e : P ≅ Q) : (kleisliSplitting hD).obj P ≅ (kleisliSplitting hD).obj Q :=
   (kleisliSplitting hD).mapIso e
 
-/-- **Proposition 5.24**: inverse rounded maps induce inverse positive-observation maps, by
+/-- **Proposition 29.3**: inverse rounded maps induce inverse positive-observation maps, by
 inverse image. -/
 def traceIsoOfIso (e : P ≅ Q) : (Q.pres.traceLocus σ : C) ≅ (P.pres.traceLocus σ : C) where
   hom := traceHom hD e.hom

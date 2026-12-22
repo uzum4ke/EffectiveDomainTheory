@@ -2,20 +2,20 @@ import EffectiveDomainTheory.RelativeSearch
 import EffectiveDomainTheory.RoundedPoints
 
 /-!
-# Modesty and covers of effective rounded ideals (Part I, Theorem 5.8)
+# Modesty and covers of effective rounded ideals (Theorem 24.2)
 
 Let `(B, r)` be a searchable approximation presentation in `RT(B, A)` with a modest basis. By
-Theorem 4.41, `PtΣ(D_r) = D_r ×_{Ω^B} Σ^B`. This exhibits the point object as a subobject of
+Theorem 19.9, `PtΣ(D_r) = D_r ×_{Ω^B} Σ^B`. This exhibits the point object as a subobject of
 `Σ^B`, cut out by inhabitedness, lower closure, directedness and rounding. In the nondegenerate
-case `Σ^B` is modest (Lemmas 5.6 and 5.7), so `PtΣ(D_r)` is modest.
+case `Σ^B` is modest (Lemmas 4.4 and 24.1), so `PtΣ(D_r)` is modest.
 
 * `points_mono_sigmaPower`: the mono `PtΣ(D_r) ↪ Σ^B`.
-* `points_modest`: **Theorem 5.8**, nondegenerate case. `PtΣ(D_r)` is modest.
+* `points_modest`: **Theorem 24.2**, nondegenerate case. `PtΣ(D_r)` is modest.
 * `points_perPresentation`: the canonical PER of `PtΣ(D_r)` and its regular-epimorphic support
   cover. The cover is regular epic, hence locally surjective in every parameter context.
-* `points_modest_of_subsingleton`: **Theorem 5.8**, degenerate case of the one-element PCA. A
+* `points_modest_of_subsingleton`: **Theorem 24.2**, degenerate case of the one-element PCA. A
   modest basis is subterminal, so the inhabited rounded ideals form a subterminal object.
-* `roundedPoints_modest`: **Theorem 5.8**, both cases.
+* `roundedPoints_modest`: **Theorem 24.2**, both cases.
 
 Here the PER is given abstractly, as the kernel PER of a modest presentation. The explicit
 description, by stream names for membership with evidence for ideality and rounding, is in
@@ -43,7 +43,7 @@ abbrev roundedPoints (R : ApproximationPresentation (truthRepresentation (p := p
     RealizabilityObject.{u, max u v} p :=
   (Points.points (sigmaTruth.{u, v} p) R.rounded (R.obs (sigmaTruth p)) : _)
 
-/-- Theorem 4.41 exhibits `PtΣ(D_r)` as a subobject of `Σ^B`. -/
+/-- Theorem 19.9 exhibits `PtΣ(D_r)` as a subobject of `Σ^B`. -/
 theorem points_mono_sigmaPower (R : ApproximationPresentation (truthRepresentation (p := p)))
     (hR : R.IsSearchable (sigmaTruth.{u, v} p)) :
     ∃ m : roundedPoints.{u, v} R ⟶ (ihom R.B.carrier).obj (sigmaObject.{u, v} p), Mono m := by
@@ -56,7 +56,7 @@ theorem points_mono_sigmaPower (R : ApproximationPresentation (truthRepresentati
     (Subobject.underlyingIso ((ihom R.B.carrier).map (sigmaTruth.{u, v} p).arrow)).hom, ?_⟩
   infer_instance
 
-/-- **Theorem 5.8** (Modesty of effective rounded ideals), nondegenerate case. If `(B, r)` is a
+/-- **Theorem 24.2** (Modesty of effective rounded ideals), nondegenerate case. If `(B, r)` is a
 searchable approximation presentation with modest basis, then `PtΣ(D_r)` is modest. -/
 theorem points_modest [Nontrivial A]
     (R : ApproximationPresentation (truthRepresentation (p := p)))
@@ -65,7 +65,7 @@ theorem points_modest [Nontrivial A]
   obtain ⟨m, _⟩ := points_mono_sigmaPower R hR
   exact IsModestObject.of_mono m (IsModestObject.exponential hB sigma_modest)
 
-/-- Theorem 5.8: the canonical PER of `PtΣ(D_r)` and its support cover. The quotient of the
+/-- Theorem 24.2: the canonical PER of `PtΣ(D_r)` and its support cover. The quotient of the
 support cover is regular epic onto `PtΣ(D_r)`. So every family of points, over any parameter,
 lifts locally to names. -/
 theorem points_perPresentation [Nontrivial A]
@@ -125,7 +125,7 @@ theorem isModestObject_of_subterminal [Subsingleton A] {Y : RealizabilityObject.
       (Assembly.embedding.map_injective e)
   exact ⟨Z, ⟨fun _ x y _ _ => hZ x y⟩, ⟨i⟩⟩
 
-/-- **Theorem 5.8**, degenerate case of the one-element PCA. A modest basis is subterminal, so
+/-- **Theorem 24.2**, degenerate case of the one-element PCA. A modest basis is subterminal, so
 its inhabited rounded ideals form a subterminal, hence modest, object. -/
 theorem points_modest_of_subsingleton [Subsingleton A]
     (R : ApproximationPresentation (truthRepresentation (p := p)))
@@ -133,7 +133,7 @@ theorem points_modest_of_subsingleton [Subsingleton A]
   isModestObject_of_subterminal fun _ x y =>
     roundedPoints_subterminal R (fun _ f g => hB.subterminal f g) x y
 
-/-- **Theorem 5.8** (Modesty of effective rounded ideals). If `(B, r)` is a searchable modest
+/-- **Theorem 24.2** (Modesty of effective rounded ideals). If `(B, r)` is a searchable modest
 approximation presentation, then `PtΣ(D_r)` is modest. -/
 theorem roundedPoints_modest (R : ApproximationPresentation (truthRepresentation (p := p)))
     (hB : IsModestObject R.B.carrier) (hR : R.IsSearchable (sigmaTruth.{u, v} p)) :

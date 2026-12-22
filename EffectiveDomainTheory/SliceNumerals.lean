@@ -2,7 +2,7 @@ import EffectiveDomainTheory.SlicePullback
 import EffectiveDomainTheory.NumeralObjects
 
 /-!
-# The natural numbers object under reindexing (§6.4.1)
+# The natural numbers object under reindexing (§33.2)
 
 If `0 : 1 → N`, `s : N → N` is a natural numbers object of `E`, then `N × S → S`, with zero
 `s ↦ (0, s)` and successor `(n, s) ↦ (n + 1, s)`, is a natural numbers object of the slice
@@ -11,7 +11,7 @@ If `0 : 1 → N`, `s : N → N` is a natural numbers object of `E`, then `N × S
 projection to `S` satisfies the recursion equations of the projection itself.
 
 For `u : T → S`, pullback `u* : E/S → E/T` preserves the natural numbers object, one of the
-preservation properties of the logical functor `u*` stated in §6.4.1. Under `u*`, the natural
+preservation properties of the logical functor `u*` stated in §33.2. Under `u*`, the natural
 numbers object of `E/S` is carried to that of `E/T` by a comparison isomorphism over `T`
 (`Slice.numeralsIso`) commuting with zero and successor, and the image under `u*` of the
 terminal object, zero and successor is itself a natural numbers object of `E/T`

@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.DoctrineProducts
 
 /-!
-# Function algebras of a doctrine (§4.3, Theorem 4.9, first part)
+# Function algebras of a doctrine (§13, Theorem 13.2, first part)
 
 For algebras `A` and `B` of an ideal doctrine `D`, let `H = [A, B]` be the subobject of the
 monotone maps `A → B` cut out by preservation of the selected suprema:
@@ -75,7 +75,7 @@ def functionLocus (X Y : D.Algebra) : Subobject (D.codes X Y) :=
   equalizerSubobject (MonoidalClosed.curry (D.evaluateSup X Y))
     (MonoidalClosed.curry (D.supEvaluate X Y))
 
-/-- Theorem 4.9: `[A, B]`, the algebra maps with the pointwise order. -/
+/-- Theorem 13.2: `[A, B]`, the algebra maps with the pointwise order. -/
 abbrev functionObject (X Y : D.Algebra) : OmegaCat ρ :=
   OmegaCat.pointwise ((D.functionLocus X Y).arrow ≫ (OmegaCat.functorLocus X.A Y.A).arrow)
 
@@ -346,7 +346,7 @@ private theorem supremumFunctor_adj (X Y : D.Algebra) :
   rw [function_sup_le, D.relates_iff]
   simp only [← Category.assoc, D.mem_unit]
 
-/-- Theorem 4.9: `[A, B]` is an algebra, with pointwise selected suprema. -/
+/-- Theorem 13.2: `[A, B]` is an algebra, with pointwise selected suprema. -/
 def functionAlgebra (X Y : D.Algebra) : D.Algebra :=
   D.algebraOfSup (supremumFunctor D X Y)
     (OmegaCat.pointwise_separated (D.algebra_separated Y) (D.functionCode X Y))

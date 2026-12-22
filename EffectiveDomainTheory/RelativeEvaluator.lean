@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.RelativeFormulas
 
 /-!
-# The universal evaluator and split search presentations (Part I, §5.3.3, Proposition 5.13)
+# The universal evaluator and split search presentations (§25.3, Proposition 25.6)
 
 For a PER `ρ` with modest object `X_ρ` and names `P_ρ ↠ X_ρ`, the universal evaluator `C_ρ`
 (`evaluators ρ`) is the partitioned assembly of triples `(σ, t, a)` with `t ∈ B`, `a ∈ A` and
@@ -16,9 +16,9 @@ triple is named by `⟨t, a⟩`.
   and is regular epic by universality. It presents the pulled-back evaluation
   (`evaluator_presentsEvaluation`).
 * `SplitSearchPresentation ρ`: a tracked stream `S : C_ρ → 2ᴺ` with tracked maps
-  `W_ρ → H_S` and `H_S → W_ρ` over `C_ρ` (5.1), where `W_ρ` is the hit assembly of evaluation:
+  `W_ρ → H_S` and `H_S → W_ρ` over `C_ρ` (25.1), where `W_ρ` is the hit assembly of evaluation:
   triples of an evaluator, a valid `ρ`-name and a hit stage.
-* **Proposition 5.13** (`overt_iff_splitSearchPresentation`): `X_ρ` is Σ-overt iff it admits a
+* **Proposition 25.6** (`overt_iff_splitSearchPresentation`): `X_ρ` is Σ-overt iff it admits a
   split search presentation.
 -/
 
@@ -383,9 +383,9 @@ instance : IsRegularEpi (evaluator.{u, v} (p := p) ρ) := by
   have : IsRegularEpi (Assembly.quotientMap s ≫ evaluator ρ) := by rw [hs]; exact c.regularEpi
   exact isRegularEpi_of_comp (Assembly.quotientMap s) (evaluator ρ)
 
-/-! ### Proposition 5.13 -/
+/-! ### Proposition 25.6 -/
 
-/-- A split search presentation (5.1) of `X_ρ`: a tracked stream `S` on `C_ρ` with tracked maps
+/-- A split search presentation (25.1) of `X_ρ`: a tracked stream `S` on `C_ρ` with tracked maps
 over `C_ρ` from `W_ρ` to the hit assembly `H_S` and back. `W_ρ` is the hit assembly of
 evaluation: triples of an evaluator, a valid `ρ`-name and a hit stage. The maps need not be
 inverse. -/
@@ -399,7 +399,7 @@ structure SplitSearchPresentation where
   ofHits : hitAssembly stream ⟶ hitAssembly (evaluation ρ)
   ofHits_proj : ofHits ≫ witnessProj (evaluation ρ) = hitProj stream
 
-/-- **Proposition 5.13**. A modest object `X_ρ` is Σ-overt iff it admits a split search
+/-- **Proposition 25.6**. A modest object `X_ρ` is Σ-overt iff it admits a split search
 presentation. -/
 theorem overt_iff_splitSearchPresentation :
     Overt truthRepresentation (sigmaTruth p)

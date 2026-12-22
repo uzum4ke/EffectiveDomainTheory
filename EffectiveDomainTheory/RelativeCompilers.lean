@@ -2,26 +2,26 @@ import EffectiveDomainTheory.RelativeEnhancement
 import EffectiveDomainTheory.RelativeCountable
 
 /-!
-# Delayed abstraction, uniform compilers and delayed recursion (Part I, §§7.3.1 and 7.3.3)
+# Delayed abstraction, uniform compilers and delayed recursion (§40.1 and §40.3)
 
 Names range over the ambient algebra `A` and permitted trackers over `B = p.permitted`. Nothing here
 enumerates `A`.
 
-* **Lemma 7.12.** Bracket abstraction `p.abstract x env t` is an element of `A` at every assignment.
+* **Lemma 40.1.** Bracket abstraction `p.abstract x env t` is an element of `A` at every assignment.
   `abstract_self`, `abstract_atom`, `abstract_other`, `abstract_application` are its clauses.
   `abstraction_mem`: it belongs to `B` when the constants and the remaining parameters do.
   `compiler` abstracts over a list of remaining parameters as well. `appList_compiler`: on ambient
   parameter values it returns the abstraction at those values. `compiler_mem`: it lies in `B`.
   `delayed_abstraction` collects the statement.
-* **Proposition 7.13.** `constCode`, `compCode`, `specCode`, their values `constAt`, `compAt`,
+* **Proposition 40.2.** `constCode`, `compCode`, `specCode`, their values `constAt`, `compAt`,
   `specAt` on ambient arguments, and the equations. `Relative.ImplementedMap` is an implemented map
   with its tracker. Every map has one (`nonempty_implementedMap`), they compose by `compAt`, and
   equality of denotations is witnessed in the kernel pair of the target (`denotes_eq_iff`,
   `exists_kernel_witness`).
-* **Theorem 7.15.** `recAt t` is `d g_t` with `d = [z][x](zz)x` and `g_t = [z]t(dz)`. `app_recAt` is
+* **Theorem 40.9.** `recAt t` is `d g_t` with `d = [z][x](zz)x` and `g_t = [z]t(dz)`. `app_recAt` is
   the exact equation, `app_recCode` the uniform compiler, `recAt_mem` the closure of `B`, and
   `app_recParamAt` the form with an ambient parameter.
-* **Remark 7.16.** `exists_not_mem_app_recAt`: in every algebra with an undefined application the
+* **Remark 40.10.** `exists_not_mem_app_recAt`: in every algebra with an undefined application the
   raw equation `r = t r` fails for some `t`. `recAt_succ_ne_numeral`: for the tracker of the
   successor, `r` is not a name of a number, in any algebra with more than one element.
 * **The weak convention.** `WeakRelativePCA` has only the one-directional law. The same terms give
@@ -40,7 +40,7 @@ namespace EffectiveDomainTheory
 open EffectiveTopos.Computability
 open PartialCombinatoryAlgebra (Term)
 
-/-! ## Lemma 7.12: delayed abstraction -/
+/-! ## Lemma 40.1: delayed abstraction -/
 
 namespace Compilers
 
@@ -184,7 +184,7 @@ theorem compiler_mem {x : V} {t : Term A V} (ht : RelativePCA.AtomsIn p.permitte
     obtain ⟨hx, o⟩ := occurs_abstractTerm p o
     exact henv y hx (fun k => (List.mem_cons.mp k).elim h hy) o
 
-/-- **Lemma 7.12** (delayed abstraction). For an expression `t(x, a⃗)` the element `[x]t` exists at
+/-- **Lemma 40.1** (delayed abstraction). For an expression `t(x, a⃗)` the element `[x]t` exists at
 every assignment of ambient elements and satisfies `([x]t) b ≃ t[b/x]`. It belongs to `B` when the
 constants and remaining parameters do. Abstraction over the remaining parameters is an element of
 `B`, which returns `[x]t` on ambient parameter values. -/
@@ -201,7 +201,7 @@ theorem delayed_abstraction (x : V) (t : Term A V) :
       fun ht => compiler_mem p ht ys fun y h h' o => (h' (hys y h o)).elim,
       fun as h => appList_compiler p x t ys env as h⟩⟩
 
-/-! ## Proposition 7.13: constant data, composition and specialization -/
+/-! ## Proposition 40.2: constant data, composition and specialization -/
 
 /-- The compiler of constant data is `k`. -/
 def constCode : A := p.k
@@ -285,7 +285,7 @@ theorem appList_mem {f c : A} {as : List A} (hf : f ∈ p.permitted)
     specAt p t a ∈ p.permitted :=
   appList_mem (specCode_mem p) (by simpa using ⟨ht, ha⟩) (app_specCode p t a ▸ Part.mem_some _)
 
-/-- **Proposition 7.13** (uniform relative compilers). -/
+/-- **Proposition 40.2** (uniform relative compilers). -/
 theorem uniform_compilers :
     (constCode p ∈ p.permitted ∧ compCode p ∈ p.permitted ∧ specCode p ∈ p.permitted) ∧
     (∀ a, p.app (constCode p) a = Part.some (constAt p a) ∧ constAt p a = p.kApply a ∧
@@ -302,7 +302,7 @@ theorem uniform_compilers :
     fun t a => ⟨app_specCode p t a, app_specAt p t a⟩,
     fun _ hb _ ha => ⟨constAt_mem p ha, compAt_mem p hb ha, specAt_mem p hb ha⟩⟩
 
-/-! ## Theorem 7.15: delayed relative recursion -/
+/-! ## Theorem 40.9: delayed relative recursion -/
 
 /-- The body `(z z) x`. -/
 def delayTerm : Term A (Fin 2) := .app (.app (.var 0) (.var 0)) (.var 1)
@@ -391,7 +391,7 @@ theorem app_recParamAt (h z x : A) :
   RelativePCA.abstract_mem _ (fun _ => p.k_mem) (atoms_abstractTerm p 1
     ⟨recCode_mem p, ⟨specCode_mem p, trivial⟩, trivial⟩)
 
-/-- **Theorem 7.15** (delayed relative recursion). -/
+/-- **Theorem 40.9** (delayed relative recursion). -/
 theorem delayed_recursion :
     (∃ c ∈ p.permitted, ∀ t : A, p.app c t = Part.some (recAt p t)) ∧
     (∀ t x, p.app (recAt p t) x = (p.app t (recAt p t)).bind fun f => p.app f x) ∧
@@ -401,9 +401,9 @@ theorem delayed_recursion :
   ⟨⟨_, recCode_mem p, app_recCode p⟩, app_recAt p, fun _ => recAt_mem p,
     ⟨_, recParamCode_mem p, fun h z => ⟨_, app_recParamCode p h z, app_recParamAt p h z⟩⟩⟩
 
-/-! ### Remark 7.16 -/
+/-! ### Remark 40.10 -/
 
-/-- **Remark 7.16.** The raw equation `r = t r` does not follow. In an algebra with an undefined
+/-- **Remark 40.10.** The raw equation `r = t r` does not follow. In an algebra with an undefined
 application there is `t` with `t r` undefined. -/
 theorem exists_not_mem_app_recAt {a b : A} (h : p.app a b = Part.none) :
     ∃ t, p.app t (recAt p t) = Part.none ∧ ∀ x, p.app (recAt p t) x = Part.none := by
@@ -412,7 +412,7 @@ theorem exists_not_mem_app_recAt {a b : A} (h : p.app a b = Part.none) :
     simp [t, p.app_abstract, PartialCombinatoryAlgebra.evaluate, h]
   exact ⟨t, ht _, fun x => by rw [app_recAt, ht, Part.bind_none]⟩
 
-/-- **Remark 7.16.** `r` need not name an element of a given presentation. The successor program
+/-- **Remark 40.10.** `r` need not name an element of a given presentation. The successor program
 tracks the successor of the natural numbers, and its recursion `r` names no number. -/
 theorem recAt_succ_ne_numeral [Nontrivial A] (n : ℕ) :
     recAt p (Programs.succCode p) ≠ Programs.numeral p n := by
@@ -518,7 +518,7 @@ section
 
 variable [DecidableEq V]
 
-/-- Bracket abstraction, with the clauses of Lemma 7.12. -/
+/-- Bracket abstraction, with the clauses of Lemma 40.1. -/
 def abstract (x : V) (env : V → A) : Term A V → A
   | .atom a => p.kApply a
   | .var y => if y = x then p.identity else p.kApply (env y)
@@ -728,7 +728,7 @@ def refl : ImplementedMap qX qX (𝟙 X) where
   square := (congrArg (· ≫ qX) (embedding.map_id V)).trans
     ((Category.id_comp _).trans (Category.comp_id _).symm)
 
-/-- **Composition of implementations uses the compiler of Proposition 7.13.** -/
+/-- **Composition of implementations uses the compiler of Proposition 40.2.** -/
 def comp {f : X ⟶ Y} {g : Y ⟶ Z} (F : ImplementedMap qX qY f) (G : ImplementedMap qY qZ g) :
     ImplementedMap qX qZ (f ≫ g) where
   map := F.map ≫ G.map

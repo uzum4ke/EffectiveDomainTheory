@@ -2,11 +2,11 @@ import EffectiveDomainTheory.LiftedPresentation
 import EffectiveDomainTheory.LiftedPoints
 
 /-!
-# Lifted coordinates on a searchable basis (§4.12.1)
+# Lifted coordinates on a searchable basis (§22.1)
 
 For a searchable presentation `(B, r)`, a point of the lifted completion is a rounded ideal `J`
-of `1 + B` (Theorem 4.53, `ApproximationPresentation.observedIso`). This file checks the monad
-comparison of §4.12.1 at these coordinates.
+of `1 + B` (Theorem 22.2, `ApproximationPresentation.observedIso`). This file checks the monad
+comparison of §22.1 at these coordinates.
 
 * `ApproximationPresentation.onePlus_star_mem` (in `LiftedPresentation`): `J` contains `∗`.
 * `ApproximationPresentation.toLift_defined_iff`: the definedness of `J` is `∃b J(b̄)`.
@@ -19,8 +19,8 @@ comparison of §4.12.1 at these coordinates.
   extent, together with a semidecidable membership predicate for the value under the extent,
   supplies all the lifted coordinates.
 
-The semidecision statements are read through the isomorphism of Theorem 4.53 and the
-description `PtΣ(D_r) = D_r ×_{Ω^B} Σ^B` of Theorem 4.41, applied to `r` and to `r̃` on `1 + B`.
+The semidecision statements are read through the isomorphism of Theorem 22.2 and the
+description `PtΣ(D_r) = D_r ×_{Ω^B} Σ^B` of Theorem 19.9, applied to `r` and to `r̃` on `1 + B`.
 -/
 
 noncomputable section
@@ -47,14 +47,14 @@ variable {R : ApproximationPresentation ρ}
 
 /-! ## Definedness and observations at coordinates -/
 
-/-- §4.12.1: the definedness of a point `J` of the lifted completion is `∃b J(b̄)`. -/
+/-- §22.1: the definedness of a point `J` of the lifted completion is `∃b J(b̄)`. -/
 theorem toLift_defined_iff (J : Γ ⟶ R.onePlus.rounded.carrier) :
     (∃ I : Γ ⟶ R.rounded.carrier, J ≫ R.toLift = I ≫ (omegaLift ρ R.rounded.carrier).defined) ↔
       Locally Γ (fun T e => ∃ b : T ⟶ R.B.carrier, R.onePlus.Mem (b ≫ bar R.B) (e ≫ J)) :=
   Iff.trans ⟨fun ⟨I, hI⟩ => ((toLift_value J I).mp hI).1, exists_toLift_value⟩
     (factors_extentSub J)
 
-/-- §4.12.1: an observation of the defined value of `J` with rounded trace `S` is
+/-- §22.1: an observation of the defined value of `J` with rounded trace `S` is
 `∃b [J(b̄) ∧ S(b)]`. -/
 theorem mem_positive_toLift (J : Γ ⟶ R.onePlus.rounded.carrier)
     {U : Γ ⟶ (Upper.obj R.rounded).carrier} (hU : R.scottLocus.Factors U) :
@@ -98,7 +98,7 @@ variable (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ))
   (hover : Overt ρ σ (Two.obj ρ).carrier) (hR : R.IsSearchable σ)
 
 include hbot hover hR in
-/-- §4.12.1: a rounded ideal `J` of `1 + B` with semidecidable membership is an effective point
+/-- §22.1: a rounded ideal `J` of `1 + B` with semidecidable membership is an effective point
 of the lift `(D_r)⊥`. -/
 theorem toLift_mem_points {J : Γ ⟶ R.onePlus.rounded.carrier}
     (hJ : Admissible ρ σ (R.onePlus.memberFamily J)) :
@@ -116,7 +116,7 @@ theorem toLift_mem_points {J : Γ ⟶ R.onePlus.rounded.carrier}
   exact Subobject.factors_comp_arrow _
 
 include hD hbot hover hR in
-/-- §4.12.1: a semidecidable membership predicate for `J` supplies a semidecision of its
+/-- §22.1: a semidecidable membership predicate for `J` supplies a semidecision of its
 definedness `∃b J(b̄)`. -/
 theorem admissible_extent_toLift {J : Γ ⟶ R.onePlus.rounded.carrier}
     (hJ : Admissible ρ σ (R.onePlus.memberFamily J)) :
@@ -125,7 +125,7 @@ theorem admissible_extent_toLift {J : Γ ⟶ R.onePlus.rounded.carrier}
     (toLift_mem_points hD hbot hover hR hJ)).1
 
 include hD hbot hover hR in
-/-- §4.12.1: a semidecidable membership predicate for `J` supplies a semidecision of every
+/-- §22.1: a semidecidable membership predicate for `J` supplies a semidecision of every
 observation `∃b [J(b̄) ∧ S(b)]` made after definition. -/
 theorem admissible_value_toLift {J : Γ ⟶ R.onePlus.rounded.carrier}
     (hJ : Admissible ρ σ (R.onePlus.memberFamily J))
@@ -140,7 +140,7 @@ theorem admissible_value_toLift {J : Γ ⟶ R.onePlus.rounded.carrier}
   exact h
 
 include hD hbot hover hR in
-/-- §4.12.1, conversely: a semidecision of an extent, together with a semidecidable membership
+/-- §22.1, conversely: a semidecision of an extent, together with a semidecidable membership
 predicate for the value under that extent, supplies all the lifted coordinates
 `J(∗) = ⊤` and `J(b̄) = ∃a : p. x(a)(b)`. -/
 theorem admissible_memberFamily_ofLift {s : Γ ⟶ (omegaLift ρ R.rounded.carrier).obj}

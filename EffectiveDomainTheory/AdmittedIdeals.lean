@@ -3,22 +3,22 @@ import EffectiveDomainTheory.IdealPairing
 import EffectiveDomainTheory.TruthValues
 
 /-!
-# Σ-admissible ideals (§4.1, Definition 4.1 and Theorem 4.2)
+# Σ-admissible ideals (§11, Definition 11.1 and Theorem 11.2)
 
 `Σ` is a subobject `i : Σ ↪ Ω`, ordered as a subobject of `Ω`. In the effective topos it is
-the Rosolini dominance; Definition 4.1 and Theorem 4.2 use no dominance law. The positive
+the Rosolini dominance; Definition 11.1 and Theorem 11.2 use no dominance law. The positive
 upper predicates `UΣ P = Pos(P, Σ)` are the monotone maps `P → Σ`, an internal subobject of
 the function space `Σ^P`. An ideal pairs with them by
 
   `χ_I(u) = ∃p [I(p) ∧ u(p)]`,
 
-the flat pairing of §3.2 with the upper presheaf of `u`. Definition 4.1 pulls back
+the flat pairing of §8 with the upper presheaf of `u`. Definition 11.1 pulls back
 `i^{UΣ P} : Σ^{UΣ P} ↪ Ω^{UΣ P}` along the curried pairing `χ_P`. An ideal is admitted when
 its pairing with every positive upper predicate lies in `Σ`, in every context.
 
-Each closure property is an identity of pairings (the proof of Theorem 4.2): for a
+Each closure property is an identity of pairings (the proof of Theorem 11.2): for a
 principal ideal `χ_{↓p}(u) = u(p)`, for a lower image `χ_{(J f)I}(v) = χ_I(v f)`, for a
-slice `χ_{I×{a}}(w) = χ_I(w(-, a))`, and for a union `χ_{μ(I)}(u) = χ_I(û)` (4.1). The
+slice `χ_{I×{a}}(w) = χ_I(w(-, a))`, and for a union `χ_{μ(I)}(u) = χ_I(û)` (11.1). The
 identities are equalities of truth values, tested where they hold. No admitted ideal is
 asserted to be overt, and no membership in an admitted ideal is asserted to be positive.
 -/
@@ -238,7 +238,7 @@ theorem value_sliceAt (P : OmegaCat ρ) {A : C}
 
 end Positive
 
-/-! ## Definition 4.1 -/
+/-! ## Definition 11.1 -/
 
 namespace Admitted
 
@@ -250,7 +250,7 @@ variable (σ : Subobject Ω)
 def chi (P : OmegaCat ρ) : (Ideal.obj P).carrier ⟶ (ihom (Positive.obj σ P).carrier).obj Ω :=
   MonoidalClosed.curry (pairing σ P)
 
-/-- Definition 4.1: the Σ-admissible ideals, the pullback of `i^{UΣ P}` along `χ_P`. -/
+/-- Definition 11.1: the Σ-admissible ideals, the pullback of `i^{UΣ P}` along `χ_P`. -/
 def locus (P : OmegaCat ρ) : Subobject (Ideal.obj P).carrier :=
   pull (chi σ P) (Subobject.mk ((ihom (Positive.obj σ P).carrier).map σ.arrow))
 
@@ -287,7 +287,7 @@ theorem factors_iff (P : OmegaCat ρ) (I : Γ ⟶ (Ideal.obj P).carrier) :
     rw [← MonoidalClosed.curry_natural_right, Subobject.factorThru_arrow,
       MonoidalClosed.curry_natural_left, chi]
 
-/-! ## The closure identities of Theorem 4.2 -/
+/-! ## The closure identities of Theorem 11.2 -/
 
 /-- `χ_{↓p}(u) = u(p)`. -/
 theorem pairing_principal (P : OmegaCat ρ) (u : Γ ⟶ (Positive.obj σ P).carrier)
@@ -383,7 +383,7 @@ theorem value_hat (P : OmegaCat ρ) (u : Γ ⟶ (Positive.obj σ P).carrier) (e 
   rw [hat, value_encode]
   simp only [Subobject.factorThru_arrow, comp_lift_pairing, lift_snd_assoc, lift_fst_assoc]
 
-/-- Equation (4.1): `χ_{μ(I)}(u) = χ_I(û)`. -/
+/-- Equation (11.1): `χ_{μ(I)}(u) = χ_I(û)`. -/
 theorem pairing_union (P : OmegaCat ρ) (u : Γ ⟶ (Positive.obj σ P).carrier)
     (K : Γ ⟶ (Ideal.obj ((Ideal.obj P).induced (locus σ P).arrow)).carrier) :
     lift u (K ≫ (Ideal.completionFunctor.map
@@ -409,7 +409,7 @@ theorem pairing_union (P : OmegaCat ρ) (u : Γ ⟶ (Positive.obj σ P).carrier)
     simpa only [Category.id_comp, Category.assoc] using
       Ideal.mem_reindex ((Ideal.obj P).induced (locus σ P).arrow) hI j
 
-/-! ## Theorem 4.2 -/
+/-! ## Theorem 11.2 -/
 
 /-- The Σ-admissible ideals form an internal, parameter-stable submonad of ordinary ideal
 completion. -/
@@ -428,7 +428,7 @@ def doctrine (ρ : SubobjectRepresentableBy Ω) (σ : Subobject Ω) : IdealDoctr
     rw [← Category.assoc e, pairing_union]
     exact (factors_iff σ _ K).mp hK e (hat σ P u)
 
-/-- `JΣ`, the canonical ideal doctrine (Theorem 4.2): ordinary ideal completion restricted
+/-- `JΣ`, the canonical ideal doctrine (Theorem 11.2): ordinary ideal completion restricted
 to the Σ-admissible ideals. -/
 abbrev monad (ρ : SubobjectRepresentableBy Ω) (σ : Subobject Ω) : Monad (OmegaCat ρ) :=
   (doctrine ρ σ).monad

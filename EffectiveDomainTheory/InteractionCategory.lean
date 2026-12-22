@@ -2,12 +2,12 @@ import EffectiveDomainTheory.InteractionFeedback
 import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
 
 /-!
-# The interaction category of a coproduct trace (Corollary 6.30)
+# The interaction category of a coproduct trace (Corollary 34.21)
 
 Let `K` be a category with finite coproducts and an iteration operator `I`.
 
 * `Interaction I` is `Int(K)` for the coproduct trace of `I`. An object is a pair `(A⁺, A⁻)`, an
-  arrow `(A⁺, A⁻) → (B⁺, B⁻)` is an arrow `A⁺ + B⁻ → B⁺ + A⁻` of `K` (6.21), and composition
+  arrow `(A⁺, A⁻) → (B⁺, B⁻)` is an arrow `A⁺ + B⁻ → B⁺ + A⁻` of `K` (34.13), and composition
   connects the `B⁺` and `B⁻` interfaces and traces out the shared interface.
 * It is symmetric monoidal, with the tensor induced by the coproduct on both components and the
   unit `(0, 0)`.
@@ -41,7 +41,7 @@ open MonoidalCategory
 
 variable {I : IterationOperator S}
 
-/-- **The interaction category `Int(K)`**, with the arrows (6.21). -/
+/-- **The interaction category `Int(K)`**, with the arrows (34.13). -/
 instance category : Category (Interaction I) where
   Hom A B := S.sum A.pos B.neg ⟶ S.sum B.pos A.neg
   id A := 𝟙 (S.sum A.pos A.neg)
@@ -50,7 +50,7 @@ instance category : Category (Interaction I) where
   comp_id f := I.link_id_right f
   assoc f g h := I.link_assoc f g h
 
-/-- (6.21). -/
+/-- (34.13). -/
 theorem hom_def (A B : Interaction I) :
     (A ⟶ B) = (S.sum A.pos B.neg ⟶ S.sum B.pos A.neg) := rfl
 
@@ -139,7 +139,7 @@ instance exactPairing (A : Interaction I) : ExactPairing A (dual A) where
 instance rightRigid : RightRigidCategory (Interaction I) where
   rightDual A := { rightDual := dual A, exact := exactPairing A }
 
-/-- **Corollary 6.30: the interaction category is compact closed**: it is symmetric monoidal and
+/-- **Corollary 34.21: the interaction category is compact closed**: it is symmetric monoidal and
 every object has a dual. -/
 instance rigid : RigidCategory (Interaction I) :=
   BraidedCategory.rigidCategoryOfRightRigidCategory
@@ -194,7 +194,7 @@ theorem unembed_map {A B : K} (f : A ⟶ B) : unembed S (S.map f (𝟙 S.zero)) 
   wire_simp
 
 variable (I) in
-/-- **The embedding is fully faithful**, by (6.21) at `(A, 0)`. -/
+/-- **The embedding is fully faithful**, by (34.13) at `(A, 0)`. -/
 def embeddingFullyFaithful : (embedding I).FullyFaithful where
   preimage g := unembed S g
   map_preimage g := map_unembed S g

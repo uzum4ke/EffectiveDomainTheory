@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.TypedComposition
 
 /-!
-# Totality is not an observation (Example 6.3)
+# Totality is not an observation (Example 30.3)
 
 Let `Tot(f)` assert that the Ω-partial function represented by `f ∈ F` is defined at every
 natural number, `Tot(I) ⇔ ∀n ∃m. (n, m) ∈ R_I` (`FunctionObject.totalLocus`). It is an upper
@@ -33,7 +33,7 @@ predicate on `F` (`FunctionObject.totality`), since graphs grow with the order o
   (`FunctionObject.totality_not_mem_obs`).
 
 The manuscript's further remark, that in the effective topos the restriction of `Tot` to
-`PtΣ(F)` is not even `Σ`-classified, is Theorem 6.38 and belongs to the model comparison of
+`PtΣ(F)` is not even `Σ`-classified, is Theorem 36.3 and belongs to the model comparison of
 Part II.
 -/
 
@@ -411,7 +411,7 @@ theorem mem_code_of_le {J : T ⟶ carrier ρ 𝒩} {g : T ⟶ (FiniteGraph.obj �
     (hp : Mem ρ p (J ≫ graph ρ 𝒩)) : Mem ρ p (g ≫ code ρ 𝒩) :=
   (mem_graph_basic 𝒩 g p).mp (graph_mono 𝒩 hJ hp)
 
-/-- **Elements of `F` are determined by their graphs** (Proposition 6.1). -/
+/-- **Elements of `F` are determined by their graphs** (Proposition 30.1). -/
 theorem ext_graph {I J : T ⟶ carrier ρ 𝒩}
     (h : ∀ ⦃S : C⦄ (e : S ⟶ T) (p : S ⟶ 𝒩.N ⊗ 𝒩.N),
       Mem ρ p ((e ≫ I) ≫ graph ρ 𝒩) ↔ Mem ρ p ((e ≫ J) ≫ graph ρ 𝒩)) : I = J := by
@@ -602,7 +602,7 @@ theorem degenerate_of_total_le {J : T ⟶ carrier ρ 𝒩} {k : T ⟶ 𝒩.N}
   rw [lift_fst] at k₂
   exact 𝒩.degenerate_of_lt_self ρ k₂
 
-/-- **Example 6.3: totality is not Scott open.** If it were, the context would be degenerate:
+/-- **Example 30.3: totality is not Scott open.** If it were, the context would be degenerate:
 the total supremum `⋁_k ↓g_k` would force a total member `↓g_k` of the chain. -/
 theorem not_isScott_totality (h : Upper.IsScott (pres ρ 𝒩).completion (totality ρ 𝒩)) :
     Truth.Degenerate ρ (𝟙_ C) := by
@@ -617,7 +617,7 @@ theorem not_isScott_totality (h : Upper.IsScott (pres ρ 𝒩).completion (total
   exact ApproximationPresentation.degenerate_of_locally (hJ'.map fun W d ⟨k, hk⟩ =>
     degenerate_of_total_le 𝒩 hk (holds_precomp hJT' d))
 
-/-- **Example 6.3: totality does not belong to `O_F`.** The observations of `F` are Scott open. -/
+/-- **Example 30.3: totality does not belong to `O_F`.** The observations of `F` are Scott open. -/
 theorem totality_not_mem_obs (hD : IsDominance ρ σ)
     (h : (observed σ 𝒩 hD).obs.Factors (totality ρ 𝒩)) : Truth.Degenerate ρ (𝟙_ C) :=
   not_isScott_totality 𝒩 ((observed σ 𝒩 hD).scott _ h)

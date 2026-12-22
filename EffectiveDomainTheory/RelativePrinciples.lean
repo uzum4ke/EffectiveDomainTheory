@@ -3,12 +3,12 @@ import EffectiveDomainTheory.RecursionWitnesses
 import EffectiveDomainTheory.RelativeSearch
 
 /-!
-# Choice, Markov's principle and the Rosolini description in `RT(B, A)` (§6.6.2)
+# Choice, Markov's principle and the Rosolini description in `RT(B, A)` (§35.2)
 
-§6.6.2 says where the model principles hold. Here four of them are proved in **every** relative
+§35.2 says where the model principles hold. Here four of them are proved in **every** relative
 realizability topos `RT(B, A)`, with no hypothesis on the algebra:
 
-* `Relative.rosoliniDominance`, `Relative.modelNumerals_overt` (Theorem 5.5): `Σ` is a dominance
+* `Relative.rosoliniDominance`, `Relative.modelNumerals_overt` (Theorem 4.8): `Σ` is a dominance
   and `N` is overt.
 * `Relative.isRosolini`: the members of `Σ` are the countable disjunctions of decidable truth
   values. The categorical part is `isRosolini_of_bits`: it holds for the finite-hit image of any
@@ -19,7 +19,7 @@ realizability topos `RT(B, A)`, with no hypothesis on the algebra:
   first-hit search on names.
 
 Consequently `⊥ ∈ Σ` (`Relative.bot_mem_sigma`) and the two-element chain is overt
-(`Relative.two_overt`) in every `RT(B, A)`: the hypotheses that §6.5 and Theorem 5.22 ask of the
+(`Relative.two_overt`) in every `RT(B, A)`: the hypotheses that §34 and Theorem 29.1 ask of the
 base topos are theorems there. The Enumeration axiom is different: it needs programs which are
 numbers, and is the subject of `EffectiveDomainTheory.RelativeEnumeration`.
 -/

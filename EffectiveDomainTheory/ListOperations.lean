@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.ListObjects
 
 /-!
-# Finite-list operations (§6.5.5)
+# Finite-list operations (§34.5)
 
-The operations on finite lists used in Lemma 6.23: concatenation (`ListObject.append`), the action
+The operations on finite lists used in Lemma 34.13: concatenation (`ListObject.append`), the action
 of a map on the entries (`ListObject.map`), and **cutting and concatenating**. A list of elements
 labelled by `U` or `V` is cut at its successive visits to `U` into blocks in `V`, and the blocks
 are concatenated again. These are inverse isomorphisms `(U + V)* ≅ V* × (U × V*)*`

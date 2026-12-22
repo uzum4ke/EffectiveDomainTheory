@@ -4,9 +4,9 @@ import EffectiveDomainTheory.SeparationWeights
 import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
 /-!
-# Preorder presentations of the same doctrine (Lemma 4.3)
+# Preorder presentations of the same doctrine (Lemma 11.3)
 
-The monads of §4.1 are defined on all internal preorders (Ω-categories). Lower ideals are
+The monads of §11 are defined on all internal preorders (Ω-categories). Lower ideals are
 invariant under `p ∼ q ⇔ p ≤ q ≤ p`: inverse image along the separated quotient
 `π : P → P_sep` and lower image identify the two ideal objects internally. Positive upper
 predicates descend along `π` because `Σ` is separated, so the pairings agree and the
@@ -117,7 +117,7 @@ theorem pullSeparation_map (P : OmegaCat ρ) :
     · rw [separationFunctor_arrow, s.comm]
       exact (separation P).refl _
 
-/-- Lemma 4.3 for ordinary ideal completion: ideals of a preorder and of its separated
+/-- Lemma 11.3 for ordinary ideal completion: ideals of a preorder and of its separated
 quotient agree, by lower image and inverse image. -/
 def separationIso (P : OmegaCat ρ) : obj P ≅ obj (separation P) where
   hom := completionFunctor.map (separationFunctor P)
@@ -270,7 +270,7 @@ theorem pullSeparation_admitted (P : OmegaCat ρ) {K : Γ ⟶ (Ideal.obj (separa
     rw [← Category.assoc e, pairing_pullSeparation]
     exact (factors_iff σ _ K).mp hK e (descend σ P u)
 
-/-- Lemma 4.3: `JΣ P ≅ JΣ P_sep` canonically, by lower image along `π` with inverse image
+/-- Lemma 11.3: `JΣ P ≅ JΣ P_sep` canonically, by lower image along `π` with inverse image
 as inverse. -/
 def separationIso (P : OmegaCat ρ) :
     (doctrine ρ σ).obj P ≅ (doctrine ρ σ).obj (separation P) where
@@ -311,7 +311,7 @@ def posMonad : Monad (Pos ρ) where
   left_unit P := by ext; exact D.monad.left_unit P.obj
   right_unit P := by ext; exact D.monad.right_unit P.obj
 
-/-- Lemma 4.3: the algebras over internal preorders are the algebras over internal posets,
+/-- Lemma 11.3: the algebras over internal preorders are the algebras over internal posets,
 since every algebra is separated. -/
 def posAlgebraEquiv : D.posMonad.Algebra ≌ D.Algebra :=
   CategoryTheory.Equivalence.mk

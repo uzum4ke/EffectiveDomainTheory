@@ -2,12 +2,12 @@ import EffectiveDomainTheory.RegisterCompleteness
 import EffectiveDomainTheory.RegisterRecursion
 
 /-!
-# The compilers of Proposition 7.18
+# The compilers of Proposition 41.3
 
-"For `s(e, a)` output the finite syntax of a wrapper that inserts the literals `e`, `a`, pairs `a`
-with the input, and runs the universal interpreter. Coding this finite wrapper is a total
-recursive operation on `(e, a)`; it does not run the program `e`. For `c(e, d)` output a wrapper
-that first interprets `d` on the input, then interprets `e` on the result."
+Proposition 41.3, proof: "Choose their register representatives by the wrappers that,
+respectively, insert the literals `(e, a)` and pair the input, or run `d` and then `e`. Writing
+these finite wrappers is total computable; the second interpreter is entered only after the first
+returns."
 
 * `wrap W K a b`: address `0` jumps over the fixed program `W`, placed at address `1` and followed
   by `halt`, to the literals: `a` increments of register `K` and `b` of register `K + 1`. They end
@@ -16,8 +16,8 @@ that first interprets `d` on the input, then interprets `e` on the result."
 * `wrapper U K a b`: the wrapper whose fixed part pairs the literals with the input and runs `U`,
   so that on `x` it runs `U` on `⟨a, ⟨b, x⟩⟩` (`eval_wrapper`). Its code is a primitive recursive
   function of `(a, b)` (`primrec_wrapper`).
-* **Proposition 7.18.** `spec o e a` (`s(e, a)`) satisfies (7.7) (`eval_spec`), and `comp o e d`
-  (`c(e, d)`) satisfies (7.8) (`eval_comp`), for every syntax `o`. Both are primitive recursive
+* **Proposition 41.3.** `spec o e a` (`s(e, a)`) satisfies (41.2) (`eval_spec`), and `comp o e d`
+  (`c(e, d)`) satisfies (41.3) (`eval_comp`), for every syntax `o`. Both are primitive recursive
   in every oracle (`primrec_spec`, `primrec_comp`). `eval_spec_spec`: iterating `s` specializes
   several parameters.
 -/
@@ -302,7 +302,7 @@ theorem eval_wrapper {o : Syntax} {U : Cmd} {B K : ℕ} {F : ℕ → ℕ → Pro
   · intro hm
     refine ⟨_, .seq h₁ (.seq h₂ ((hU.runs _ hc₃ _).mpr ⟨m, hv ▸ hm, rfl⟩)), by simp⟩
 
-/-! ## Proposition 7.18 -/
+/-! ## Proposition 41.3 -/
 
 variable (o : Syntax)
 
@@ -342,14 +342,14 @@ def spec (e a : ℕ) : ℕ := wrapper (interpreter o) (max (interpreterBound o) 
 /-- **The composition compiler** `c(e, d)`. -/
 def comp (e d : ℕ) : ℕ := wrapper (composer o) (max (composerBound o) 10) e d
 
-/-- **Display (7.7)**: `φ_{s(e, a)}(x) ≃ φ_e(⟨a, x⟩)`. -/
+/-- **Display (41.2)**: `φ_{s(e, a)}(x) ≃ φ_e(⟨a, x⟩)`. -/
 theorem eval_spec (e a x m : ℕ) : Eval o (spec o e a) x m ↔ Eval o e (Nat.pair a x) m := by
   have h : (interpreter o).Allowed o ∧ Cmd.PComputes o.oracle (interpreter o) (interpreterBound o)
       fun y m => Eval o (fstN y) (sndN y) m := (exists_interpreter o).choose_spec.choose_spec
   rw [spec, eval_wrapper h.1 h.2 le_rfl]
   simp
 
-/-- **Display (7.8)**: `φ_{c(e, d)}(x) ≃ φ_e(φ_d(x))`. If `φ_d(x)` diverges, so does the
+/-- **Display (41.3)**: `φ_{c(e, d)}(x) ≃ φ_e(φ_d(x))`. If `φ_d(x)` diverges, so does the
 composite. -/
 theorem eval_comp (e d x m : ℕ) :
     Eval o (comp o e d) x m ↔ ∃ k, Eval o d x k ∧ Eval o e k m := by

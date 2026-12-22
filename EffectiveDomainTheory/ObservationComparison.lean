@@ -2,27 +2,27 @@ import EffectiveDomainTheory.ApproximationComparison
 import EffectiveDomainTheory.AdmittedUniversal
 
 /-!
-# Observations as algebra maps (§4.8, after Proposition 4.34)
+# Observations as algebra maps (§18, after Proposition 18.3)
 
 For `D ∈ CΣ` an observation of `D` is the same thing as a `JΣ`-algebra map `PtΣ D → Σ`:
 
   `O_D ≅ Alg(JΣ)(PtΣ D, Σ)`        `(D ∈ CΣ)`.
 
-The manuscript reads this off Theorem 4.33 through the semantic Sierpiński domain `FΣ 2`.
-Theorem 4.33 is locally ordered, so the identification is an order isomorphism: `O_D` is
+The manuscript reads this off Theorem 18.2 through the semantic Sierpiński domain `FΣ 2`.
+Theorem 18.2 is locally ordered, so the identification is an order isomorphism: `O_D` is
 ordered by inclusion and algebra maps by the pointwise order. Here it is constructed directly
 as restriction to effective points, `U ↦ U|PtΣ D`, and the argument is the
-idempotent-completion step of Theorem 4.33 carried out for this one representable.
+idempotent-completion step of Theorem 18.2 carried out for this one representable.
 
-* An observation is `Σ`-valued on effective points (Definition 4.16), so its restriction is a
+* An observation is `Σ`-valued on effective points (Definition 15.1), so its restriction is a
   monotone map `PtΣ D → Σ`. It is a `JΣ`-algebra map. Observations are Scott open
-  (Theorem 4.14): `U(sup I) ⇔ ∃x ∈ I. U(x)`, and `K` computes the supremum of an admitted
-  ideal of effective points in `D` (Theorem 4.32). On the other side the structure map of `Σ`
-  is `I ↦ ∃p ∈ I. p` (Proposition 4.4).
+  (Theorem 14.5): `U(sup I) ⇔ ∃x ∈ I. U(x)`, and `K` computes the supremum of an admitted
+  ideal of effective points in `D` (Theorem 18.1). On the other side the structure map of `Σ`
+  is `I ↦ ∃p ∈ I. p` (Proposition 11.4).
 * Restriction is natural in effective maps: `(f*V)|PtΣ D = V|PtΣ E ∘ PtΣ f`
-  (Proposition 4.17).
+  (Proposition 15.2).
 * On a canonical completion `FΣ P` restriction is bijective. An observation `W` of `FΣ P` is
-  `u†` for its trace `u = W(↓-)` (Theorem 4.12), and principal ideals are effective points,
+  `u†` for its trace `u = W(↓-)` (Theorem 14.3), and principal ideals are effective points,
   so `W` is determined by its restriction. An algebra map out of `K FΣ P ≅ JΣ P` is
   determined by its restriction `v` along `η`. That restriction is a positive upper predicate,
   and the observation `(↑v)†` restricts to it.
@@ -33,7 +33,7 @@ idempotent-completion step of Theorem 4.33 carried out for this one representabl
   implication. It reflects the order on `FΣ P`, because `u ↦ u†` is monotone, and then on
   retracts: `q*` and `s*` are monotone and `U = s*(q*U)`.
 
-Observations are global elements of `O_D`, and algebra maps are global as in Theorem 4.33.
+Observations are global elements of `O_D`, and algebra maps are global as in Theorem 18.2.
 The two-element chain, `Σ ≅ JΣ 2`, and the carrier `Ω` and effective points `Σ` of `FΣ 2` are
 in `SierpinskiDomain`.
 -/
@@ -120,7 +120,7 @@ theorem holds_obsRestrict_of_eq (X : ObservedPreorder ρ σ) (U : 𝟙_ C ⟶ (X
   rw [← hy]
   exact holds_obsRestrict X U x
 
-/-- Proposition 4.17 for restriction: `(f*V)|PtΣ X = V|PtΣ Y ∘ PtΣ f`. -/
+/-- Proposition 15.2 for restriction: `(f*V)|PtΣ X = V|PtΣ Y ∘ PtΣ f`. -/
 theorem obsRestrict_comap {X Y : ObservedPreorder ρ σ} (f : X ⟶ Y) (V : 𝟙_ C ⟶ (Y.obs : C)) :
     obsRestrict X (V ≫ obsComap f) = ptFunctor.map f ≫ obsRestrict Y V := by
   apply OmegaFunctor.ext
@@ -161,7 +161,7 @@ theorem mem_obsComap {X Y : ObservedPreorder ρ σ} (f : X ⟶ Y) (V : 𝟙_ C �
     simp only [Category.assoc, obsComap_arrow]
   rw [h, Upper.mem_comap]
 
-/-- Proposition 4.17: inverse image `f* : O_Y → O_X` is monotone. -/
+/-- Proposition 15.2: inverse image `f* : O_Y → O_X` is monotone. -/
 def Observation.comap {X Y : ObservedPreorder ρ σ} (f : X ⟶ Y) :
     Observation Y →o Observation X where
   toFun V := (V : 𝟙_ C ⟶ (Y.obs : C)) ≫ obsComap f
@@ -250,7 +250,7 @@ theorem holds_sup_obsRestrict (hD : IsDominance ρ σ) (D : EffectiveDcpo ρ σ)
   have hS : (toUnit Γ ≫ U ≫ D.A.obs.arrow) ≫ Upper.comap D.a.map =
       (toUnit Γ ≫ U ≫ D.A.obs.arrow) ≫ Upper.dagger D.A.carrier :=
     EffectiveDcpo.scott D hU
-  -- `U` at `sup I`: the supremum is computed in `D` (Theorem 4.32).
+  -- `U` at `sup I`: the supremum is computed in `D` (Theorem 18.1).
   have e₁ := ObservedPreorder.holds_obsRestrict_of_eq D.A U
     (I ≫ ((pointComparison hD).obj D).a.arrow)
     (I ≫ ((Admitted.doctrine ρ σ).incl (ptCat D.A)).arrow ≫
@@ -513,7 +513,7 @@ theorem observationRestrict_le_iff (hD : IsDominance ρ σ) {D : EffectiveDcpo �
     rw [Category.assoc, obsComap_retract hsq, Category.comp_id]
   rwa [e, e] at hs
 
-/-- **Observation comparison** (the display after Proposition 4.34): for `D ∈ CΣ`,
+/-- **Observation comparison** (the display after Proposition 18.3): for `D ∈ CΣ`,
 restriction to effective points is an order isomorphism `O_D ≅ Alg(JΣ)(PtΣ D, Σ)`, with
 `O_D` ordered by inclusion and algebra maps by the pointwise order. -/
 def observationOrderIso (hD : IsDominance ρ σ) {D : EffectiveDcpo ρ σ}

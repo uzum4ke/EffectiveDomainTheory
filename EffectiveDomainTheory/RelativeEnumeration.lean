@@ -3,7 +3,7 @@ import EffectiveDomainTheory.RelativeCountable
 import EffectiveDomainTheory.RelativeEvaluator
 
 /-!
-# The Enumeration axiom in numerical realizability toposes (§6.6.2)
+# The Enumeration axiom in numerical realizability toposes (§35.2)
 
 The Enumeration axiom asks for a regular epimorphism `N ↠ Σᴺ`. It holds when programs are
 numbers and halting is semidecidable. `Relative.IsNumerical p` states this for a relative partial
@@ -206,7 +206,7 @@ theorem enumerationAxiom :
     EnumerationAxiom (sigmaTruth.{0, v} p) (modelNumerals.{0, v} p) :=
   ⟨h.indexed, h.isRegularEpi_indexed⟩
 
-/-- **The model principles of §6.6.2 hold in `RT(B, A)` for a numerical algebra.** -/
+/-- **The model principles of §35.2 hold in `RT(B, A)` for a numerical algebra.** -/
 theorem modelPrinciples :
     ModelPrinciples truthRepresentation (sigmaTruth.{0, v} p) (modelNumerals.{0, v} p) :=
   Relative.modelPrinciples h.enumerationAxiom

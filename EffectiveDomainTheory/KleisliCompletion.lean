@@ -6,7 +6,7 @@ import Mathlib.CategoryTheory.Monad.Kleisli
 
 A Kleisli map extends to the unique Scott map between free completions.
 Its matrix composes by distributor convolution, with the variance
-fixed in §3.1.
+fixed in §7.
 -/
 
 noncomputable section

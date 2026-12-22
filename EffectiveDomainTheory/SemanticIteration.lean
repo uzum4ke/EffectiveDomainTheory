@@ -1,11 +1,11 @@
 import EffectiveDomainTheory.ObservedSums
 
 /-!
-# Elgot iteration and semantic lifting (Theorem 6.20, last clause)
+# Elgot iteration and semantic lifting (Theorem 34.10, last clause)
 
-The last clause of Theorem 6.20 says that iteration in `AΣ` agrees with semantic lifting wherever
+The last clause of Theorem 34.10 says that iteration in `AΣ` agrees with semantic lifting wherever
 the computational–semantic comparison applies. Here `X` and `Y` are observed dcpos, `Y + X` is their
-disjoint sum and `f : X → (Y + X)⊥` is an effective map into the semantic lift of §4.6.
+disjoint sum and `f : X → (Y + X)⊥` is an effective map into the semantic lift of §16.
 
 * **Semantic iteration** (`ObservedDcpo.elgot`). The semantic lift classifies partial elements with
   arbitrary extent, so it is the lifting of the dominance `Ω`, and exact finite returns give an
@@ -21,7 +21,7 @@ disjoint sum and `f : X → (Y + X)⊥` is an effective map into the semantic li
 * **The comparison** (`Partial.comparison_elgot`). Let `K : EDcpoΣ → AΣ` be the semantic comparison.
   Under `K(D⊥) ≅ L_Σ(K D)` and `K(Y + X) ≅ K Y + K X` the steps of `f` at effective points are the
   steps of `K f` (`Partial.equation_value`). So the comparison carries approximants to approximants
-  (`Partial.comparison_approx`) and the semantic iteration to the iteration of Theorem 6.20.
+  (`Partial.comparison_approx`) and the semantic iteration to the iteration of Theorem 34.10.
 -/
 
 noncomputable section
@@ -734,7 +734,7 @@ theorem comparison_approx (f : X ⟶ observed (ObservedDcpo.sum Y X)) (n : T ⟶
   rw [approx_value, approx_value]
   simp only [equation_returnsIn hD L hb]
 
-/-- **Theorem 6.20, last clause: iteration in `AΣ` agrees with semantic lifting.** For an effective
+/-- **Theorem 34.10, last clause: iteration in `AΣ` agrees with semantic lifting.** For an effective
 map `f : X → (Y + X)⊥` of observed dcpos, the comparison `K(Y⊥) ≅ L_Σ(K Y)` carries the semantic
 iteration `K(f‡)` to the iteration `(K f)‡` in `AΣ`. -/
 theorem comparison_elgot (hN : Overt ρ σ 𝒩.N) (f : X ⟶ observed (ObservedDcpo.sum Y X)) :

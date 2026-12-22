@@ -2,11 +2,11 @@ import EffectiveTopos.Computability.Relative
 import Mathlib.Data.Nat.Find
 
 /-!
-# Programs with permitted trackers (§5.1, Lemma 5.2)
+# Programs with permitted trackers (§4, Lemma 4.5)
 
 Over a relative PCA `B ↪ A`, names lie in `A` and uniform trackers in the elementary sub-PCA
-`B = p.permitted`. The manuscript uses "pairing, Boolean case distinction, numerals, primitive
-recursion, and combinatory abstraction represented in `B`". This file builds them from `K` and
+`B = p.permitted`. The constructions need pairing, Boolean case distinction, numerals, primitive
+recursion, and combinatory abstraction represented in `B`. This file builds them from `K` and
 `S`. Every program below is a permitted element of `B`, and it is applied to ambient inputs in
 `A`.
 
@@ -17,7 +17,7 @@ recursion, and combinatory abstraction represented in `B`". This file builds the
   `fixAt g · a ≃ g · (fixAt g) · a`.
 * `Programs.iterAt`: iteration, `iterAt z s · n ≃ sⁿ(z)`. This is primitive recursion.
 * `Programs.diag`, `Programs.diagCode`: an enumeration of numeral pairs, used for dovetailing.
-* `Programs.searchCode`, `Programs.search_spec`: Lemma 5.2. On a total binary stream with a hit
+* `Programs.searchCode`, `Programs.search_spec`: Lemma 4.5. On a total binary stream with a hit
   it returns the first hit. No definedness is asserted on inputs with no hit.
 -/
 
@@ -326,7 +326,7 @@ theorem app_diagCode (m : ℕ) :
 @[permitted_rule] theorem diagCode_mem : diagCode p ∈ p.permitted := by
   unfold diagCode; permitted
 
-/-! ### First-hit search (Lemma 5.2) -/
+/-! ### First-hit search (Lemma 4.5) -/
 
 /-- A name `a ∈ A` of a total binary stream `s`: `a · n = s(n)` on every numeral. -/
 def StreamName (a : A) (s : ℕ → Bool) : Prop :=
@@ -365,7 +365,7 @@ theorem app_searchAt (a : A) (n : ℕ) (b : Bool) (hb : p.app a (numeral p n) = 
   · simp [searchTerm, PartialCombinatoryAlgebra.evaluate, PartialCombinatoryAlgebra.abstract, hb,
       p.app_kApply, p.kApply_spec]
 
-/-- Lemma 5.2: the first-hit tracker. -/
+/-- Lemma 4.5: the first-hit tracker. -/
 def searchCode : A :=
   p.abstract (0 : Fin 1) (fun _ => p.k)
     (.app (.app (.atom (searchFrom p)) (.var 0)) (.atom (numeral p 0)))
@@ -374,7 +374,7 @@ theorem app_searchCode (a : A) :
     p.app (searchCode p) a = p.app (searchAt p a) (numeral p 0) := by
   simp [searchCode, p.app_abstract, PartialCombinatoryAlgebra.evaluate, app_searchFrom]
 
-/-- **Lemma 5.2.** On a total binary stream with a hit, the search tracker returns its first
+/-- **Lemma 4.5.** On a total binary stream with a hit, the search tracker returns its first
 hit. Nothing is asserted on a stream with no hit. -/
 theorem search_spec {a : A} {s : ℕ → Bool} (ha : StreamName p a s) (h : ∃ n, s n = true) :
     p.app (searchCode p) a = Part.some (numeral p (Nat.find h)) := by

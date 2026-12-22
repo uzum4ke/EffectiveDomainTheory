@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.TraceHistories
 
 /-!
-# The trace equations on complete histories (§6.5.5, Lemma 6.23)
+# The trace equations on complete histories (§34.5, Lemma 34.13)
 
 For every trace equation, except vanishing at a sum, this file compares the complete histories of
 the two sides by an explicit operation on the lists of interface states, and concludes equality of

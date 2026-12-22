@@ -2,17 +2,17 @@ import EffectiveDomainTheory.EffectivePointAdjunction
 import Mathlib.CategoryTheory.Monad.Adjunction
 
 /-!
-# The monad of the effective-point adjunction (Theorem 4.32, continued)
+# The monad of the effective-point adjunction (Theorem 18.1, continued)
 
-The effective-point pullback for `FΣ P` is exactly Definition 4.1: an ideal `I` is an
+The effective-point pullback for `FΣ P` is exactly Definition 11.1: an ideal `I` is an
 effective point of `FΣ P = (Idl P, {u† | u ∈ clΣ(UΣ P)})` iff `χ_I(u) = u†(I) ∈ Σ` for every
 positive `u`. The generators suffice because `u ↦ u†` preserves constants, meets and overt
-unions, so the observations that are `Σ`-valued at `I` (Lemma 4.18) pull back to an
+unions, so the observations that are `Σ`-valued at `I` (Lemma 15.3) pull back to an
 observation structure containing `UΣ P`.
 
 Hence `PtΣ FΣ ≅ JΣ` over `Idl`. The unit of `FΣ ⊣ PtΣ` is `p ↦ ↓p`. The counit at `D` sends an
 ideal of effective points to its supremum in `D`; on a free completion this is union. So the
-induced monad is `JΣ` (Theorem 4.2), and the comparison functor `K : EDcpoΣ → Alg(JΣ)` equips
+induced monad is `JΣ` (Theorem 11.2), and the comparison functor `K : EDcpoΣ → Alg(JΣ)` equips
 `PtΣ D` with the supremum of its admitted ideals, calculated in `D`.
 -/
 
@@ -60,7 +60,7 @@ theorem IsObservation.dagger {P : OmegaCat ρ}
     rw [ha] at ha'
     exact Family.reflect d (by simpa only [Category.assoc] using ha'))
 
-/-! ## Effective points of `FΣ P` (Definition 4.1) -/
+/-! ## Effective points of `FΣ P` (Definition 11.1) -/
 
 /-- `u†(I) = χ_I(u)`. -/
 theorem value_dagger_toUpper {P : OmegaCat ρ} (u : Γ ⟶ (Positive.obj σ P).carrier)
@@ -72,7 +72,7 @@ theorem value_dagger_toUpper {P : OmegaCat ρ} (u : Γ ⟶ (Positive.obj σ P).c
       Positive.comp_lift_pairing, Positive.holds_pairing]
     simp only [← Category.assoc, Positive.mem_toUpper]
 
-/-- **Theorem 4.32:** the effective-point pullback for `FΣ P` is exactly Definition 4.1. -/
+/-- **Theorem 18.1:** the effective-point pullback for `FΣ P` is exactly Definition 11.1. -/
 theorem points_semanticFree (hD : IsDominance ρ σ) (P : OmegaCat ρ) :
     Points.points σ (Ideal.obj P) (Upper.daggerObs P (generated σ P (Positive.uppers σ P))) =
       Admitted.locus σ P :=
@@ -124,7 +124,7 @@ omit [MonoidalClosed C] in
     ptFunctor.map g ≫ ptIncl Y = ptIncl X ≫ g.map :=
   OmegaFunctor.ext (pointsFunctor_map_arrow g)
 
-/-- **Theorem 4.32:** `PtΣ FΣ P ≅ JΣ P`, over `Idl P`. -/
+/-- **Theorem 18.1:** `PtΣ FΣ P ≅ JΣ P`, over `Idl P`. -/
 def pointFreeIso (hD : IsDominance ρ σ) (P : OmegaCat ρ) :
     (effectivePoints ρ σ).obj ((semanticFree ρ σ).obj P) ≅ (Admitted.doctrine ρ σ).obj P :=
   (Ideal.obj P).inducedIso (points_semanticFree hD P)
@@ -184,7 +184,7 @@ def pointFreeNatIso (hD : IsDominance ρ σ) :
       ← Category.assoc, pointFreeIso_hom_incl]
     exact ptFunctor_map_ptIncl _
 
-/-- **Theorem 4.32:** the monad induced by `FΣ ⊣ PtΣ` is `JΣ`. -/
+/-- **Theorem 18.1:** the monad induced by `FΣ ⊣ PtΣ` is `JΣ`. -/
 def pointMonadIso (hD : IsDominance ρ σ) : (effectivePointAdj hD).toMonad ≅ Admitted.monad ρ σ :=
   MonadIso.mk (pointFreeNatIso hD)
     (fun P => by
@@ -220,7 +220,7 @@ def pointMonadIso (hD : IsDominance ρ σ) : (effectivePointAdj hD).toMonad ≅ 
 
 /-! ## The comparison functor `K` -/
 
-/-- **Theorem 4.32:** the canonical comparison functor `K : EDcpoΣ → Alg(JΣ)`. -/
+/-- **Theorem 18.1:** the canonical comparison functor `K : EDcpoΣ → Alg(JΣ)`. -/
 def pointComparison (hD : IsDominance ρ σ) :
     EffectiveDcpo ρ σ ⥤ (Admitted.monad ρ σ).Algebra :=
   Monad.comparison (effectivePointAdj hD) ⋙

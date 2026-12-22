@@ -2,10 +2,10 @@ import EffectiveDomainTheory.RoundedMaps
 import EffectiveDomainTheory.Signatures
 
 /-!
-# Approximation presentations and rounded relations as finitary models (§5.4.4, §5.4.5)
+# Approximation presentations and rounded relations as finitary models (§26.4, §26.5)
 
 *Rounded relations.* A rounded relation `m(b, c)` from `(B, r)` to `(C, s)` satisfies the
-sequents of §5.4.5: its rows are inhabited, lower and directed, it is monotone in the source,
+sequents of §26.5: its rows are inhabited, lower and directed, it is monotone in the source,
 and it is rounded, `m(b, c) ⊣⊢ ∃a, d [ρ(a, b) ∧ m(a, d) ∧ σ(c, d)]`
 (`ApproximationPresentation.IsRoundedRelation`). Its rows form a rounded ideal-valued arrow
 (`ofRelation`). A rounded `Σ`-classified relation is an arrow of the searchable presentation
@@ -14,9 +14,9 @@ category, and every arrow is determined by its relation (`SearchablePresentation
 
 *The diagram theory.* `ApproximationTheory.apTheory src tgt` has a carrier sort for each `s : S`
 with an ordinary order `≤` and a positive approximation relation `ρ`, and a positive relation
-`m_e(b, c)` for each edge `e : src e → tgt e`. Its axioms are the sequents of §5.4.4 on every
+`m_e(b, c)` for each edge `e : src e → tgt e`. Its axioms are the sequents of §26.4 on every
 sort (reflexivity and transitivity of order, lower closure, source monotonicity, inhabitedness,
-directedness, refinement, and the two sequents of interpolation) and the sequents of §5.4.5 on
+directedness, refinement, and the two sequents of interpolation) and the sequents of §26.5 on
 every edge. Every sort is searchable. With one sort and no edges it is the approximation
 signature; with two sorts and one edge it is the rounded-map signature.
 
@@ -67,7 +67,7 @@ namespace ApproximationPresentation
 
 variable (R S : ApproximationPresentation ρ)
 
-/-! ## Rounded relations (§5.4.5) -/
+/-! ## Rounded relations (§26.5) -/
 
 /-- The sequents of a rounded relation `m(b, c)` from `(B, r)` to `(C, s)`, read as a family
 of target elements `c` over source elements `b`. The rows are inhabited, lower and directed,
@@ -111,7 +111,7 @@ theorem mem_ofRelation {F : Subobject (S.B.carrier ⊗ R.B.carrier)}
     Ideal.Mem S.B c (b ≫ (ofRelation h).arrow) ↔ Family.Holds F c b :=
   Ideal.mem_encode S.B F h.isIdeal c b
 
-/-- The arrow of a rounded relation is rounded (4.16). -/
+/-- The arrow of a rounded relation is rounded (20.1). -/
 theorem isRoundedArrow_ofRelation {F : Subobject (S.B.carrier ⊗ R.B.carrier)}
     (h : R.IsRoundedRelation S F) : R.IsRoundedArrow S (ofRelation h) := by
   rw [isRoundedArrow_iff]
@@ -405,7 +405,7 @@ abbrev v₃ {s t t' t'' : S} {Γ : List S} :
     Term (apSignature src tgt) (t'' :: t' :: t :: s :: Γ) s :=
   .var (.succ (.succ (.succ .zero)))
 
-/-- The sequents of §5.4.4 on one sort. -/
+/-- The sequents of §26.4 on one sort. -/
 inductive SortAxiom
   /-- `⊤ ⊢_a a ≤ a`. -/
   | refl
@@ -426,7 +426,7 @@ inductive SortAxiom
   /-- Interpolation, converse, `∃c [ρ(a, c) ∧ ρ(c, b)] ⊢ ρ(a, b)`. -/
   | compose
 
-/-- The sequents of §5.4.5 on one edge. -/
+/-- The sequents of §26.5 on one edge. -/
 inductive EdgeAxiom
   /-- `⊤ ⊢_b ∃c m(b, c)`. -/
   | inhabited
@@ -441,7 +441,7 @@ inductive EdgeAxiom
   /-- `∃a, d [ρ(a, b) ∧ m(a, d) ∧ σ(c, d)] ⊢ m(b, c)`. -/
   | unround
 
-/-- The axiom sequents: those of §5.4.4 on every sort, and those of §5.4.5 on every edge. -/
+/-- The axiom sequents: those of §26.4 on every sort, and those of §26.5 on every edge. -/
 inductive ApAxiom (S E : Type)
   | sort (a : SortAxiom) (s : S)
   | edge (a : EdgeAxiom) (e : E)
@@ -509,7 +509,7 @@ def apConclusion : (a : ApAxiom S E) → Formula (apSignature src tgt) (apCtx sr
   | .edge .unround e => edgeF e v₁ v₀
 
 /-- The approximation diagram theory. With one sort and no edges it is the approximation
-signature of §5.4.4; with two sorts and one edge it is the rounded-map signature of §5.4.5. -/
+signature of §26.4; with two sorts and one edge it is the rounded-map signature of §26.5. -/
 @[reducible] def apTheory : Theory where
   toSignature := apSignature src tgt
   Axiom := ApAxiom S E
@@ -623,7 +623,7 @@ theorem factors_ex {Γ : List S} {s : S} (φ : Formula (apSignature src tgt) (s 
   · intro h
     exact h.map fun S e ⟨r, hr⟩ => ⟨lift (e ≫ w) r, lift_fst .., hr⟩
 
-/-- The sequents of §5.4.4 at generalized elements. The converse sequent of interpolation is
+/-- The sequents of §26.4 at generalized elements. The converse sequent of interpolation is
 read without its existential premise. -/
 structure SortLaws : Prop where
   refl : ∀ (s : S) ⦃T : C⦄ (a : T ⟶ M.carrier s), Le M s a a
@@ -639,7 +639,7 @@ structure SortLaws : Prop where
     Locally T (fun _ x => ∃ c, Ap M s (x ≫ a) c ∧ Ap M s c (x ≫ b))
   compose : ∀ (s : S) ⦃T : C⦄ {a b c : T ⟶ M.carrier s}, Ap M s a c → Ap M s c b → Ap M s a b
 
-/-- The sequents of §5.4.5 at generalized elements. The converse sequent of roundedness is
+/-- The sequents of §26.5 at generalized elements. The converse sequent of roundedness is
 read without its existential premise. -/
 structure EdgeLaws : Prop where
   inhabited : ∀ (e : E) ⦃T : C⦄ (b : T ⟶ M.carrier (src e)),
@@ -1091,7 +1091,7 @@ theorem relation_toPresentation (s : S) : (toPresentation ρ L s).relation = apM
   Family.eq_of_holds_iff fun _ a b => ((toPresentation ρ L s).relation_holds a b).trans
     ((approx_toPresentation L s a b).trans (factors_apMatrix s a b).symm)
 
-/-- The edge relation of a structure satisfying the sequents of §5.4.5 is rounded. The converse
+/-- The edge relation of a structure satisfying the sequents of §26.5 is rounded. The converse
 roundedness sequent is not needed: it follows from monotonicity and lower closure. -/
 theorem isRoundedRelation_edgeMatrix (EL : EdgeLaws M) (e : E) :
     (toPresentation ρ L (src e)).IsRoundedRelation (toPresentation ρ L (tgt e))
@@ -1111,7 +1111,7 @@ theorem isRoundedRelation_edgeMatrix (EL : EdgeLaws M) (e : E) :
       (factors_edgeMatrix e _ _).mpr had, (approx_toPresentation L _ _ _).mpr hcd⟩
 
 variable (ρ σ M) in
-/-- A structure is searchable when it satisfies the sequents of §5.4.4, its carriers are
+/-- A structure is searchable when it satisfies the sequents of §26.4, its carriers are
 `Σ`-overt and its positive relations are `Σ`-classified. -/
 structure IsSearchable : Prop where
   sortLaws : SortLaws M
@@ -1322,7 +1322,7 @@ theorem edge_ofDiagram {e : E} {T : C} (b : T ⟶ (R (src e)).pres.B.carrier)
   exact (holds_pull _ _ _).trans (Iff.of_eq (congrArg (relation (m e)).Factors e'))
 
 omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
-/-- The presentations satisfy the sequents of §5.4.4 by (4.11). -/
+/-- The presentations satisfy the sequents of §26.4 by (19.1). -/
 theorem sortLaws_ofDiagram : SortLaws (ofDiagram R m) where
   refl s _ a := (le_ofDiagram R m a a).mpr ((R s).pres.B.refl a)
   trans s _ _ _ _ h₁ h₂ := (le_ofDiagram R m _ _).mpr
@@ -1344,7 +1344,7 @@ theorem sortLaws_ofDiagram : SortLaws (ofDiagram R m) where
     (Approx.trans ((ap_ofDiagram R m _ _).mp h₁) ((ap_ofDiagram R m _ _).mp h₂))
 
 omit [∀ X : C, Max (Subobject X)] [∀ X : C, Bot (Subobject X)] in
-/-- The arrows satisfy the sequents of §5.4.5: their relations are rounded (4.16). -/
+/-- The arrows satisfy the sequents of §26.5: their relations are rounded (20.1). -/
 theorem edgeLaws_ofDiagram : EdgeLaws (ofDiagram R m) where
   inhabited e _ b := ((isRoundedRelation_relation (m e)).inhabited b).map fun _ _ ⟨c, hc⟩ =>
     ⟨c, (edge_ofDiagram R m _ _).mpr hc⟩

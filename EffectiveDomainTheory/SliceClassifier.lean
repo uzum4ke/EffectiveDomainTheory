@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.SliceSubobjects
 
 /-!
-# The slice subobject classifier and slice dominance (§6.4.1)
+# The slice subobject classifier and slice dominance (§33.2)
 
 In `E/S` the subobject classifier is the projection `S × Ω → S`: a map over `S` into it is a
 map into `Ω`, which classifies a subobject of the underlying object, hence a subobject over

@@ -4,7 +4,7 @@ import Mathlib.CategoryTheory.Idempotents.Karoubi
 import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
 /-!
-# Split algebras as the idempotent completion of Kleisli arrows (Proposition 4.6)
+# Split algebras as the idempotent completion of Kleisli arrows (Proposition 12.2)
 
 A Kleisli arrow `P → D Q` extends to the algebra map `μ_Q ∘ D f` between free algebras,
 and restriction to principal ideals inverts the extension: the Kleisli category embeds
@@ -13,7 +13,7 @@ endomorphism splits by its fixed subobject, which is closed under the selected s
 because the endomorphism preserves them. Splitting the idempotents of the Kleisli
 category gives exactly the split algebras: `Spl(AΣ) ≃ Kar Kl(JΣ)`.
 
-The arguments are those of Definition 3.15 and Theorem 3.16, for the restricted monad.
+The arguments are those of Definition 9.5 and Theorem 9.6, for the restricted monad.
 -/
 
 noncomputable section
@@ -326,7 +326,7 @@ instance : D.karoubiToSplit.EssSurj where
             _ = _ := by simp only [h, Category.id_comp] }
     exact ⟨A, ⟨ObjectProperty.isoMk _ (X := D.karoubiToSplit.obj A) (Y := X) i⟩⟩
 
-/-- Proposition 4.6: `Spl(AΣ) ≃ Kar Kl(JΣ)`, with the actual arrows transported between
+/-- Proposition 12.2: `Spl(AΣ) ≃ Kar Kl(JΣ)`, with the actual arrows transported between
 splittings. -/
 def splitCompletionEquiv : D.KaroubiKleisli ≌ D.SplitCategory := by
   letI : D.karoubiToSplit.IsEquivalence :=

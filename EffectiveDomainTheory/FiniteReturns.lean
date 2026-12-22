@@ -3,7 +3,7 @@ import EffectiveDomainTheory.ChainSuprema
 import EffectiveDomainTheory.StrongLifting
 
 /-!
-# Exact finite returns (Definition 6.18 and Lemma 6.19)
+# Exact finite returns (Definition 34.8 and Lemma 34.9)
 
 Let `f : X → L_Σ(Y + X)` be an arbitrary arrow of the ambient topos. Its partial map has two
 branches: `f` *returns* `y` at `x` when `f x = η(inl y)` (`FiniteReturns.Returns`), and
@@ -15,14 +15,14 @@ branches: `f` *returns* `y` at `x` when `f x = η(inl y)` (`FiniteReturns.Return
   (`FiniteSums.IsDisjointUnion.isDecidable_left`), hence Σ-classified, so both branches are
   Σ-classified (`exitDomain_admissible`, `stepDomain_admissible`), and the domain of `f` is
   their disjoint union (`extent_isDisjointUnion`).
-* **The exact return object (Definition 6.18).** Recursion on the subobjects of `X × Y`, that is
+* **The exact return object (Definition 34.8).** Recursion on the subobjects of `X × Y`, that is
   iteration in the power object `P(X × Y)`, gives `R ⊆ N × (X × Y)` (`FiniteReturns.returns`) with
   `R₀(x, y) ⇔ f x = η(inl y)` and `R_{n+1}(x, y) ⇔ ∃x'. f x = η(inr x') ∧ R_n(x', y)`
   (`returnsIn_zero`, `returnsIn_succ`); these clauses determine it (`returns_unique`). The total
   object `ℛ` of the family (`returnObject`) has the length, the source `ρ` and the output `v`
   (`length`, `source`, `output`). Its fibre over `0` is `P_Y` (`exitPoint_isPullback`) and its
   fibre over `n + 1` is the pullback `P_X ×_{ν, X} R_n` (`stepPoint_isPullback`).
-* **Classified finite return (Lemma 6.19).** Every `ρ_n` is a monomorphism, uniformly in `n`
+* **Classified finite return (Lemma 34.9).** Every `ρ_n` is a monomorphism, uniformly in `n`
   (`mono_lengthSource`), and is Σ-classified (`returnDomain_admissible`). Different return
   lengths have disjoint domains (`returnsIn_length_unique`). So the dependent sum
   `D_f = Σ_n R_n(f)` has a monomorphism to `X` (`mono_source`), which is Σ-classified by the
@@ -324,7 +324,7 @@ theorem factors_continuesLocus {Q : C} (a b : Q ⟶ X) (w : T ⟶ Q) :
 
 end Branches
 
-/-! ## Definition 6.18: the exact return object -/
+/-! ## Definition 34.8: the exact return object -/
 
 section Recursion
 
@@ -451,7 +451,7 @@ theorem returns_unique (R : Subobject (𝒩.N ⊗ (X ⊗ Y)))
 
 end Recursion
 
-/-! ## Lemma 6.19: the classified finite return -/
+/-! ## Lemma 34.9: the classified finite return -/
 
 section Classified
 

@@ -4,7 +4,7 @@ import EffectiveDomainTheory.RelativeNative
 import EffectiveTopos.Topos.Partiality.HaltingSeparation
 
 /-!
-# Countable carriers need not be searchable (Part I, Example 5.21)
+# Countable carriers need not be searchable (Example 28.1)
 
 The manuscript: "Let `S ⊆ N` be an external non-c.e. subset and give it the partitioned naming
 map `s ↦ s` in `Eff`. Its inclusion `j : S → N` is tracked, and equality of a name `j(s)` with
@@ -29,7 +29,7 @@ Upstream supplies c.e. sets (`Partiality.Recognizes`) and the non-c.e. co-haltin
   `NativeComparison.rawSubsetIso`: it is isomorphic to the relative `X_S` at `K₁`.
 * `NativeComparison.recognizes_of_overt` and `ce_of_overt`: if `rawSubset S` is overt in `Eff`,
   then `S` is c.e. in upstream's sense.
-* `NativeComparison.coHalting_not_overt`: **Example 5.21.** The modest countable object
+* `NativeComparison.coHalting_not_overt`: **Example 28.1.** The modest countable object
   `{n | n·n↑}` with naming `s ↦ s` is not overt in `Eff`.
 -/
 
@@ -242,7 +242,7 @@ theorem exists_graph :
   · exact (image_le_iff_exists_map _ _).mpr ⟨_, graph_fst_inclusion p S⟩
   · exact (image_le_iff_exists_map _ _).mpr ⟨_, graphSection_snd p S⟩
 
-/-- **Example 5.21, relative form.** If `X_S` is overt, then `n ↦ ∃ s ∈ S, j(s) = n` is a
+/-- **Example 28.1, relative form.** If `X_S` is overt, then `n ↦ ∃ s ∈ S, j(s) = n` is a
 Σ-predicate on `N`: the subobject `S ↪ N` is Σ-classified. -/
 theorem semidecidable_of_overt
     (h : Overt truthRepresentation (sigmaTruth.{u, v} p)
@@ -273,7 +273,7 @@ theorem exists_hit_of_overt
 
 end Relative
 
-/-! ## Example 5.21 in `Eff` -/
+/-! ## Example 28.1 in `Eff` -/
 
 namespace NativeComparison
 
@@ -443,7 +443,7 @@ theorem rawSubobject_coHalting : rawSubobject.{v} coHalting = diagonalHalting.{v
     obtain ⟨_, -, hfalse⟩ := hb x.down ⟨rfl, hd⟩
     exact hfalse
 
-/-- **Example 5.21** (countable carriers need not be searchable). The co-halting set with the
+/-- **Example 28.1** (countable carriers need not be searchable). The co-halting set with the
 partitioned naming map `s ↦ s` is a modest countable object of `Eff` that is not overt. -/
 theorem coHalting_not_overt :
     ¬ Overt truthRepresentation semidecidableTruth.{v}

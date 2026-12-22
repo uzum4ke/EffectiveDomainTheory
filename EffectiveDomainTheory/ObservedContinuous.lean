@@ -5,26 +5,26 @@ import Mathlib.CategoryTheory.Idempotents.Karoubi
 import Mathlib.Tactic.TFAE
 
 /-!
-# Continuous effective dcpos (§4.6: Theorems 4.24 and 4.26)
+# Continuous effective dcpos (§16: Theorems 16.5 and 16.7)
 
-A semantic dcpo is continuous when its supremum map has a left adjoint `⇓_D` (§4.6; M2's
-`IsContinuous`, with interpolation, Lemma 4.23, as `Ideal.interpolate`).
+A semantic dcpo is continuous when its supremum map has a left adjoint `⇓_D` (§16;
+`Ideal.IsContinuous`, with interpolation, Lemma 16.4, as `Ideal.interpolate`).
 
-*Theorem 4.24.* For an effective dcpo `D` the following are equivalent:
+*Theorem 16.5.* For an effective dcpo `D` the following are equivalent:
 1. its underlying dcpo is continuous;
 2. `sup_D` has a left adjoint in `OPre_Σ(E)`, `⇓_D ⊣ sup_D ⊣ y_D`;
 3. `D` is an effective retract `D ⇄ T̂P` whose idempotent is deflationary, that is, `D` is
    (isomorphic to) the splitting of a deflationary idempotent on a free `T̂`-algebra.
 
-For continuous `D` the observations satisfy `U†(⇓x) = U(x)` (4.7). This is Scott openness at
+For continuous `D` the observations satisfy `U†(⇓x) = U(x)` (16.2). This is Scott openness at
 `x = sup ⇓x`, so `⇓_D` preserves observations. Interpolation makes it preserve directed
 suprema, so `⇓_D` and `sup_D` are effective maps with `⇓ sup ≤ id`. Conversely, a retract of
-a free algebra is continuous by M2's retract argument, whether or not the idempotent is
+a free algebra is continuous by the retract argument of §9, whether or not the idempotent is
 deflationary.
 
-*Theorem 4.26.* Finite limits split idempotents (the equalizer of `e` and `id`,
-Proposition 4.19). The comparison `J : Kl(T̂) → EDcpo_Σ` is fully faithful and locally
-ordered (Theorem 4.21). Splitting `J(p)` for each `(P, p)` in `Kar Kl(T̂)` gives a fully
+*Theorem 16.7.* Finite limits split idempotents (the equalizer of `e` and `id`,
+Proposition 15.5). The comparison `J : Kl(T̂) → EDcpo_Σ` is fully faithful and locally
+ordered (Theorem 16.2). Splitting `J(p)` for each `(P, p)` in `Kar Kl(T̂)` gives a fully
 faithful, locally ordered functor `Kar Kl(T̂) → Cont_Σ(E)`. It is essentially surjective
 because every continuous `D` splits `⇓_D ∘ sup_D` on `T̂D`.
 -/
@@ -44,11 +44,11 @@ variable [MonoidalClosed C] {Ω Γ Δ : C} {ρ : SubobjectRepresentableBy Ω} {�
 
 namespace EffectiveDcpo
 
-/-! ## Theorem 4.24 -/
+/-! ## Theorem 16.5 -/
 
 variable (D : EffectiveDcpo ρ σ) (h : Ideal.IsContinuous (dcpo D))
 
-/-- (4.7): `U†(⇓x) = U(x)` for `U ∈ O_D`, Scott openness at `x = sup ⇓x`. -/
+/-- (16.2): `U†(⇓x) = U(x)` for `U ∈ O_D`, Scott openness at `x = sup ⇓x`. -/
 theorem dagger_approximation {U : Γ ⟶ (Upper.obj D.A.carrier).carrier}
     (hU : D.A.obs.Factors U) :
     U ≫ dagger D.A.carrier ≫ comap (Ideal.approximation (dcpo D) h.ideal) = U := by
@@ -57,7 +57,7 @@ theorem dagger_approximation {U : Γ ⟶ (Upper.obj D.A.carrier).carrier}
   change (U ≫ dagger (dcpo D).A) ≫ _ = _
   rw [← hs, Category.assoc, ← comap_comp, h.reconstruct, comap_id, Category.comp_id]
 
-/-- `⇓_D : D → T̂D` preserves observations, by (4.7). -/
+/-- `⇓_D : D → T̂D` preserves observations, by (16.2). -/
 def approximationHom : D.A ⟶ (ObservedPreorder.completionMonad.free.obj D.A).A :=
   ⟨Ideal.approximation (dcpo D) h.ideal, fun _ W hW => by
     obtain ⟨U, hU, rfl⟩ := (factors_daggerObs _).mp hW
@@ -90,7 +90,7 @@ theorem continuous_of_retract {P : ObservedPreorder ρ σ}
   Ideal.continuous_of_free_retract (P := P.carrier) (s := dcpoMap s) (q := dcpoMap q)
     (Monad.Algebra.Hom.ext (congrArg (fun k => k.f.map) hsq))
 
-/-- Theorem 4.24 (continuous recognition). -/
+/-- Theorem 16.5 (continuous recognition). -/
 theorem continuous_tfae : List.TFAE
     [Ideal.IsContinuous (dcpo D),
       ∃ t : D.A ⟶ (ObservedPreorder.completionMonad.free.obj D.A).A, IsAdjoint t.map D.a.map,
@@ -154,7 +154,7 @@ theorem Splitting.transport_back (s : Splitting e) (t : Splitting d) (g : s.obj 
 
 end Splitting
 
-/-! ## Theorem 4.26 -/
+/-! ## Theorem 16.7 -/
 
 variable (ρ σ) in
 /-- `Cont_Σ(E)`: effective dcpos with continuous underlying dcpo. -/
@@ -277,7 +277,7 @@ instance : (karoubiToContinuous (ρ := ρ) (σ := σ)).EssSurj where
             _ = _ := by simp only [h, Category.id_comp] }
     exact ⟨A, ⟨ObjectProperty.isoMk _ (X := karoubiToContinuous.obj A) (Y := D) i⟩⟩
 
-/-- Theorem 4.26 (idempotent-completion description): `Kar Kl(T̂) ≃ Cont_Σ(E)`. -/
+/-- Theorem 16.7 (idempotent-completion description): `Kar Kl(T̂) ≃ Cont_Σ(E)`. -/
 def continuousEquiv : Karoubi (ObservedKleisli ρ σ) ≌ ContinuousEffectiveDcpo ρ σ := by
   letI : (karoubiToContinuous (ρ := ρ) (σ := σ)).IsEquivalence :=
     ⟨karoubiToContinuousFullyFaithful.faithful, karoubiToContinuousFullyFaithful.full,
@@ -289,7 +289,7 @@ instance {A B : Karoubi (ObservedKleisli ρ σ)} : Preorder (A ⟶ B) where
   le_refl f := le_refl f.f
   le_trans _ _ _ h k := le_trans h k
 
-/-- Theorem 4.26: the equivalence is locally ordered. -/
+/-- Theorem 16.7: the equivalence is locally ordered. -/
 theorem karoubiToContinuous_order {A B : Karoubi (ObservedKleisli ρ σ)} (f g : A ⟶ B) :
     karoubiToContinuous.map f ≤ karoubiToContinuous.map g ↔ f ≤ g := by
   constructor

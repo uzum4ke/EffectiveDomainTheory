@@ -2,7 +2,7 @@ import EffectiveDomainTheory.SliceClosed
 import EffectiveDomainTheory.OmegaEnrichment
 
 /-!
-# Reindexing between slices (§6.4.1)
+# Reindexing between slices (§33.2)
 
 For `u : T → S`, pullback `u* : E/S → E/T` has the left adjoint `Σ_u : E/T → E/S`, composition
 with `u`. A generalized element of `u* X` at a stage `B` over `T` is a generalized element of

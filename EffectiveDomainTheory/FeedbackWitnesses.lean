@@ -2,9 +2,9 @@ import EffectiveDomainTheory.FeedbackTransformers
 import EffectiveDomainTheory.RecursionWitnesses
 
 /-!
-# Realized evidence for feedback (§6.5.5, Corollary 6.24, the realizability clause)
+# Realized evidence for feedback (§34.5, Corollary 34.14, the realizability clause)
 
-"In a realizability presentation, the witness translations of Section 5.3 retain the finite path
+"In a realizability presentation, the witness translations of §25 retain the finite path
 and the terminal observation witness."
 
 In any setting, `TraceHistory.pathMap` is the partial map `(n, x) ↦ y` defined by the complete
@@ -19,7 +19,7 @@ partitioned, hence projective. `Relative.FeedbackEvidence f q` consists of
 * a stream over these hits which presents the observation of the final output (`terminal`).
 
 It exists for every `f` and `q` (`Relative.exists_feedbackEvidence`). The witness translations of
-§5.3 combine the two streams by guarded flattening, and dovetail the result with `N`
+§25 combine the two streams by guarded flattening, and dovetail the result with `N`
 (`FeedbackEvidence.stream`). **This stream presents the positive observation `(Tr^U(f))* u` at `x`**
 (`FeedbackEvidence.stream_presents`), and **its hits correspond by mutually inverse tracked maps to
 a finite path with a witness for the observation of its returned value**
@@ -250,7 +250,7 @@ variable {hb f q} (E : FeedbackEvidence hb f q)
 with the number of interface states. -/
 def stream : P ⟶ streams.{u, v} p := dovetail (guardedFlatten E.path E.terminal)
 
-/-- **The witness translations of §5.3 retain the finite path and the terminal observation
+/-- **The witness translations of §25 retain the finite path and the terminal observation
 witness**: the hits of the combined stream are the hits of the terminal stream over the successful
 paths, by mutually inverse tracked maps. -/
 def witnessIso : hitAssembly E.stream ≅ hitAssembly E.terminal :=
@@ -354,7 +354,7 @@ theorem stream_presents : streamClassifier E.stream = (Subobject.pullback q).obj
 
 end FeedbackEvidence
 
-/-- **Corollary 6.24, realizability clause.** Initial states and positive observations have a
+/-- **Corollary 34.14, realizability clause.** Initial states and positive observations have a
 projective presentation. Over every such presentation there is evidence, consisting of a stream for
 the finite successful paths and a stream for the terminal observation, whose combined stream
 presents the positive observation of feedback; its hits are the pairs of a finite path and a witness

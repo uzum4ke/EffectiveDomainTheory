@@ -2,17 +2,17 @@ import EffectiveDomainTheory.FinitePaths
 import EffectiveDomainTheory.AlgebraElgot
 
 /-!
-# Coproduct feedback and the execution formula (§6.5.5, Theorem 6.22)
+# Coproduct feedback and the execution formula (§34.5, Theorem 34.12)
 
 `KΣ = Kl(L_Σ | AΣ)` is the Kleisli category of the lifted monad on computational algebras. Its
 finite coproducts are those of `AΣ`, with the injections followed by the monad unit
 (`kleisliCoproducts`).
 
 * **The trace.** `(KΣ, +, 0)` has a symmetric trace (`AlgebraTrace.executionTrace`), given by
-  (6.17): `Tr^U(f) = [η_Y, (f ι_U)‡]⋆ f ι_X` (`AlgebraTrace.executionTrace_of`). It comes from the
-  Conway–trace correspondence applied to the complete Elgot operation of Theorem 6.20.
+  (34.9): `Tr^U(f) = [η_Y, (f ι_U)‡]⋆ f ι_X` (`AlgebraTrace.executionTrace_of`). It comes from the
+  Conway–trace correspondence applied to the complete Elgot operation of Theorem 34.10.
 * **The execution formula.** For `f : X + U → L_Σ(Y + U)` in `E` let `d, a, b, c` be the branches
-  `X ⇀ Y`, `X ⇀ U`, `U ⇀ U` and `U ⇀ Y`. The trace is the supremum (6.18)
+  `X ⇀ Y`, `X ⇀ U`, `U ⇀ U` and `U ⇀ Y`. The trace is the supremum (34.10)
   `Tr^U(f) = d ∨ ⋁ₙ c ∘ bⁿ ∘ a` in the extension order (`FiniteReturns.traceMap_extLE_iff`), where
   the domain is the union of the domains (`FiniteReturns.extent_traceMap`) and the value on each
   summand is the value of that summand. The summands have disjoint domains
@@ -52,7 +52,7 @@ variable {𝒩 : NumeralObject C} (hD : IsDominance ρ σ) (hb : σ.Factors (Tru
 variable (hN : Overt ρ σ 𝒩.N) [HasFiniteCoproducts C]
 variable (f : X ⨿ U ⟶ (L (Y ⨿ U)).obj)
 
-/-- (6.17) in `E`: `Tr^U(f) = [η_Y, (f ι_U)‡]⋆ f ι_X`. -/
+/-- (34.9) in `E`: `Tr^U(f) = [η_Y, (f ι_U)‡]⋆ f ι_X`. -/
 def traceMap : X ⟶ (L Y).obj :=
   (coprod.inl ≫ f) ≫ bind hD L (coprod.desc (L Y).defined (iterate hD hb hN (coprod.inr ≫ f)))
 
@@ -135,7 +135,7 @@ theorem traceMap_cases {x : T ⟶ X} {y : T ⟶ Y}
     obtain ⟨n, hn⟩ := (iterate_value hD hb hN _ u (e ≫ y)).mp k.symm
     exact h₂ e n ((loopMap_value hD hb f n (e ≫ x) (e ≫ y)).mpr ⟨u, hu, hn⟩)
 
-/-- **The execution formula (6.18), domains**: the domain of the trace is the union of the domain
+/-- **The execution formula (34.10), domains**: the domain of the trace is the union of the domain
 of `d` and of the domains of the composites `c ∘ bⁿ ∘ a`. -/
 theorem extent_traceMap : Partial.extent (traceMap hD hb hN f) =
     Truth.disj ρ (Partial.extent (branchD hD hb f))
@@ -156,7 +156,7 @@ theorem extent_traceMap : Partial.extent (traceMap hD hb hN f) =
       obtain ⟨y, hy⟩ := (Partial.factors_extent _ _).mp hn
       exact (Partial.factors_extent _ _).mpr ⟨y, traceMap_of_loop hD hb hN f hy⟩
 
-/-- **The execution formula (6.18)**: `Tr^U(f) = d ∨ ⋁ₙ c ∘ bⁿ ∘ a` is the supremum in the
+/-- **The execution formula (34.10)**: `Tr^U(f) = d ∨ ⋁ₙ c ∘ bⁿ ∘ a` is the supremum in the
 extension order of partial maps. -/
 theorem traceMap_extLE_iff (t : X ⟶ (L Y).obj) :
     ExtLE (traceMap hD hb hN f) t ↔
@@ -181,7 +181,7 @@ theorem traceMap_extLE_iff (t : X ⟶ (L Y).obj) :
       have k := h₂ _ _ h
       rwa [lift_snd_assoc] at k
 
-/-- **The summands of (6.18) are disjoint**: a direct exit excludes a path through the
+/-- **The summands of (34.10) are disjoint**: a direct exit excludes a path through the
 interface. -/
 theorem direct_loop_disjoint {n : T ⟶ 𝒩.N} {x : T ⟶ X} {y y' : T ⟶ Y}
     (h : x ≫ branchD hD hb f = y ≫ (L Y).defined)
@@ -189,7 +189,7 @@ theorem direct_loop_disjoint {n : T ⟶ 𝒩.N} {x : T ⟶ X} {y y' : T ⟶ Y}
   obtain ⟨u, hu, -⟩ := (loopMap_value hD hb f n x y').mp h'
   exact exit_next_disjoint hD hb _ h hu
 
-/-- **The summands of (6.18) are disjoint**: the length of a path is determined by its start. -/
+/-- **The summands of (34.10) are disjoint**: the length of a path is determined by its start. -/
 theorem loop_length_unique {n m : T ⟶ 𝒩.N} {x : T ⟶ X} {y y' : T ⟶ Y}
     (h : lift n x ≫ loopMap 𝒩 hD hb f = y ≫ (L Y).defined)
     (h' : lift m x ≫ loopMap 𝒩 hD hb f = y' ≫ (L Y).defined) : n = m := by
@@ -230,18 +230,18 @@ variable [HasFiniteCoproducts C] [HasFiniteCoproducts (doctrine ρ σ).Algebra]
 variable {X Y Z U P Q X' : (doctrine ρ σ).Algebra}
 
 variable (L) in
-/-- **Theorem 6.22: the execution trace of `(KΣ, +, 0)`.** -/
+/-- **Theorem 34.12: the execution trace of `(KΣ, +, 0)`.** -/
 def executionTrace : letI := (kleisliCoproducts (algebraMonad hD L)).monoidal
     letI := (kleisliCoproducts (algebraMonad hD L)).symmetric
     SymmetricTrace (Kleisli (algebraMonad hD L)) :=
   (AlgebraIteration.completeElgot L hD hb hN).kleisliTrace
 
-/-- The right side of (6.17), as a morphism of algebras. -/
+/-- The right side of (34.9), as a morphism of algebras. -/
 def traceHom (f : X ⨿ U ⟶ (algebraMonad hD L).obj (Y ⨿ U)) : X ⟶ (algebraMonad hD L).obj Y :=
   coprod.inl ≫ f ≫ kleisliExt (algebraMonad hD L) (coprod.desc ((algebraMonad hD L).η.app Y)
     (iterateHom hD hb hN (coprod.inr ≫ f)))
 
-/-- (6.17): `Tr^U(f) = [η_Y, (f ι_U)‡]⋆ f ι_X`. -/
+/-- (34.9): `Tr^U(f) = [η_Y, (f ι_U)‡]⋆ f ι_X`. -/
 theorem executionTrace_of (f : X ⨿ U ⟶ (algebraMonad hD L).obj (Y ⨿ U)) :
     (letI := (kleisliCoproducts (algebraMonad hD L)).monoidal;
       letI := (kleisliCoproducts (algebraMonad hD L)).symmetric;
@@ -289,7 +289,7 @@ theorem traceHom_arrow (f : X ⨿ U ⟶ (algebraMonad hD L).obj (Y ⨿ U)) :
   rw [e, bind_desc_arrow' hD hb, eta_f_arrow, iterateHom_arrow, traceMap, inl_carrierMap,
     inr_carrierMap]
 
-/-- **The execution formula (6.18) on `KΣ`**: on the underlying partial maps the trace is the
+/-- **The execution formula (34.10) on `KΣ`**: on the underlying partial maps the trace is the
 supremum `d ∨ ⋁ₙ c ∘ bⁿ ∘ a`. -/
 theorem traceHom_extLE_iff (f : X ⨿ U ⟶ (algebraMonad hD L).obj (Y ⨿ U))
     (t : X.A.carrier ⟶ (L Y.A.carrier).obj) : ExtLE (traceHom hD hb hN f).f.arrow t ↔
@@ -298,7 +298,7 @@ theorem traceHom_extLE_iff (f : X ⨿ U ⟶ (algebraMonad hD L).obj (Y ⨿ U))
   rw [traceHom_arrow]
   exact traceMap_extLE_iff hD hb hN _ t
 
-/-- The domain of the trace on `KΣ` is the union of the disjoint domains of (6.18). -/
+/-- The domain of the trace on `KΣ` is the union of the disjoint domains of (34.10). -/
 theorem extent_traceHom (f : X ⨿ U ⟶ (algebraMonad hD L).obj (Y ⨿ U)) :
     Partial.extent (traceHom hD hb hN f).f.arrow =
       Truth.disj ρ (Partial.extent (branchD hD hb (carrierMap hD hb f)))
@@ -350,8 +350,8 @@ def enter : (doctrine ρ σ).productAlgebra (entries L hD X Y U) (solutions L hD
     solutions L hD X Y :=
   curry (hasProducts σ) (enterValue L hD X Y U)
 
-/-- **Theorem 6.22: the trace is an algebra morphism**
-`[X + U, L_Σ(Y + U)]Σ → [X, L_Σ Y]Σ`, by (6.17). -/
+/-- **Theorem 34.12: the trace is an algebra morphism**
+`[X + U, L_Σ(Y + U)]Σ → [X, L_Σ Y]Σ`, by (34.9). -/
 def traceMorphism : entries L hD (X ⨿ U) Y U ⟶ solutions L hD X Y :=
   (doctrine ρ σ).productLift (restrict coprod.inl ((algebraMonad hD L).obj (Y ⨿ U)))
     (restrict coprod.inr ((algebraMonad hD L).obj (Y ⨿ U)) ≫ iterationMap L hD U Y hb hN) ≫
@@ -376,7 +376,7 @@ theorem value_enter (f : T ⟶ (entries L hD X Y U).A.carrier)
   rfl
 
 omit [HasFiniteCoproducts C] in
-/-- (6.17) at generalized elements: `Tr(f)(x) = [η_Y, (f ι_U)‡]⋆ (f (ι_X x))`. -/
+/-- (34.9) at generalized elements: `Tr(f)(x) = [η_Y, (f ι_U)‡]⋆ (f (ι_X x))`. -/
 theorem value_traceMorphism (f : T ⟶ (entries L hD (X ⨿ U) Y U).A.carrier)
     (x : T ⟶ X.A.carrier) :
     solValue hD (f ≫ (traceMorphism L hD hb hN X Y U).f.arrow) x =
@@ -527,7 +527,7 @@ def traceWith (f : (doctrine ρ σ).productAlgebra P (X ⨿ U) ⟶ (algebraMonad
   uncurry (curry (hasProducts σ) f ≫ traceMorphism L hD hb hN X Y U)
 
 omit [HasFiniteCoproducts C] in
-/-- **Theorem 6.22: the trace is stable under substitution in parameters.** -/
+/-- **Theorem 34.12: the trace is stable under substitution in parameters.** -/
 theorem traceWith_substitute (h : Q ⟶ P)
     (f : (doctrine ρ σ).productAlgebra P (X ⨿ U) ⟶ (algebraMonad hD L).obj (Y ⨿ U)) :
     traceWith hD hb hN (mapLeft h (X ⨿ U) ≫ f) = mapLeft h X ≫ traceWith hD hb hN f := by

@@ -2,7 +2,7 @@ import EffectiveDomainTheory.InverseBranches
 import EffectiveDomainTheory.FinitePaths
 
 /-!
-# Guarded running processes (Proposition 6.26)
+# Guarded running processes (Proposition 34.17)
 
 Let `f : X → L_Σ(Y + X)`, with returning branch `c_Y : P_Y ↪ X` and continuing branch
 `c_X : P_X ↪ X`, `ν : P_X → X`.
@@ -391,7 +391,7 @@ theorem stepDiagram_hasExtent {P : Subobject (𝒩.N ⊗ X)} (hE : HasExtent E P
 
 end StepFunctor
 
-/-! ## Proposition 6.26: the fixed point -/
+/-! ## Proposition 34.17: the fixed point -/
 
 section Fixed
 
@@ -401,7 +401,7 @@ theorem later_run_hasExtent : HasExtent (later ρ (stepDiagram L 𝒩 f (Run L �
   HasExtent.later ρ (stepDiagram_hasExtent (run_hasExtent L 𝒩 f)) (fun _ x => running_zero x)
     fun _ n x => running_succ n x
 
-/-- **Proposition 6.26: `Run(f) ≅ ▷_X Ψ_f(Run(f))`.** -/
+/-- **Proposition 34.17: `Run(f) ≅ ▷_X Ψ_f(Run(f))`.** -/
 def runFixed : Run L 𝒩 f ≅ later ρ (stepDiagram L 𝒩 f (Run L 𝒩 f)) :=
   (run_hasExtent L 𝒩 f).iso (later_run_hasExtent L 𝒩 f)
 
@@ -438,7 +438,7 @@ theorem fixed_hasExtent (e : E ≅ later ρ (stepDiagram L 𝒩 f E)) :
       ((exists_later_succ_iff ρ n x).trans (hs.factors_iff n x).symm)
   rwa [← k]
 
-/-- **Proposition 6.26: uniqueness.** For every `E` with `E ≅ ▷_X Ψ_f(E)` there is exactly one
+/-- **Proposition 34.17: uniqueness.** For every `E` with `E ≅ ▷_X Ψ_f(E)` there is exactly one
 isomorphism `Run(f) ≅ E`, and it respects the fixed-object structures. -/
 theorem run_unique (e : E ≅ later ρ (stepDiagram L 𝒩 f E)) : ∃ φ : Run L 𝒩 f ≅ E,
     φ.hom ≫ e.hom = (runFixed L 𝒩 f).hom ≫ laterMap ρ (stepDiagramMap L 𝒩 f φ.hom) ∧

@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.InverseSums
 
 /-!
-# Inverse diagrams with an extent (§6.5.7)
+# Inverse diagrams with an extent (§34.7)
 
 The stages of a running process are subobjects of the object of states. An inverse diagram `A` over
 `X` *has extent* `P ⊆ N × X` (`InverseDiagram.HasExtent`) when an element of `A` is determined by

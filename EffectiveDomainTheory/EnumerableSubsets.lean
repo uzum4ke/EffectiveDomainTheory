@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.FunctionObject
 
 /-!
-# The object of enumerable subsets (§6.1.2)
+# The object of enumerable subsets (§30.2)
 
-The completion of §6.1 applies to the overt poset `Fin(N)` of finite decidable subsets of `N`,
+The completion of §30 applies to the overt poset `Fin(N)` of finite decidable subsets of `N`,
 ordered by inclusion (`EnumerableSubsets.basis`). It is a positive basis: overt, with a decidable,
 hence `Σ`-classified, inclusion order (`EnumerableSubsets.isPositiveBasis`).
 
@@ -18,7 +18,7 @@ hence `Σ`-classified, inclusion order (`EnumerableSubsets.isPositiveBasis`).
   by bounding finitely many witnesses), and `A = ⋃{B | B ⊆ A}`
   (`EnumerableSubsets.finSubsets`, `EnumerableSubsets.mem_union_finSubsets`). Directed unions
   become unions (`EnumerableSubsets.mem_union_sup`).
-* **`W ≅ Σ^N`** (Proposition 4.49; `EnumerableSubsets.pointsIso`, with
+* **`W ≅ Σ^N`** (Proposition 21.1; `EnumerableSubsets.pointsIso`, with
   `EnumerableSubsets.sigmaPowerIso` reading `Σ^N ⊆ Ω^N` as the exponential). **Membership of a
   finite set is a finite conjunction of its element-membership predicates**
   (`EnumerableSubsets.finSubsets_points`); **conversely singleton tests recover the latter**:
@@ -92,7 +92,7 @@ abbrev observed (hD : IsDominance ρ σ) : ObservedDcpo ρ σ where
   isObservation := (pres ρ 𝒩).obs_isObservation hD
   scott _ U hU := (((pres ρ 𝒩).factors_obs_iff U).mp hU).1
 
-/-- `W` is the observed rounded completion of `(Fin(N), y)` (Lemma 4.39). -/
+/-- `W` is the observed rounded completion of `(Fin(N), y)` (Lemma 19.7). -/
 theorem observed_eq (hD : IsDominance ρ σ) : observed σ 𝒩 hD = (pres ρ 𝒩).observed hD := rfl
 
 theorem pres_locus : (pres ρ 𝒩).locus = ⊤ :=
@@ -372,7 +372,7 @@ section Points
 variable (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ)) (hN : Overt ρ σ 𝒩.N)
 
 include hbot hN in
-/-- `PtΣ(W)` is the object of `Σ`-classified ideals (Theorem 4.41). -/
+/-- `PtΣ(W)` is the object of `Σ`-classified ideals (Theorem 19.9). -/
 theorem pts_eq : pts (observed σ 𝒩 hD) = (pres ρ 𝒩).sigmaRounded σ :=
   ApproximationPresentation.points_eq hD (isSearchable 𝒩 hD hbot hN)
 
@@ -454,7 +454,7 @@ theorem pointsInv_arrow : pointsInv σ 𝒩 hD hbot hN ≫ (pts (observed σ �
   Subobject.factorThru_arrow _ _ _
 
 variable (σ) in
-/-- **`W ≅ Σ^N`** (Proposition 4.49): the effective points of `W` are the `Σ`-subsets of `N`,
+/-- **`W ≅ Σ^N`** (Proposition 21.1): the effective points of `W` are the `Σ`-subsets of `N`,
 by `I ↦ ⋃I` with inverse `A ↦ {B | B ⊆ A}`. -/
 def pointsIso : (pts (observed σ 𝒩 hD) : C) ≅ (sigmaPower σ 𝒩.N : C) where
   hom := pointsHom σ 𝒩 hD hbot hN

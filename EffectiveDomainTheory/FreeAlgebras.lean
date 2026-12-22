@@ -2,19 +2,19 @@ import EffectiveDomainTheory.SplitKaroubi
 import EffectiveDomainTheory.CompactAlgebras
 
 /-!
-# The computational free-algebra equivalence (§4.5, after Theorem 4.21)
+# The computational free-algebra equivalence (§15, after Theorem 16.2)
 
 For the computational doctrine the free-algebra equivalence is
 
   `Kl(JΣ) ≃ FreeAlg(JΣ)`,
 
-with the canonical compact comparison `JΣ K(A) ≅ A` of Proposition 4.7. This is the
-computational counterpart of `Kl(T̂) ≃ AlgED_Σ` (Theorem 4.21, `algebraicEquiv`).
+with the canonical compact comparison `JΣ K(A) ≅ A` of Proposition 12.3. This is the
+computational counterpart of `Kl(T̂) ≃ AlgED_Σ` (Theorem 16.2, `algebraicEquiv`).
 
 `FreeAlg(D)` is the full subcategory of algebras isomorphic to a free algebra. Extension
 `f ↦ f#` embeds the Kleisli category into it fully faithfully, and locally as an order
 isomorphism (`kleisliToFree_fullyFaithful`, `kleisliToFree_order`). An algebraic algebra
-(Definition 4.5) is free, and a free algebra on a separated `B` has compact part `B`, with
+(Definition 12.1) is free, and a free algebra on a separated `B` has compact part `B`, with
 `JΣ K(JΣ B) ≅ JΣ B` the compact comparison (`freeCompactsIso`, `free_compactJoin_isIso`).
 The statements hold for any ideal doctrine; `Admitted.doctrine` gives `JΣ`.
 -/
@@ -42,7 +42,7 @@ instance {A B : D.FreeAlgebraCategory} : Preorder (A ⟶ B) where
   le_refl f := le_refl f.hom
   le_trans _ _ _ h k := le_trans h k
 
-/-- An algebraic algebra (Definition 4.5) is free. -/
+/-- An algebraic algebra (Definition 12.1) is free. -/
 theorem IsAlgebraic.isFree {X : D.Algebra} (h : D.IsAlgebraic X) : D.IsFree X :=
   let ⟨P, _, e⟩ := h
   ⟨P, e⟩

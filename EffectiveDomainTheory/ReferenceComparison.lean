@@ -4,6 +4,10 @@ import EffectiveTopos.Topos.Partiality.Comparison
 /-!
 # The reference comparison of `RT(K₁, K₁)`
 
+This file is an extension: the standalone manuscript, *Synthetic Computability via Effective Domain
+Theory*, has no counterpart (see the Extensions section of `docs/standalone-index.md`). Its numbers
+refer to the earlier manuscript *Synthetic Algorithmic Information and Randomness*.
+
 §5.6 identifies `RT(K₁, K₁)` with the effective topos. Upstream `EffectiveTopos` presents `K₁`
 in two ways: by its verified machine algebra, whose exact completion is `NativeExactCompletion`,
 and by its reference Kleene algebra, whose exact completion is `ReferenceExactCompletion`. The

@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.InverseExtents
 
 /-!
-# Branching inverse diagrams (§6.5.7)
+# Branching inverse diagrams (§34.7)
 
-The step functor `Ψ_f` and the guarded entering process of Theorem 6.28 have the same form. Given
+The step functor `Ψ_f` and the guarded entering process of Theorem 34.19 have the same form. Given
 disjoint subobjects `P, Q ↪ X`, a map `ν : Q → X'` and an inverse diagram `E` over `X'`, the diagram
 
 `ΔP +_{ΔX} Σ_{ΔQ} (Δν)* E`

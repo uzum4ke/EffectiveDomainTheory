@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.StagedAlgebras
 
 /-!
-# The shift of a staged computational algebra (§6.5.6)
+# The shift of a staged computational algebra (§34.6)
 
 Let `𝔸` be a staged algebra on an inverse diagram `A` over `X`.
 

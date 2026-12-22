@@ -3,13 +3,13 @@ import EffectiveDomainTheory.RegisterRecursion
 /-!
 # Decided predicates and unbounded search
 
-The programs of Lemmas 7.22 and 7.23 are searches over staged tests. This file records the small
+The programs of Lemmas 43.1 and 43.2 are searches over staged tests. This file records the small
 calculus they need:
 
 * a predicate is **decided** in `Z` when a total `Z`-recursive test is `0` exactly where it holds
   (`Oracle.Decided`); decided predicates are closed under conjunction, disjunction, negation,
   substitution of total functions, equations and bounded universal quantification;
-* the Kleene predicate `T` of (7.5) is decided (`Registers.decided_T`);
+* the Kleene predicate `T` of (3.1) is decided (`Registers.decided_T`);
 * **search**: the least witness of a decided predicate, and any total function of it, is a partial
   `Z`-recursive function of the input (`Oracle.partrecIn_least`, `Oracle.partrecIn_leastOut`);
 * when every witness gives the same output the least witness may be replaced by any witness
@@ -162,7 +162,7 @@ namespace EffectiveDomainTheory.Registers
 
 open Oracle
 
-/-- **The Kleene predicate (7.5) is decided** on total recursive arguments. -/
+/-- **The Kleene predicate (3.1) is decided** on total recursive arguments. -/
 theorem decided_T (o : Syntax) {f g h k : ℕ → ℕ} (hf : TotalIn o.oracle f)
     (hg : TotalIn o.oracle g) (hh : TotalIn o.oracle h) (hk : TotalIn o.oracle k) :
     Decided o.oracle fun y => T o (f y) (g y) (h y) (k y) := by

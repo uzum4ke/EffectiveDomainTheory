@@ -1,10 +1,10 @@
 import EffectiveDomainTheory.FiniteQuantifiers
 
 /-!
-# Overtness of finite subsets (§6.1)
+# Overtness of finite subsets (§30)
 
 If `N` and `X` are overt, so is the object of finite subsets of `X` (`FinitePower.overt`). This
-gives the overtness of the finite data of §6.1. The manuscript obtains it from an internal
+gives the overtness of the finite data of §30. The manuscript obtains it from an internal
 enumeration of finite lists; here it is a direct induction over the steps `reach(n)`.
 
 It suffices to quantify the universal `Σ`-predicate `s(A)` on finite subsets, with `s` in the

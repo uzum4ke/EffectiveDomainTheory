@@ -4,16 +4,16 @@ import EffectiveDomainTheory.PreorderPresentations
 import EffectiveDomainTheory.Rosolini
 
 /-!
-# Searchable bases (§4.11, Proposition 4.49)
+# Searchable bases (§21, Proposition 21.1)
 
-**Proposition 4.49.** For an overt poset `B` whose order is `Σ`-classified,
+**Proposition 21.1.** For an overt poset `B` whose order is `Σ`-classified,
 
   `JΣ B ≅ Idl(B) ×_{Ω^B} Σ^B`,
 
 so the admitted ideals are exactly the semidecidable ideals (`Admitted.factors_locus_iff`,
 `Admitted.locus_eq_semidecidable`, `Admitted.isPullback`).
 
-The paragraph after Proposition 4.49 combines it with Proposition 4.7 into a basis-independent
+The paragraph after Proposition 21.1 combines it with Proposition 12.3 into a basis-independent
 criterion within the algebraic part. The algebras admitting an overt, positively ordered
 algebraic basis are exactly the algebraic ones whose compact part `K(A)` is overt and has
 `Σ`-classified order (`Admitted.hasPositiveBasis_iff`). Their presentation is the canonical map
@@ -79,7 +79,7 @@ theorem IsPositiveBasis.of_iso {P Q : OmegaCat ρ} (h : IsPositiveBasis σ P) (�
 
 namespace Admitted
 
-/-! ## Proposition 4.49 -/
+/-! ## Proposition 21.1 -/
 
 variable (σ) (B : OmegaCat ρ)
 
@@ -101,7 +101,7 @@ theorem factors_semidecidable_iff (I : Γ ⟶ (Ideal.obj B).carrier) :
   rw [semidecidable, holds_pull, factors_sigmaPower_iff,
     family_membership]
 
-/-- **Proposition 4.49.** For an overt poset `B` whose order is `Σ`-classified, an ideal is
+/-- **Proposition 21.1.** For an overt poset `B` whose order is `Σ`-classified, an ideal is
 admitted exactly when its membership is semidecidable. -/
 theorem factors_locus_iff (hD : IsDominance ρ σ) (hB : IsPositiveBasis σ B)
     (I : Γ ⟶ (Ideal.obj B).carrier) :
@@ -116,12 +116,12 @@ theorem factors_locus_iff (hD : IsDominance ρ σ) (hB : IsPositiveBasis σ B)
   simp only [ApproximationPresentation.memberFamily, Subobject.factorThru_arrow] at h
   exact h
 
-/-- **Proposition 4.49.** `JΣ B = Idl(B) ×_{Ω^B} Σ^B` as subobjects of `Idl(B)`. -/
+/-- **Proposition 21.1.** `JΣ B = Idl(B) ×_{Ω^B} Σ^B` as subobjects of `Idl(B)`. -/
 theorem locus_eq_semidecidable (hD : IsDominance ρ σ) (hB : IsPositiveBasis σ B) :
     locus σ B = semidecidable σ B :=
   eq_of_holds fun _ I => (factors_locus_iff hD hB I).trans (factors_semidecidable_iff I).symm
 
-/-- **Proposition 4.49.** The pullback square `JΣ B ≅ Idl(B) ×_{Ω^B} Σ^B`. -/
+/-- **Proposition 21.1.** The pullback square `JΣ B ≅ Idl(B) ×_{Ω^B} Σ^B`. -/
 theorem isPullback (hD : IsDominance ρ σ) (hB : IsPositiveBasis σ B) :
     ∃ π : (locus σ B : C) ⟶ (sigmaPower σ B.carrier : C),
       IsPullback π (locus σ B).arrow (sigmaPower σ B.carrier).arrow
@@ -129,7 +129,7 @@ theorem isPullback (hD : IsDominance ρ σ) (hB : IsPositiveBasis σ B) :
   rw [locus_eq_semidecidable hD hB]
   exact ⟨_, Subobject.isPullback _ _⟩
 
-/-- **Proposition 4.49.** `JΣ B` is the Ω-category of semidecidable ideals. -/
+/-- **Proposition 21.1.** `JΣ B` is the Ω-category of semidecidable ideals. -/
 def semidecidableIso (hD : IsDominance ρ σ) (hB : IsPositiveBasis σ B) :
     (doctrine ρ σ).obj B ≅ (Ideal.obj B).induced (semidecidable σ B).arrow :=
   (Ideal.obj B).inducedIso (locus_eq_semidecidable hD hB)
@@ -144,7 +144,7 @@ def HasPositiveBasis (X : (doctrine ρ σ).Algebra) : Prop :=
 
 variable {X : (doctrine ρ σ).Algebra} {t : X.A ⟶ (doctrine ρ σ).obj X.A}
 
-/-- **§4.11, after Proposition 4.49.** Combining Propositions 4.7 and 4.49: the algebras
+/-- **§21, after Proposition 21.1.** Combining Propositions 12.3 and 21.1: the algebras
 admitting an overt, positively ordered algebraic basis are exactly the algebraic ones whose
 canonical compact part `K(A)` is overt and has `Σ`-classified order. -/
 theorem hasPositiveBasis_iff (h : OmegaFunctor.IsAdjoint t X.a) :
@@ -162,7 +162,7 @@ theorem hasPositiveBasis_iff (h : OmegaFunctor.IsAdjoint t X.a) :
     exact ⟨_, (doctrine ρ σ).compacts_separated X t, hK,
       ⟨asIso ((doctrine ρ σ).compactJoinHom X t)⟩⟩
 
-/-- **§4.11, after Proposition 4.49.** The presentation of such an algebra is the canonical
+/-- **§21, after Proposition 21.1.** The presentation of such an algebra is the canonical
 map `c_A : JΣ K(A) ≅ A`. -/
 def canonicalPresentation (h : OmegaFunctor.IsAdjoint t X.a) (hX : HasPositiveBasis X) :
     (doctrine ρ σ).monad.free.obj ((doctrine ρ σ).compacts X t) ≅ X :=
@@ -175,7 +175,7 @@ def canonicalPresentation (h : OmegaFunctor.IsAdjoint t X.a) (hX : HasPositiveBa
     (hX : HasPositiveBasis X) :
     (canonicalPresentation h hX).hom.f = (doctrine ρ σ).compactJoin X t := rfl
 
-/-- §4.11, after Proposition 4.49: in the canonical presentation, `JΣ K(A)` consists of the
+/-- §21, after Proposition 21.1: in the canonical presentation, `JΣ K(A)` consists of the
 semidecidable ideals of `K(A)`. -/
 theorem canonical_locus_eq (hD : IsDominance ρ σ) (h : OmegaFunctor.IsAdjoint t X.a)
     (hX : HasPositiveBasis X) :
@@ -196,7 +196,7 @@ private theorem cover_on_pairs {X Y : C} (q : X ⟶ Y) [IsRegularEpi q] :
   rw [tensorHom_def]
   infer_instance
 
-/-- §4.11, after Proposition 4.49: overtness and the classified order of a preorder descend
+/-- §21, after Proposition 21.1: overtness and the classified order of a preorder descend
 along the regular epimorphism onto its separated quotient. -/
 theorem separation_isPositive {P : OmegaCat ρ} (hP : IsPositiveBasis σ P) :
     IsPositiveBasis σ (OmegaCat.separation P) where
@@ -214,7 +214,7 @@ theorem separation_isPositive {P : OmegaCat ρ} (hP : IsPositiveBasis σ P) :
     rw [hm]
     exact hP.classified
 
-/-- The free algebra on a preorder is the free algebra on its separated quotient (Lemma 4.3). -/
+/-- The free algebra on a preorder is the free algebra on its separated quotient (Lemma 11.3). -/
 def freeSeparationIso (P : OmegaCat ρ) :
     (doctrine ρ σ).monad.free.obj P ≅ (doctrine ρ σ).monad.free.obj (OmegaCat.separation P) :=
   have : IsIso ((doctrine ρ σ).monad.forget.map
@@ -224,7 +224,7 @@ def freeSeparationIso (P : OmegaCat ρ) :
     (doctrine ρ σ).monad.forget
   asIso ((doctrine ρ σ).monad.free.map (OmegaCat.separationFunctor P))
 
-/-- **§4.11, after Proposition 4.49.** Redundant preorder bases give the same result after
+/-- **§21, after Proposition 21.1.** Redundant preorder bases give the same result after
 their separated quotient: an algebra admits an overt, positively ordered algebraic basis
 exactly when it is `JΣ P` for an overt preorder `P` with `Σ`-classified order. -/
 theorem hasPositiveBasis_iff_preorder :

@@ -4,7 +4,7 @@ import EffectiveDomainTheory.ListObjects
 /-!
 # Case distinction, recursion and search on the numerals
 
-The constructions of §6.6 use a few elementary operations of intuitionistic arithmetic. They are
+The constructions of §35 use a few elementary operations of intuitionistic arithmetic. They are
 internal: each is stated at every generalized element, and stable under substitution.
 
 * **Negation and cases.** `Truth.neg ρ P` is `¬P`. For a decidable `P` there is the arrow
@@ -16,7 +16,7 @@ internal: each is stated at every generalized element, and stable under substitu
 * **Least-index search** (`NumeralObject.least`). If `P ⊆ N × Γ` is decidable and
   `∃n. P(n, γ)` for every `γ`, there is an arrow `Γ → N` with the least such `n`. The relation
   "`n` is the least index" is total and functional, so the arrow exists by unique choice; no
-  choice principle is used (Lemma 6.34).
+  choice principle is used (Lemma 35.4).
 * **Pairs are enumerated by numerals** (`NumeralObject.walk`, `NumeralObject.walk_surjective`):
   the walk along the diagonals is a regular epimorphism `N ↠ N × N`.
 -/

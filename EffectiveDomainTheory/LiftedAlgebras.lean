@@ -4,22 +4,22 @@ import EffectiveDomainTheory.PointMonad
 import EffectiveDomainTheory.RoundedPoints
 
 /-!
-# Partiality on computational domains (§4.13, Corollary 4.56)
+# Partiality on computational domains (§23, Corollary 23.2)
 
-The distributive law `λ : JΣ LΣ ⇒ LΣ JΣ` of Theorem 4.55 lifts `LΣ` to the algebras of `JΣ`.
+The distributive law `λ : JΣ LΣ ⇒ LΣ JΣ` of Theorem 23.1 lifts `LΣ` to the algebras of `JΣ`.
 
 * `MonadDistributiveLaw.liftedMonad`: for any distributive law `T S ⇒ S T`, the monad `S`
   lifts to `T`-algebras, sending `(A, a)` to `(S A, T S A → S T A → S A)`. The algebra laws
   are the two `T`-equations of the law (with naturality), and the unit and multiplication of
   `S` are algebra maps by the two `S`-equations. The monad laws are those of `S`.
-* `Partial.algebraMonad`: **Corollary 4.56**, partiality lifts to a monad on `AΣ = Alg(JΣ)`,
+* `Partial.algebraMonad`: **Corollary 23.2**, partiality lifts to a monad on `AΣ = Alg(JΣ)`,
   with algebra map `JΣ LΣ A --λ_A--> LΣ JΣ A --LΣ a--> LΣ A`, where `λ` is
   `Partial.idealLambda` (`Partial.algebraMonad_obj_a`).
   It sends an admitted ideal `I` of partial elements to the partial element with extent
   `χ_I(def)` and, under it, value the supremum of the values of the defined members of `I`
   (`Partial.algebraMonad_a_value`).
-* `Partial.comparisonIso`: under the semantic comparison `K` (Theorem 4.32, through
-  Theorem 4.14), the partiality isomorphism `PtΣ(D⊥) ≅ LΣ PtΣ D` of (4.21) is an isomorphism of
+* `Partial.comparisonIso`: under the semantic comparison `K` (Theorem 18.1, through
+  Theorem 14.5), the partiality isomorphism `PtΣ(D⊥) ≅ LΣ PtΣ D` of (22.1) is an isomorphism of
   `JΣ`-algebras `K(D⊥) ≅ L̃Σ(K D)`. The isomorphism of points is order-preserving in both
   directions (`Partial.lambdaOrderIso`), and on algebras an order isomorphism of carriers
   preserves the selected suprema (`IdealDoctrine.algebraIsoOfIso`). As in the manuscript, the
@@ -153,16 +153,16 @@ open ObservedDcpo (pts)
 
 variable (hD : IsDominance ρ σ) (L : ∀ A : C, PartialMapClassifier ρ σ A)
 
-/-! ## Corollary 4.56: partiality on `AΣ` -/
+/-! ## Corollary 23.2: partiality on `AΣ` -/
 
-/-- **Corollary 4.56:** partiality lifts to a monad on `AΣ = Alg(JΣ)`. -/
+/-- **Corollary 23.2:** partiality lifts to a monad on `AΣ = Alg(JΣ)`. -/
 abbrev algebraMonad : Monad (Admitted.monad ρ σ).Algebra :=
   (distributiveLaw hD L).liftedMonad
 
 @[simp] theorem algebraMonad_obj_A (X : (Admitted.monad ρ σ).Algebra) :
     ((algebraMonad hD L).obj X).A = obj L X.A := rfl
 
-/-- **Corollary 4.56:** the algebra map at `(A, a)` is `JΣ LΣ A --λ_A--> LΣ JΣ A --LΣ a--> LΣ A`. -/
+/-- **Corollary 23.2:** the algebra map at `(A, a)` is `JΣ LΣ A --λ_A--> LΣ JΣ A --LΣ a--> LΣ A`. -/
 theorem algebraMonad_obj_a (X : (Admitted.monad ρ σ).Algebra) :
     ((algebraMonad hD L).obj X).a = idealLambda hD L X.A ≫ (Partial.monad hD L).map X.a := rfl
 
@@ -189,8 +189,8 @@ theorem algebraMonad_a_value (X : (Admitted.monad ρ σ).Algebra)
 
 /-! ## The semantic comparison -/
 
-/-- The semantic comparison `K : EDcpoΣ → AΣ` of Theorem 4.32, on observed dcpos through
-Theorem 4.14: `K D = (PtΣ D, sup)`. -/
+/-- The semantic comparison `K : EDcpoΣ → AΣ` of Theorem 18.1, on observed dcpos through
+Theorem 14.5: `K D = (PtΣ D, sup)`. -/
 abbrev pointAlgebra : ObservedDcpo ρ σ ⥤ (Admitted.monad ρ σ).Algebra :=
   EffectiveDcpo.ofObservedDcpo ⋙ pointComparison hD
 
@@ -231,7 +231,7 @@ theorem lambdaInv_monotone {a b : Γ ⟶ (L (pts X : C)).obj}
   have k := (lambdaInv_value hD L (e ≫ b) (y' ≫ (pts X).arrow)).mpr ⟨y', hy', rfl⟩
   simpa only [Category.assoc] using k
 
-/-- (4.21) as an isomorphism of posets: `PtΣ(D⊥) ≅ LΣ PtΣ D`. -/
+/-- (22.1) as an isomorphism of posets: `PtΣ(D⊥) ≅ LΣ PtΣ D`. -/
 def lambdaOrderIso :
     ((pointAlgebra hD).obj (observed X)).A ≅ obj L ((pointAlgebra hD).obj X).A :=
   OmegaCat.isoOfArrows (lambda X hD L) (lambdaInv X hD L)
@@ -244,7 +244,7 @@ def lambdaOrderIso :
 @[simp] theorem lambdaOrderIso_inv_arrow :
     (lambdaOrderIso hD L X).inv.arrow = lambdaInv X hD L := rfl
 
-/-- **Corollary 4.56:** under the semantic comparison `PtΣ(D⊥) ≅ LΣ PtΣ D`, the lifted algebra
+/-- **Corollary 23.2:** under the semantic comparison `PtΣ(D⊥) ≅ LΣ PtΣ D`, the lifted algebra
 structure is the one induced by semantic domain lifting: the partiality isomorphism is an
 isomorphism of `JΣ`-algebras `K(D⊥) ≅ L̃Σ(K D)`. -/
 def comparisonIso :
@@ -271,7 +271,7 @@ theorem defined_lambdaInv :
   rw [← lambda_eta X hD L, Category.assoc, lambda_lambdaInv]
   exact Category.comp_id _
 
-/-- The calculation of Corollary 4.56: the semantic supremum of an admitted ideal `I` of
+/-- The calculation of Corollary 23.2: the semantic supremum of an admitted ideal `I` of
 effective points of `D⊥` is defined exactly over `χ_I(def)`, and there its value is the
 supremum in `PtΣ D` of the values of the defined members of `I`. -/
 theorem comparison_sup_value
@@ -335,7 +335,7 @@ theorem comparisonIso_mult :
           (algebraMonad hD L).μ.app ((pointAlgebra hD).obj X) :=
   Monad.Algebra.Hom.ext (OmegaFunctor.ext (lambda_mult X hD L))
 
-/-- **Corollary 4.56**, naturally in the observed dcpo: `K(D⊥) ≅ L̃Σ(K D)`. -/
+/-- **Corollary 23.2**, naturally in the observed dcpo: `K(D⊥) ≅ L̃Σ(K D)`. -/
 def comparisonNatIso :
     (observedMonad ρ σ).toFunctor ⋙ pointAlgebra hD ≅
       pointAlgebra hD ⋙ (algebraMonad hD L).toFunctor :=

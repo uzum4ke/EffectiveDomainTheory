@@ -2,7 +2,7 @@ import EffectiveDomainTheory.RelativeExtraction
 import EffectiveDomainTheory.Overtness
 
 /-!
-# Search as a witnessed existential operation (Part I, Lemma 5.15)
+# Search as a witnessed existential operation (Lemma 26.3)
 
 Overtness of an object `X` is decided by the single universal family: the evaluation
 `X × Σ^X → Σ`. In `RT(B, A)`, this universal family is presented on projective covers by a
@@ -12,7 +12,7 @@ directions.
 * `universalExists`, `overt_iff_universal`: `X` is overt iff `∃_X ev ↪ Σ^X` is Σ-classified.
 * `imageSubobject_le_iff_exists_lift`: on a projective source, inclusion of regular images is
   the existence of a lift. This is the projective extraction of the witness maps.
-* `search_on_general_carrier`: **Lemma 5.15**. Choose a projective cover `V ↠ Σ^X`, a carrier
+* `search_on_general_carrier`: **Lemma 26.3**. Choose a projective cover `V ↠ Σ^X`, a carrier
   cover `P_X ↠ X`, and a stream `α` presenting the pulled-back evaluation. Put
   `W = {(p, v, n) : α(p, v, n) = 1}`. Then `X` is overt iff there is a stream `S` on `V` with
   tracked maps `W → H_S` and `H_S → W` over `V`.
@@ -196,7 +196,7 @@ theorem pullback_universalExists_eq [IsRegularEpi qX]
     Assembly.quotientMap (hitProj α) ≫ Assembly.quotientMap (Assembly.snd PX V) from
     Assembly.embedding.map_comp _ _]
 
-/-- **Lemma 5.15** (Search on a general carrier). `X` is overt iff there is a stream `S` on the
+/-- **Lemma 26.3** (Search on a general carrier). `X` is overt iff there is a stream `S` on the
 parameter cover `V` with tracked maps `W → H_S` and `H_S → W` over `V`. -/
 theorem search_on_general_carrier [Assembly.IsPartitioned V] [Assembly.IsPartitioned PX]
     [IsRegularEpi v] [IsRegularEpi qX] (α : Assembly.product PX V ⟶ streams.{u, v} p)

@@ -1,11 +1,11 @@
 import EffectiveDomainTheory.NumericalOrder
 
 /-!
-# The compilers on the numerical cover (Proposition 7.18, §7.4.2)
+# The compilers on the numerical cover (Proposition 41.3, §41.2)
 
-Proposition 7.18: "There are total recursive operations `s(e, a)` and `c(e, d)` satisfying
-`φ_{s(e,a)}(x) ≃ φ_e(⟨a, x⟩)` (7.7) and `φ_{c(e,d)}(x) ≃ φ_e(φ_d(x))` (7.8). There is also a total
-recursive `j : G → N` coding each finite partial graph exactly." The equations (7.7) and (7.8)
+Proposition 41.3: "There are total computable operations `s(e, a)` and `c(e, d)` satisfying
+`φ_{s(e,a)}(x) ≃ φ_e(⟨a, x⟩)` (41.2) and `φ_{c(e,d)}(x) ≃ φ_e(φ_d(x))` (41.3). There is also a total
+computable `j : G → N` coding each finite partial graph exactly." The equations (41.2) and (41.3)
 are `Registers.eval_spec` and `Registers.eval_comp`. Here the compilers become maps of the topos
 and their squares over the numerical cover `q : N ↠ PC` are proved: they preserve complete partial
 values, including divergence.
@@ -16,10 +16,10 @@ values, including divergence.
 * **Specialization.** "Typed specialization is already a total semantic operation: curry
   evaluation with one argument held fixed." At effective points this is
   `paramPt R L : PtΣ(F) × N → PtΣ(F)`, `paramPt(I, a) = (x ↦ U_sem(I, ⟨a, x⟩))`, through the
-  isomorphism (6.2) `PtΣ(F) ≅ (LΣ N)^N` (`FunctionObject.ofPartialPt`). **The compiler `s`
+  isomorphism (30.2) `PtΣ(F) ≅ (LΣ N)^N` (`FunctionObject.ofPartialPt`). **The compiler `s`
   implements semantic parameterization** (`spec_square`): `q ∘ s = paramPt ∘ (q × id_N)`.
-* **Composition (§7.4.2).** `Comp : F × F → F` is the effective composition of
-  `FunctionObject.comp`; its value is given by the matrix (7.9) (`FunctionObject.mem_comp_iff`). On
+* **Composition (§41.2).** `Comp : F × F → F` is the effective composition of
+  `FunctionObject.comp`; its value is given by the matrix (41.4) (`FunctionObject.mem_comp_iff`). On
   effective points it is `compPt`. **The compiler `c` implements partial-map composition**
   (`comp_square`): `q ∘ c = PtΣ(Comp) ∘ (q × q)`. The graph of the composite of two points is the
   relational composite (`mem_graph_pcComp`). A pair in the compiled graph is found locally from the
@@ -89,12 +89,12 @@ def pairHom : (modelNumerals.{0, v} p).N ⊗ (modelNumerals.{0, v} p).N ⟶
 
 variable (R : RegisterRealization p o)
 
-/-- **The specialization compiler** `s : N × N → N` of Proposition 7.18. -/
+/-- **The specialization compiler** `s : N × N → N` of Proposition 41.3. -/
 def specHom : (modelNumerals.{0, v} p).N ⊗ (modelNumerals.{0, v} p).N ⟶
     (modelNumerals.{0, v} p).N :=
   binHom (Registers.spec o) (tracked_curry (R.tracked_primrec (Registers.primrec_spec o)))
 
-/-- **The composition compiler** `c : N × N → N` of Proposition 7.18. -/
+/-- **The composition compiler** `c : N × N → N` of Proposition 41.3. -/
 def compHom : (modelNumerals.{0, v} p).N ⊗ (modelNumerals.{0, v} p).N ⟶
     (modelNumerals.{0, v} p).N :=
   binHom (Registers.comp o) (tracked_curry (R.tracked_primrec (Registers.primrec_comp o)))
@@ -135,7 +135,7 @@ def paramFamily : (modelNumerals.{0, v} p).N ⊗ (PC.{v} R ⊗ (modelNumerals.{0
   lift (snd _ _ ≫ fst _ _) (lift (snd _ _ ≫ snd _ _) (fst _ _) ≫ pairHom.{v} p) ≫ usemR R L
 
 /-- **Semantic parameterization** at effective points: curry evaluation with one argument held
-fixed, `paramPt(I, a) = (x ↦ U_sem(I, ⟨a, x⟩))`, through (6.2). -/
+fixed, `paramPt(I, a) = (x ↦ U_sem(I, ⟨a, x⟩))`, through (30.2). -/
 def paramPt : PC.{v} R ⊗ (modelNumerals.{0, v} p).N ⟶ PC.{v} R :=
   ofPartialPt (sigmaTruth.{0, v} p) (modelNumerals.{0, v} p)
     R.numerical.modelPrinciples.dominance (L := L) R.numerical.modelPrinciples.bot_mem

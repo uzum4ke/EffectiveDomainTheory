@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.Approximation
 
 /-!
-# Continuous dcpos and free retractions (§3.3)
+# Continuous dcpos and free retractions (§9)
 
 An arbitrary Scott retraction from a free completion is continuous.
 Its ordinary approximation arrow is the lower image of the section's

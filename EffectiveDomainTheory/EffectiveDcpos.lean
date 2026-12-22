@@ -1,23 +1,23 @@
 import EffectiveDomainTheory.LiftedCompletion
 
 /-!
-# Effective dcpos (§4.4: Theorem 4.14, Proposition 4.15)
+# Effective dcpos (§14: Theorem 14.5, Proposition 14.6)
 
-An upper predicate `U` on an internal dcpo `D` is Scott open, in the form (4.5),
+An upper predicate `U` on an internal dcpo `D` is Scott open, in the form (14.3),
 
   `U(sup I) ⇔ ∃x [I(x) ∧ U(x)]`,
 
 exactly when `sup* U = U†` as arrows `Γ → Up(Idl D)`. This agrees with Scott openness
-of the corresponding family in the sense of §3.2.3.
+of the corresponding family in the sense of §8.3.
 
-Theorem 4.14 (algebra recognition): a `T̂`-algebra is an internal dcpo whose specified
+Theorem 14.5 (algebra recognition): a `T̂`-algebra is an internal dcpo whose specified
 observations are Scott open, and its maps are the Scott-continuous maps preserving the
 observations by inverse image. Effectiveness of `sup` gives, for `U ∈ O_D`, some
 `V ∈ O_D` with `sup* U = V†`; restricting along `y` gives `U = V` by the unit law and
-the trace identity of (4.4). Conversely (4.5) makes `sup` observation preserving.
+the trace identity of (14.2). Conversely (14.3) makes `sup` observation preserving.
 The comparison is an isomorphism of categories, packaged as an equivalence.
 
-Proposition 4.15 (effective free extension): the free extension bijection restricts to
+Proposition 14.6 (effective free extension): the free extension bijection restricts to
 `EDcpoΣ(T̂(P, O_P), D) ≅ OPreΣ((P, O_P), (D, O_D))`, as an order isomorphism, and the
 extension of `f` satisfies `U(f♯ I) ⇔ (f* U)†(I)` for each `U ∈ O_D`.
 -/
@@ -48,7 +48,7 @@ end Ideal
 
 namespace Upper
 
-/-- (4.5): `U` is Scott open on the dcpo `D` when `U(sup I) ⇔ ∃x [I(x) ∧ U(x)]`, that
+/-- (14.3): `U` is Scott open on the dcpo `D` when `U(sup I) ⇔ ∃x [I(x) ∧ U(x)]`, that
 is `sup* U = U†`. -/
 def IsScott (D : Ideal.Algebra ρ) (U : Γ ⟶ (obj D.A).carrier) : Prop :=
   U ≫ comap D.a = U ≫ dagger D.A
@@ -57,7 +57,7 @@ theorem IsScott.substitute {D : Ideal.Algebra ρ} {U : Γ ⟶ (obj D.A).carrier}
     (h : IsScott D U) (e : Δ ⟶ Γ) : IsScott D (e ≫ U) := by
   rw [IsScott, Category.assoc, Category.assoc, h]
 
-/-- Scott openness in the form (4.5) is Scott openness of the family `{x | U(x)}`. -/
+/-- Scott openness in the form (14.3) is Scott openness of the family `{x | U(x)}`. -/
 theorem isScott_iff_isOpen (D : Ideal.Algebra ρ) (U : Γ ⟶ (obj D.A).carrier) :
     IsScott D U ↔ Scott.IsOpen D (Family.changeParam (family D.A) U) := by
   constructor
@@ -99,7 +99,7 @@ open Upper
 
 namespace EffectiveDcpo
 
-/-- The underlying internal dcpo (an algebra for ideal completion, Theorem 3.7). -/
+/-- The underlying internal dcpo (an algebra for ideal completion, Theorem 8.4). -/
 abbrev dcpo (X : EffectiveDcpo ρ σ) : Ideal.Algebra ρ where
   A := X.A.carrier
   a := X.a.map
@@ -116,7 +116,7 @@ abbrev dcpo (X : EffectiveDcpo ρ σ) : Ideal.Algebra ρ where
   obj := dcpo
   map := dcpoMap
 
-/-- Theorem 4.14, first half: the observations of an effective dcpo are Scott open. -/
+/-- Theorem 14.5, first half: the observations of an effective dcpo are Scott open. -/
 theorem scott (X : EffectiveDcpo ρ σ) {U : Γ ⟶ (obj X.A.carrier).carrier}
     (hU : X.A.obs.Factors U) : IsScott (dcpo X) U := by
   obtain ⟨V, _, hV⟩ := (factors_daggerObs _).mp (X.a.preserves U hU)
@@ -129,7 +129,7 @@ theorem scott (X : EffectiveDcpo ρ σ) {U : Γ ⟶ (obj X.A.carrier).carrier}
   change U ≫ comap X.a.map = U ≫ dagger X.A.carrier
   rw [← hV, hVU]
 
-/-- `O_D ⊆ Sc(D)`: each observation is a Scott-open family in the sense of §3.2.3. -/
+/-- `O_D ⊆ Sc(D)`: each observation is a Scott-open family in the sense of §8.3. -/
 theorem obs_isOpen (X : EffectiveDcpo ρ σ) {U : Γ ⟶ (obj X.A.carrier).carrier}
     (hU : X.A.obs.Factors U) :
     Scott.IsOpen (dcpo X) (Family.changeParam (family (dcpo X).A) U) :=
@@ -185,7 +185,7 @@ namespace EffectiveDcpo
       scott := fun _ _ hU => scott X hU }
   map f := ⟨dcpoMap f, f.f.preserves⟩
 
-/-- A dcpo with Scott-open observations as a `T̂`-algebra: (4.5) makes `sup` preserve the
+/-- A dcpo with Scott-open observations as a `T̂`-algebra: (14.3) makes `sup` preserve the
 observations. -/
 @[simps] def ofObservedDcpo : ObservedDcpo ρ σ ⥤ EffectiveDcpo ρ σ where
   obj X :=
@@ -197,7 +197,7 @@ observations. -/
     { f := ⟨f.map.f, f.preserves⟩
       h := ObservedPreorder.hom_ext f.map.h }
 
-/-- Theorem 4.14 (algebra recognition): effective dcpos are internal dcpos with an
+/-- Theorem 14.5 (algebra recognition): effective dcpos are internal dcpos with an
 observation structure of Scott opens, and effective maps are the Scott-continuous maps
 preserving observations by inverse image. -/
 def equivObservedDcpo : EffectiveDcpo ρ σ ≌ ObservedDcpo ρ σ where
@@ -234,7 +234,7 @@ theorem homEquiv_symm_map (g : X ⟶ D.A) :
   rw [Adjunction.mkOfHomEquiv_homEquiv]
   rfl
 
-/-- Proposition 4.15 (effective free extension), as a locally ordered bijection
+/-- Proposition 14.6 (effective free extension), as a locally ordered bijection
 `EDcpoΣ(T̂(P, O_P), D) ≅ OPreΣ((P, O_P), (D, O_D))`. -/
 def freeExtension :
     (ObservedPreorder.completionMonad.free.obj X ⟶ D) ≃o (X ⟶ D.A) where
@@ -257,7 +257,7 @@ def freeExtension :
       rw [homEquiv_map, homEquiv_map]
       exact OmegaFunctor.comp_mono (le_rfl (a := Ideal.yoneda X.carrier)) h
 
-/-- The extension `f♯ = sup ∘ Tf` underlying Proposition 4.15. -/
+/-- The extension `f♯ = sup ∘ Tf` underlying Proposition 14.6. -/
 theorem freeExtension_symm_map (g : X ⟶ D.A) :
     ((freeExtension X D).symm g).f.map = Ideal.completionFunctor.map g.map ≫ D.a.map :=
   homEquiv_symm_map X D g
@@ -266,7 +266,7 @@ theorem freeExtension_map (h : ObservedPreorder.completionMonad.free.obj X ⟶ D
     (freeExtension X D h).map = Ideal.yoneda X.carrier ≫ h.f.map :=
   homEquiv_map X D h
 
-/-- The observation formula of Proposition 4.15: `U(f♯ I) ⇔ (f* U)†(I)` for `U ∈ O_D`. -/
+/-- The observation formula of Proposition 14.6: `U(f♯ I) ⇔ (f* U)†(I)` for `U ∈ O_D`. -/
 theorem observation_freeExtension (g : X ⟶ D.A) {U : Γ ⟶ (obj D.A.carrier).carrier}
     (hU : D.A.obs.Factors U) :
     U ≫ comap ((freeExtension X D).symm g).f.map = (U ≫ comap g.map) ≫ dagger X.carrier := by

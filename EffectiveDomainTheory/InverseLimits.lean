@@ -2,7 +2,7 @@ import EffectiveDomainTheory.InverseDiagrams
 import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
 
 /-!
-# Finite limits and constant diagrams (§6.5.6)
+# Finite limits and constant diagrams (§34.6)
 
 * **Constant diagrams** (`InverseDiagram.constant`). An object `p : P → X` gives the diagram `ΔP`
   over `X` with total object `N × P` and `(n, p)|ₘ = (m, p)`. It is functorial in `P`. A morphism

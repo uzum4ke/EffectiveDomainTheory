@@ -2,7 +2,7 @@ import EffectiveDomainTheory.PowerDcpos
 import EffectiveDomainTheory.ObservedCovers
 
 /-!
-# Internal hom-objects of observed preorders and effective dcpos (§4, §6.2.1)
+# Internal hom-objects of observed preorders and effective dcpos (Part III, §31.1)
 
 For effective dcpos `X, Y` the conditions that a code `X → Y` preserve ideal suprema and
 pull observations back to observations define a subobject
@@ -17,7 +17,7 @@ the hom-object `OPreΣ(X, Y)` of observed preorders.
 
 A family of effective maps over `Γ` is the same as one effective map `X → Y^Γ` into the
 power, observed through the evaluations `f ↦ V(f(γ))` with `V ∈ O_Y`. This bijection
-preserves and reflects the order. It is how the external universal properties of §4 give
+preserves and reflects the order. It is how the external universal properties of Part III give
 isomorphisms of hom-objects.
 -/
 
@@ -278,7 +278,7 @@ def homLocus : Subobject (Scott.functionObject X.dcpo Y.dcpo).carrier :=
 abbrev homCode : (homLocus X Y : C) ⟶ FunctionSpace X.dcpo.A Y.dcpo.A :=
   (homLocus X Y).arrow ≫ Scott.functionCode X.dcpo Y.dcpo
 
-/-- The hom-object `C(X, Y)` of effective maps, ordered pointwise (§6.2.1). -/
+/-- The hom-object `C(X, Y)` of effective maps, ordered pointwise (§31.1). -/
 abbrev homObject : OmegaCat ρ := pointwise (homCode X Y)
 
 theorem homObject_separated : (homObject X Y).IsSeparated :=

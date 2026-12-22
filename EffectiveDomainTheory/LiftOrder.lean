@@ -2,7 +2,7 @@ import EffectiveDomainTheory.Lifting
 import EffectiveDomainTheory.SierpinskiDomain
 
 /-!
-# Partial elements and the extension order (§4.12, §4.13)
+# Partial elements and the extension order (§22, §23)
 
 A partial element of `Y` in context `Γ` is a map `Γ → L Y` into the partial map classifier of
 Section 2. By its universal property it is exactly a dependent extent: an admissible
@@ -20,8 +20,8 @@ generalized elements, so it holds uniformly in the parameter context.
   the partial element with false extent is least.
 * `Partial.defMap`: the extent map `def : L P → Ω`. It factors through `Σ` and is monotone
   (`Partial.defHom`).
-* `Partial.monad`: lifting is a monad on internal Ω-categories (§4.13), with the operations of
-  the lifting monad of Section 2 on carriers.
+* `Partial.monad`: lifting is a monad on internal Ω-categories (§23), with the operations of
+  the lifting monad of §5 on carriers.
 * `Partial.toOmega`: every `Σ`-partial element is an Ω-partial element. An Ω-partial element
   comes from a `Σ`-partial one exactly when its extent is `Σ`-admissible.
 
@@ -427,8 +427,8 @@ def functor : OmegaCat ρ ⥤ OmegaCat ρ where
   map_id P := OmegaFunctor.ext ((liftingFunctor hD L).map_id P.carrier)
   map_comp f g := OmegaFunctor.ext ((liftingFunctor hD L).map_comp f.arrow g.arrow)
 
-/-- §4.13: lifting is a monad on internal Ω-categories, with the operations of the lifting
-monad of Section 2 on carriers. -/
+/-- §23: lifting is a monad on internal Ω-categories, with the operations of the lifting
+monad of §5 on carriers. -/
 def monad : Monad (OmegaCat ρ) where
   toFunctor := functor hD L
   η := { app := fun P => eta L P

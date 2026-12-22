@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.LawvereFixedPoints
 
 /-!
-# Countable objects and countable families (§6.6.2)
+# Countable objects and countable families (§35.2)
 
 A subobject `I ⊆ B` is **countable** when internally there is a map `e : N → 1 + B` whose
 non-dummy values have image exactly `I`. This is a property of `I`, not a selected enumeration.

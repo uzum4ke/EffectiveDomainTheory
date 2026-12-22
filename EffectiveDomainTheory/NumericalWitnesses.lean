@@ -2,27 +2,27 @@ import EffectiveDomainTheory.NumericalIndexTheorem
 import EffectiveDomainTheory.RegisterSearch
 
 /-!
-# Switching and freezing: the witness transformations of Lemmas 7.22 and 7.23 (§7.6)
+# Switching and freezing: the witness transformations of Lemmas 43.1 and 43.2 (§43)
 
-§7.6: "An extensional c.e. set of program indices is a c.e. set `W ⊆ N` satisfying
+§43: "An extensional c.e. set of program indices is a c.e. set `W ⊆ N` satisfying
 `φ_e = φ_d ⇒ (e ∈ W ⇔ d ∈ W)`. [...] Membership in `W` has a fixed staged semidecision, uniformly
 in any additional numerical parameters. The two implementation lemmas below produce programs by
-Proposition 7.18 and Theorem 7.21; neither is a premise of the intrinsic theorem."
+Proposition 41.3 and Theorem 42.3; neither is a premise of the intrinsic theorem."
 
-The intrinsic theorem is `factors_iff_graphCode` (Theorem 7.24 by descent). This file gives the
+The intrinsic theorem is `factors_iff_graphCode` (Theorem 43.3 by descent). This file gives the
 explicit programs and the explicit transformations of positive witnesses, on register indices.
 
-* **Staged semidecisions with a parameter** (§7.6.1). A total recursive `θ` gives the hits
+* **Staged semidecisions with a parameter** (§43.1). A total recursive `θ` gives the hits
   `θ(a, e, s) = 0` (`StageHit`); the hit support `W_a` (`Accepts`) is extensional (`Extensional`) in
   the index `e`, for each parameter name `a`.
-* **Lemma 7.22 (switching)**. By parameterized recursion (7.10) the switching program `e` emits
+* **Lemma 43.1 (switching)**. By parameterized recursion (42.2) the switching program `e` emits
   the pairs of `f` until its own index is observed in `W_a`, and the pairs of `g` afterwards; it
   returns a value as soon as its pair is emitted (`eval_switchProgram`). If `f ⊆ g` and `f ∈ W_a`,
   the search for a hit at `e` terminates, `φ_e = g`, and so `g ∈ W_a` (`accepts_switchProgram`,
   `accepts_of_progSub`). The witness transformation is the search for the hit at `e`, followed by
   the search for a hit at `g` (`SwitchWitness`, `switchWitness_spec`); it is partial recursive and
   terminates on every input satisfying the premises.
-* **Lemma 7.23 (freezing)**. The finite approximations `c_k` of `φ_f` form an increasing chain of
+* **Lemma 43.2 (freezing)**. The finite approximations `c_k` of `φ_f` form an increasing chain of
   codes of finite subgraphs of `φ_f` whose union is `φ_f` (`CodeData.chain`); each stage joins a
   newly verified finite subgraph by a searched common extension, which exists by directedness of
   the ideal `q(f)`. The freezing program emits `c_k` while its own index is not observed in `W_a`,
@@ -30,7 +30,7 @@ explicit programs and the explicit transformations of positive witnesses, on reg
   finite and `j(g) ∈ W_a` (`accepts_freezeProgram`, `exists_finite_of_accepts`). The witness
   transformation returns the frozen code, a hit at its canonical index `j(g)` and the stage
   verifying `g ⊆ φ_f` (`FreezeWitness`, `freezeWitness_spec`).
-* **(7.11) on indices, with uniform witnesses** (`accepts_iff_exists_code`): `e ∈ W_a` exactly when
+* **(43.1) on indices, with uniform witnesses** (`accepts_iff_exists_code`): `e ∈ W_a` exactly when
   some finite subgraph `g ⊆ φ_e` has `j(g) ∈ W_a`; the reverse transformation is switching from
   `j(g)` to `e` (`ExtendWitness`, `extendWitness_spec`). The support `S_a(g) ⇔ j(g) ∈ W_a` is upper
   (`accepts_code_mono`) and a single semidecidable relation jointly in `a` and the code of `g`
@@ -157,7 +157,7 @@ theorem decided_noHitBefore (hθ : TotalIn Z θ) {a e k : ℕ → ℕ} (ha : Tot
 
 end Stages
 
-/-! ## Lemma 7.22: switching -/
+/-! ## Lemma 43.1: switching -/
 
 section Switch
 
@@ -195,7 +195,7 @@ theorem exists_switchProgram (hθ : TotalIn o.oracle θ) :
       Registers.Eval o (sw z) x m ↔ SwitchRel o θ (Nat.pair (sw z) (Nat.pair z x)) m :=
   exists_recursion (o := o) (partrecIn_switchRel hθ)
 
-/-- **The switching program** `z = ⟨a, ⟨f, g⟩⟩ ↦ e`, by parameterized recursion (7.10). -/
+/-- **The switching program** `z = ⟨a, ⟨f, g⟩⟩ ↦ e`, by parameterized recursion (42.2). -/
 def switchProgram (hθ : TotalIn o.oracle θ) : ℕ → ℕ := (exists_switchProgram hθ).choose
 
 theorem primrec_switchProgram (hθ : TotalIn o.oracle θ) :
@@ -248,7 +248,7 @@ theorem accepts_switchProgram (hθ : TotalIn o.oracle θ) {a f g : ℕ}
   rw [eval_switchProgram hθ hfg]
   exact ⟨fun h => h.elim (hfg x m) And.right, fun h => Or.inr ⟨he, h⟩⟩
 
-/-- **Lemma 7.22 (Monotonicity from extensionality).** If `f ⊆ g` and `f ∈ A`, then `g ∈ A`. -/
+/-- **Lemma 43.1 (Monotonicity from extensionality).** If `f ⊆ g` and `f ∈ A`, then `g ∈ A`. -/
 theorem accepts_of_progSub (hθ : TotalIn o.oracle θ) {a f g : ℕ} (hext : Extensional o θ a)
     (hfg : ProgSub o f g) (hf : Accepts θ a f) : Accepts θ a g :=
   hext _ _ (accepts_switchProgram hθ hext hfg hf).2 (accepts_switchProgram hθ hext hfg hf).1
@@ -272,7 +272,7 @@ theorem partrecIn_switchWitness (hθ : TotalIn o.oracle θ) :
   unfold SwitchWitness
   simp only [Oracle.fstN_pair, Oracle.sndN_pair]
 
-/-- **Lemma 7.22, the uniform witness transformation**: on every input satisfying the premises
+/-- **Lemma 43.1, the uniform witness transformation**: on every input satisfying the premises
 (`W_a` extensional, `f ⊆ g`, and a hit `s` at `f`) the switching witness transformation
 terminates, and every output is a hit at the switching program followed by a hit at `g`. -/
 theorem switchWitness_spec (hθ : TotalIn o.oracle θ) {a f g s : ℕ} (hext : Extensional o θ a)
@@ -297,7 +297,7 @@ end Switch
 
 /-! ## The recursive tests on codes of finite graphs -/
 
-/-- **The recursive tests on list codes of finite graphs** (§7.4.1): membership `(n, m) ∈ ν(l)`,
+/-- **The recursive tests on list codes of finite graphs** (§41.1): membership `(n, m) ∈ ν(l)`,
 equality and inclusion of enumerated graphs, the verification stream `θ_e(ν(l), s)`, and a code of
 the empty graph. -/
 structure CodeData (R : RegisterRealization p o) where
@@ -518,7 +518,7 @@ theorem totalIn_chain₂ {f k : ℕ → ℕ} (hf : TotalIn o.oracle f) (hk : Tot
     TotalIn o.oracle fun y => D.chain (f y) (k y) :=
   (D.totalIn_chain.comp (TotalIn.mkPair hf hk)).congr fun _ _ => by simp
 
-/-! ### Lemma 7.23: freezing -/
+/-! ### Lemma 43.2: freezing -/
 
 variable {θ : ℕ → ℕ}
 
@@ -551,7 +551,7 @@ theorem exists_freezeProgram (hθ : TotalIn o.oracle θ) :
       Registers.Eval o (fz z) x m ↔ D.FreezeRel θ (Nat.pair (fz z) (Nat.pair z x)) m :=
   exists_recursion (o := o) (D.partrecIn_freezeRel hθ)
 
-/-- **The freezing program** `z = ⟨a, f⟩ ↦ e`, by parameterized recursion (7.10). -/
+/-- **The freezing program** `z = ⟨a, f⟩ ↦ e`, by parameterized recursion (42.2). -/
 def freezeProgram (hθ : TotalIn o.oracle θ) : ℕ → ℕ := (D.exists_freezeProgram hθ).choose
 
 theorem primrec_freezeProgram (hθ : TotalIn o.oracle θ) :
@@ -615,7 +615,7 @@ theorem accepts_freezeProgram (hθ : TotalIn o.oracle θ) {a f : ℕ} (hext : Ex
   · intro h
     exact ⟨k₀, h, hk₀.2⟩
 
-/-- **Lemma 7.23 (Finite witness extraction).** If `f ∈ A`, some finite subgraph `g ⊆ f` belongs
+/-- **Lemma 43.2 (Finite witness extraction).** If `f ∈ A`, some finite subgraph `g ⊆ f` belongs
 to `A`: `j(g) ∈ W_a`. -/
 theorem exists_finite_of_accepts (hθ : TotalIn o.oracle θ) {a f : ℕ} (hext : Extensional o θ a)
     (hf : Accepts θ a f) :
@@ -667,7 +667,7 @@ theorem partrecIn_freezeWitness (hθ : TotalIn o.oracle θ) :
     · simpa only [Oracle.fstN_pair, Oracle.sndN_pair] using ht'
     · simp only [Oracle.fstN_pair, Oracle.sndN_pair]
 
-/-- **Lemma 7.23, the uniform witness transformation**: on every input satisfying the premises
+/-- **Lemma 43.2, the uniform witness transformation**: on every input satisfying the premises
 (`W_a` extensional and a hit `s` at `f`) the freezing witness transformation terminates, and every
 output `⟨l, ⟨t, t'⟩⟩` consists of a code `l` of a finite subgraph of `φ_f`, a hit `t` at its
 canonical index `j(ν(l))`, and the stage `t'` verifying `ν(l) ⊆ φ_f`. -/
@@ -690,9 +690,9 @@ theorem freezeWitness_spec (hθ : TotalIn o.oracle θ) {a f s : ℕ} (hext : Ext
     simp only [Oracle.fstN_pair, Oracle.sndN_pair]
     exact ⟨D.chain_sub f k₀, ht.1, ht'.1⟩
 
-/-! ### (7.11) on indices, with uniform witnesses -/
+/-! ### (43.1) on indices, with uniform witnesses -/
 
-/-- **(7.11) on program indices**: for an extensional `W_a`, `e ∈ W_a` exactly when some finite
+/-- **(43.1) on program indices**: for an extensional `W_a`, `e ∈ W_a` exactly when some finite
 subgraph `g ⊆ φ_e` has `j(g) ∈ W_a`. Freezing gives the forward direction and switching from
 `j(g)` to `e` the reverse. -/
 theorem accepts_iff_exists_code (hθ : TotalIn o.oracle θ) {a e : ℕ} (hext : Extensional o θ a) :
@@ -731,7 +731,7 @@ theorem partrecIn_extendWitness (hθ : TotalIn o.oracle θ) :
   unfold ExtendWitness
   simp
 
-/-- **(7.11), the uniform reverse transformation**: from a code `l` of a finite subgraph of `φ_e`
+/-- **(43.1), the uniform reverse transformation**: from a code `l` of a finite subgraph of `φ_e`
 and a hit `t` at `j(ν(l))`, the extension witness transformation terminates, and the second
 component of every output is a hit at `e`. -/
 theorem extendWitness_spec (hθ : TotalIn o.oracle θ) {a l e t : ℕ} (hext : Extensional o θ a)

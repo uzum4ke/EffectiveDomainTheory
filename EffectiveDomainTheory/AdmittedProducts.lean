@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.AdmittedIdeals
 
 /-!
-# Finite products of admitted ideals (§4.3, Lemma 4.8)
+# Finite products of admitted ideals (§13, Lemma 13.1)
 
 `JΣ` preserves finite products, and under this identification its binary product sends
 `(I, J)` to `I × J`. For a positive upper predicate `u` of `P × Q`, the function
@@ -15,7 +15,7 @@ admitted ideal are admitted by functoriality, and the unique ideal of `1` is pri
 hence admitted.
 
 The comparison is stated for an arbitrary ideal doctrine closed under binary products of
-selected ideals (`HasProducts`); Lemma 4.8 is that `JΣ` has this closure.
+selected ideals (`HasProducts`); Lemma 13.1 is that `JΣ` has this closure.
 -/
 
 noncomputable section
@@ -214,7 +214,7 @@ def productFunctor (h : D.HasProducts) (P Q : OmegaCat ρ) :
     exact ⟨D.mem_mono (by simpa only [Category.assoc] using (D.obj P).reindex e hh.1) hp.1,
       D.mem_mono (by simpa only [Category.assoc] using (D.obj Q).reindex e hh.2) hp.2⟩)
 
-/-- Lemma 4.8 for a product-closed doctrine: the comparison
+/-- Lemma 13.1 for a product-closed doctrine: the comparison
 `D(P × Q) → D P × D Q`, `K ↦ (D π₁ K, D π₂ K)`, is an isomorphism with inverse
 `(I, J) ↦ I × J`. -/
 def productIso (h : D.HasProducts) (P Q : OmegaCat ρ) :
@@ -282,7 +282,7 @@ theorem locus_unit : D.locus (OmegaCat.unitCategory ρ) = ⊤ := by
     rw [Ideal.unit_ideal_eq I]
     simpa only [Category.id_comp] using D.principal (OmegaCat.unitCategory ρ) (toUnit T)
 
-/-- The nullary case of Lemma 4.8: `D 1 ≅ 1`. -/
+/-- The nullary case of Lemma 13.1: `D 1 ≅ 1`. -/
 def unitIso : D.obj (OmegaCat.unitCategory ρ) ≅ OmegaCat.unitCategory ρ where
   hom := OmegaFunctor.ofArrow (toUnit _) (fun _ _ _ _ => OmegaCat.unitCategory_relates ..)
   inv := D.unit _
@@ -298,7 +298,7 @@ def unitIso : D.obj (OmegaCat.unitCategory ρ) ≅ OmegaCat.unitCategory ρ wher
 
 end IdealDoctrine
 
-/-! ## Lemma 4.8 for admitted ideals -/
+/-! ## Lemma 13.1 for admitted ideals -/
 
 namespace Positive
 
@@ -388,7 +388,7 @@ theorem value_partialPairing {P Q : OmegaCat ρ}
   simp only [Subobject.factorThru_arrow, comp_lift_pairing, lift_snd_assoc, comp_sliceFst,
     lift_fst]
 
-/-- Lemma 4.8: `χ_{I×J}(w) = χ_I(p ↦ χ_J(w(p, −)))`. -/
+/-- Lemma 13.1: `χ_{I×J}(w) = χ_I(p ↦ χ_J(w(p, −)))`. -/
 theorem pairing_product {P Q : OmegaCat ρ} (w : Γ ⟶ (Positive.obj σ (P.product Q)).carrier)
     (I : Γ ⟶ (Ideal.obj P).carrier) {J : Γ ⟶ (Ideal.obj Q).carrier}
     (hJ : (locus σ Q).Factors J) :
@@ -415,7 +415,7 @@ theorem pairing_product {P Q : OmegaCat ρ} (w : Γ ⟶ (Positive.obj σ (P.prod
     exact ⟨by simpa only [Category.assoc] using Ideal.mem_reindex P hp j,
       by simpa only [Category.assoc] using hq⟩
 
-/-- Lemma 4.8: products of admitted ideals are admitted. -/
+/-- Lemma 13.1: products of admitted ideals are admitted. -/
 theorem hasProducts : (doctrine ρ σ).HasProducts := by
   intro P Q Γ I J
   change (locus σ (P.product Q)).Factors
@@ -428,12 +428,12 @@ theorem hasProducts : (doctrine ρ σ).HasProducts := by
   rw [← Category.assoc e, comp_lift, pairing_product σ w _ hJ]
   exact (factors_iff σ P _).mp (Subobject.factors_comp_arrow I) e _
 
-/-- Lemma 4.8: `JΣ (P × Q) ≅ JΣ P × JΣ Q`, sending `(I, J)` to `I × J`. -/
+/-- Lemma 13.1: `JΣ (P × Q) ≅ JΣ P × JΣ Q`, sending `(I, J)` to `I × J`. -/
 abbrev productIso (ρ : SubobjectRepresentableBy Ω) (σ : Subobject Ω) (P Q : OmegaCat ρ) :
     (doctrine ρ σ).obj (P.product Q) ≅ ((doctrine ρ σ).obj P).product ((doctrine ρ σ).obj Q) :=
   IdealDoctrine.productIso (hasProducts σ) P Q
 
-/-- Lemma 4.8, nullary case: the unique ideal of `1` is admitted, `JΣ 1 ≅ 1`. -/
+/-- Lemma 13.1, nullary case: the unique ideal of `1` is admitted, `JΣ 1 ≅ 1`. -/
 abbrev unitIso (ρ : SubobjectRepresentableBy Ω) (σ : Subobject Ω) :
     (doctrine ρ σ).obj (OmegaCat.unitCategory ρ) ≅ OmegaCat.unitCategory ρ :=
   (doctrine ρ σ).unitIso

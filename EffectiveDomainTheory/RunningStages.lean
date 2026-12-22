@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.RunningProcesses
 
 /-!
-# The stages of a running process (Proposition 6.26)
+# The stages of a running process (Proposition 34.17)
 
 * **The stages.** `G₀ = X` (`FiniteReturns.runZero_isPullback`) and, uniformly in `n`,
   `G_{n+1} = P_Y +_X (P_X ×_{ν,X} G_n)` (`FiniteReturns.runSucc_isDisjointUnion`,

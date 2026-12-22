@@ -3,12 +3,13 @@ import EffectiveDomainTheory.OracleEnumeration
 import EffectiveDomainTheory.RegisterCompilers
 
 /-!
-# Register realizations of a numerical algebra (§7.4)
+# Register realizations of a numerical algebra (§41)
 
-§7.4 works with "the usual partial-recursive enumeration used to present `K₁`": register programs,
-whose partial functions `φ_e` are given by the primitive-recursive predicate `T` of (7.5). A
-realizability model `RT(B, A)` uses its own algebra. Both presentations are related by translations
-which preserve complete partial values, including divergence, and not codes.
+§41 works with "the numbering of partial computable functions used to present `K₁`" (§3.1):
+register programs, whose partial functions `φ_e` are given by the primitive-recursive predicate
+`T` of (3.1). A realizability model `RT(B, A)` uses its own algebra. Both presentations are
+related by translations which preserve complete partial values, including divergence, and not
+codes.
 
 `RegisterRealization p o` says that the numerical algebra `p` and the register syntax `o` present
 the same computations:
@@ -20,7 +21,7 @@ The other direction is a theorem for every numerical algebra (`realize`): every 
 recursive in the oracle runs in `p` on numerals, with its exact domain. The total machine
 operations are programmed by structural recursion (`Programs.Tracked.natRec`). The machine `K₁^Z`
 of `EffectiveDomainTheory.Oracle` is run by the stopped machine `watch`; its first halting stage is
-found by the first-hit search of Lemma 5.2, guarded by the halting program of `IsNumerical`. The
+found by the first-hit search of Lemma 4.5, guarded by the halting program of `IsNumerical`. The
 guard is what gives divergence: the fixed-point equation of a search does not exclude a spurious
 value.
 

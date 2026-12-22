@@ -3,7 +3,7 @@ import EffectiveDomainTheory.LiftedObservations
 import EffectiveDomainTheory.RoundedSeparation
 
 /-!
-# Partial computation and positive predicate transformers (§6.4, Proposition 6.9)
+# Partial computation and positive predicate transformers (§33, Proposition 33.2)
 
 Write `L D = D⊥` (`Partial.observedMonad`). A partial computation `D ⇀ E` is a Kleisli arrow
 `f : D → L E`. For an observation `U` of `E`, its positive extension `U⁺` observes termination
@@ -14,7 +14,7 @@ together with the value (`Partial.positive`), and
 On upper predicates the same formula is `Partial.diamondUp`, and `f⋄(U)(x) ⇔ ∃y [f(x) = η y ∧
 U(y)]` (`Partial.mem_diamondUp`).
 
-*Proposition 6.9.*
+*Proposition 33.2.*
 * `(g ⋆ f)⋄ = f⋄ ∘ g⋄` and `(η_D)⋄ = id` (`Partial.diamond_kleisli`, `Partial.diamond_eta`;
   for the monad `Partial.observedMonad`, `Partial.diamond_kleisli'`, `Partial.diamond_eta'`),
   from `μ*(U⁺) = (U⁺)⁺`, `(L g)*(V⁺) = (g*V)⁺` and `η*(U⁺) = U`.
@@ -26,7 +26,7 @@ U(y)]` (`Partial.mem_diamondUp`).
   the top observation exactly when `f` has everywhere true extent (`Partial.diamond_top_iff`,
   `Partial.diamond_top_iff_extent`).
 * If `E` is searchable, `f ↦ f⋄` is faithful (`Partial.diamond_injective`): observations of a
-  searchable `E` recover its order (`ObservedDcpo.relates_iff_obs_of_iso`, Proposition 4.48),
+  searchable `E` recover its order (`ObservedDcpo.relates_iff_obs_of_iso`, Proposition 20.5),
   so the positive observations separate `L E`. Searchability of `D` is not needed.
 -/
 
@@ -51,7 +51,7 @@ namespace ObservedDcpo
 
 open ObservedPreorder (underlying)
 
-/-- **Proposition 4.48** for a searchable `D ≅ D_r`: `x ≤ y ⇔ ∀U ∈ O_D [U(x) ⇒ U(y)]`. -/
+/-- **Proposition 20.5** for a searchable `D ≅ D_r`: `x ≤ y ⇔ ∀U ∈ O_D [U(x) ⇒ U(y)]`. -/
 theorem relates_iff_obs_of_iso {hD : IsDominance ρ σ} {R : ApproximationPresentation ρ}
     (hR : R.IsSearchable σ) {D : ObservedDcpo ρ σ} (iD : D ≅ R.observedCompletion hD)
     (x y : Γ ⟶ D.dcpo.A.carrier) :
@@ -162,7 +162,7 @@ theorem positiveObsMap_map (g : E ⟶ observed F) :
     (observed F).obs.arrow ≫ Upper.comap g.map.f ≫ positive E.dcpo.A
   rw [positive_comap_map]
 
-/-- **Proposition 6.9**: `(g ⋆ f)⋄ = f⋄ ∘ g⋄`, where `g ⋆ f = μ ∘ L g ∘ f`. -/
+/-- **Proposition 33.2**: `(g ⋆ f)⋄ = f⋄ ∘ g⋄`, where `g ⋆ f = μ ∘ L g ∘ f`. -/
 theorem diamond_kleisli (f : D ⟶ observed E) (g : E ⟶ observed F) :
     diamond (f ≫ mapObs g ≫ multObs F) = diamond g ≫ diamond f := by
   rw [diamond, obsMap_comp, obsMap_comp]
@@ -171,7 +171,7 @@ theorem diamond_kleisli (f : D ⟶ observed E) (g : E ⟶ observed F) :
     ← Category.assoc (positiveObsMap (observed F)), positiveObsMap_map]
   simp only [diamond, Category.assoc]
 
-/-- **Proposition 6.9**: `(η_D)⋄ = id_{O_D}`. -/
+/-- **Proposition 33.2**: `(η_D)⋄ = id_{O_D}`. -/
 theorem diamond_eta : diamond (etaObs D) = 𝟙 _ := by
   apply (cancel_mono D.obs.arrow).mp
   rw [diamond_arrow, Category.id_comp, diamondUp]
@@ -190,7 +190,7 @@ theorem diamond_eta' : diamond ((observedMonad ρ σ).η.app D) = 𝟙 _ :=
 
 /-! ## Meets, joins and the top observation -/
 
-/-- **Proposition 6.9**: `f⋄` preserves binary meets. -/
+/-- **Proposition 33.2**: `f⋄` preserves binary meets. -/
 theorem diamondUp_meet (f : D ⟶ observed E) (U V : Γ ⟶ (Upper.obj E.dcpo.A).carrier) :
     (lift U V ≫ Upper.meet E.dcpo.A) ≫ diamondUp f =
       lift (U ≫ diamondUp f) (V ≫ diamondUp f) ≫ Upper.meet D.dcpo.A := by
@@ -217,7 +217,7 @@ theorem diamondUp_meet (f : D ⟶ observed E) (U V : Γ ⟶ (Upper.obj E.dcpo.A)
     subst hyy
     exact ⟨y', hy, hU, hV⟩
 
-/-- **Proposition 6.9**: `f⋄` preserves joins, `f⋄(⋁_{U ∈ S} U) = ⋁_{U ∈ S} f⋄(U)`; for an
+/-- **Proposition 33.2**: `f⋄` preserves joins, `f⋄(⋁_{U ∈ S} U) = ⋁_{U ∈ S} f⋄(U)`; for an
 overt family `S` of observations the join is an observation. -/
 theorem mem_union_diamondUp (f : D ⟶ observed E)
     (S : Subobject ((Upper.obj E.dcpo.A).carrier ⊗ Γ)) (e : T ⟶ Γ) (x : T ⟶ D.dcpo.A.carrier) :
@@ -245,7 +245,7 @@ theorem mem_union_diamondUp (f : D ⟶ observed E)
     rw [← hyy]
     exact hyU
 
-/-- **Proposition 6.9**: `f⋄(⋁ S) = ⋁ f⋄[S]`, the join of the image family. -/
+/-- **Proposition 33.2**: `f⋄(⋁ S) = ⋁ f⋄[S]`, the join of the image family. -/
 theorem union_diamondUp (f : D ⟶ observed E) (S : Subobject ((Upper.obj E.dcpo.A).carrier ⊗ Γ)) :
     Upper.union E.dcpo.A S ≫ diamondUp f =
       Upper.union D.dcpo.A (Family.image (diamondUp f) S) :=
@@ -260,7 +260,7 @@ theorem mem_diamondUp_top (f : D ⟶ observed E) (x : T ⟶ D.dcpo.A.carrier) :
   rw [mem_diamondUp]
   exact ⟨fun ⟨y, hy, _⟩ => ⟨y, hy⟩, fun ⟨y, hy⟩ => ⟨y, hy, Upper.mem_top _ y _⟩⟩
 
-/-- **Proposition 6.9**: `f⋄` preserves the top observation exactly when `f` has everywhere
+/-- **Proposition 33.2**: `f⋄` preserves the top observation exactly when `f` has everywhere
 true extent. -/
 theorem diamond_top_iff (f : D ⟶ observed E) :
     Upper.top E.dcpo.A ≫ diamondUp f = Upper.top D.dcpo.A ↔
@@ -302,7 +302,7 @@ theorem mem_diamondUp_of_diamond_eq {f g : D ⟶ observed E} (h : diamond f = di
       ← diamond_arrow, h]
   rw [e]
 
-/-- **Proposition 6.9**: for searchable `E`, `f ↦ f⋄` is faithful. -/
+/-- **Proposition 33.2**: for searchable `E`, `f ↦ f⋄` is faithful. -/
 theorem diamond_injective {hD : IsDominance ρ σ} {R : ApproximationPresentation ρ}
     (hR : R.IsSearchable σ) (iE : E ≅ R.observedCompletion hD) {f g : D ⟶ observed E}
     (h : diamond f = diamond g) : f = g := by

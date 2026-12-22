@@ -2,10 +2,10 @@ import EffectiveDomainTheory.EffectiveDcpos
 import EffectiveDomainTheory.Rosolini
 
 /-!
-# Effective points (§4.5: Definition 4.16, Proposition 4.17, Lemma 4.18)
+# Effective points (§15: Definition 15.1, Proposition 15.2, Lemma 15.3)
 
 For an observed object `(D, O_D)` let `ε_D : D → Ω^{O_D}` be the transpose of evaluation
-`O_D × D → Ω`. The object of effective points is the pullback (Definition 4.16)
+`O_D × D → Ω`. The object of effective points is the pullback (Definition 15.1)
 
   `PtΣ(D) → Σ^{O_D}`
   `   ↓          ↓`
@@ -17,9 +17,9 @@ Here it is built literally with the internal exponential `ihom O_D` and the mono
 `Σ`. Equivalently, `⟦U(x)⟧ ∈ Σ` holds for every observation `U` in every context. The
 induced evaluation `Obs_D : O_D × PtΣ(D) → Σ` is the uncurried top edge.
 
-Proposition 4.17: effective points form a functor, with `Obs_E(PtΣ(f) x, V) = Obs_D(x, f* V)`.
+Proposition 15.2: effective points form a functor, with `Obs_E(PtΣ(f) x, V) = Obs_D(x, f* V)`.
 
-Lemma 4.18 (testing generators in context): when `O_D = clΣ(G)`, it suffices that the
+Lemma 15.3 (testing generators in context): when `O_D = clΣ(G)`, it suffices that the
 evaluation is `Σ`-valued on `S × G`. In context `s : S` the upper predicates `U` with
 `⟦U(x s)⟧ ∈ Σ` form an observation structure, since `Σ` is a dominance and overt unions
 are restricted existentials. It contains `G`, hence `clΣ(G)` by minimality, and the
@@ -128,7 +128,7 @@ def profile : P.carrier ⟶ (ihom (O : C)).obj Ω :=
 
 variable (σ)
 
-/-- Definition 4.16: the object of effective points, the pullback of
+/-- Definition 15.1: the object of effective points, the pullback of
 `Σ^{O_D} ↪ Ω^{O_D}` along `ε_D`. -/
 def points : Subobject P.carrier :=
   pull (profile P O) (Subobject.mk ((ihom (O : C)).map σ.arrow))
@@ -138,7 +138,7 @@ def pointsTop : (points σ P O : C) ⟶ (ihom (O : C)).obj σ :=
   Subobject.pullbackπ (profile P O) (Subobject.mk ((ihom (O : C)).map σ.arrow)) ≫
     (Subobject.underlyingIso ((ihom (O : C)).map σ.arrow)).hom
 
-/-- Definition 4.16: the defining pullback square. -/
+/-- Definition 15.1: the defining pullback square. -/
 theorem points_isPullback :
     IsPullback (pointsTop σ P O) (points σ P O).arrow ((ihom (O : C)).map σ.arrow)
       (profile P O) :=
@@ -215,7 +215,7 @@ theorem holds_sigmaLocus (x : Γ ⟶ P.carrier) (U : Δ ⟶ (Upper.obj P).carrie
   change (inSigma ρ σ _).Factors (lift U j) ↔ _
   rw [inSigma_factors, pull_value, lift_snd_assoc, lift_fst]
 
-/-- Lemma 4.18, the internal step: if `Σ` is a dominance, the observations that are
+/-- Lemma 15.3, the internal step: if `Σ` is a dominance, the observations that are
 `Σ`-valued at `x` form an observation structure in context. -/
 theorem sigmaLocus_isObservation (D : IsDominance ρ σ) (x : Γ ⟶ P.carrier) :
     IsObservation σ P (sigmaLocus (σ := σ) x) where
@@ -243,7 +243,7 @@ end Points
 
 open Points
 
-/-- Lemma 4.18 (testing generators in context): for `O_D = clΣ(G)`, a parameterized family
+/-- Lemma 15.3 (testing generators in context): for `O_D = clΣ(G)`, a parameterized family
 `x : S → D` factors through `PtΣ(D)` iff its evaluation is `Σ`-valued on `S × G`. The
 factorization is unique because `PtΣ(D) ↪ D` is monic. -/
 theorem factors_points_generated_iff (D : IsDominance ρ σ) {P : OmegaCat ρ}
@@ -278,7 +278,7 @@ theorem points_map_factors {X Y : ObservedPreorder ρ σ} (f : X ⟶ Y) :
   rw [← Category.assoc, value_comap]
   exact (factors_points_iff _).mp (Subobject.factors_self _) e _ (f.preserves U hU)
 
-/-- Proposition 4.17: effective points define a functor `PtΣ`. -/
+/-- Proposition 15.2: effective points define a functor `PtΣ`. -/
 abbrev pointsFunctor : ObservedPreorder ρ σ ⥤ C where
   obj X := (X.points : C)
   map {X Y} f := Y.points.factorThru (X.points.arrow ≫ f.map.arrow) (points_map_factors f)
@@ -303,7 +303,7 @@ def obsComap {X Y : ObservedPreorder ρ σ} (f : X ⟶ Y) : (Y.obs : C) ⟶ (X.o
     obsComap f ≫ X.obs.arrow = Y.obs.arrow ≫ Upper.comap f.map :=
   Subobject.factorThru_arrow _ _ _
 
-/-- Proposition 4.17: `Obs_E(PtΣ(f)(x), V) = Obs_D(x, f* V)`. -/
+/-- Proposition 15.2: `Obs_E(PtΣ(f)(x), V) = Obs_D(x, f* V)`. -/
 theorem observe_map {X Y : ObservedPreorder ρ σ} (f : X ⟶ Y) (V : Γ ⟶ (Y.obs : C))
     (x : Γ ⟶ (X.points : C)) :
     lift V (x ≫ pointsFunctor.map f) ≫ observe σ Y.carrier Y.obs =
@@ -317,7 +317,7 @@ theorem observe_map {X Y : ObservedPreorder ρ σ} (f : X ⟶ Y) (V : Γ ⟶ (Y.
 
 end ObservedPreorder
 
-/-- Proposition 4.17: effective points of effective dcpos. -/
+/-- Proposition 15.2: effective points of effective dcpos. -/
 abbrev EffectiveDcpo.pointsFunctor : EffectiveDcpo ρ σ ⥤ C :=
   Monad.forget _ ⋙ ObservedPreorder.pointsFunctor
 

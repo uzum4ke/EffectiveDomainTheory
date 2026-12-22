@@ -6,6 +6,10 @@ import EffectiveDomainTheory.RationalCuts
 /-!
 # The unrestricted transport conclusion fails (Part I, Proposition 7.11)
 
+This file is an extension: the standalone manuscript, *Synthetic Computability via Effective Domain
+Theory*, has no counterpart (see the Extensions section of `docs/standalone-index.md`). Its numbers
+refer to the earlier manuscript *Synthetic Algorithmic Information and Randomness*.
+
 * `PartialNumerical`: the object `(1 + N)^N` with `1` denoting undefinedness, in any topos with
   numerals. `opposite` is the map `h` that sends `p` to the constant-zero function when `p(0)` is
   undefined and to the everywhere-undefined function when `p(0)` is defined. It has no fixed point

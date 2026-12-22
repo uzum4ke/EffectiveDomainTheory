@@ -4,6 +4,11 @@ import EffectiveDomainTheory.SetDcpos
 /-!
 # Why the restriction map need not be onto (Remark 6.6)
 
+This file works in the model in sets, which the standalone manuscript, *Synthetic Computability via
+Effective Domain Theory*, does not use. It is an extension (see the Extensions section of
+`docs/standalone-index.md`), and its numbers refer to the earlier manuscript *Synthetic Algorithmic
+Information and Randomness*. The standalone's Remark 31.4 uses a different example, in `Eff`.
+
 In Set, `Σ = Ω = 2` (`SetModel.sigma_eq_top`). Take the two-element chain `D = 1⊥` with its
 Scott observations (`SetModel.oneLift`).
 

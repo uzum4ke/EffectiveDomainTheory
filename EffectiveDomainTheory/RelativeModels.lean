@@ -3,6 +3,10 @@ import EffectiveDomainTheory.RelativeRoundedPoints
 /-!
 # A proper relative model, and global elements of the ambient names
 
+This file is an extension: the standalone manuscript, *Synthetic Computability via Effective Domain
+Theory*, has no counterpart (see the Extensions section of `docs/standalone-index.md`). Its numbers
+refer to the earlier manuscript *Synthetic Algorithmic Information and Randomness*.
+
 §5 allows ambient names in `A` but restricts uniform transformations to permitted trackers in an
 elementary sub-PCA `B ⊆ A`. This file exhibits a model in which the restriction is proper, and
 computes the global elements of the canonical assembly of ambient names in any relative model.

@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.TrackedPrograms
 
 /-!
-# Relative finite syntax: raw trees (Part I, Proposition 7.14)
+# Relative finite syntax: raw trees (Proposition 40.4)
 
 `RawTree P K` is the carrier of finite descriptions: variables with finite indices, literal leaves
 labelled by the elements of the name carriers `Pᵢ`, and compound nodes `c(t₁, …, tₘ)` with a

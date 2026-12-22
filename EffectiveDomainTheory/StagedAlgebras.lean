@@ -2,11 +2,12 @@ import EffectiveDomainTheory.LaterDependentProduct
 import EffectiveDomainTheory.RoundedPoints
 
 /-!
-# Staged computational algebras (§6.5.6)
+# Staged computational algebras (§34.6)
 
-"An internal sequence of computational algebras is still a sequence of `JΣ`-algebras and algebra
-morphisms; the shift replaces stage zero by the terminal algebra." The doctrine used here is the
-one constructed in `E` and its slices. No ideal doctrine is constructed in the temporal category.
+§34.6: "Domain algebras stage componentwise; the shift uses the terminal algebra at zero." Here an
+internal sequence of computational algebras is a sequence of `JΣ`-algebras and algebra morphisms.
+The doctrine used here is the one constructed in `E` and its slices. No ideal doctrine is
+constructed in the temporal category.
 
 * **Staged algebras** (`StagedAlgebra`). On an inverse diagram `A` over `X`: an algebra of `JΣ` in
   the slice over `N × X` carried by the family of stages of `A`, such that for `m ≤ n` and `x`, at

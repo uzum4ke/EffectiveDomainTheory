@@ -1,12 +1,12 @@
 import EffectiveDomainTheory.ElgotMonads
 
 /-!
-# Composition by feedback over a coproduct trace (§6.5.8)
+# Composition by feedback over a coproduct trace (§34.8)
 
 Let `K` be a category with finite coproducts and an iteration operator, hence with a trace for
 `(+, 0)`. An interaction `(A⁺, A⁻) → (B⁺, B⁻)` is an arrow `A⁺ + B⁻ → B⁺ + A⁻` of `K`.
 
-* `IterationOperator.tr` is the trace (6.17), with its symmetric trace equations in the form used
+* `IterationOperator.tr` is the trace (34.9), with its symmetric trace equations in the form used
   here: tightening (`tr_both`), conjugation by an isomorphism of the interface (`tr_conj`),
   vanishing for nested feedback (`tr_tr`) and superposing with an arrow on the unaffected summand
   (`tr_map_right`, `tr_map_left`).
@@ -128,7 +128,7 @@ namespace IterationOperator
 variable {K : Type u} [Category.{v} K] {S : ChosenCoproducts K} (I : IterationOperator S)
 variable {X X' Y Y' Z Z' U V : K}
 
-/-- **The coproduct trace (6.17)**: `Tr^U(f) = [id_Y, (f ι_U)‡] f ι_X`. -/
+/-- **The coproduct trace (34.9)**: `Tr^U(f) = [id_Y, (f ι_U)‡] f ι_X`. -/
 def tr (U : K) (f : S.sum X U ⟶ S.sum Y U) : X ⟶ Y :=
   S.inl X U ≫ f ≫ S.desc (𝟙 Y) (I.iterate (S.inr X U ≫ f))
 

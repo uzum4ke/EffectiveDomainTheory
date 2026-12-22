@@ -2,9 +2,9 @@ import EffectiveDomainTheory.SierpinskiDomain
 import EffectiveTopos.Topos.NaturalNumbersUniqueness
 
 /-!
-# Natural numbers objects (§6.1)
+# Natural numbers objects (§30)
 
-The typed function object of §6.1 is internal to a topos with an overt natural numbers object
+The typed function object of §30 is internal to a topos with an overt natural numbers object
 `0 : 1 → N`, `s : N → N` (`NumeralObject`). The initiality property of the upstream
 `EffectiveTopos.IsNaturalNumbersObject` has no parameters. Cartesian closure supplies them:
 
@@ -15,7 +15,7 @@ The typed function object of §6.1 is internal to a topos with an overt natural 
 The Peano properties follow: `0 ≠ n + 1` (`NumeralObject.degenerate_of_zero_eq_succ`) and `s` is
 a split monomorphism (`NumeralObject.succ_pred`). By a double induction, equality of numerals is
 decidable (`NumeralObject.decidable_eq`), so it is `Σ`-classified when `⊥ ∈ Σ`
-(`NumeralObject.admissible_eq`). This is the decidability of the finite data of §6.1.
+(`NumeralObject.admissible_eq`). This is the decidability of the finite data of §30.
 -/
 
 noncomputable section

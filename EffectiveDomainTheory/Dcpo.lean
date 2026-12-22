@@ -2,7 +2,7 @@ import EffectiveDomainTheory.IdealCompletion
 import Mathlib.CategoryTheory.Monad.Algebra
 
 /-!
-# Ideal suprema and the Eilenberg–Moore category (§3.2.2)
+# Ideal suprema and the Eilenberg–Moore category (§8.2)
 
 The enriched supremum has principal ideal as right adjoint. The two
 algebra laws follow from this adjunction in the locally ordered category;

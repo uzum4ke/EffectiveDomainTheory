@@ -1,15 +1,15 @@
 import EffectiveDomainTheory.CoverExtension
 
 /-!
-# The trace isomorphism (4.9)
+# The trace isomorphism (17.2)
 
 A Scott-open upper predicate `V` on `D_C(P)` is determined by its trace `V η_C` on the
-generators: `V(K) ⇔ ∃ q ∈ K. V(η_C q)`. Traces are compatible predicates (4.8),
+generators: `V(K) ⇔ ∃ q ∈ K. V(η_C q)`. Traces are compatible predicates (17.1),
 `u(ℓ c) ⇒ ∃ p [I_c(p) ∧ u(p)]`, since `η_C` respects the covers. Conversely, for compatible `u`
 the predicate `ū(K) = ∃ q ∈ K. u(q)` is Scott open with trace `u`. The lower subset
-`{q | u(q) ⇒ ∃ q' ∈ K. u(q')}` is cover closed by (4.8), so `cl_C` adds no witnesses.
+`{q | u(q) ⇒ ∃ q' ∈ K. u(q')}` is cover closed by (17.1), so `cl_C` adds no witnesses.
 
-Hence `Sc(D_C(P)) ≅ {u ∈ Up(P) | u satisfies (4.8)}`. The extension is an internal map
+Hence `Sc(D_C(P)) ≅ {u ∈ Up(P) | u satisfies (17.1)}`. The extension is an internal map
 `Up(P) → Up(D_C(P))`, so the isomorphism is uniform in parameters.
 -/
 
@@ -44,9 +44,9 @@ namespace CoverPresentation
 
 variable (X : CoverPresentation ρ)
 
-/-! ## Compatible predicates (4.8) -/
+/-! ## Compatible predicates (17.1) -/
 
-/-- (4.8): `u(ℓ c) ⇒ ∃ p [I_c(p) ∧ u(p)]`, as a subobject of `Up(P)`. -/
+/-- (17.1): `u(ℓ c) ⇒ ∃ p [I_c(p) ∧ u(p)]`, as a subobject of `Up(P)`. -/
 def compatible : Subobject (Upper.obj X.base).carrier :=
   includesOn ρ X.index
     (pull (lift (fst _ _ ≫ X.endpoint) (snd _ _)) (Upper.family X.base))
@@ -327,7 +327,7 @@ theorem scott_eq_traceExt {V : Γ ⟶ (Upper.obj X.dcCat).carrier}
     (hV : Upper.IsScott X.dcpo V) : (V ≫ Upper.comap X.unitHom) ≫ X.traceExt = V :=
   Upper.separated _ (X.traceExt_trace_le V) (X.le_traceExt_trace hV)
 
-/-- Traces of Scott-open predicates satisfy (4.8). -/
+/-- Traces of Scott-open predicates satisfy (17.1). -/
 theorem trace_compatible {V : Γ ⟶ (Upper.obj X.dcCat).carrier}
     (hV : Upper.IsScott X.dcpo V) : X.compatible.Factors (V ≫ Upper.comap X.unitHom) := by
   have hopen := (Upper.isScott_iff_isOpen X.dcpo V).mp hV
@@ -414,7 +414,7 @@ theorem trace_traceExt {u : Γ ⟶ (Upper.obj X.base).carrier} (hu : X.compatibl
       simpa only [Category.id_comp, Category.assoc, unitHom_arrow] using X.mem_unitMap p,
       by simpa only [Category.id_comp] using h⟩
 
-/-- **(4.9)** The trace isomorphism `Sc(D_C(P)) ≅ {u ∈ Up(P) | u satisfies (4.8)}` at every
+/-- **(17.2)** The trace isomorphism `Sc(D_C(P)) ≅ {u ∈ Up(P) | u satisfies (17.1)}` at every
 context `Γ`. The trace is restriction along `η_C`; its inverse is `u ↦ ū`, an internal map
 `Up(P) → Up(D_C(P))`, so the isomorphism commutes with substitution. -/
 def traceEquiv (Γ : C) :

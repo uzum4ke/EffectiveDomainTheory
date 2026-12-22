@@ -3,18 +3,19 @@ import EffectiveDomainTheory.RelativeFlattening
 import EffectiveDomainTheory.SliceNumerals
 
 /-!
-# Finite evidence for recursion (§6.5, Proposition 6.12, the realizability clause)
+# Finite evidence for recursion (§34, Proposition 34.2, the realizability clause)
 
-In a relative realizability model, "under projective presentations of effective inputs and
-observations, a positive observation of `F†(x)` is represented by a finite iteration number and a
-proof of the observation at that iterate". Here `x` ranges over `PtΣ(X)` and `U` over `O_D`.
+Proposition 34.2: "In `Eff`, under projective presentations of effective inputs and observations,
+a positive observation of `F†(x)` is represented by a finite iteration number and a proof of the
+observation at that iterate". This file proves it in every relative realizability model
+`RT(B, A)`. Here `x` ranges over `PtΣ(X)` and `U` over `O_D`.
 
 In any setting where `N` is overt:
 
 * `ObservedDcpo.iterateEval`: the family `{(n, x, U) | U(aₙ(x))}` on `N × (PtΣ(X) × O_D)`. It is
   Σ-classified (`iterateEval_admissible`): the iterates are effective uniformly in `n`, so
   `aₙ*(U) ∈ O_X`, and `x` is an effective point.
-* `ObservedDcpo.daggerEval`: the relation `{(x, U) | U(F†(x))}` on `PtΣ(X) × O_D`. By (6.9) it is
+* `ObservedDcpo.daggerEval`: the relation `{(x, U) | U(F†(x))}` on `PtΣ(X) × O_D`. By (34.1) it is
   `∃n. U(aₙ(x))` (`daggerEval_eq_existsOn`), hence Σ-classified (`daggerEval_admissible`).
 
 In `RT(B, A)`, let `q : P ↠ PtΣ(X) × O_D` be a cover by a partitioned assembly, hence projective:
@@ -88,7 +89,7 @@ def daggerEval (hN : Overt ρ σ 𝒩.N) (F : prod X D ⟶ D) (hb : HasEffective
     Subobject ((pts X : C) ⊗ (D.obs : C)) :=
   value D.dcpo.A ((fst _ _ ≫ (pts X).arrow) ≫ arr (dagger hN F hb)) (snd _ _ ≫ D.obs.arrow)
 
-/-- (6.9) on the parameter object: `U(F†(x)) ⇔ ∃n. U(aₙ(x))`. -/
+/-- (34.1) on the parameter object: `U(F†(x)) ⇔ ∃n. U(aₙ(x))`. -/
 theorem daggerEval_eq_existsOn (hN : Overt ρ σ 𝒩.N) (F : prod X D ⟶ D)
     (hb : HasEffectiveBottom D) :
     daggerEval hN F hb = existsOn 𝒩.N (iterateEval 𝒩 F hb) :=
@@ -133,7 +134,7 @@ def modelNumerals : NumeralObject (RealizabilityObject.{u, max u v} p) where
     (by rw [Iso.refl_hom, Category.comp_id])
     (by rw [Iso.refl_hom, Category.comp_id, Category.id_comp])
 
-/-- **`N` is overt in `RT(B, A)`** (Theorem 5.5): the standing hypothesis of §6.5 holds in every
+/-- **`N` is overt in `RT(B, A)`** (Theorem 4.8): the standing hypothesis of §34 holds in every
 relative realizability model. -/
 theorem modelNumerals_overt :
     Overt truthRepresentation (sigmaTruth.{u, v} p) (modelNumerals.{u, v} p).N :=
@@ -299,7 +300,7 @@ theorem exists_presentsIterates [Assembly.IsPartitioned P] :
 
 variable {F hb q}
 
-/-- **The dovetailed stream classifies `U(F†(x))`**, by (6.9). -/
+/-- **The dovetailed stream classifies `U(F†(x))`**, by (34.1). -/
 theorem dovetail_presents {θ : Assembly.product P (numerals.{u, v} p) ⟶ streams.{u, v} p}
     (hθ : PresentsIterates F hb q θ) :
     streamClassifier (dovetail θ) =
@@ -309,7 +310,7 @@ theorem dovetail_presents {θ : Assembly.product P (numerals.{u, v} p) ⟶ strea
 
 variable (F hb)
 
-/-- **Proposition 6.12, realizability clause.** Effective inputs and observations have a projective
+/-- **Proposition 34.2, realizability clause.** Effective inputs and observations have a projective
 presentation `q : P ↠ PtΣ(X) × O_D`. For every such presentation there is a stream `θ` on `P × N`
 presenting the observations `U(aₙ(x))`, whose dovetailing `γ` presents `U(F†(x))`; and the
 names of positive observations of `F†(x)`, the hits of `γ`, correspond over the parameter names to

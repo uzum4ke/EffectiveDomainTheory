@@ -4,6 +4,10 @@ import EffectiveDomainTheory.RelativeEnumeration
 /-!
 # The model principles in the oracle realizability toposes (§6.6.2)
 
+This file is an extension: the standalone manuscript, *Synthetic Computability via Effective Domain
+Theory*, has no counterpart (see the Extensions section of `docs/standalone-index.md`). Its numbers
+refer to the earlier manuscript *Synthetic Algorithmic Information and Randomness*.
+
 "They are validated in the effective topos and its oracle versions": this file proves that the
 oracle algebra `K₁^Z` is numerical (`Oracle.isNumerical`), for every oracle `Z ⊆ ℕ`, so that the
 model principles hold in `RT(K₁^Z, K₁^Z)` (`Oracle.modelPrinciples`).

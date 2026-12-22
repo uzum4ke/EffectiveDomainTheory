@@ -2,7 +2,7 @@ import EffectiveDomainTheory.SliceClosure
 import EffectiveDomainTheory.LiftedObservations
 
 /-!
-# Lifting under reindexing (§6.4.1, Proposition 6.10)
+# Lifting under reindexing (§33.2, Proposition 33.3)
 
 For `u : T → S`, pulling back along `u` carries the partial-map classifier of `A` over `S` to
 a partial-map classifier of `u* A` over `T`: a partial map into `u* A` with domain `m` is a
@@ -302,7 +302,7 @@ def liftObsIso (X : ObservedDcpo (rho ρ S) (sigma σ S)) :
   exact partialIso_natural f.map.f.arrow
 
 variable (ρ σ u) in
-/-- **Proposition 6.10 for lifting**: `L_S ⋙ u* ≅ u* ⋙ L_T`. -/
+/-- **Proposition 33.3 for lifting**: `L_S ⋙ u* ≅ u* ⋙ L_T`. -/
 def liftComparison :
     (observedMonad (rho ρ S) (sigma σ S)).toFunctor ⋙ observedFunctor ρ σ u ≅
       observedFunctor ρ σ u ⋙ (observedMonad (rho ρ T) (sigma σ T)).toFunctor :=

@@ -3,11 +3,11 @@ import EffectiveDomainTheory.AdmittedIdeals
 import Mathlib.CategoryTheory.Monad.Coequalizer
 
 /-!
-# The canonical algebraic coequalizer (Proposition 4.31)
+# The canonical algebraic coequalizer (Proposition 17.5)
 
 Every `T̂`-algebra `(D, a)` is the reflexive coequalizer in `EDcpo_Σ` of
 `µ_D, T̂a : T̂T̂D ⇉ T̂D`, by `a : T̂D → D`. The common section is `T̂ y_D`, and both source
-objects are free, hence algebraic (Theorem 4.20). Every `JΣ`-algebra likewise has the
+objects are free, hence algebraic (Theorem 16.1). Every `JΣ`-algebra likewise has the
 canonical reflexive coequalizer `JΣJΣA ⇉ JΣA → A` in `A_Σ`.
 
 The proof is the same for either monad `M` with unit `η`. Let `h : M D → (E, b)` be an
@@ -61,18 +61,18 @@ namespace EffectiveDcpo
 
 variable (D : EffectiveDcpo ρ σ)
 
-/-- **Proposition 4.31.** Every effective dcpo `(D, a)` is the coequalizer in `EDcpo_Σ` of
+/-- **Proposition 17.5.** Every effective dcpo `(D, a)` is the coequalizer in `EDcpo_Σ` of
 `µ_D, T̂a : T̂T̂D ⇉ T̂D`, by `a`. -/
 def canonicalCoequalizer : IsColimit (Monad.beckAlgebraCofork D) :=
   Monad.beckAlgebraCoequalizer D
 
 @[simp] theorem canonicalCoequalizer_π : (Monad.beckAlgebraCofork D).π.f = D.a := rfl
 
-/-- Proposition 4.31: the pair is reflexive, with common section `T̂ y_D`. -/
+/-- Proposition 17.5: the pair is reflexive, with common section `T̂ y_D`. -/
 instance : IsReflexivePair (Monad.FreeCoequalizer.topMap D) (Monad.FreeCoequalizer.bottomMap D) :=
   inferInstance
 
-/-- Proposition 4.31: both source objects are algebraic. -/
+/-- Proposition 17.5: both source objects are algebraic. -/
 theorem canonicalCoequalizer_algebraic :
     Ideal.IsAlgebraic (dcpo (ObservedPreorder.completionMonad.free.obj
         (ObservedPreorder.completionMonad.obj D.A))) ∧
@@ -85,7 +85,7 @@ namespace Admitted
 
 variable (A : (Admitted.monad ρ σ).Algebra)
 
-/-- **Proposition 4.31** for `JΣ`: every `JΣ`-algebra is the reflexive coequalizer
+/-- **Proposition 17.5** for `JΣ`: every `JΣ`-algebra is the reflexive coequalizer
 `JΣJΣA ⇉ JΣA → A` in `A_Σ`. -/
 def canonicalCoequalizer : IsColimit (Monad.beckAlgebraCofork A) :=
   Monad.beckAlgebraCoequalizer A

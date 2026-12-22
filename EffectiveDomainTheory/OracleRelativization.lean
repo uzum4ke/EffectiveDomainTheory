@@ -5,6 +5,10 @@ import EffectiveDomainTheory.NumericalApproximations
 /-!
 # Oracle relativization (Proposition 7.31)
 
+This file is an extension: the standalone manuscript, *Synthetic Computability via Effective Domain
+Theory*, has no counterpart (see the Extensions section of `docs/standalone-index.md`). Its numbers
+refer to the earlier manuscript *Synthetic Algorithmic Information and Randomness*.
+
 Proposition 7.31 (Oracle relativization): "In `RT(K₁^Z)`, the numerical presentation, halting,
 recursion, finite-information, Rice, and Myhill–Shepherdson results hold with recursive and c.e.
 replaced throughout by recursive and c.e. relative to `Z`. *Proof.* Use register programs with an

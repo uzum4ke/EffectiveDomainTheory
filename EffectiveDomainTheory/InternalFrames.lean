@@ -2,7 +2,7 @@ import EffectiveDomainTheory.TruthValues
 import EffectiveDomainTheory.UpperPredicates
 
 /-!
-# Internal frames over the classifier (§3.1)
+# Internal frames over the classifier (§7)
 
 The underlying order is Ω-enriched. The three operations have internal
 carriers and uniform universal properties. The distributivity field is

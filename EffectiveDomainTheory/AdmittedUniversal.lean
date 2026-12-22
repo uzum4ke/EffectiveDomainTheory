@@ -2,7 +2,7 @@ import EffectiveDomainTheory.AdmittedIdeals
 import EffectiveDomainTheory.DoctrineAlgebras
 
 /-!
-# The universal property of the restriction (§4.1, Proposition 4.4)
+# The universal property of the restriction (§11, Proposition 11.4)
 
 Among internal, parameter-stable submonads of ordinary ideal completion, `JΣ` is the
 largest for which `Σ` admits the selected ideal suprema computed through `i : Σ ↪ Ω`.
@@ -200,7 +200,7 @@ theorem sigmaSup_adjoint (ρ : SubobjectRepresentableBy Ω) :
       (((doctrine ρ σ).mem_unit (sigma ρ σ) a (e ≫ x)).mp hm)
     rwa [Category.assoc] at hr
 
-/-- Proposition 4.4: `Σ` is a `JΣ`-algebra, with structure map the supremum computed in
+/-- Proposition 11.4: `Σ` is a `JΣ`-algebra, with structure map the supremum computed in
 `Ω` through `i`. -/
 def sigmaAlgebra (ρ : SubobjectRepresentableBy Ω) : (doctrine ρ σ).Algebra :=
   (doctrine ρ σ).algebraOfSup (sigmaSup σ ρ)
@@ -214,7 +214,7 @@ def sigmaAlgebra (ρ : SubobjectRepresentableBy Ω) : (doctrine ρ σ).Algebra :
 
 end Admitted
 
-/-! ## Proposition 4.4 -/
+/-! ## Proposition 11.4 -/
 
 namespace IdealDoctrine
 
@@ -251,7 +251,7 @@ private theorem sliceArrow_locus (P : OmegaCat ρ) {A : C} (I : Γ ⟶ (D.obj P)
       lift (I ≫ (D.locus P).arrow) a ≫ Scott.sliceIdeal P A := by
   rw [sliceArrow, restrict_arrow, ← Category.assoc, comp_lift, lift_fst_assoc, lift_snd]
 
-/-- Proposition 4.4: a doctrine for which `Σ` admits the selected suprema computed through
+/-- Proposition 11.4: a doctrine for which `Σ` admits the selected suprema computed through
 `i` is contained in `JΣ`. For `I ∈ M P` and `u`, the lower image of `I × {u}` under
 evaluation is a selected ideal of `Σ` whose supremum in `Ω` is `χ_I(u)`. -/
 theorem locus_le_admitted (h : D.AdmitsSigmaSups σ) (P : OmegaCat ρ) :
@@ -278,7 +278,7 @@ theorem locus_le_admitted (h : D.AdmitsSigmaSups σ) (P : OmegaCat ρ) :
     sliceAt_evaluation] at hs
   exact hs
 
-/-- Proposition 4.4, maximality: `Σ` admits the selected suprema computed through `i`
+/-- Proposition 11.4, maximality: `Σ` admits the selected suprema computed through `i`
 exactly for the doctrines contained in `JΣ`. -/
 theorem admitsSigmaSups_iff : D.AdmitsSigmaSups σ ↔ ∀ P, D.locus P ≤ Admitted.locus σ P := by
   constructor
@@ -299,7 +299,7 @@ def toAdmittedApp (h : D.AdmitsSigmaSups σ) (P : OmegaCat ρ) :
     toAdmittedApp h P ≫ (Admitted.doctrine ρ σ).incl P = D.incl P :=
   (Admitted.doctrine ρ σ).corestrict_incl _ _
 
-/-- Proposition 4.4, terminality: the monad morphism `M → JΣ` over ordinary ideal
+/-- Proposition 11.4, terminality: the monad morphism `M → JΣ` over ordinary ideal
 completion. -/
 def toAdmitted (h : D.AdmitsSigmaSups σ) : MonadHom D.monad (Admitted.monad ρ σ) where
   app := toAdmittedApp h
@@ -327,7 +327,7 @@ theorem toAdmitted_incl (h : D.AdmitsSigmaSups σ) (P : OmegaCat ρ) :
     (toAdmitted h).app P ≫ (Admitted.inclusion ρ σ).app P = D.inclusion.app P :=
   toAdmittedApp_incl h P
 
-/-- Proposition 4.4, uniqueness: a factorization through `JΣ ↪ Idl` is unique, since the
+/-- Proposition 11.4, uniqueness: a factorization through `JΣ ↪ Idl` is unique, since the
 inclusion is monic. -/
 theorem toAdmitted_unique (h : D.AdmitsSigmaSups σ)
     (φ : MonadHom D.monad (Admitted.monad ρ σ))

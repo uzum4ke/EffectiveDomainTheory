@@ -1,10 +1,10 @@
 import EffectiveDomainTheory.GuardedExecution
 
 /-!
-# Parameter substitution in guarded execution (Theorem 6.28)
+# Parameter substitution in guarded execution (Theorem 34.19)
 
-The equalities of Theorem 6.28 include parameter substitution, because every construction of
-Definition 6.27 is stable under pullback.
+The equalities of Theorem 34.19 include parameter substitution, because every construction of
+Definition 34.18 is stable under pullback.
 
 Let `h : X + U → L_Σ(Y + U)` and `h' : X' + U' → L_Σ(Y + U')` satisfy
 `h ∘ (r + s) = L_Σ(Y + s) ∘ h'`. Then, along `r : X' → X`:
@@ -392,7 +392,7 @@ theorem finComp_exec_parameter :
 /-- The trace of a family of feedback arrows. -/
 def traceFamily : Γ ⊗ X ⟶ (L Y).obj := traceMap hD hb hN (feedbackParametrized hD g)
 
-/-- (6.20) for families. -/
+/-- (34.12) for families. -/
 theorem finComp_traceFamily : (execFamily 𝒩 hD hb (feedbackParametrized hD g)).finComp L hN =
     traceFamily 𝒩 hD hb g hN := finComp_exec 𝒩 hD hb hN _
 

@@ -4,12 +4,12 @@ import EffectiveDomainTheory.DoctrineExponentials
 import EffectiveDomainTheory.AdmittedUniversal
 
 /-!
-# Computational algebras in the effective topos (§4, the instance)
+# Computational algebras in the effective topos (Part III, the instance)
 
-The constructions of §4 need only a subobject `Σ ↪ Ω`. In the effective topos `Σ` is
+The constructions of Part III need only a subobject `Σ ↪ Ω`. In the effective topos `Σ` is
 the object of semidecidable truth values, so `JΣ` is the monad of admitted ideals and
 `AΣ = Alg(JΣ)` is the category of computational domains. Its cartesian closed structure
-is the one of Theorem 4.9, discharged by Lemma 4.8.
+is the one of Theorem 13.2, discharged by Lemma 13.1.
 -/
 
 noncomputable section
@@ -25,21 +25,21 @@ open CategoryTheory
 abbrev admittedDoctrine :=
   Admitted.doctrine truthRepresentation semidecidableTruth.{u}
 
-/-- `JΣ` in the effective topos (Theorem 4.2). -/
+/-- `JΣ` in the effective topos (Theorem 11.2). -/
 abbrev admittedMonad := admittedDoctrine.{u}.monad
 
-/-- `AΣ`, the computational domains of the effective topos (Definition 4.5). -/
+/-- `AΣ`, the computational domains of the effective topos (Definition 12.1). -/
 abbrev ComputationalAlgebra := admittedDoctrine.{u}.Algebra
 
-/-- The finite products of `AΣ` (Lemma 4.8). -/
+/-- The finite products of `AΣ` (Lemma 13.1). -/
 instance : CartesianMonoidalCategory ComputationalAlgebra.{u} :=
   Admitted.algebraCartesian truthRepresentation semidecidableTruth.{u}
 
-/-- `AΣ` is cartesian closed (Theorem 4.9). -/
+/-- `AΣ` is cartesian closed (Theorem 13.2). -/
 instance : MonoidalClosed ComputationalAlgebra.{u} :=
   Admitted.algebraMonoidalClosed truthRepresentation semidecidableTruth.{u}
 
-/-- The semidecidable truth values form a computational algebra (Proposition 4.4). -/
+/-- The semidecidable truth values form a computational algebra (Proposition 11.4). -/
 abbrev sigmaAlgebra : ComputationalAlgebra.{u} :=
   Admitted.sigmaAlgebra semidecidableTruth.{u} truthRepresentation
 

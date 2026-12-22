@@ -4,12 +4,12 @@ import Mathlib.CategoryTheory.Monoidal.Braided.Opposite
 import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 
 /-!
-# Complete Elgot monads and the coproduct trace (§6.5.4 and §6.5.5)
+# Complete Elgot monads and the coproduct trace (§34.4 and §34.5)
 
-The external categorical definitions used by Theorems 6.20 and 6.22.
+The external categorical definitions used by Theorems 34.10 and 34.12.
 
 * `CompleteElgotMonad T`: an operation `f ↦ f‡` from `X → T(Y + X)` to `X → T Y` satisfying the
-  fixed-point law (6.13), naturality (6.14), the codiagonal law (6.15) and uniformity (6.16).
+  fixed-point law (34.5), naturality (34.6), the codiagonal law (34.7) and uniformity (34.8).
 * `CompleteElgotMonad.dinatural`: dinaturality follows from the fixed-point law, the codiagonal
   law and uniformity.
 * `ChosenCoproducts`: a choice of finite coproducts, its symmetric monoidal structure
@@ -20,7 +20,7 @@ The external categorical definitions used by Theorems 6.20 and 6.22.
   `Tr^U(f) = [id, (f ι_U)‡] f ι_X` (`IterationOperator.trace_eq`).
 * `kleisliCoproducts T`: the coproducts of the Kleisli category are those of the base, with the
   injections followed by the unit. A complete Elgot monad gives an iteration operator on its
-  Kleisli category (`CompleteElgotMonad.iteration`), hence the trace (6.17)
+  Kleisli category (`CompleteElgotMonad.iteration`), hence the trace (34.9)
   (`CompleteElgotMonad.kleisliTrace`, `CompleteElgotMonad.kleisliTrace_of`).
 -/
 
@@ -78,18 +78,18 @@ structure CompleteElgotMonad {D : Type u} [Category.{v} D] [HasBinaryCoproducts 
     (T : Monad D) where
   /-- `f ↦ f‡`. -/
   iterate : ∀ {X Y : D}, (X ⟶ T.obj (Y ⨿ X)) → (X ⟶ T.obj Y)
-  /-- (6.13): `f‡ = [η, f‡]⋆ f`. -/
+  /-- (34.5): `f‡ = [η, f‡]⋆ f`. -/
   fixpoint : ∀ {X Y : D} (f : X ⟶ T.obj (Y ⨿ X)),
     f ≫ kleisliExt T (coprod.desc (T.η.app Y) (iterate f)) = iterate f
-  /-- (6.14): `g⋆ f‡ = ((g ⊕ η)⋆ f)‡`. -/
+  /-- (34.6): `g⋆ f‡ = ((g ⊕ η)⋆ f)‡`. -/
   naturality : ∀ {X Y Z : D} (f : X ⟶ T.obj (Y ⨿ X)) (g : Y ⟶ T.obj Z),
     iterate f ≫ kleisliExt T g =
       iterate (f ≫ kleisliExt T (coprod.desc (g ≫ T.map coprod.inl)
         (coprod.inr ≫ T.η.app (Z ⨿ X))))
-  /-- (6.15): `(h‡)‡ = (T[id, ι_X] h)‡`. -/
+  /-- (34.7): `(h‡)‡ = (T[id, ι_X] h)‡`. -/
   codiagonal : ∀ {X Y : D} (h : X ⟶ T.obj ((Y ⨿ X) ⨿ X)),
     iterate (iterate h) = iterate (h ≫ T.map (coprod.desc (𝟙 (Y ⨿ X)) coprod.inr))
-  /-- (6.16): if `f u = T(id + u) k` then `f‡ u = k‡`. -/
+  /-- (34.8): if `f u = T(id + u) k` then `f‡ u = k‡`. -/
   uniformity : ∀ {X Y Z : D} (r : Z ⟶ X) (f : X ⟶ T.obj (Y ⨿ X)) (k : Z ⟶ T.obj (Y ⨿ Z)),
     r ≫ f = k ≫ T.map (coprod.map (𝟙 Y) r) → r ≫ iterate f = iterate k
 
@@ -550,7 +550,7 @@ noncomputable def kleisliTrace : letI := (kleisliCoproducts T).monoidal
     letI := (kleisliCoproducts T).symmetric; SymmetricTrace (Kleisli T) :=
   E.iteration.trace
 
-/-- (6.17): `Tr^U(f) = [η_Y, (f ι_U)‡]⋆ f ι_X`. -/
+/-- (34.9): `Tr^U(f) = [η_Y, (f ι_U)‡]⋆ f ι_X`. -/
 theorem kleisliTrace_of {X Y U : D} (f : X ⨿ U ⟶ T.obj (Y ⨿ U)) :
     (letI := (kleisliCoproducts T).monoidal; letI := (kleisliCoproducts T).symmetric;
       (E.kleisliTrace).trace (X := .mk T X) (Y := .mk T Y) (.mk T U) (.mk f)).of =

@@ -2,7 +2,7 @@ import EffectiveDomainTheory.Characters
 import EffectiveDomainTheory.FrameHomomorphisms
 
 /-!
-# The upper-predicate/character transposition (§3.2.1)
+# The upper-predicate/character transposition (§8.1)
 
 A frame map L → Up(P) and an Ω-functor P → Char(L) are opposite
 currying directions of the same internal Ω-valued matrix.

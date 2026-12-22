@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.RelativeGeneralPresentation
 
 /-!
-# Theorem 5.16 extends Theorem 5.14 (§5.4.2)
+# Theorem 26.4 extends Theorem 26.1 (§26.2)
 
-Theorem 5.16 ends with the remark that it "extends Theorem 5.14 beyond modest carriers". This
+Theorem 26.4 ends with the remark that it "extends Theorem 26.1 beyond modest carriers". This
 module makes the extension explicit.
 
 A PER presentation is a partitioned carrier presentation whose equality proof cover is the
@@ -15,9 +15,9 @@ object `E_P` of pairs of valid names with equal classes: the kernel pair of `P_�
   model on these sorts. It keeps the tracked operations, the proof names of the ordinary
   relations and the streams of the positive relations. Equality transport along PER-equivalent
   name tuples becomes transport along context evidence (`genEqPairs`). A designated sort has
-  witnessed search (Lemma 5.15), since its carrier is overt (Proposition 5.13). The axiom
+  witnessed search (Lemma 26.3), since its carrier is overt (Proposition 25.6). The axiom
   transformations over the general formula covers are extracted from validity
-  (Corollary 5.12).
+  (Corollary 25.4).
 * `ExtData.toGenData_toStructure`: the general model internalizes to the transport of the
   split model along `perCarrierIso`. `ExtModel.genModelIso` is the resulting isomorphism of
   internal models; its carrier maps are `perCarrierIso`.
@@ -28,7 +28,7 @@ object `E_P` of pairs of valid names with equal classes: the kernel pair of `P_�
   `extToGen ⋙ internalizeGen ≅ internalize ⋙ ι`.
 * `extToGen_faithful`, `extToGen_full`, `extToGen_essImage_iff`: the comparison is fully
   faithful. Its essential image is exactly the general external models whose internal
-  carriers are modest. So Theorem 5.16, restricted to modest carriers, is Theorem 5.14.
+  carriers are modest. So Theorem 26.4, restricted to modest carriers, is Theorem 26.1.
 -/
 
 noncomputable section
@@ -53,7 +53,7 @@ variable {A : Type u} {p : RelativePCA A}
 
 section PerSorts
 
-/-- The equality proof cover of a PER-presented sort: the equality names `E_P` of §5.3
+/-- The equality proof cover of a PER-presented sort: the equality names `E_P` of §25
 (`equalityNames`), pairs of valid names with equal classes, i.e. the kernel pair of
 `P_ρ ↠ X_ρ`. Reflexivity, symmetry and transitivity act on the pairs. -/
 def perEquality (ρ : PER A) : EqualityCover (perCover.{u, v} (p := p) ρ) where
@@ -86,7 +86,7 @@ theorem perEquality_quotient (ρ : PER A) (w : (perEquality.{u, v} (p := p) ρ).
   w.property
 
 variable (p) in
-/-- A PER-presented sort as a presented sort on an arbitrary carrier (§5.4.2): the valid names
+/-- A PER-presented sort as a presented sort on an arbitrary carrier (§26.2): the valid names
 `P_ρ` with the equality proof cover `E_P`. -/
 abbrev perSort (ρ : PER A) : GenSort.{u, v} p where
   names := perCover ρ
@@ -232,11 +232,11 @@ section Comparison
 
 variable {T : Theory}
 
-/-- §5.4.2: the general external data of split external data. The sorts are the PER sorts; the
+/-- §26.2: the general external data of split external data. The sorts are the PER sorts; the
 tracked operations, the proof names of the ordinary relations and the streams of the positive
 relations are kept. Equality transport along PER-equivalent name tuples is transport along
-context evidence. A designated sort is overt (Proposition 5.13), so it has witnessed search
-(Lemma 5.15). -/
+context evidence. A designated sort is overt (Proposition 25.6), so it has witnessed search
+(Lemma 26.3). -/
 def ExtData.toGenData (D : ExtData.{u, v} p T) : GenData.{u, v} p T where
   sorts := perSorts p D.per
   opName ω := ofGenNames D.per _ ≫ D.opName ω
@@ -308,7 +308,7 @@ theorem pullback_toGenData_pos (R : T.PosRel) :
   rw [h₁, streamClassifier_comp, ← D.pullback_pos R, ← Subobject.pullback_comp,
     ← Subobject.pullback_comp, genCover_ctxMap_perCarrierIso]
 
-/-- **Theorem 5.16 extends Theorem 5.14**, objects: the general data internalize to the
+/-- **Theorem 26.4 extends Theorem 26.1**, objects: the general data internalize to the
 transport of the split data along the carrier isomorphisms. -/
 theorem toGenData_toStructure :
     D.toGenData.toStructure = D.toStructure.transport (perCarrierIso D.per) := by
@@ -341,7 +341,7 @@ theorem toGenData_toStructure' :
   M.toExtData.toGenData_toStructure
 
 /-- The axiom transformations over the general formula covers, extracted from validity by
-Corollary 5.12. -/
+Corollary 25.4. -/
 theorem exists_genAxiomProof (a : T.Axiom) :
     ∃ t : (M.toGenData.proofCover (T.premise a)).obj ⟶
         (M.toGenData.proofCover (T.conclusion a)).obj,
@@ -353,7 +353,7 @@ theorem exists_genAxiomProof (a : T.Axiom) :
   rw [← M.toGenData_toStructure'] at hv
   exact hv
 
-/-- §5.4.2: a split external model as a general external model. -/
+/-- §26.2: a split external model as a general external model. -/
 def toGenModel : GenModel.{u, v} p T where
   toGenData := M.toGenData
   axiomProof a := (M.exists_genAxiomProof a).choose
@@ -384,7 +384,7 @@ namespace ExtArrow
 
 variable {M N K : ExtModel.{u, v} p T}
 
-/-- **Theorem 5.16 extends Theorem 5.14**, arrows: an arrow of split external models as an arrow
+/-- **Theorem 26.4 extends Theorem 26.1**, arrows: an arrow of split external models as an arrow
 of general external models. The carrier trackers, proof transformations and support inclusions
 are kept; equality of names is carried pairwise, and operation preservation is witnessed by the
 pair of output names. -/
@@ -431,7 +431,7 @@ theorem toGenArrow_map (f : ExtArrow M N) (s : T.Sorts) :
 end ExtArrow
 
 variable (p T) in
-/-- **Theorem 5.16 extends Theorem 5.14**: the comparison functor from split external models to
+/-- **Theorem 26.4 extends Theorem 26.1**: the comparison functor from split external models to
 general external models. -/
 def extToGen : ExtModel.{u, v} p T ⥤ GenModel.{u, v} p T where
   obj M := M.toGenModel
@@ -453,7 +453,7 @@ def extToGen : ExtModel.{u, v} p T ⥤ GenModel.{u, v} p T where
         ← Category.assoc (f.toGenArrow.map s), ExtArrow.toGenArrow_map, Category.assoc])
 
 variable (p T) in
-/-- **Theorem 5.16 extends Theorem 5.14**: the comparison is compatible with internalization. -/
+/-- **Theorem 26.4 extends Theorem 26.1**: the comparison is compatible with internalization. -/
 def extToGenIso : extToGen p T ⋙ internalizeGen p T ≅ internalize p T ⋙ (modestModels p T).ι :=
   NatIso.ofComponents (fun M => M.genModelIso) (by
     rintro M N ⟨f⟩
@@ -475,7 +475,7 @@ def internalModelCarrierIso {K₁ K₂ : InternalModel.{u, v} p T} (j : K₁ ≅
   hom_inv_id := congrArg (fun φ => Structure.Hom.map φ s) j.hom_inv_id
   inv_hom_id := congrArg (fun φ => Structure.Hom.map φ s) j.inv_hom_id
 
-/-- **Theorem 5.16 extends Theorem 5.14**: the general external models isomorphic to split ones
+/-- **Theorem 26.4 extends Theorem 26.1**: the general external models isomorphic to split ones
 are exactly those whose internal carriers are modest. -/
 theorem extToGen_essImage_iff (M : GenModel.{u, v} p T) :
     (extToGen p T).essImage M ↔ ∀ s, IsModestObject (M.toModel.carrier s) := by

@@ -4,12 +4,13 @@ import EffectiveDomainTheory.NativeRegisters
 import Mathlib.Data.EReal.Basic
 
 /-!
-# Global points of the rational-cut domain (Example 4.45, last clause)
+# Global points of the rational-cut domain (Example 19.12, global effective points)
 
-Example 4.45 ends: "In `Eff`, global points are the lower semicomputable extended real values with
-nonempty rational lower cut." Global points are effective points at the terminal object. This file
-proves the statement in every `RT(p)` with a register realization `R : RegisterRealization p o`,
-for `c.e.` relative to the oracle of `o`. It then specializes to `Eff = RT(K₁)` and to `RT(K₁^Z)`.
+Example 19.12: "The global *effective* points, namely `EDcpoΣ(Eff)(1, D) ≅ Eff(1, PtΣ D)`, are
+the lower semicomputable extended real values with nonempty rational lower cut." Global points are
+effective points at the terminal object. This file proves the statement in every `RT(p)` with a
+register realization `R : RegisterRealization p o`, for `c.e.` relative to the oracle of `o`. It
+then specializes to `Eff = RT(K₁)` and to `RT(K₁^Z)`.
 
 **Unions of rays**, for every rational order.
 
@@ -36,7 +37,7 @@ for `c.e.` relative to the oracle of `o`. It then specializes to `Eff = RT(K₁)
   the extended reals `x ≠ −∞`, and `x` is determined by its cut.
 * `globalPointsEReal`: global effective points correspond to the lower semicomputable extended
   reals with nonempty rational lower cut.
-* `effGlobalPoints`: **the clause of Example 4.45 in `Eff`**, where `c.e.` is plain register
+* `effGlobalPoints`: **the clause of Example 19.12 in `Eff`**, where `c.e.` is plain register
   computability. `oracleGlobalPoints`: the same in `RT(K₁^Z)`, relative to `Z`.
 -/
 
@@ -493,7 +494,7 @@ theorem exists_point_of_isRoundedCut {S : Set ℚ} (hS : IsRoundedCut S) (hce : 
       exact (ratOrder_lt _ _).mpr fun _ => hqb
 
 include R in
-/-- **Example 4.45, global points.** A set of rationals is the set of rationals of an effective
+/-- **Proposition 19.13, global points.** A set of rationals is the set of rationals of an effective
 global point exactly when it is a c.e. inhabited rounded lower cut. -/
 theorem exists_globalPoint_iff (S : Set ℚ) :
     (∃ I : globalOne.{0, v} p ⟶ (ratCuts.{v} p).rounded.carrier,
@@ -533,7 +534,7 @@ theorem globalPoint_ext {I J : globalOne.{0, v} p ⟶ (ratCuts.{v} p).rounded.ca
     (mem_iff_globalMembers I _).symm.trans ((h _).trans (mem_iff_globalMembers J _))
 
 include R in
-/-- **Example 4.45.** The global effective points of the rational-cut domain correspond to the
+/-- **Example 19.12.** The global effective points of the rational-cut domain correspond to the
 c.e. inhabited rounded lower cuts of rationals. -/
 def globalPointsEquiv :
     {I : globalOne.{0, v} p ⟶ (ratCuts.{v} p).rounded.carrier // (ratPoints.{v} p).Factors I} ≃
@@ -559,7 +560,7 @@ rationals below it are the domain of a register program. -/
 def LowerSemicomputable (x : EReal) : Prop := RatCE o (lowerCut x)
 
 include R in
-/-- **Example 4.45.** The global effective points of the rational-cut domain correspond to the
+/-- **Example 19.12.** The global effective points of the rational-cut domain correspond to the
 lower semicomputable extended reals with nonempty rational lower cut. -/
 def globalPointsEReal :
     {I : globalOne.{0, v} p ⟶ (ratCuts.{v} p).rounded.carrier // (ratPoints.{v} p).Factors I} ≃
@@ -593,7 +594,7 @@ open EffectiveTopos EffectiveTopos.Computability EffectiveTopos.RealizabilityObj
 
 local notation "K₁" => TuringMachine.nativeAlgebra.absolute
 
-/-- **Example 4.45 in `Eff`.** The global effective points of the rational-cut domain correspond to
+/-- **Example 19.12 in `Eff`.** The global effective points of the rational-cut domain correspond to
 the lower semicomputable extended reals with nonempty rational lower cut, for plain register
 computability. -/
 def effGlobalPoints :
@@ -603,8 +604,10 @@ def effGlobalPoints :
       {x : EReal // x ≠ ⊥ ∧ LowerSemicomputable none x} :=
   globalPointsEReal NativeComparison.registerRealization
 
-/-- Example 4.45 in `RT(K₁^Z)` (Proposition 7.31): the global effective points correspond to the
-extended reals that are lower semicomputable relative to `Z`, with nonempty rational lower cut. -/
+/-- Example 19.12 in `RT(K₁^Z)`, by the oracle relativization of the earlier manuscript
+(Proposition 7.31 of *Synthetic Algorithmic Information and Randomness*): the global effective
+points correspond to the extended reals that are lower semicomputable relative to `Z`, with
+nonempty rational lower cut. -/
 def oracleGlobalPoints (Z : Set ℕ) :
     {I : globalOne.{0, 0} (Oracle.algebra Z).absolute ⟶
         (ratOrder.{0, 0} (Oracle.algebra Z).absolute).presentation.rounded.carrier //

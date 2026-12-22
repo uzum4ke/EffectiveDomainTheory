@@ -3,10 +3,10 @@ import EffectiveDomainTheory.ObservedContinuous
 import EffectiveDomainTheory.SplitKaroubi
 
 /-!
-# The continuous comparison (Theorem 4.33)
+# The continuous comparison (Theorem 18.2)
 
 Write `CΣ` for the full subcategory of `EDcpoΣ` on the retracts of canonical completions
-`FΣ P`. The comparison functor `K : EDcpoΣ → Alg(JΣ)` of Theorem 4.32 restricts to an
+`FΣ P`. The comparison functor `K : EDcpoΣ → Alg(JΣ)` of Theorem 18.1 restricts to an
 equivalence
 
   `CΣ ≃ Spl(Alg(JΣ)) ≃ Kar Kl(JΣ)`,
@@ -17,20 +17,20 @@ of locally ordered categories.
 objects `L P`: an algebra map `h : (RLP, Rε) → (RLQ, Rε)` is `R` of the transpose of
 `h ∘ η_P`, and `R f` determines `f` through its transpose. So
 `EDcpoΣ(FΣ P, FΣ Q) ≅ Pos(P, JΣ Q) ≅ Alg(JΣ)(JΣ P, JΣ Q)`, where
-`K(FΣ P) ≅ JΣ P` is the free algebra by Theorem 4.32.
+`K(FΣ P) ≅ JΣ P` is the free algebra by Theorem 18.1.
 
 *Retracts.* Full faithfulness passes from objects to their retracts. A retract of `FΣ P`
-goes to a retract of `JΣ P`, which is split (Proposition 4.6). Conversely, a split algebra
+goes to a retract of `JΣ P`, which is split (Proposition 12.2). Conversely, a split algebra
 `X` is a retract `s, q` of a free algebra `JΣ B ≅ K(FΣ B)`. The idempotent `q s` is `K e`
 for a unique idempotent `e` on `FΣ B`. Its splitting through an equalizer
-(Proposition 4.19) lies in `CΣ`, and `K` carries it to a splitting of `q s`, so to `X`.
-The second equivalence is Proposition 4.6.
+(Proposition 15.5) lies in `CΣ`, and `K` carries it to a splitting of `q s`, so to `X`.
+The second equivalence is Proposition 12.2.
 
 *Order.* `K` acts on maps by `PtΣ`, which is monotone. On a retract `D` of `FΣ P` an
 effective map is determined, with its order, by its restriction along `P → PtΣ(FΣ P)`
-(the order isomorphism of Theorem 4.32). So `K` also reflects the order.
+(the order isomorphism of Theorem 18.1). So `K` also reflects the order.
 
-The corollary is the last statement of Theorem 4.33. For `D, E ∈ CΣ` a monotone map
+The corollary is the last statement of Theorem 18.2. For `D, E ∈ CΣ` a monotone map
 `PtΣ D → PtΣ E` extends to an effective map `D → E` exactly when it preserves the admitted
 suprema, and then the extension is unique.
 -/
@@ -204,7 +204,7 @@ theorem isSplit_pointComparison (hD : IsDominance ρ σ) {D : EffectiveDcpo ρ �
   rw [Category.assoc, i.hom_inv_id_assoc, ← (pointComparison hD).map_comp, hsq,
     (pointComparison hD).map_id]
 
-/-! ## Theorem 4.33 -/
+/-! ## Theorem 18.2 -/
 
 /-- The comparison restricted to `CΣ`, landing in the split algebras. -/
 abbrev canonicalComparison (hD : IsDominance ρ σ) :
@@ -218,7 +218,7 @@ abbrev canonicalComparison (hD : IsDominance ρ σ) :
     apply ObjectProperty.hom_ext
     exact (pointComparison hD).map_comp f.hom g.hom
 
-/-- Theorem 4.33: the restricted comparison is fully faithful. -/
+/-- Theorem 18.2: the restricted comparison is fully faithful. -/
 def canonicalComparisonFullyFaithful (hD : IsDominance ρ σ) :
     (canonicalComparison hD).FullyFaithful :=
   haveI : (canonicalComparison hD).Faithful :=
@@ -234,7 +234,7 @@ def canonicalComparisonFullyFaithful (hD : IsDominance ρ σ) :
       exact ⟨ObjectProperty.homMk f, ObjectProperty.hom_ext _ hf⟩⟩
   .ofFullyFaithful _
 
-/-- Theorem 4.33: every split algebra is `K` of a retract of a canonical completion. -/
+/-- Theorem 18.2: every split algebra is `K` of a retract of a canonical completion. -/
 theorem canonicalComparison_essSurj (hD : IsDominance ρ σ) :
     (canonicalComparison hD).EssSurj where
   mem_essImage X := by
@@ -273,7 +273,7 @@ theorem canonicalComparison_essSurj (hD : IsDominance ρ σ) :
             _ = _ := by rw [hsq', Category.id_comp] }
     exact ⟨Y, ⟨ObjectProperty.isoMk _ (X := (canonicalComparison hD).obj Y) (Y := X) iso⟩⟩
 
-/-- **Theorem 4.33 (continuous comparison):** `CΣ ≃ Spl(Alg(JΣ))`. -/
+/-- **Theorem 18.2 (continuous comparison):** `CΣ ≃ Spl(Alg(JΣ))`. -/
 def canonicalEquiv (hD : IsDominance ρ σ) :
     CanonicalRetract ρ σ ≌ (Admitted.doctrine ρ σ).SplitCategory := by
   letI : (canonicalComparison hD).IsEquivalence :=
@@ -284,12 +284,12 @@ def canonicalEquiv (hD : IsDominance ρ σ) :
 @[simp] theorem canonicalEquiv_functor (hD : IsDominance ρ σ) :
     (canonicalEquiv hD).functor = canonicalComparison hD := rfl
 
-/-- **Theorem 4.33:** `CΣ ≃ Kar Kl(JΣ)`. -/
+/-- **Theorem 18.2:** `CΣ ≃ Kar Kl(JΣ)`. -/
 def canonicalKaroubiEquiv (hD : IsDominance ρ σ) :
     CanonicalRetract ρ σ ≌ (Admitted.doctrine ρ σ).KaroubiKleisli :=
   (canonicalEquiv hD).trans (Admitted.doctrine ρ σ).splitCompletionEquiv.symm
 
-/-- Theorem 4.33: the equivalence is locally ordered. -/
+/-- Theorem 18.2: the equivalence is locally ordered. -/
 theorem canonicalComparison_order (hD : IsDominance ρ σ) {D E : CanonicalRetract ρ σ}
     (f g : D ⟶ E) : (canonicalComparison hD).map f ≤ (canonicalComparison hD).map g ↔ f ≤ g := by
   change (effectivePoints ρ σ).map f.hom ≤ (effectivePoints ρ σ).map g.hom ↔ f.hom ≤ g.hom
@@ -301,7 +301,7 @@ theorem canonicalComparison_order (hD : IsDominance ρ σ) {D E : CanonicalRetra
   have hh := effective_comp_mono (le_refl s) hq
   rwa [← Category.assoc, ← Category.assoc, hsq, Category.id_comp, Category.id_comp] at hh
 
-/-- **Theorem 4.33, extension:** for `D, E ∈ CΣ`, a monotone map `PtΣ D → PtΣ E` extends to
+/-- **Theorem 18.2, extension:** for `D, E ∈ CΣ`, a monotone map `PtΣ D → PtΣ E` extends to
 an effective map `D → E` exactly when it is a `JΣ`-algebra morphism, and the extension is
 unique. -/
 theorem existsUnique_extension_iff (hD : IsDominance ρ σ) {D E : CanonicalRetract ρ σ}

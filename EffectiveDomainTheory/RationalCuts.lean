@@ -6,9 +6,9 @@ import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Algebra.Order.Field.Basic
 
 /-!
-# Rounded rational cuts (Example 4.45)
+# Rounded rational cuts (Example 19.12)
 
-Example 4.45 takes the rationals `Q` with their usual order and `ρ(a, b) ⇔ a < b`. The
+Example 19.12 takes the rationals `Q` with their usual order and `ρ(a, b) ⇔ a < b`. The
 argument uses only the following properties. `<` refines `≤` and is compatible with it, and is
 irreflexive. The order is total, dense and has no endpoints. `Q` is overt (it has an
 effective enumeration) and `<` is `Σ`-classified (it is decidable). `Q` has the point `0`.
@@ -57,7 +57,7 @@ theorem Truth.Degenerate.of_cover {S T : C} (e : S ⟶ T) [IsRegularEpi e]
     exact (Truth.holds_falsum ρ e).mpr h
   exact (Truth.holds_falsum ρ (𝟙 T)).mp (holds_of_cover e hf)
 
-/-- Example 4.45: the properties of the rationals `(Q, ≤, <)` that the example uses. -/
+/-- Example 19.12: the properties of the rationals `(Q, ≤, <)` that the example uses. -/
 structure RationalOrder (ρ : SubobjectRepresentableBy Ω) (σ : Subobject Ω) where
   /-- The rationals with their usual order `≤`. -/
   Q : OmegaCat ρ
@@ -127,7 +127,7 @@ theorem upperBound {J : C} (F : Subobject (O.Q.carrier ⊗ J)) {j : Γ ⟶ J}
 /-! ## The presentation -/
 
 omit [MonoidalClosed C] in
-/-- Example 4.45: each strict lower ray `(−∞, b)` is an inhabited directed lower set. -/
+/-- Example 19.12: each strict lower ray `(−∞, b)` is an inhabited directed lower set. -/
 theorem ray_isIdeal : Ideal.IsIdeal O.Q O.lt where
   lower _ _ _ hab hb := O.lt_of_le_of_lt hab hb
   inhabited j := O.exists_lt j
@@ -154,7 +154,7 @@ theorem ray_le_yoneda : O.ray ≤ Ideal.yoneda O.Q := by
   rw [← Category.assoc, Ideal.mem_yoneda]
   exact O.le_of_lt ha
 
-/-- Example 4.45: density of the rational order gives `ρ = ρ ∘ ρ`. -/
+/-- Example 19.12: density of the rational order gives `ρ = ρ ∘ ρ`. -/
 theorem ray_idempotent : O.ray ≫ Ideal.extend O.ray = O.ray := by
   apply OmegaFunctor.ext
   apply Ideal.ext O.Q
@@ -173,7 +173,7 @@ theorem ray_idempotent : O.ray ≫ Ideal.extend O.ray = O.ray := by
     · rw [mem_ray]
       exact hac
 
-/-- Example 4.45: the approximation presentation `(Q, <)`. -/
+/-- Example 19.12: the approximation presentation `(Q, <)`. -/
 abbrev presentation : ApproximationPresentation ρ where
   B := O.Q
   r := O.ray
@@ -189,7 +189,7 @@ theorem presentation_relation : O.presentation.relation = O.lt :=
   Matrix.eq_of_pairs fun _ a b =>
     (ApproximationPresentation.relation_holds _ a b).trans (O.approx_iff a b)
 
-/-- **Example 4.45.** `(Q, <)` is a searchable approximation presentation. -/
+/-- **Example 19.12.** `(Q, <)` is a searchable approximation presentation. -/
 theorem isSearchable : O.presentation.IsSearchable σ where
   overt := O.overt
   classified := by
@@ -251,7 +251,7 @@ theorem mem_ofCut {F : Subobject (O.Q.carrier ⊗ Γ)} (h : O.IsCut F) (a : Δ �
   change Ideal.Mem O.Q a ((e ≫ O.ofCut h) ≫ O.presentation.locus.arrow) ↔ _
   rw [Category.assoc, ofCut, Subobject.factorThru_arrow, Ideal.mem_encode]
 
-/-- **Example 4.45.** The rounded ideals are exactly the inhabited lower cuts with no greatest
+/-- **Example 19.12.** The rounded ideals are exactly the inhabited lower cuts with no greatest
 element: a family on `Q` is the membership of a rounded ideal exactly when it is such a cut. -/
 theorem exists_member_iff_isCut (F : Subobject (O.Q.carrier ⊗ Γ)) :
     (∃ I : Γ ⟶ O.presentation.rounded.carrier, O.presentation.memberFamily I = F) ↔ O.IsCut F := by
@@ -270,26 +270,26 @@ theorem isCut_top : O.IsCut (⊤ : Subobject (O.Q.carrier ⊗ 𝟙_ C)) where
   lower _ _ _ _ _ := holds_top _
   noGreatest _ a _ := (O.exists_gt a).map fun _ _ ⟨b, hab⟩ => ⟨b, holds_top _, hab⟩
 
-/-- Example 4.45: the whole of `Q` is allowed as a rounded ideal. -/
+/-- Example 19.12: the whole of `Q` is allowed as a rounded ideal. -/
 def whole : 𝟙_ C ⟶ O.presentation.rounded.carrier := O.ofCut O.isCut_top
 
 @[simp] theorem mem_whole (a : Γ ⟶ O.Q.carrier) (e : Γ ⟶ 𝟙_ C) :
     O.presentation.Mem a (e ≫ O.whole) :=
   (O.mem_ofCut O.isCut_top a e).mpr (holds_top _)
 
-/-- Example 4.45: the basic point at `b` is `(−∞, b)`. -/
+/-- Example 19.12: the basic point at `b` is `(−∞, b)`. -/
 @[simp] theorem mem_basic (a b : Γ ⟶ O.Q.carrier) :
     O.presentation.Mem a (b ≫ O.presentation.basic.arrow) ↔ O.lt.Factors (lift a b) :=
   (O.presentation.mem_basic a b).trans (O.approx_iff a b)
 
-/-- Example 4.45: directed joins are unions. -/
+/-- Example 19.12: directed joins are unions. -/
 theorem mem_sup (K : Γ ⟶ (Ideal.obj O.presentation.rounded).carrier) (b : Γ ⟶ O.Q.carrier) :
     O.presentation.Mem b (K ≫ O.presentation.sup.arrow) ↔ Locally Γ (fun T e =>
       ∃ I : T ⟶ O.presentation.rounded.carrier,
         Ideal.Mem O.presentation.rounded I (e ≫ K) ∧ O.presentation.Mem (e ≫ b) I) :=
   O.presentation.mem_sup K b
 
-/-- Example 4.45: every rounded cut is `I = ⋁_{b∈I} (−∞, b)`. -/
+/-- Example 19.12: every rounded cut is `I = ⋁_{b∈I} (−∞, b)`. -/
 theorem reconstruct (I : Γ ⟶ O.presentation.rounded.carrier) :
     I ≫ (O.presentation.incl ≫ Ideal.completionFunctor.map O.presentation.basic ≫
       O.presentation.sup).arrow = I :=
@@ -297,7 +297,7 @@ theorem reconstruct (I : Γ ⟶ O.presentation.rounded.carrier) :
 
 /-! ## No compact elements -/
 
-/-- Example 4.45: compactness of `I` applied to `I = ⋁_{b∈I} (−∞, b)` gives `b ∈ I` with
+/-- Example 19.12: compactness of `I` applied to `I = ⋁_{b∈I} (−∞, b)` gives `b ∈ I` with
 `I ⊆ (−∞, b)`, contradicting `b ≮ b`. -/
 theorem compact_degenerate (I : Γ ⟶ O.presentation.rounded.carrier)
     (h : (Ideal.compactLocus O.presentation.completion).Factors I) : Truth.Degenerate ρ Γ := by
@@ -326,7 +326,7 @@ theorem compact_degenerate (I : Γ ⟶ O.presentation.rounded.carrier)
   rw [Category.id_comp, O.mem_basic] at hbb
   exact Truth.Degenerate.of_cover e (O.irrefl b hbb)
 
-/-- **Example 4.45.** There are no compact elements: the compact locus is `⊥ = ∀r. r`. -/
+/-- **Example 19.12.** There are no compact elements: the compact locus is `⊥ = ∀r. r`. -/
 theorem compactLocus_eq_falsum :
     Ideal.compactLocus O.presentation.completion = Truth.falsum ρ _ := by
   apply le_antisymm
@@ -336,7 +336,7 @@ theorem compactLocus_eq_falsum :
 /-- The point `(−∞, 0)`. -/
 def zeroPoint : 𝟙_ C ⟶ O.presentation.rounded.carrier := O.zero ≫ O.presentation.basic.arrow
 
-/-- **Example 4.45.** Since the domain has the point `(−∞, 0)`, it is not algebraic unless the
+/-- **Example 19.12.** Since the domain has the point `(−∞, 0)`, it is not algebraic unless the
 topos is degenerate. -/
 theorem not_isAlgebraic (hnd : ¬ Truth.Degenerate ρ (𝟙_ C)) :
     ¬ Ideal.IsAlgebraic O.presentation.completion := by
@@ -347,27 +347,27 @@ theorem not_isAlgebraic (hnd : ¬ Truth.Degenerate ρ (𝟙_ C)) :
     Subobject.factors_comp_arrow k
   exact hnd (Truth.Degenerate.of_cover e (O.compact_degenerate _ hk))
 
-/-- **M5 exit check.** The rounded rational-cut domain is continuous and searchable, and has no
+/-- **Example 19.12.** The rounded rational-cut domain is continuous and searchable, and has no
 compact elements. -/
 theorem continuous_isSearchable_compactLocus :
     Ideal.IsContinuous O.presentation.completion ∧ O.presentation.IsSearchable σ ∧
       Ideal.compactLocus O.presentation.completion = Truth.falsum ρ _ :=
   ⟨O.presentation.continuous, O.isSearchable, O.compactLocus_eq_falsum⟩
 
-/-- Example 4.45 as an effective continuous dcpo (Lemma 4.39). -/
+/-- Example 19.12 as an effective continuous dcpo (Lemma 19.7). -/
 abbrev effective (hD : IsDominance ρ σ) : ContinuousEffectiveDcpo ρ σ :=
   O.presentation.effectiveContinuous hD
 
 /-! ## Effective points -/
 
-/-- Example 4.45, by Theorem 4.41: a rounded cut is an effective point exactly when its
+/-- Example 19.12, by Theorem 19.9: a rounded cut is an effective point exactly when its
 membership is semidecidable. -/
 theorem factors_points_iff (hD : IsDominance ρ σ) (I : Γ ⟶ O.presentation.rounded.carrier) :
     (Points.points σ O.presentation.rounded (O.presentation.obs σ)).Factors I ↔
       Admissible ρ σ (O.presentation.memberFamily I) := by
   rw [O.presentation.points_eq hD O.isSearchable, O.presentation.factors_sigmaRounded_iff]
 
-/-- **Example 4.45.** The effective points are exactly the semidecidable inhabited lower cuts. -/
+/-- **Example 19.12.** The effective points are exactly the semidecidable inhabited lower cuts. -/
 theorem exists_point_iff_isCut (hD : IsDominance ρ σ) (F : Subobject (O.Q.carrier ⊗ Γ)) :
     (∃ I : Γ ⟶ O.presentation.rounded.carrier,
         (Points.points σ O.presentation.rounded (O.presentation.obs σ)).Factors I ∧
@@ -380,7 +380,7 @@ theorem exists_point_iff_isCut (hD : IsDominance ρ σ) (F : Subobject (O.Q.carr
     obtain ⟨I, hI⟩ := (O.exists_member_iff_isCut F).mpr h
     exact ⟨I, (O.factors_points_iff hD I).mpr (hI ▸ hF), hI⟩
 
-/-- **Example 4.45.** `δ_a(I)` is the positive test that the cut contains `a`: it is a specified
+/-- **Example 19.12.** `δ_a(I)` is the positive test that the cut contains `a`: it is a specified
 observation, uniformly in `a`. -/
 theorem coordinate_obs (a : Γ ⟶ O.Q.carrier) :
     (O.presentation.obs σ).Factors (a ≫ O.presentation.coordinate) ∧
@@ -407,7 +407,7 @@ theorem ratLt_iff {Γ : Type} (a b : Γ ⟶ ℚ) : ratLt.Factors (lift a b) ↔ 
   rw [factors_classified]
   exact Iff.rfl
 
-/-- **Example 4.45** in Set: the rationals with `Σ = Ω` satisfy the hypotheses. -/
+/-- **Example 19.12** in Set: the rationals with `Σ = Ω` satisfy the hypotheses. -/
 def rationalOrder : RationalOrder truthRepresentation.{0} sigma.{0} where
   Q := ofOrder ℚ
   lt := ratLt
@@ -436,7 +436,7 @@ def rationalOrder : RationalOrder truthRepresentation.{0} sigma.{0} where
     exact admissible_all _ _
   zero := point 0
 
-/-- Example 4.45 in Set: the rational-cut domain is not algebraic. -/
+/-- Example 19.12 in Set: the rational-cut domain is not algebraic. -/
 theorem rationalCuts_not_isAlgebraic :
     ¬ Ideal.IsAlgebraic rationalOrder.presentation.completion :=
   rationalOrder.not_isAlgebraic not_degenerate

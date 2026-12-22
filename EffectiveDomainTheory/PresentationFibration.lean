@@ -2,22 +2,22 @@ import EffectiveDomainTheory.ProjectiveExtraction
 import Mathlib.CategoryTheory.FiberedCategory.HasFibers
 
 /-!
-# The fibration of name presentations (Part I, §7.1 and §7.1.1)
+# The fibration of name presentations (§38 and §38.1)
 
 A name presentation of an object `X` is a regular epimorphism `q : C ↠ X`. Elements of `C` are
 names for elements of `X`, and the kernel pair `C ×_X C` records equality of denotations.
 
 * `PresOver F`: name presentations of the objects `F b`, for a functor `F : B ⥤ C`, with
   commuting squares over arrows of `B`. `Pres C` is the case of the identity functor,
-  **Definition 7.1**. `PresOver F` is the pullback of `Pres C` along `F`, diagram (7.1)
+  **Definition 38.1**. `PresOver F` is the pullback of `Pres C` along `F`, diagram (38.1)
   (`presOverSquare`, `homEquiv`, `lift`, `lift_proj`, `liftForget`, `liftUnique`).
 * `isStronglyCartesian_iff`: the cartesian arrows of the projection are exactly the pullback
-  squares. `isFibered`: **Proposition 7.2**, and the first clause after (7.1). The comparisons of
+  squares. `isFibered`: **Proposition 38.2**, and the first clause after (38.1). The comparisons of
   iterated pullbacks are coherent (`pullId`, `pullPull`, `pullPull_assoc`).
-* `exists_implementation`, `same_denotation_iff`: **Lemma 7.3**.
+* `exists_implementation`, `same_denotation_iff`: **Lemma 38.7**.
 * `PresAt X`: the fibre category over `X`; `refinement` is the common refinement `C ×_X D`, and
-  `exists_projective_refinement` the common projective refinement (§7.1.1).
-* `descends_iff`, `descends_unique`, `descent_eq_iff`: **Proposition 7.4**.
+  `exists_projective_refinement` the common projective refinement (§38.1).
+* `descends_iff`, `descends_unique`, `descent_eq_iff`: **Proposition 38.8**.
   `implementationEquiv`: the quotient of implementations recovers the hom-set.
 * `ContextualName`: contextual names, their existence after a projective cover, their agreement
   on common refinements, and reindexing.
@@ -54,7 +54,7 @@ theorem isRegularEpi_comp_iso {X Y Z : C} (q : X ⟶ Y) [h : IsRegularEpi q] (e 
   exact ⟨⟨RegularEpi.ofArrowIso (Arrow.isoMk (f := Arrow.mk q) (g := Arrow.mk (q ≫ e))
     (Iso.refl _) (asIso e) (by simp)) r⟩⟩
 
-/-- **Definition 7.1.** The category `Pres(E)` of regular epimorphisms and commuting squares. -/
+/-- **Definition 38.1.** The category `Pres(E)` of regular epimorphisms and commuting squares. -/
 abbrev Pres (C : Type u) [Category.{v} C] := PresOver (𝟭 C)
 
 namespace PresOver
@@ -62,7 +62,7 @@ namespace PresOver
 variable {F : B ⥤ C}
 
 /-- An arrow of presentations over `base` is an implementation of `F base` on names, diagram
-(7.2). -/
+(38.2). -/
 @[ext]
 structure Hom (P Q : PresOver F) where
   /-- The semantic arrow. -/
@@ -100,7 +100,7 @@ abbrev proj : PresOver F ⥤ B where
   map f := f.base
 
 variable (F) in
-/-- The functor `PresOver F ⥤ Pres C` of diagram (7.1). -/
+/-- The functor `PresOver F ⥤ Pres C` of diagram (38.1). -/
 abbrev forget : PresOver F ⥤ Pres C where
   obj P := ⟨F.obj P.base, P.names, P.cover, P.regular⟩
   map f := ⟨F.map f.base, f.names, f.comm⟩
@@ -113,12 +113,12 @@ def isoMk {P Q : PresOver F} (b : P.base ≅ Q.base) (n : P.names ≅ Q.names)
   inv := ⟨b.inv, n.inv, by
     rw [Iso.inv_comp_eq, reassoc_of% h, ← F.map_comp, b.hom_inv_id, F.map_id, Category.comp_id]⟩
 
-/-! ### Diagram (7.1): the pullback along a functor -/
+/-! ### Diagram (38.1): the pullback along a functor -/
 
 section Square
 
 variable (F) in
-/-- Diagram (7.1) commutes strictly. -/
+/-- Diagram (38.1) commutes strictly. -/
 theorem presOverSquare : forget F ⋙ proj (𝟭 C) = proj F ⋙ F := rfl
 
 /-- Arrows of `PresOver F` are pairs of an arrow of `B` and an arrow of `Pres C` with the same
@@ -182,7 +182,7 @@ def liftUnique (K : T ⥤ PresOver F) (β : K ⋙ proj F ≅ G) (γ : K ⋙ forg
 
 end Square
 
-/-! ### Proposition 7.2: cartesian arrows and the fibration -/
+/-! ### Proposition 38.2: cartesian arrows and the fibration -/
 
 section Fibration
 
@@ -235,14 +235,14 @@ theorem pullHom_isPullback (P : PresOver F) {b : B} (f : b ⟶ P.base) :
     IsPullback (P.pullHom f).names (P.pull f).cover P.cover (F.map (P.pullHom f).base) :=
   (IsPullback.of_hasPullback (F.map f) P.cover).flip
 
-/-- **Proposition 7.2**, the cartesian lift. The pullback presentation is the cartesian lift. -/
+/-- **Proposition 38.2**, the cartesian lift. The pullback presentation is the cartesian lift. -/
 theorem pullHom_isStronglyCartesian (P : PresOver F) {b : B} (f : b ⟶ P.base) :
     (proj F).IsStronglyCartesian f (P.pullHom f) :=
   isStronglyCartesian_of_isPullback _ (P.pullHom_isPullback f)
 
 variable (F) in
-/-- **Proposition 7.2.** The projection is a Grothendieck fibration, for `Pres(E) → E` and for
-its pullback (7.1) along any functor. -/
+/-- **Proposition 38.2.** The projection is a Grothendieck fibration, for `Pres(E) → E` and for
+its pullback (38.1) along any functor. -/
 instance isFibered : (proj F).IsFibered :=
   Functor.IsFibered.of_exists_isStronglyCartesian fun P _ f =>
     ⟨P.pull f, P.pullHom f, P.pullHom_isStronglyCartesian f⟩
@@ -267,7 +267,7 @@ theorem pull_hom_ext (P : PresOver F) {b : B} {f : b ⟶ P.base} {R : PresOver F
   refine hom_ext hb (pullback.hom_ext ?_ (congrArg Hom.names h))
   exact χ.comm.trans ((congrArg (fun k => R.cover ≫ F.map k) hb).trans χ'.comm.symm)
 
-/-- **Proposition 7.2**, the universal property. The cartesian arrows are exactly the pullback
+/-- **Proposition 38.2**, the universal property. The cartesian arrows are exactly the pullback
 squares. -/
 theorem isStronglyCartesian_iff (φ : P ⟶ Q) :
     (proj F).IsStronglyCartesian φ.base φ ↔
@@ -346,7 +346,7 @@ theorem pullCongr_hom_pullHom (P : PresOver F) {b : B} {f g : b ⟶ P.base} (h :
     (P.pullCongr h).hom ≫ P.pullHom g = P.pullHom f := by
   subst h; simp [pullCongr]
 
-/-- **Proposition 7.2**, coherence for three successive pullbacks. Both sides are the unique arrow
+/-- **Proposition 38.2**, coherence for three successive pullbacks. Both sides are the unique arrow
 with the prescribed projections. -/
 theorem pullPull_assoc (P : PresOver F) {b c d : B} (f : b ⟶ P.base) (g : c ⟶ b) (h : d ⟶ c) :
     ((P.pull f).pullPull g h).hom ≫ (P.pullPull f (h ≫ g)).hom =
@@ -357,7 +357,7 @@ theorem pullPull_assoc (P : PresOver F) {b c d : B} (f : b ⟶ P.base) (g : c �
   refine P.pull_hom_ext (by simp) ?_
   simp
 
-/-- **Proposition 7.2**, coherence for a pullback along an identity on either side. -/
+/-- **Proposition 38.2**, coherence for a pullback along an identity on either side. -/
 theorem pullPull_id_left (P : PresOver F) {b : B} (f : b ⟶ P.base) :
     (P.pullPull f (𝟙 b)).hom ≫ (P.pullCongr (Category.id_comp f)).hom =
       (P.pull f).pullHom (𝟙 b) :=
@@ -371,14 +371,14 @@ theorem pullPull_id_right (P : PresOver F) {b : B} (f : b ⟶ P.base) :
 
 end Fibration
 
-/-! ### Lemma 7.3: implementations -/
+/-! ### Lemma 38.7: implementations -/
 
 section Implementation
 
 variable [HasPullbacks C] {P Q : PresOver F}
 
 omit [HasPullbacks C] in
-/-- **Lemma 7.3.** Over a projective source every arrow has an implementation. -/
+/-- **Lemma 38.7.** Over a projective source every arrow has an implementation. -/
 theorem exists_implementation (hP : RegularProjective P.names) (f : P.base ⟶ Q.base) :
     ∃ φ : P ⟶ Q, φ.base = f := by
   obtain ⟨g, hg⟩ := hP Q.cover (P.cover ≫ F.map f)
@@ -397,7 +397,7 @@ theorem same_denotation_iff (φ ψ : P ⟶ Q) : F.map φ.base = F.map ψ.base �
     rw [← cancel_epi P.cover, ← φ.comm, ← ψ.comm, ← h₁, ← h₂, Category.assoc, Category.assoc,
       pullback.condition]
 
-/-- **Lemma 7.3**, second clause. Two implementations of one arrow factor through the kernel
+/-- **Lemma 38.7**, second clause. Two implementations of one arrow factor through the kernel
 pair. -/
 theorem factors_of_base_eq (φ ψ : P ⟶ Q) (h : φ.base = ψ.base) :
     ∃ t : P.names ⟶ pullback Q.cover Q.cover,
@@ -565,7 +565,7 @@ theorem PresAt.exists_projective_cover [Regular C] (hC : EnoughRegularProjective
   have : IsRegularEpi (c ≫ P.obj.hom) := isRegularEpi_comp _ _
   exact ⟨mk (c ≫ P.obj.hom), homMk c rfl, hW, hc⟩
 
-/-! ### Proposition 7.4: descent of maps of names -/
+/-! ### Proposition 38.8: descent of maps of names -/
 
 section Descent
 
@@ -574,7 +574,7 @@ variable [HasPullbacks C] {D D' X Y Z : C} (q : D ⟶ X) (r : D' ⟶ Y)
 /-- A map of names `u` denotes `f`. -/
 def Denotes (u : D ⟶ D') (f : X ⟶ Y) : Prop := u ≫ r = q ≫ f
 
-/-- **Proposition 7.4**, existence. A map of names descends exactly when its interpretation
+/-- **Proposition 38.8**, existence. A map of names descends exactly when its interpretation
 equalizes the kernel pair. -/
 theorem descends_iff [IsRegularEpi q] (u : D ⟶ D') :
     (∃ f, Denotes q r u f) ↔ pullback.fst q q ≫ u ≫ r = pullback.snd q q ≫ u ≫ r := by
@@ -591,13 +591,13 @@ theorem descends_iff [IsRegularEpi q] (u : D ⟶ D') :
     exact ⟨f, hf.symm⟩
 
 omit [HasPullbacks C] in
-/-- **Proposition 7.4**, uniqueness of the descent. -/
+/-- **Proposition 38.8**, uniqueness of the descent. -/
 theorem descends_unique [IsRegularEpi q] {u : D ⟶ D'} {f g : X ⟶ Y} (hf : Denotes q r u f)
     (hg : Denotes q r u g) : f = g := by
   have : Epi q := inferInstance
   exact (cancel_epi q).mp (hf.symm.trans hg)
 
-/-- **Proposition 7.4**, equality of descents. Two maps of names have the same descent exactly when
+/-- **Proposition 38.8**, equality of descents. Two maps of names have the same descent exactly when
 their pair factors through the kernel pair of the target. -/
 theorem descent_eq_iff [IsRegularEpi q] {u w : D ⟶ D'} {f g : X ⟶ Y} (hf : Denotes q r u f)
     (hg : Denotes q r w g) : f = g ↔ ∃ t : D ⟶ pullback r r,

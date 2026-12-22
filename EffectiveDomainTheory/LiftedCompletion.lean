@@ -2,12 +2,12 @@ import EffectiveDomainTheory.ObservationStructures
 import EffectiveDomainTheory.ScottTrace
 
 /-!
-# The lifted ideal completion (§4.4: Theorem 4.12, Definition 4.13)
+# The lifted ideal completion (§14: Theorem 14.3, Definition 14.4)
 
 The extension `U ↦ U†`, `U†(I) ⇔ ∃ p ∈ I. U(p)`, is an arrow `Up(P) → Up(Idl P)`. By
 the trace identity it has the retraction `y*`, so it identifies `Up(P)` with its image.
 It preserves constants, finite meets and unions; the meet case uses directedness and the
-union case is existential interchange. The three identities (4.4),
+union case is existential interchange. The three identities (14.2),
 
   `(Tf)*(V†) = (f*V)†`,   `y*(U†) = U`,   `μ*(U†) = (U†)†`,
 
@@ -57,7 +57,7 @@ theorem dagger_intro {I : Γ ⟶ (Ideal.obj P).carrier} {U : Γ ⟶ (obj P).carr
 
 variable (P)
 
-/-- The trace identity `y*(U†) = U` of (4.4). -/
+/-- The trace identity `y*(U†) = U` of (14.2). -/
 theorem dagger_comap_yoneda : dagger P ≫ comap (Ideal.yoneda P) = 𝟙 (obj P).carrier :=
   ext P fun _ e p => by
     rw [← Category.assoc, mem_comap, mem_dagger, Category.comp_id]
@@ -166,7 +166,7 @@ theorem union_dagger (S : Subobject ((obj P).carrier ⊗ Γ)) :
           simpa only [Category.id_comp, Category.assoc] using Family.reindex d' hU,
           by simpa only [Category.id_comp] using hpU⟩⟩
 
-/-- The first identity of (4.4): `(Tf)*(V†) = (f*V)†`. Upperness eliminates the
+/-- The first identity of (14.2): `(Tf)*(V†) = (f*V)†`. Upperness eliminates the
 lower-image witness. -/
 theorem dagger_lowerImage (f : P ⟶ Q) :
     dagger Q ≫ comap (Ideal.completionFunctor.map f) = comap f ≫ dagger P :=
@@ -186,7 +186,7 @@ theorem dagger_lowerImage (f : P ⟶ Q) :
         rw [← Category.assoc, mem_comap] at hpV
         exact hpV⟩
 
-/-- The third identity of (4.4): `μ*(U†) = (U†)†`. -/
+/-- The third identity of (14.2): `μ*(U†) = (U†)†`. -/
 theorem dagger_union (P : OmegaCat ρ) :
     dagger P ≫ comap (Ideal.completionMonad.μ.app P) = dagger P ≫ dagger (Ideal.obj P) :=
   ext (Ideal.obj (Ideal.obj P)) fun _ e K => by
@@ -240,7 +240,7 @@ theorem daggerObs_fixed {O : Subobject (obj P).carrier} {W : Γ ⟶ (obj (Ideal.
   obtain ⟨U, _, rfl⟩ := (factors_daggerObs _).mp h
   simp only [Category.assoc, dagger_comap_yoneda'_assoc]
 
-/-- Theorem 4.12, (4.3): `O_P†` is an observation structure on `Idl P`. -/
+/-- Theorem 14.3, (14.1): `O_P†` is an observation structure on `Idl P`. -/
 theorem daggerObs_isObservation {O : Subobject (obj P).carrier}
     (hO : IsObservationStructure σ P O) :
     IsObservationStructure σ (Ideal.obj P) (daggerObs P O) where
@@ -291,7 +291,7 @@ theorem daggerObs_isObservation {O : Subobject (obj P).carrier}
 end Upper
 
 open Upper in
-/-- The object part of the lifted completion (4.3): `T̂(P, O_P) = (Idl P, O_P†)`. -/
+/-- The object part of the lifted completion (14.1): `T̂(P, O_P) = (Idl P, O_P†)`. -/
 abbrev ObservedPreorder.completion (X : ObservedPreorder ρ σ) : ObservedPreorder ρ σ :=
   ⟨Ideal.obj X.carrier, daggerObs X.carrier X.obs, daggerObs_isObservation X.isObservation⟩
 
@@ -299,7 +299,7 @@ namespace ObservedPreorder
 
 open Upper
 
-/-- Theorem 4.12: the lifted completion functor on `OPreΣ(E)`. -/
+/-- Theorem 14.3: the lifted completion functor on `OPreΣ(E)`. -/
 abbrev completionFunctor : ObservedPreorder ρ σ ⥤ ObservedPreorder ρ σ where
   obj := completion
   map {X Y} f := ⟨Ideal.completionFunctor.map f.map, fun _ V hV => by
@@ -310,7 +310,7 @@ abbrev completionFunctor : ObservedPreorder ρ σ ⥤ ObservedPreorder ρ σ whe
   map_id X := hom_ext (Ideal.completionFunctor.map_id X.carrier)
   map_comp f g := hom_ext (Ideal.completionFunctor.map_comp f.map g.map)
 
-/-- Theorem 4.12: the lifted KZ monad `T̂` on `OPreΣ(E)`. -/
+/-- Theorem 14.3: the lifted KZ monad `T̂` on `OPreΣ(E)`. -/
 abbrev completionMonad : Monad (ObservedPreorder ρ σ) where
   toFunctor := completionFunctor
   η := { app X := ⟨Ideal.yoneda X.carrier, fun _ V hV => by
@@ -351,7 +351,7 @@ theorem kockZoeberlein (X : ObservedPreorder ρ σ) :
 
 end ObservedPreorder
 
-/-- Definition 4.13: an effective dcpo is an algebra of the lifted completion. -/
+/-- Definition 14.4: an effective dcpo is an algebra of the lifted completion. -/
 abbrev EffectiveDcpo (ρ : SubobjectRepresentableBy Ω) (σ : Subobject Ω) :=
   (ObservedPreorder.completionMonad (ρ := ρ) (σ := σ)).Algebra
 

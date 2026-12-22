@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.SliceIndexed
 
 /-!
-# Indexed functors over `E` (§6.4.1, Proposition 6.10)
+# Indexed functors over `E` (§33.2, Proposition 33.3)
 
 The completion, effective-point, observation and lifting constructions of Chapter 6 are indexed
 functors over `E`:
@@ -13,7 +13,7 @@ functors over `E`:
 * `L : EDcpoΣ → EDcpoΣ`, the lifting, with comparison `u* L_S D ≅ L_T(u* D)`.
 
 The comparisons are compatible with the identity and composition constraints of the indexed
-categories involved; as in the proof of Proposition 6.10, this follows from the coherence of
+categories involved; as in the proof of Proposition 33.3, this follows from the coherence of
 slice pullback, because each morphism involved is determined by its underlying map in `E`.
 
 The coherence conditions are stated once, as propositions about the data of an indexed category
@@ -291,7 +291,7 @@ theorem edcpo_rightUnit :
   exact reindex_rightUnit u (ObservedDcpo.dcpo X).A.carrier
 
 /-- **The indexed category of effective dcpos**, `S ↦ EDcpoΣ(E/S)`, with reindexing `u*` of
-§6.4.1. -/
+§33.2. -/
 def observedIndexed : IndexedCat C :=
   IndexedCat.ofLaws (@edcpoMap _ _ _ _ _ _ ρ σ) (edcpoId ρ σ) (@edcpoComp _ _ _ _ _ _ ρ σ)
     (@edcpo_assoc _ _ _ _ _ _ ρ σ) (@edcpo_leftUnit _ _ _ _ _ _ ρ σ)
@@ -511,7 +511,7 @@ theorem idl_cmpComp : IndexedFunctor.CmpCompLaw (idlApp ρ) (@idlCmp _ _ _ _ _ _
   intro S T R u v P
   exact Monad.Algebra.Hom.ext (idealIso_comp_omega u v P)
 
-/-- **Proposition 6.10, the ideal completion**: `Idl` is an indexed functor
+/-- **Proposition 33.3, the ideal completion**: `Idl` is an indexed functor
 `Ωcat → Dcpo` over `E`. -/
 def idealIndexed : IndexedFunctor (omegaIndexed ρ) (dcpoIndexed ρ) :=
   IndexedFunctor.ofComparison (idlApp ρ) (@idlCmp _ _ _ _ _ _ ρ)
@@ -534,7 +534,7 @@ theorem adm_cmpComp : IndexedFunctor.CmpCompLaw (admApp ρ σ) (@admCmp _ _ _ _ 
   intro S T R u v P
   exact admittedOmegaIso_comp u v P
 
-/-- **Proposition 6.10, the Σ-completion**: `JΣ` is an indexed endofunctor of `Ωcat` over
+/-- **Proposition 33.3, the Σ-completion**: `JΣ` is an indexed endofunctor of `Ωcat` over
 `E`. -/
 def admittedIndexed : IndexedFunctor (omegaIndexed ρ) (omegaIndexed ρ) :=
   IndexedFunctor.ofComparison (admApp ρ σ) (@admCmp _ _ _ _ _ _ ρ σ)

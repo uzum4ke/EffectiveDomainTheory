@@ -2,7 +2,7 @@ import EffectiveDomainTheory.SliceLift
 import EffectiveDomainTheory.AdmittedIdeals
 
 /-!
-# Σ-admissible ideals under reindexing (§6.4.1, Proposition 6.10)
+# Σ-admissible ideals under reindexing (§33.2, Proposition 33.3)
 
 A positive upper predicate of `u* P` at a stage `W` over `T` is a positive upper predicate of
 `P` at `Σ_u W`: both are `Σ`-valued families, monotone in the point, and the two kinds of
@@ -304,7 +304,7 @@ theorem admitted_relates_iff (P : OmegaCat (rho ρ S)) {W : Over T}
   exact (relates_iso_iff (idealIso u P) _ _).trans (relates_omegaObj _ _ _)
 
 variable (σ u) in
-/-- **Proposition 6.10 for the Σ-completion**: `u* JΣ,S(P) ≅ JΣ,T(u* P)`. -/
+/-- **Proposition 33.3 for the Σ-completion**: `u* JΣ,S(P) ≅ JΣ,T(u* P)`. -/
 def admittedOmegaIso (P : OmegaCat (rho ρ S)) :
     omegaObj u ((Admitted.doctrine (rho ρ S) (sigma σ S)).obj P) ≅
       (Admitted.doctrine (rho ρ T) (sigma σ T)).obj (omegaObj u P) :=

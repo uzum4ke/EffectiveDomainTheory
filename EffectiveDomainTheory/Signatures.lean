@@ -3,9 +3,9 @@ import EffectiveDomainTheory.IndexedLogic
 import EffectiveTopos.Topos.QuantifierSubstitution
 
 /-!
-# Finitary positive-geometric signatures and their internal models (Part I, §5.4)
+# Finitary positive-geometric signatures and their internal models (§26)
 
-§5.4 fixes "a finitary positive-geometric signature with specified carrier sorts, total
+§26 fixes "a finitary positive-geometric signature with specified carrier sorts, total
 operations, ordinary relations, and positive relations. Some carrier sorts may be designated
 searchable. A positive relation is interpreted by a Σ-classifier."
 
@@ -45,7 +45,7 @@ open CategoryTheory.CartesianMonoidalCategory EffectiveTopos.Partiality IndexedL
 
 /-! ## Syntax -/
 
-/-- A finitary positive-geometric signature (§5.4). -/
+/-- A finitary positive-geometric signature (§26). -/
 structure Signature where
   /-- The carrier sorts. -/
   Sorts : Type

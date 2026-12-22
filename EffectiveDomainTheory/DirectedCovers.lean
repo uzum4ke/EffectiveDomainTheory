@@ -2,12 +2,12 @@ import EffectiveDomainTheory.Dcpo
 import EffectiveDomainTheory.OmegaObjects
 
 /-!
-# Directed-cover completion (§4.7: Definition 4.27, Lemma 4.28)
+# Directed-cover completion (§17: Definition 17.1, Lemma 17.2)
 
 A directed-cover presentation is an internal preorder `P` with a cover-index object `C`,
 endpoints `ℓ : C → P` and covers `I : C → Idl P`, imposing `ℓ(c) ◁ I_c`.
 
-*Lemma 4.28.* `Λ_C(P)` is the object of cover-closed lower subsets, `I_c ⊆ K ⇒ ℓ(c) ∈ K`.
+*Lemma 17.2.* `Λ_C(P)` is the object of cover-closed lower subsets, `I_c ⊆ K ⇒ ℓ(c) ∈ K`.
 Arbitrary intersections preserve this, so there is a closure `cl_C`. We put
 `η_C(p) = cl_C(↓p)`, and a directed family in `Λ_C(P)` has join `cl_C(⋃)`. `D_C(P)` is the
 intersection of all subsets of `Λ_C(P)` that contain every `η_C(p)` and are closed under these
@@ -170,7 +170,7 @@ end Lower
 
 /-! ## Presentations -/
 
-/-- Definition 4.27: a directed-cover presentation `ℓ(c) ◁ I_c`. -/
+/-- Definition 17.1: a directed-cover presentation `ℓ(c) ◁ I_c`. -/
 structure CoverPresentation (ρ : SubobjectRepresentableBy Ω) where
   base : OmegaCat ρ
   index : C
@@ -596,7 +596,7 @@ theorem yoneda_dcSup : Ideal.yoneda X.dcCat ≫ X.dcSup = 𝟙 X.dcCat := by
   rw [← Category.assoc, ← nat', Category.assoc]
   exact X.joinMap_yoneda (X.dc_coverClosed (Subobject.factors_self _))
 
-/-- Lemma 4.28: the dcpo `D_C(P)`. Associativity is uniqueness of left adjoints
+/-- Lemma 17.2: the dcpo `D_C(P)`. Associativity is uniqueness of left adjoints
 (`Ideal.algebraOfSup`). The definition is reducible, so its carrier is `dcCat`. -/
 abbrev dcpo : Ideal.Algebra ρ where
   A := X.dcCat

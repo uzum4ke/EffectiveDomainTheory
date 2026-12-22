@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.RelativeSigma
 
 /-!
-# `RT(B, A)` as a model of the generic finite-hit interface (Theorem 5.5)
+# `RT(B, A)` as a model of the generic finite-hit interface (Theorem 4.8)
 
-The Part I theory is stated for an arbitrary topos with a Rosolini object, given as the image
+The generic theory is stated for an arbitrary topos with a Rosolini object, given as the image
 of the generic observation `finiteHit ρ N 1 : 2ᴺ → Ω` (`EffectiveDomainTheory.Rosolini`).
 This file identifies the realizability Σ of `RT(B, A)` with that image:
 
@@ -11,7 +11,7 @@ This file identifies the realizability Σ of `RT(B, A)` with that image:
   `N` of the pullback of `true` along evaluation.
 * `streamObjectIso_finiteHit`: through the exponential comparison `2ᴺ ≅ streams`, the generic
   `finiteHit` is the realizability observation.
-* `isRosoliniDominant`: Theorem 5.5 in the generic vocabulary. The canonical Rosolini object
+* `isRosoliniDominant`: Theorem 4.8 in the generic vocabulary. The canonical Rosolini object
   `rosoliniImage (finiteHit ρ N 1)` of `RT(B, A)` is a dominance.
 * `numerals_overt_generic`: `N` is overt for this Rosolini object.
 -/
@@ -105,7 +105,7 @@ theorem streamObjectIso_finiteHit :
   rw [← Category.assoc, Subobject.pullback_comp, ← hφ, Subobject.exists_comp]
   exact congrArg _ (exists_pullback_of_isIso φ _)
 
-/-- **Theorem 5.5** in the generic vocabulary: the canonical Rosolini object of `RT(B, A)`,
+/-- **Theorem 4.8** in the generic vocabulary: the canonical Rosolini object of `RT(B, A)`,
 the image of `finiteHit ρ N 1`, is the realizability Σ. -/
 theorem rosoliniImage_finiteHit :
     rosoliniImage (finiteHit truthRepresentation (numeralObject.{u, v} p) (trueBit.{u, v} p)) =
@@ -114,14 +114,14 @@ theorem rosoliniImage_finiteHit :
   simp only [streamObjectIso_finiteHit]
   rfl
 
-/-- **Theorem 5.5**: the canonical Rosolini object of `RT(B, A)` is a dominance. -/
+/-- **Theorem 4.8**: the canonical Rosolini object of `RT(B, A)` is a dominance. -/
 theorem isRosoliniDominant :
     IsRosoliniDominant truthRepresentation (numeralObject.{u, v} p) (trueBit.{u, v} p) := by
   unfold IsRosoliniDominant
   rw [rosoliniImage_finiteHit]
   exact rosoliniDominance
 
-/-- **Theorem 5.5**: `N` is overt for the canonical Rosolini object of `RT(B, A)`. -/
+/-- **Theorem 4.8**: `N` is overt for the canonical Rosolini object of `RT(B, A)`. -/
 theorem numerals_overt_generic :
     Overt truthRepresentation
       (rosoliniImage (finiteHit truthRepresentation (numeralObject.{u, v} p) (trueBit.{u, v} p)))

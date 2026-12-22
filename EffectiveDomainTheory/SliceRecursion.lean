@@ -3,10 +3,10 @@ import EffectiveDomainTheory.SliceIndexedExtension
 import EffectiveDomainTheory.SliceNumerals
 
 /-!
-# Recursion commutes with substitution in the ambient topos (§6.5.1, Theorem 6.13)
+# Recursion commutes with substitution in the ambient topos (§34.1, Theorem 34.3)
 
-Theorem 6.13 ends: "these constructions commute with substitution in the ambient topos". For
-`u : T ⟶ S` let `u* : EDcpoΣ(E/S) → EDcpoΣ(E/T)` be the reindexing of Proposition 6.10.
+Theorem 34.3 ends: "these constructions commute with substitution in the ambient topos". For
+`u : T ⟶ S` let `u* : EDcpoΣ(E/S) → EDcpoΣ(E/T)` be the reindexing of Proposition 33.3.
 
 * `u*` preserves finite products of effective dcpos (`prodObsIso`, `terminalObsIso`), and
   effective least elements (`observedBottom`).
@@ -15,7 +15,7 @@ Theorem 6.13 ends: "these constructions commute with substitution in the ambient
   `u*(X × D) ≅ u* X × u* D` (`observedMap_dagger`); `u*(F†)` is the least solution because
   elements of `u* X` over `T` are elements of `X` over `S`.
 * `u*` restricts to `C⊥(E/S) → C⊥(E/T)` (`pointedFunctor`), and commutes with the Conway operator
-  (`pointedFunctor_dagger`) and with the trace (6.10) (`pointedFunctor_trace`).
+  (`pointedFunctor_dagger`) and with the trace (34.2) (`pointedFunctor_trace`).
 -/
 
 noncomputable section
@@ -374,7 +374,7 @@ theorem isLeastSolution_reindex {F : ObservedDcpo.prod X D ⟶ D} {g : X ⟶ D}
     rw [e]
     exact hg.least (toS x) (toS d) h'
 
-/-- **Theorem 6.13, substitution in the ambient topos**: `u*(F†) = (u* F)†`, for any overt
+/-- **Theorem 34.3, substitution in the ambient topos**: `u*(F†) = (u* F)†`, for any overt
 natural numbers objects of the two slices. -/
 theorem observedMap_dagger {𝒩 : NumeralObject (Over S)} {𝒩' : NumeralObject (Over T)}
     (hN : Overt (rho ρ S) (sigma σ S) 𝒩.N) (hN' : Overt (rho ρ T) (sigma σ T) 𝒩'.N)
@@ -436,7 +436,7 @@ theorem pointedFunctor_dagger (F : X ⊗ D ⟶ D) :
         ((pointedProdIso u X D).inv ≫ (pointedFunctor ρ σ u).map F) :=
   observedMap_dagger hN hN' F D.bottom
 
-/-- **The trace (6.10) of `C⊥` commutes with substitution**: `u*(Tr^D h) = Tr^{u* D}(u* h)`. -/
+/-- **The trace (34.2) of `C⊥` commutes with substitution**: `u*(Tr^D h) = Tr^{u* D}(u* h)`. -/
 theorem pointedFunctor_trace (h : X ⊗ D ⟶ Y ⊗ D) :
     (pointedFunctor ρ σ u).map ((EffectivelyPointed.trace hN).trace D h) =
       (EffectivelyPointed.trace hN').trace ((pointedFunctor ρ σ u).obj D)

@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.CountableObjects
 
 /-!
-# ω-cpos, countable bases and domains in Bauer's sense (§6.6.2)
+# ω-cpos, countable bases and domains in Bauer's sense (§35.2)
 
 The definitions are properties of the internal order; no program numbering is part of them.
 

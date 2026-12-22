@@ -3,7 +3,7 @@ import EffectiveDomainTheory.HomPairing
 import EffectiveDomainTheory.AbstractRice
 
 /-!
-# Least fixed points of effective maps (§6.5, Theorem 6.11, Propositions 6.12 and 6.15)
+# Least fixed points of effective maps (§34, Theorem 34.1, Propositions 34.2 and 34.5)
 
 Let `N` be overt, `D` an effective dcpo with an effective least element `⊥`, and
 `F : X × D → D` effective. Put `a₀(x) = ⊥`, `aₙ₊₁(x) = F(x, aₙ(x))` and `F†(x) = ⋁ₙ aₙ(x)`.
@@ -11,14 +11,14 @@ Let `N` be overt, `D` an effective dcpo with an effective least element `⊥`, a
 * **The iterates are effective uniformly in `n`**: internal recursion in the hom-object
   `C(X, D)`, with step `G ↦ F ∘ ⟨id, G⟩`, gives `N → C(X, D)` (`ObservedDcpo.iterates`), whose
   value at `(n, x)` is `aₙ(x)` (`ObservedDcpo.valueAt_iterates`).
-* **Theorem 6.11.** `F† : X → D` is an effective map, in particular Scott-continuous
+* **Theorem 34.1.** `F† : X → D` is an effective map, in particular Scott-continuous
   (`ObservedDcpo.dagger`); `F†(x)` is the least fixed point of `F(x, -)` at every generalized `x`,
   and lies below every pre-fixed point (`ObservedDcpo.dagger_isLeast`); and
-  `U(F†(x)) ⇔ ∃n. U(aₙ(x))` for `U ∈ O_D` (6.9) (`ObservedDcpo.mem_dagger_iff`).
-* **Proposition 6.12.** `(F ∘ (h × id))† = F† ∘ h` (`ObservedDcpo.dagger_param`), and `F ≤ G`
+  `U(F†(x)) ⇔ ∃n. U(aₙ(x))` for `U ∈ O_D` (34.1) (`ObservedDcpo.mem_dagger_iff`).
+* **Proposition 34.2.** `(F ∘ (h × id))† = F† ∘ h` (`ObservedDcpo.dagger_param`), and `F ≤ G`
   implies `F† ≤ G†` (`ObservedDcpo.dagger_mono`). The realizability clause is in
   `RecursionWitnesses`.
-* **Proposition 6.15.** A strict effective `k` with `k ∘ F = G ∘ (id × k)` satisfies
+* **Proposition 34.5.** A strict effective `k` with `k ∘ F = G ∘ (id × k)` satisfies
   `k ∘ F† = G†` (`ObservedDcpo.dagger_simulation`).
 -/
 
@@ -123,7 +123,7 @@ theorem iterate_increasing (F : prod X D ⟶ D) (hb : HasEffectiveBottom D) :
     𝒩.IsIncreasing D.dcpo.A (iterate F hb) :=
   NumeralObject.iterate_increasing hb.bot_le
 
-/-! ## Theorem 6.11 -/
+/-! ## Theorem 34.1 -/
 
 /-- `F†(x) = ⋁ₙ aₙ(x)`. -/
 def daggerArrow (𝒩 : NumeralObject C) (F : prod X D ⟶ D) (hb : HasEffectiveBottom D) :
@@ -134,7 +134,7 @@ theorem daggerArrow_isChainSup (F : prod X D ⟶ D) (hb : HasEffectiveBottom D) 
     𝒩.IsChainSup D.dcpo.A (iterate F hb) (daggerArrow 𝒩 F hb) :=
   NumeralObject.dcpoSup_isChainSup _
 
-/-- **Theorem 6.11: `F†(x)` is the least fixed point of `F(x, -)`**, and lies below every
+/-- **Theorem 34.1: `F†(x)` is the least fixed point of `F(x, -)`**, and lies below every
 pre-fixed point, for every generalized element `x`. -/
 theorem daggerArrow_isLeast (F : prod X D ⟶ D) (hb : HasEffectiveBottom D) :
     IsLeastSolution (P := X.dcpo.A) (Q := D.dcpo.A) F.map.f (daggerArrow 𝒩 F hb) :=
@@ -184,7 +184,7 @@ theorem mem_iteratePreimage (F : prod X D ⟶ D) (hb : HasEffectiveBottom D)
   rw [iteratePreimage, comp_comapAt, mem_comapAt, lift_fst_assoc, lift_snd_assoc,
     valueAt_iterates]
 
-/-- **(6.9)** `U(F†(x)) ⇔ ∃n. U(aₙ(x))` for `U ∈ O_D`, at generalized elements. -/
+/-- **(34.1)** `U(F†(x)) ⇔ ∃n. U(aₙ(x))` for `U ∈ O_D`, at generalized elements. -/
 theorem mem_daggerArrow_iff (F : prod X D ⟶ D) (hb : HasEffectiveBottom D)
     (x : T ⟶ X.dcpo.A.carrier) {U : T ⟶ (Upper.obj D.dcpo.A).carrier} (hU : D.obs.Factors U) :
     Upper.Mem D.dcpo.A (x ≫ daggerArrow 𝒩 F hb) U ↔ Locally T (fun S e =>
@@ -201,7 +201,7 @@ theorem comap_daggerScott (F : prod X D ⟶ D) (hb : HasEffectiveBottom D)
     refine (mem_daggerArrow_iff F hb x (holds_precomp hU γ)).trans ?_
     simp only [mem_iteratePreimage, Category.assoc]
 
-/-- **Theorem 6.11: `F† : X → D` is effective and Scott-continuous**, when `N` is overt. -/
+/-- **Theorem 34.1: `F† : X → D` is effective and Scott-continuous**, when `N` is overt. -/
 def dagger (hN : Overt ρ σ 𝒩.N) (F : prod X D ⟶ D) (hb : HasEffectiveBottom D) : X ⟶ D :=
   ⟨daggerScott 𝒩 F hb, fun T U hU => by
     rw [comap_daggerScott F hb hU]
@@ -212,7 +212,7 @@ variable (hN : Overt ρ σ 𝒩.N)
 @[simp] theorem dagger_arr (F : prod X D ⟶ D) (hb : HasEffectiveBottom D) :
     (dagger hN F hb).map.f.arrow = daggerArrow 𝒩 F hb := rfl
 
-/-- **Theorem 6.11: `F†(x)` is the least fixed point of `F(x, -)`.** -/
+/-- **Theorem 34.1: `F†(x)` is the least fixed point of `F(x, -)`.** -/
 theorem dagger_isLeast (F : prod X D ⟶ D) (hb : HasEffectiveBottom D) :
     IsLeastSolution (P := X.dcpo.A) (Q := D.dcpo.A) F.map.f (dagger hN F hb).map.f.arrow :=
   daggerArrow_isLeast F hb
@@ -222,7 +222,7 @@ theorem dagger_isChainSup (F : prod X D ⟶ D) (hb : HasEffectiveBottom D) :
     𝒩.IsChainSup D.dcpo.A (iterate F hb) (arr (dagger hN F hb)) :=
   daggerArrow_isChainSup F hb
 
-/-- **(6.9)** `U(F†(x)) ⇔ ∃n. U(aₙ(x))`. -/
+/-- **(34.1)** `U(F†(x)) ⇔ ∃n. U(aₙ(x))`. -/
 theorem mem_dagger_iff (F : prod X D ⟶ D) (hb : HasEffectiveBottom D)
     (x : T ⟶ X.dcpo.A.carrier) {U : T ⟶ (Upper.obj D.dcpo.A).carrier} (hU : D.obs.Factors U) :
     Upper.Mem D.dcpo.A (x ≫ arr (dagger hN F hb)) U ↔ Locally T (fun S e =>
@@ -245,7 +245,7 @@ theorem dagger_fixed (F : prod X D ⟶ D) (hb : HasEffectiveBottom D) :
     rw [Category.id_comp] at h
     exact h))
 
-/-! ## Proposition 6.12 -/
+/-! ## Proposition 34.2 -/
 
 /-- `h × id_D`. -/
 abbrev prodMapLeft (h : Y ⟶ X) (D : ObservedDcpo ρ σ) : prod Y D ⟶ prod X D :=
@@ -257,7 +257,7 @@ theorem lift_prodMapLeft (h : Y ⟶ X) (F : prod X D ⟶ E) (y : T ⟶ Y.dcpo.A.
   change lift y d ≫ lift (fst _ _ ≫ arr h) (snd _ _) ≫ F.map.f.arrow = _
   rw [← Category.assoc, comp_lift, lift_fst_assoc, lift_snd]
 
-/-- **Proposition 6.12 (parameters):** `(F ∘ (h × id_D))† = F† ∘ h`. -/
+/-- **Proposition 34.2 (parameters):** `(F ∘ (h × id_D))† = F† ∘ h`. -/
 theorem dagger_param (h : Y ⟶ X) (F : prod X D ⟶ D) (hb : HasEffectiveBottom D) :
     dagger hN (prodMapLeft h D ≫ F) hb = h ≫ dagger hN F hb :=
   (eq_dagger hN _ hb ((dagger_isLeast hN F hb).param h.map.f
@@ -273,7 +273,7 @@ theorem iterate_param (h : Y ⟶ X) (F : prod X D ⟶ D) (hb : HasEffectiveBotto
 theorem le_iff_relates {f g : X ⟶ Y} : f ≤ g ↔ ∀ ⦃T : C⦄ (x : T ⟶ X.dcpo.A.carrier),
     Y.dcpo.A.relates (x ≫ arr f) (x ≫ arr g) := Iff.rfl
 
-/-- **Proposition 6.12 (monotonicity):** if `F ≤ G` pointwise then `F† ≤ G†`. -/
+/-- **Proposition 34.2 (monotonicity):** if `F ≤ G` pointwise then `F† ≤ G†`. -/
 theorem dagger_mono {F G : prod X D ⟶ D} (hb : HasEffectiveBottom D) (h : F ≤ G) :
     dagger hN F hb ≤ dagger hN G hb :=
   le_iff_relates.mpr fun _ x => (dagger_isLeast hN F hb).mono (dagger_isLeast hN G hb) x
@@ -291,13 +291,13 @@ theorem dagger_congr_bot (F : prod X D ⟶ D) (hb hb' : HasEffectiveBottom D) :
     dagger hN F hb = dagger hN F hb' :=
   eq_dagger hN F hb' (dagger_isLeast hN F hb)
 
-/-! ## Proposition 6.15 -/
+/-! ## Proposition 34.5 -/
 
 /-- `id_X × k`. -/
 abbrev prodMapRight (X : ObservedDcpo ρ σ) (k : D ⟶ E) : prod X D ⟶ prod X E :=
   prodLift (prodFst X D) (prodSnd X D ≫ k)
 
-/-- **Proposition 6.15 (strict simulation).** If `k` is effective and strict and
+/-- **Proposition 34.5 (strict simulation).** If `k` is effective and strict and
 `k ∘ F = G ∘ (id_X × k)`, then `k ∘ F† = G†`. -/
 theorem dagger_simulation {F : prod X D ⟶ D} {G : prod X E ⟶ E} (hb : HasEffectiveBottom D)
     (hb' : HasEffectiveBottom E) (k : D ⟶ E) (hk : hb.bot ≫ k = hb'.bot)

@@ -2,13 +2,13 @@ import EffectiveDomainTheory.TypedComposition
 import EffectiveDomainTheory.LiftedPoints
 
 /-!
-# Effective points of the function object (§6.1, (6.2))
+# Effective points of the function object (§30, (30.2))
 
 Let `LΣ` be a `Σ`-partial map classifier. Every numeral is an effective point of `N`
 (`FunctionObject.numerals_points`), so `PtΣ(N) = N`.
 
 * **The semantic partial evaluator** `U_sem : PtΣ(F) × N ⇀ N` (`FunctionObject.usem`) is
-  obtained from Theorem 4.53. Evaluation sends effective points to effective points of `N⊥`
+  obtained from Theorem 22.2. Evaluation sends effective points to effective points of `N⊥`
   (`FunctionObject.evPoint`), and `λ_N : PtΣ(N⊥) ≅ LΣ PtΣ(N)` reads the result as a `Σ`-partial
   numeral. `U_sem(I, n) = η m ⇔ (n, m) ∈ R_I` (`FunctionObject.usem_value`). **Its domain
   predicate is jointly `Σ`-classified** (`FunctionObject.usem_extent_admissible`): `U_sem` is
@@ -18,9 +18,9 @@ Let `LΣ` be a `Σ`-partial map classifier. Every numeral is an effective point 
   (`FunctionObject.admissible_graph_defined`, `FunctionObject.admissible_partialFamily`).
   Membership of a finite graph in the ideal of finite subgraphs of `φ` (`FunctionObject.ofPartial`)
   is a finite conjunction of such predicates (`FunctionObject.mem_ofPartial`). The ideal is
-  therefore `Σ`-classified, hence an effective point by Theorem 4.41
+  therefore `Σ`-classified, hence an effective point by Theorem 19.9
   (`FunctionObject.ofPartial_points`).
-* **(6.2)** `PtΣ(F) ≅ (LΣ N)^N` (`FunctionObject.pointsIso`): `I ↦ (n ↦ U_sem(I, n))`
+* **(30.2)** `PtΣ(F) ≅ (LΣ N)^N` (`FunctionObject.pointsIso`): `I ↦ (n ↦ U_sem(I, n))`
   (`FunctionObject.pointsHom_value`), with inverse sending `φ` to the finite subgraphs of its graph
   (`FunctionObject.mem_graph_pointsInv`). The construction is internal, hence uniform in
   parameters.
@@ -99,8 +99,8 @@ def evPoint : (pts (observed σ 𝒩 hD) : C) ⊗ 𝒩.N ⟶ (pts (liftedObs σ 
 variable (L : ∀ A : C, PartialMapClassifier ρ σ A)
 
 variable (σ) in
-/-- **The semantic partial evaluator** `U_sem : PtΣ(F) × N ⇀ N` (§6.1), obtained from
-Theorem 4.53: evaluate in `PtΣ(N⊥)`, read the result in `LΣ PtΣ(N)` by `λ_N`, and identify
+/-- **The semantic partial evaluator** `U_sem : PtΣ(F) × N ⇀ N` (§30), obtained from
+Theorem 22.2: evaluate in `PtΣ(N⊥)`, read the result in `LΣ PtΣ(N)` by `λ_N`, and identify
 `PtΣ(N) = N`. -/
 def usem : (pts (observed σ 𝒩 hD) : C) ⊗ 𝒩.N ⟶ (L 𝒩.N).obj :=
   evPoint σ 𝒩 hD hbot hN ≫ Partial.lambda (numeralsObs σ 𝒩 hD) hD L ≫
@@ -260,7 +260,7 @@ theorem ofPartialPt_arrow (hbot : σ.Factors (Truth.bot ρ))
       ofPartial (L := L) 𝒩 φ :=
   Subobject.factorThru_arrow _ _ _
 
-/-! ## (6.2): `PtΣ(F) ≅ (LΣ N)^N` -/
+/-! ## (30.2): `PtΣ(F) ≅ (LΣ N)^N` -/
 
 omit [Regular C] in
 /-- Evaluation of an uncurried composite. -/
@@ -300,7 +300,7 @@ theorem mem_graph_pointsInv (hbot : σ.Factors (Truth.bot ρ)) (hN : Overt ρ σ
   exact mem_graph_ofPartial 𝒩 _ φ n m
 
 variable (σ) in
-/-- **(6.2)**: `PtΣ(F) ≅ (LΣ N)^N`. An effective point `I` goes to `n ↦ U_sem(I, n)`; a family
+/-- **(30.2)**: `PtΣ(F) ≅ (LΣ N)^N`. An effective point `I` goes to `n ↦ U_sem(I, n)`; a family
 of `Σ`-partial numerical values goes to the ideal of finite subgraphs of its graph. The
 construction is internal, hence uniform in parameters. -/
 def pointsIso (hbot : σ.Factors (Truth.bot ρ)) (hN : Overt ρ σ 𝒩.N) :

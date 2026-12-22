@@ -1,13 +1,15 @@
 import EffectiveDomainTheory.OracleAlgebra
 
 /-!
-# Primitive recursion relative to an oracle (§7.4)
+# Primitive recursion relative to an oracle (§41)
 
-§7.4 asserts that program codes, configurations, one-step execution and bounded simulation are
-primitive recursive, and §7.8 relativizes this to an oracle `Z`. `PrimrecIn Z` is the least class
-of total functions `ℕ → ℕ` containing zero, the successor, the two projections of the pairing
-`Nat.pair` and the characteristic function of `Z`, closed under pairing, composition and primitive
-recursion. It is the class `Oracle.PartrecIn Z` of §C.1 without minimization, on total functions.
+§41 asserts that program codes, configurations, one-step execution and bounded simulation are
+primitive recursive. The earlier manuscript, *Synthetic Algorithmic Information and Randomness*,
+relativizes this to an oracle `Z` in its §7.8; the standalone manuscript has no counterpart.
+`PrimrecIn Z` is the least class of total functions `ℕ → ℕ` containing zero, the successor, the
+two projections of the pairing `Nat.pair` and the characteristic function of `Z`, closed under
+pairing, composition and primitive recursion. It is the class `Oracle.PartrecIn Z` of the earlier
+§C.1 without minimization, on total functions.
 
 * `PrimrecIn.totalIn`: a primitive recursive function is total recursive in `Z`.
 * The calculus used later: constants, conditionals, iteration with a parameter (`PrimrecIn.iter`),

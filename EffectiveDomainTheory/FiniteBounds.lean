@@ -2,9 +2,9 @@ import EffectiveDomainTheory.TotalityExample
 import EffectiveDomainTheory.InverseDiagrams
 
 /-!
-# Finite partial graphs are bounded (§7.7.1)
+# Finite partial graphs are bounded (§44.1)
 
-§7.7.1: "If it were, Lemma 7.23 applied to any total recursive function would produce a finite
+§44.1: "If it were, Lemma 43.2 applied to any total computable function would produce a finite
 partial function that was total, which is impossible on `N`." Internally, every Kuratowski-finite
 subset `A ⊆ N × N` has a bound on its first coordinates, `∃k ∀p ∈ A. fst p < k`
 (`FinitePower.exists_firstBound`), by induction on finite subsets (`FinitePower.induction`): the

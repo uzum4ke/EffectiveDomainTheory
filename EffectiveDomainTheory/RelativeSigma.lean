@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.RelativeModest
 
 /-!
-# Finite-hit name presentations of Σ (Lemma 5.7)
+# Finite-hit name presentations of Σ (Lemma 24.1)
 
 * `sigmaAssembly`: the quotient `S` of total-stream names modulo equality of hit support. Its
   carrier is the hit truth value of a stream. A name is any name of a stream with that hit
@@ -12,9 +12,11 @@ import EffectiveDomainTheory.RelativeModest
   distinct (`bit_injective`). Then `S` is modest (`sigmaAssembly_modest`), so Σ is a modest
   object (`sigma_modest`). Its PER relates two stream names with the same hit support
   (`sigma_kernelPER_iff`).
-* One-element case: `unitPCA` is the one-element PCA. Over a subsingleton algebra every
-  function of assemblies is tracked (`tracked_of_subsingleton`). Modest objects are
-  subterminal (`IsModestObject.subterminal`), and `Σ ≅ 2` (`sigmaIsoBits`).
+* One-element case, an extension: Lemma 24.1 has no such case, which comes from Lemma 5.7 of the
+  earlier manuscript, *Synthetic Algorithmic Information and Randomness*. `unitPCA` is the
+  one-element PCA. Over a subsingleton algebra every function of assemblies is tracked
+  (`tracked_of_subsingleton`). Modest objects are subterminal (`IsModestObject.subterminal`), and
+  `Σ ≅ 2` (`sigmaIsoBits`).
 -/
 
 noncomputable section
@@ -162,7 +164,7 @@ def sigmaIso : sigmaObject.{u, v} p ≅ Assembly.quotientObject (sigmaAssembly.{
 
 /-! ## The nondegenerate case -/
 
-/-- **Lemma 5.7**, nondegenerate case: the names of `S` determine their hit value. -/
+/-- **Lemma 24.1**, nondegenerate case: the names of `S` determine their hit value. -/
 theorem sigmaAssembly_modest [Nontrivial A] : (sigmaAssembly.{u, v} p).IsModest where
   eq_of_realizes := by
     rintro a ⟨P⟩ ⟨Q⟩ ⟨s, hs, hP⟩ ⟨s', hs', hQ⟩
@@ -172,7 +174,7 @@ theorem sigmaAssembly_modest [Nontrivial A] : (sigmaAssembly.{u, v} p).IsModest 
     simp only [hss] at hP
     exact ULift.ext (propext (hP.symm.trans hQ))
 
-/-- **Lemma 5.7**, nondegenerate case: Σ is modest. -/
+/-- **Lemma 24.1**, nondegenerate case: Σ is modest. -/
 theorem sigma_modest [Nontrivial A] : IsModestObject (sigmaObject.{u, v} p) :=
   ⟨sigmaAssembly p, sigmaAssembly_modest, ⟨sigmaIso.symm⟩⟩
 
@@ -233,7 +235,8 @@ theorem subsingleton_of_modest (X : Assembly.{u, v} p) [X.IsModest] : Subsinglet
   rw [Subsingleton.elim a b] at ha
   exact Assembly.IsModest.eq_of_realizes _ _ _ ha hb
 
-/-- **Lemma 5.7**, one-element case: modest objects are subterminal. -/
+/-- The one-element case of the earlier Lemma 5.7 (an extension): modest objects are subterminal.
+-/
 theorem IsModestObject.subterminal {Y : RealizabilityObject.{u, max u v} p}
     (hY : IsModestObject Y) {T : RealizabilityObject.{u, max u v} p} (f g : T ⟶ Y) : f = g := by
   obtain ⟨X, hX, ⟨e⟩⟩ := hY
@@ -258,7 +261,8 @@ def sigmaAssemblyIsoBits : sigmaAssembly.{u, v} p ≅ bits.{u, v} p where
     change @decide (b.down = true) (Classical.dec _) = b.down
     cases b.down <;> simp)
 
-/-- **Lemma 5.7**, one-element case: `Σ ≅ 2`, and `2 ≅ 1 + 1` by `bitCoproduct`. -/
+/-- The one-element case of the earlier Lemma 5.7 (an extension): `Σ ≅ 2`, and `2 ≅ 1 + 1` by
+`bitCoproduct`. -/
 def sigmaIsoBits : sigmaObject.{u, v} p ≅ bitObject.{u, v} p :=
   sigmaIso ≪≫ Assembly.embedding.mapIso sigmaAssemblyIsoBits
 

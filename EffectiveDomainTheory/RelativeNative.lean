@@ -3,13 +3,13 @@ import EffectiveDomainTheory.EffectiveToposModel
 import EffectiveTopos.Topos.NaturalNumbersUniqueness
 
 /-!
-# `RT(K₁, K₁)` is the effective topos, with the same `Σ` (§5.6)
+# `RT(K₁, K₁)` is the effective topos, with the same `Σ` (§4)
 
-§5.6 says that for `B = A = K₁` the relative construction is Hyland's effective topos `Eff`.
+§4 says that for `B = A = K₁` the relative construction is Hyland's effective topos `Eff`.
 Upstream `EffectiveTopos` builds `Eff` as `NativeExactCompletion`, the exact completion of
 assemblies over its verified machine algebra `TuringMachine.nativeAlgebra`, with every element
 permitted. This is literally `RT(K₁, K₁)` for that algebra, so every relative construction of
-§5 applies to it. Upstream defines Σ there from its own stream and numeral objects, whose names
+Part IV applies to it. Upstream defines Σ there from its own stream and numeral objects, whose names
 are raw numbers. The relative Σ uses Curry numerals and Boolean combinators. This file shows
 the two agree.
 
@@ -156,7 +156,7 @@ theorem pullback_trueBit :
   Subobject.pullback_obj_mk (IsPullback.of_horiz_isIso (fst := 𝟙 (globalOne.{0, v} K₁))
     (snd := Relative.bitPoint.{0, v} K₁ true) ⟨by rw [Category.id_comp, bitPoint_bitIso]⟩)
 
-/-- **§5.6**: for `B = A = K₁` the relative `Σ` is the Σ of the effective topos. -/
+/-- **§4**: for `B = A = K₁` the relative `Σ` is the Σ of the effective topos. -/
 theorem sigmaTruth_native : sigmaTruth.{0, v} K₁ = semidecidableTruth.{v} := by
   rw [← rosoliniImage_finiteHit, semidecidableTruth_finiteHit]
   exact rosoliniImage_finiteHit_eq truthRepresentation numeralIso bitIso pullback_trueBit

@@ -3,11 +3,11 @@ import EffectiveTopos.Topos.QuantifierSubstitution
 import EffectiveTopos.ExactCompletion.EmbeddingLimits
 
 /-!
-# The Rosolini dominance and overtness of `N` in `RT(B, A)` (Theorem 5.5)
+# The Rosolini dominance and overtness of `N` in `RT(B, A)` (Theorem 4.8)
 
 * `Programs.guardTerm`: guarded evaluation. A branch is evaluated only when the Boolean guard
   selects it.
-* `Programs.compositeCode`: the guarded composite of Theorem 5.5,
+* `Programs.compositeCode`: the guarded composite of Theorem 4.8,
   `γₚ(⟨n, k⟩) = β_(p,n)(k)` if `αₚ(n) = 1` and `0` otherwise. Here `⟨n, k⟩` is decoded by the
   pair enumeration `diag`.
 * `assembly_domain_comp`: on assemblies, the guarded composite presents the composite domain.
@@ -215,7 +215,7 @@ theorem mk_quotientMap_eq {U X : Assembly.{u, max u v} p} (m : U ⟶ X) [Mono m]
     Subobject.mk (Assembly.quotientMap m) = denoteRaw (fiberPred m) :=
   (classified_fiberTruth m).symm
 
-/-- Theorem 5.5, the assembly case of dependent composition. The stream for `n` is `α`; the
+/-- Theorem 4.8, the assembly case of dependent composition. The stream for `n` is `α`; the
 stream for `m`, lifted along the extracted witnesses of `α`-hits, is `β`. The guarded composite
 `γ` presents the domain of `m ≫ n`. -/
 theorem assembly_domain_comp {U V X : Assembly.{u, max u v} p} (m : U ⟶ V) (n : V ⟶ X)
@@ -347,7 +347,7 @@ theorem semidecidable_top (X : RealizabilityObject.{u, max u v} p) :
   rw [Subobject.pullback_top]
   exact assembly_top _
 
-/-- **Theorem 5.5**, first part: the canonical Rosolini object of `RT(B, A)` is a dominance. -/
+/-- **Theorem 4.8**, first part: the canonical Rosolini object of `RT(B, A)` is a dominance. -/
 theorem rosoliniDominance : IsDominance truthRepresentation (sigmaTruth.{u, v} p) where
   total := semidecidable_top
   comp := semidecidable_comp
@@ -432,7 +432,7 @@ theorem semidecidable_exists_numerals {X : RealizabilityObject.{u, max u v} p}
   rw [subobject_exists_beckChevalley (numeralCover_pullback q)]
   exact assembly_exists_numerals _ (semidecidable_pullback _ hS)
 
-/-- **Theorem 5.5**, second part: `N` is Σ-overt in `RT(B, A)`. -/
+/-- **Theorem 4.8**, second part: `N` is Σ-overt in `RT(B, A)`. -/
 theorem numerals_overt :
     Overt truthRepresentation (sigmaTruth.{u, v} p) (numeralObject.{u, v} p) := by
   intro X

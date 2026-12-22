@@ -36,7 +36,7 @@ section Regular
 
 variable [Regular C]
 
-/-- A representative of a family after a regular-epimorphic change of context (§2.1). -/
+/-- A representative of a family after a regular-epimorphic change of context (§2). -/
 structure LocalRepresentative {V W S : C} (e : V ⟶ W) (f : S ⟶ W) where
   context : C
   cover : context ⟶ S

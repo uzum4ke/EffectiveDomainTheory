@@ -5,13 +5,13 @@ import Mathlib.CategoryTheory.Monad.Kleisli
 import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
 /-!
-# Algebraic effective dcpos (§4.6.1: Theorems 4.20 and 4.21)
+# Algebraic effective dcpos (§16.1: Theorems 16.1 and 16.2)
 
 A semantic dcpo is algebraic when the canonical ideal-completion map
-`c_D = sup ∘ Idl(k) : Idl K(D) → D` on its compact part is an isomorphism (§4.6, with the
+`c_D = sup ∘ Idl(k) : Idl K(D) → D` on its compact part is an isomorphism (§16, with the
 inverse `x ↦ {k ∈ K(D) | k ≤ x}` of `AlgebraicCompletion`).
 
-*Theorem 4.20.* In `Idl P` the compact elements are the principal ideals, and a compact ideal
+*Theorem 16.1.* In `Idl P` the compact elements are the principal ideals, and a compact ideal
 is principal, so `Idl(p ↦ ↓p)` inverts `c_{Idl P}`: free algebras are algebraic. Algebraicity
 is invariant under isomorphism of dcpos. Conversely, for algebraic `D`, let
 `O_K = {U|K(D) | U ∈ O_D}` be the restrictions of the observations. Every Scott open is
@@ -19,11 +19,11 @@ determined by its restriction, `U(x) ⇔ ∃k ∈ K(D) [k ≤ x ∧ U(k)]`, so r
 `O_D` with inverse `V ↦ V†` read along `D ≅ Idl K(D)`. Hence `O_K` is an observation
 structure, both maps preserve the specified observations, and `(D, O_D) ≅ T̂(K(D), O_K)`.
 
-*Theorem 4.21.* The comparison `Kl(T) → Alg(T)`, `f ↦ μ ∘ T f`, is fully faithful for any
-monad (Proposition 4.15 for `T̂`, including the pointwise order). It lands in `AlgED_Σ` and is
-essentially surjective there by Theorem 4.20, giving `Kl(T̂) ≃ AlgED_Σ`, locally ordered.
+*Theorem 16.2.* The comparison `Kl(T) → Alg(T)`, `f ↦ μ ∘ T f`, is fully faithful for any
+monad (Proposition 14.6 for `T̂`, including the pointwise order). It lands in `AlgED_Σ` and is
+essentially surjective there by Theorem 16.1, giving `Kl(T̂) ≃ AlgED_Σ`, locally ordered.
 A Kleisli arrow is a monotone ideal-valued `m : P → Idl Q` with
-`m*V(p) = ∃q [q ∈ m(p) ∧ V(q)] ∈ O_P` for `V ∈ O_Q` (4.6). No search operation or positivity
+`m*V(p) = ∃q [q ∈ m(p) ∧ V(q)] ∈ O_P` for `V ∈ O_Q` (16.1). No search operation or positivity
 is required.
 -/
 
@@ -108,7 +108,7 @@ theorem compactInclusion_principal :
     _ = e ≫ (yoneda (compacts F)).arrow := by
         rw [OmegaFunctor.arrow_comp, ← Category.assoc, ← hpe]
 
-/-- Theorem 4.20, first half: free algebras are algebraic, with `c_{Idl P}` inverse to
+/-- Theorem 16.1, first half: free algebras are algebraic, with `c_{Idl P}` inverse to
 `Idl(p ↦ ↓p)`. -/
 theorem isAlgebraic_free : IsAlgebraic (completionMonad.free.obj P) := by
   let F := completionMonad.free.obj P
@@ -343,7 +343,7 @@ def compactJoinHom : ObservedPreorder.completionMonad.free.obj (compactPart h) �
 theorem compactJoinHom_map : (compactJoinHom h).f.map = Ideal.compactJoin (dcpo D) :=
   freeExtension_symm_map _ _ _
 
-/-- Theorem 4.20: an algebraic effective dcpo is the free completion of its observed compact
+/-- Theorem 16.1: an algebraic effective dcpo is the free completion of its observed compact
 part, `(D, O_D) ≅ T̂(K(D), O_K)`. -/
 def algebraicIso : ObservedPreorder.completionMonad.free.obj (compactPart h) ≅ D :=
   have : IsIso ((Monad.forget _).map (compactJoinHom h)) :=
@@ -368,7 +368,7 @@ theorem isAlgebraic_free :
     Ideal.IsAlgebraic (dcpo (ObservedPreorder.completionMonad.free.obj X)) :=
   Ideal.isAlgebraic_free X.carrier
 
-/-- Theorem 4.20 (algebraic recognition): an effective dcpo is algebraic if and only if it is
+/-- Theorem 16.1 (algebraic recognition): an effective dcpo is algebraic if and only if it is
 isomorphic to a free `T̂`-algebra. -/
 theorem isAlgebraic_iff_free (D : EffectiveDcpo ρ σ) :
     Ideal.IsAlgebraic (dcpo D) ↔
@@ -423,7 +423,7 @@ instance : (kleisliComparison T).Faithful := (kleisliComparisonFullyFaithful T).
 
 end KleisliComparison
 
-/-! ## Theorem 4.21 -/
+/-! ## Theorem 16.2 -/
 
 variable (ρ σ) in
 /-- The Kleisli category `Kl(T̂)` of the observed ideal completion. -/
@@ -449,7 +449,7 @@ instance {A B : AlgebraicEffectiveDcpo ρ σ} : Preorder (A ⟶ B) where
 abbrev kleisliToAlgebraic : ObservedKleisli ρ σ ⥤ AlgebraicEffectiveDcpo ρ σ :=
   ObjectProperty.lift _ (kleisliComparison _) fun X => EffectiveDcpo.isAlgebraic_free X.of
 
-/-- The comparison into `AlgED_Σ` is fully faithful (Proposition 4.15). -/
+/-- The comparison into `AlgED_Σ` is fully faithful (Proposition 14.6). -/
 def kleisliToAlgebraicFullyFaithful : (kleisliToAlgebraic (ρ := ρ) (σ := σ)).FullyFaithful where
   preimage g := (kleisliComparisonFullyFaithful _).preimage g.hom
   map_preimage g := ObjectProperty.hom_ext _ ((kleisliComparisonFullyFaithful _).map_preimage g.hom)
@@ -459,7 +459,7 @@ instance : (kleisliToAlgebraic (ρ := ρ) (σ := σ)).EssSurj where
   mem_essImage D := ⟨Kleisli.mk _ (EffectiveDcpo.compactPart D.property),
     ⟨ObjectProperty.isoMk _ (EffectiveDcpo.algebraicIso D.property)⟩⟩
 
-/-- Theorem 4.21 (algebraic presentation equivalence): `Kl(T̂) ≃ AlgED_Σ`. Its inverse sends
+/-- Theorem 16.2 (algebraic presentation equivalence): `Kl(T̂) ≃ AlgED_Σ`. Its inverse sends
 an algebraic `D` to its observed compact part `(K(D), O_D|K(D))`. -/
 def algebraicEquiv : ObservedKleisli ρ σ ≌ AlgebraicEffectiveDcpo ρ σ := by
   letI : (kleisliToAlgebraic (ρ := ρ) (σ := σ)).IsEquivalence :=
@@ -467,7 +467,7 @@ def algebraicEquiv : ObservedKleisli ρ σ ≌ AlgebraicEffectiveDcpo ρ σ := b
       inferInstance⟩
   exact kleisliToAlgebraic.asEquivalence
 
-/-- Theorem 4.21: the equivalence is locally ordered (Proposition 4.15). -/
+/-- Theorem 16.2: the equivalence is locally ordered (Proposition 14.6). -/
 theorem kleisliToAlgebraic_order {A B : ObservedKleisli ρ σ} (f g : A ⟶ B) :
     kleisliToAlgebraic.map f ≤ kleisliToAlgebraic.map g ↔ f ≤ g := by
   change (kleisliComparison _).map f ≤ (kleisliComparison _).map g ↔ f.of ≤ g.of
@@ -475,7 +475,7 @@ theorem kleisliToAlgebraic_order {A B : ObservedKleisli ρ σ} (f g : A ⟶ B) :
   exact (EffectiveDcpo.freeExtension A.of
     (ObservedPreorder.completionMonad.free.obj B.of)).symm.le_iff_le
 
-/-- (4.6): a monotone ideal-valued `m : P → Idl Q` is effective `(P, O_P) → T̂(Q, O_Q)` exactly
+/-- (16.1): a monotone ideal-valued `m : P → Idl Q` is effective `(P, O_P) → T̂(Q, O_Q)` exactly
 when `m*V` lies in `O_P` for every `V ∈ O_Q`, ... -/
 theorem kleisli_preserves_iff {X Y : ObservedPreorder ρ σ} (m : X.carrier ⟶ Ideal.obj Y.carrier) :
     (∀ ⦃T : C⦄ (W : T ⟶ (Upper.obj (Ideal.obj Y.carrier)).carrier),

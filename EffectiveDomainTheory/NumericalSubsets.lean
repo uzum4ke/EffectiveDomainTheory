@@ -1,21 +1,21 @@
 import EffectiveDomainTheory.NumericalSemidecisions
 
 /-!
-# The enumeration of the enumerable subsets and Rice–Shapiro for c.e. sets (§7.6.2)
+# The enumeration of the enumerable subsets and Rice–Shapiro for c.e. sets (§43.2)
 
-§7.6.2: "For the semantic finite-subset domain `W` of Section 6.1.2, we have `PtΣ W ≅ Σ^N`.
-Program domains give the standard enumeration `e ↦ W_e = dom(φ_e)` of effective points. To present
+§43.2: "For the semantic finite-subset domain `W` of §30.2, we have `PtΣ W ≅ Σ^N`.
+Program domains give the numerical enumeration `e ↦ W_e = dom(φ_e)` of effective points. To present
 any semidecidable subset, search its membership stream on input `n` and return `0` on a hit; thus
-this enumeration is a cover by the same projective argument as Proposition 7.17."
+this enumeration is a cover by the same projective argument as Proposition 41.1."
 
-Corollary 7.25 (Rice–Shapiro for enumerable sets): "An extensional c.e. property of indices for
-c.e. subsets of `N` has the form `W_e ∈ A ⇔ ∃F ∈ S (F ⊆ W_e)` for a c.e. family `S` of finite
-subsets. Equivalently, in `Eff`, `O_W ≅ Σ^{PtΣ(W)}`. *Proof.* Descend the saturated index
-predicate to `W = Σ^N` and use the finite-subset instance of Theorem 6.38. Its trace consists of
-the finite subsets satisfying the descended predicate. For explicit witness transformations, use
-increasing finite enumerations in the switching and freezing constructions. Inclusion ensures
-correctness of switching, and freezing returns the required finite subset. These operations are
-uniform on presented parameters."
+Corollary 43.5 (Rice–Shapiro for computably enumerable sets): "An extensional c.e. property of
+indices for c.e. subsets of `N` has the form `W_e ∈ A ⇔ ∃F ∈ S (F ⊆ W_e)` for a c.e. family `S`
+of finite subsets. Equivalently, in `Eff`, `O_W ≅ Σ^{PtΣ(W)}`. *Proof.* Descend the saturated
+index predicate to `W = Σ^N` and use the finite-subset instance of Theorem 36.3. Its trace
+consists of the finite subsets satisfying the descended predicate. For explicit witness
+transformations, use increasing finite enumerations in the switching and freezing constructions.
+Inclusion ensures correctness of switching, and freezing returns the required finite subset.
+These operations are uniform on presented parameters."
 
 ## The enumeration
 
@@ -30,12 +30,12 @@ uniform on presented parameters."
 * `exists_hitProgram`: **search the membership stream on input `n` and return `0` on a hit**,
   compiled uniformly from names into register programs.
 * `exists_subsetsFamily`, `isRegularEpi_subsetsCover`: **the enumeration is a cover**, by the
-  projective argument of Proposition 7.17.
+  projective argument of Proposition 41.1.
 
-## Corollary 7.25
+## Corollary 43.5
 
 * `ModelPrinciples.factors_iff_finite_index_subsets`: **the finite-subset instance of
-  Theorem 6.38 on names**, for every presentation `q : B ↠ PtΣ(W)`; at the enumeration
+  Theorem 36.3 on names**, for every presentation `q : B ↠ PtΣ(W)`; at the enumeration
   (`factors_iff_finiteSubset`) the trace consists of the finite subsets `F ⊆ W_c` whose indices
   satisfy the predicate.
 * `observationIso_subsetsCover`, `indexObservationEquiv_subsetsCover`: **`O_W ≅ Σ^{PtΣ(W)}`**, and
@@ -45,11 +45,11 @@ uniform on presented parameters."
   * `ExtensionalDom`: extensionality for c.e. sets, `W_e = W_d`; it follows from saturation
     along the enumeration (`extensionalDom_of_saturated`).
   * **switching with inclusion of domains** (`dom_switchProgram`, `accepts_of_domSub`,
-    `switchWitness_spec_dom`): the switching construction of Lemma 7.22 is correct for `W_f ⊆ W_g`.
+    `switchWitness_spec_dom`): the switching construction of Lemma 43.1 is correct for `W_f ⊆ W_g`.
   * **freezing returns the required finite subset** (`exists_finite_of_accepts_dom`,
-    `freezeWitness_spec_dom`): the increasing finite enumeration `ν(c_k) ⊆ φ_f` of Lemma 7.23
+    `freezeWitness_spec_dom`): the increasing finite enumeration `ν(c_k) ⊆ φ_f` of Lemma 43.2
     gives `dom ν(l) ⊆ W_f`.
-  * **Corollary 7.25 on indices** (`accepts_iff_exists_code_dom`), with `S_a` upper and well
+  * **Corollary 43.5 on indices** (`accepts_iff_exists_code_dom`), with `S_a` upper and well
     defined on finite subsets (`accepts_code_mono_dom`) and the uniform reverse transformation
     (`extendWitness_spec_dom`); for saturated predicates (`factors_iff_exists_code_dom`).
 -/
@@ -69,7 +69,7 @@ open EffectiveTopos.Partiality IndexedLogic InternalLogic
 open ObservedDcpo (pts)
 open Descent
 
-/-! ## The finite-subset instance of Theorem 6.38 on names -/
+/-! ## The finite-subset instance of Theorem 36.3 on names -/
 
 section Models
 
@@ -82,7 +82,7 @@ namespace ModelPrinciples
 variable (hM : ModelPrinciples ρ σ 𝒩)
 
 /-- **Positive saturated predicates on names of enumerable sets are the observations of `W`**
-(Proposition 7.10 with `O_W ≅ Σ^{PtΣ(W)}`). -/
+(Proposition 39.3 with `O_W ≅ Σ^{PtΣ(W)}`). -/
 def indexObservationEquiv_subsets {B : C}
     (q : B ⟶ (pts (EnumerableSubsets.observed σ 𝒩 hM.dominance) : C)) [IsRegularEpi q] (Γ : C) :
     {u : B ⊗ Γ ⟶ (σ : C) // Respects q u} ≃
@@ -91,7 +91,7 @@ def indexObservationEquiv_subsets {B : C}
     ((ihom.adjunction _).homEquiv _ _ |>.trans hM.subsetsObsIso.symm.homToEquiv)
 
 /-- **Finite information for indices of enumerable sets** (the finite-subset instance of
-Theorem 6.38, Corollary 7.25). A positive saturated predicate holds at a name `c` exactly when it
+Theorem 36.3, Corollary 43.5). A positive saturated predicate holds at a name `c` exactly when it
 holds at the names of the principal ideal `↓F` of some finite subset `F` in `q(c)`. -/
 theorem factors_iff_finite_index_subsets {B : C}
     (q : B ⟶ (pts (EnumerableSubsets.observed σ 𝒩 hM.dominance) : C)) [IsRegularEpi q] {Γ : C}
@@ -257,7 +257,7 @@ def domSubset : (modelNumerals.{0, v} p).N ⟶
     ((factors_sigmaPower_iff (ρ := truthRepresentation) _).mpr
       (by rw [family_classify]; exact admissible_domFamily R))
 
-/-- **The enumeration `e ↦ W_e = dom(φ_e)` of the effective points of `W`** (§7.6.2), through
+/-- **The enumeration `e ↦ W_e = dom(φ_e)` of the effective points of `W`** (§43.2), through
 `Σ^N ≅ PtΣ(W)`. -/
 def subsetsCover : (modelNumerals.{0, v} p).N ⟶ PW.{v} R :=
   domSubset R ≫ EnumerableSubsets.pointsInv (sigmaTruth.{0, v} p) (modelNumerals.{0, v} p)
@@ -394,7 +394,7 @@ section Search
 variable {V : Assembly.{0, v} p} [Assembly.IsPartitioned V]
 
 include R in
-/-- **Search the membership stream on input `n` and return `0` on a hit** (§7.6.2), compiled
+/-- **Search the membership stream on input `n` and return `0` on a hit** (§43.2), compiled
 uniformly from the name of `v` into register syntax: a tracked family of programs `f(v)` with
 `φ_{f(v)}(n) = m ⇔ m = 0 ∧ θ(v, n)` has a hit. -/
 theorem exists_hitProgram (θ : Assembly.product V (numerals.{0, v} p) ⟶ streams.{0, v} p) :
@@ -453,7 +453,7 @@ theorem exists_hitProgram (θ : Assembly.product V (numerals.{0, v} p) ⟶ strea
   rw [← Assembly.realizer_eq ha]
 
 /-- **The enumeration presents every family of effective points of `W` over a partitioned
-assembly** (§7.6.2): the `Σ`-subset `{(n, v) | n ∈ ⋃c(v)}` is lifted through the stream cover on the
+assembly** (§43.2): the `Σ`-subset `{(n, v) | n ∈ ⋃c(v)}` is lifted through the stream cover on the
 projective source, and the program searching its membership stream on input `n` returns `0` on a
 hit. -/
 theorem exists_subsetsFamily (c : Assembly.quotientObject V ⟶ PW.{v} R) :
@@ -497,16 +497,16 @@ theorem exists_subsetsFamily (c : Assembly.quotientObject V ⟶ PW.{v} R) :
 
 end Search
 
-/-- **The enumeration `e ↦ W_e` is a regular epimorphism** `N ↠ PtΣ(W)` (§7.6.2). -/
+/-- **The enumeration `e ↦ W_e` is a regular epimorphism** `N ↠ PtΣ(W)` (§43.2). -/
 theorem isRegularEpi_subsetsCover : IsRegularEpi (subsetsCover.{v} R) := by
   obtain ⟨V, _, c, hc⟩ := exists_partitioned_cover (PW.{v} R)
   obtain ⟨f, hf⟩ := exists_subsetsFamily R c
   have : IsRegularEpi (numQ f ≫ subsetsCover R) := by rw [hf]; exact hc
   exact isRegularEpi_of_comp (numQ f) (subsetsCover R)
 
-/-! ## Corollary 7.25, internally -/
+/-! ## Corollary 43.5, internally -/
 
-/-- **Corollary 7.25, internally and uniformly in a parameter.** A `Σ`-predicate on indices of
+/-- **Corollary 43.5, internally and uniformly in a parameter.** A `Σ`-predicate on indices of
 c.e. sets and parameters, saturated along the enumeration, holds at `(c, γ)` exactly when, locally,
 a finite subset `F` of `q_W(c)` (i.e. `F ⊆ W_c`) has an index `c'` (`q_W(c') = ↓F`, i.e.
 `W_{c'} = F`) with `K(c', γ)`: the trace consists of the finite subsets satisfying the descended
@@ -527,7 +527,7 @@ theorem factors_iff_finiteSubset {Γ : RealizabilityObject.{0, v} p}
   have := isRegularEpi_subsetsCover R
   R.numerical.modelPrinciples.factors_iff_finite_index_subsets (subsetsCover.{v} R) hK hs c γ
 
-/-- **Corollary 7.25: `O_W ≅ Σ^{PtΣ(W)}`.** -/
+/-- **Corollary 43.5: `O_W ≅ Σ^{PtΣ(W)}`.** -/
 def observationIso_subsetsCover :
     ((EnumerableSubsets.observed (sigmaTruth.{0, v} p) (modelNumerals.{0, v} p)
         R.numerical.modelPrinciples.dominance).obs : RealizabilityObject.{0, v} p) ≅
@@ -535,7 +535,7 @@ def observationIso_subsetsCover :
   R.numerical.modelPrinciples.subsetsObsIso
 
 /-- **Saturated `Σ`-predicates on indices of c.e. sets are the observations of `W`**, naturally in
-the parameter `Γ` (Proposition 7.10 with Corollary 7.25). -/
+the parameter `Γ` (Proposition 39.3 with Corollary 43.5). -/
 def indexObservationEquiv_subsetsCover (Γ : RealizabilityObject.{0, v} p) :
     {u : (modelNumerals.{0, v} p).N ⊗ Γ ⟶ (sigmaTruth.{0, v} p : RealizabilityObject.{0, v} p) //
         Respects (subsetsCover.{v} R) u} ≃
@@ -583,7 +583,7 @@ section Switch
 
 variable {θ : ℕ → ℕ}
 
-/-- **The domain of the switching program** (Lemma 7.22 for c.e. sets): with no inclusion
+/-- **The domain of the switching program** (Lemma 43.1 for c.e. sets): with no inclusion
 hypothesis, `W_e = W_f ∪ (W_g` once `e ∈ W_a)`. -/
 theorem dom_switchProgram (hθ : TotalIn o.oracle θ) (a f g x : ℕ) :
     (∃ m, Registers.Eval o (switchProgram hθ (Nat.pair a (Nat.pair f g))) x m) ↔
@@ -619,12 +619,12 @@ theorem accepts_switchProgram_dom (hθ : TotalIn o.oracle θ) {a f g : ℕ}
   rw [dom_switchProgram hθ]
   exact ⟨fun h => h.elim (hfg x) And.right, fun h => Or.inr ⟨he, h⟩⟩
 
-/-- **Lemma 7.22 for c.e. sets.** If `W_f ⊆ W_g` and `f ∈ A`, then `g ∈ A`. -/
+/-- **Lemma 43.1 for c.e. sets.** If `W_f ⊆ W_g` and `f ∈ A`, then `g ∈ A`. -/
 theorem accepts_of_domSub (hθ : TotalIn o.oracle θ) {a f g : ℕ} (hext : ExtensionalDom o θ a)
     (hfg : DomSub o f g) (hf : Accepts θ a f) : Accepts θ a g :=
   hext _ _ (accepts_switchProgram_dom hθ hext hfg hf).2 (accepts_switchProgram_dom hθ hext hfg hf).1
 
-/-- **Lemma 7.22 for c.e. sets, the uniform witness transformation**: the switching witness
+/-- **Lemma 43.1 for c.e. sets, the uniform witness transformation**: the switching witness
 transformation terminates on every input satisfying the premises (`W_a` extensional for c.e. sets,
 `W_f ⊆ W_g`, a hit `s` at `f`), and returns hits at the switching program and at `g`. -/
 theorem switchWitness_spec_dom (hθ : TotalIn o.oracle θ) {a f g s : ℕ}
@@ -662,7 +662,7 @@ theorem domSub_code_iff (l e : ℕ) :
   refine ⟨fun h n m hm => h n ⟨m, (D.eval_code l n m).mpr hm⟩, fun h n ⟨m, hm⟩ => ?_⟩
   exact h n m ((D.eval_code l n m).mp hm)
 
-/-- **Lemma 7.23 for c.e. sets: freezing returns the required finite subset.** If `f ∈ A`, the
+/-- **Lemma 43.2 for c.e. sets: freezing returns the required finite subset.** If `f ∈ A`, the
 increasing finite enumeration of `φ_f` is frozen at a graph `ν(l) ⊆ φ_f`; its domain is a finite
 subset of `W_f` whose index `j(ν(l))` lies in `W_a`. -/
 theorem exists_finite_of_accepts_dom (hθ : TotalIn o.oracle θ) {a f : ℕ}
@@ -672,7 +672,7 @@ theorem exists_finite_of_accepts_dom (hθ : TotalIn o.oracle θ) {a f : ℕ}
   obtain ⟨l, hl, hacc⟩ := D.exists_finite_of_accepts hθ hext.extensional hf
   exact ⟨l, hl, (D.domSub_code_iff l f).mpr fun n m h => ⟨m, hl n m h⟩, hacc⟩
 
-/-- **Lemma 7.23 for c.e. sets, the uniform witness transformation**: on every input satisfying
+/-- **Lemma 43.2 for c.e. sets, the uniform witness transformation**: on every input satisfying
 the premises (`W_a` extensional for c.e. sets and a hit `s` at `f`), the freezing witness
 transformation terminates, and every output `⟨l, ⟨t, t'⟩⟩` consists of a code of a finite graph
 `ν(l) ⊆ φ_f`, whose domain is the required finite subset of `W_f`, a hit `t` at `j(ν(l))`, and the
@@ -688,7 +688,7 @@ theorem freezeWitness_spec_dom (hθ : TotalIn o.oracle θ) {a f s : ℕ}
   obtain ⟨hl, ht, ht'⟩ := h₂ y hy
   exact ⟨(D.domSub_code_iff _ f).mpr fun n m h => ⟨m, hl n m h⟩, ht, ht'⟩
 
-/-- **Corollary 7.25 on indices**: for `W_a` extensional for c.e. sets, `e ∈ W_a` exactly when
+/-- **Corollary 43.5 on indices**: for `W_a` extensional for c.e. sets, `e ∈ W_a` exactly when
 some finite subset `F = dom ν(l) ⊆ W_e` lies in the c.e. family `S_a = {F | j(F) ∈ W_a}`. Freezing
 gives the forward direction and switching with inclusion of domains the reverse. -/
 theorem accepts_iff_exists_code_dom (hθ : TotalIn o.oracle θ) {a e : ℕ}
@@ -704,7 +704,7 @@ theorem accepts_code_mono_dom (hθ : TotalIn o.oracle θ) {a l l' : ℕ}
     (h : Accepts θ a (D.code l)) : Accepts θ a (D.code l') :=
   accepts_of_domSub hθ hext hll h
 
-/-- **Corollary 7.25, the uniform reverse transformation**: from a code `l` with
+/-- **Corollary 43.5, the uniform reverse transformation**: from a code `l` with
 `dom ν(l) ⊆ W_e` and a hit `t` at `j(ν(l))`, the extension witness transformation terminates, and
 the second component of every output is a hit at `e`. -/
 theorem extendWitness_spec_dom (hθ : TotalIn o.oracle θ) {a l e t : ℕ}
@@ -718,7 +718,7 @@ theorem extendWitness_spec_dom (hθ : TotalIn o.oracle θ) {a l e t : ℕ}
   simp only [Oracle.fstN_pair, Oracle.sndN_pair]
   exact ⟨k.1, fun y hy => (k.2 y hy).2⟩
 
-/-- **Corollary 7.25 for a `Σ`-predicate saturated along the enumeration, on global indices and
+/-- **Corollary 43.5 for a `Σ`-predicate saturated along the enumeration, on global indices and
 parameter names**: it holds at `(e, a)` exactly when it holds at `(j(ν(l)), a)` for a finite
 subset `dom ν(l) ⊆ W_e`. -/
 theorem factors_iff_exists_code_dom

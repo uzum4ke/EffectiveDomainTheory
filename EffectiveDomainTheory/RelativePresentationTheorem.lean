@@ -5,7 +5,7 @@ import EffectiveDomainTheory.Signatures
 import EffectiveTopos.Topos.ConstantObjects
 
 /-!
-# The relative presentation theorem (Part I, §5.4: Theorem 5.14)
+# The relative presentation theorem (§26: Theorem 26.1)
 
 Fix a finitary positive-geometric theory `T` (`PositiveGeometric.Theory`). A split external
 model in `RT(B, A)` consists of
@@ -15,34 +15,34 @@ model in `RT(B, A)` consists of
 * proof-name presentations of the ordinary relations: a partitioned proof-name assembly over the
   context names, with a tracked equality-transport operation;
 * saturated tracked streams for the positive relations;
-* split search presentations (Proposition 5.13) for the designated searchable sorts;
+* split search presentations (Proposition 25.6) for the designated searchable sorts;
 * tracked proof transformations for the axioms, over the context names.
 
 An arrow consists of tracked extensional carrier maps preserving the operations, with proof
 transformations witnessing ordinary relation preservation and support inclusion for positive
 relations. Equality of arrows is equality of the induced carrier maps; the witnesses are not
-components of arrow equality (§5.4.1).
+components of arrow equality (§26.1).
 
-**Theorem 5.14**: internalization is an equivalence between split external models and internal
+**Theorem 26.1**: internalization is an equivalence between split external models and internal
 models (`PositiveGeometric.Model`) on modest carriers, with positive relations `Σ`-classified and
 designated searchable carriers overt.
 
 The context of a list of sorts is presented by the product of the PER name assemblies
 (`ctxNames`), with the product cover `ctxCover`. The formulas of the theory are translated into
-the formulas of §5.3.2 over these covers (`translate`), so that Lemma 5.11 and Corollary 5.12
+the formulas of §25.2 over these covers (`translate`), so that Lemma 25.3 and Corollary 25.4
 apply to the axioms.
 
 * Contexts: `ctxNames`, `ctxAsm`, `ctxQuot`, `ctxCover`, `ctxIso`, `ctxCover_eq`,
   `ctxCover_eq_iff`, `exists_ctxDesc` (descent of extensional name maps), `nameCtx`,
-  `nameCtx_cons` (context extension is §5.3.2's `NameContext.extend`), `ctxVar`, `nameTuple`.
+  `nameCtx_cons` (context extension is §25.2's `NameContext.extend`), `ctxVar`, `nameTuple`.
 * Objects: `ExtData`, `ExtModel`; the internalization `ExtData.toStructure` (operations by
-  descent, ordinary relations by regular images, positive relations by Theorem 5.4,
-  `ExtData.pos_semidecidable`, search by Proposition 5.13, `ExtData.overt`), with the selected
-  proof covers `ExtData.relCover` (Proposition 5.9, `imageSubobject_eq_of_transport`),
+  descent, ordinary relations by regular images, positive relations by Theorem 4.7,
+  `ExtData.pos_semidecidable`, search by Proposition 25.6, `ExtData.overt`), with the selected
+  proof covers `ExtData.relCover` (Proposition 25.1, `imageSubobject_eq_of_transport`),
   `ExtData.translate`, `ExtData.interp_translate` and `ExtModel.toModel` (validity by
-  Corollary 5.12).
+  Corollary 25.4).
 * Arrows: `ExtArrow`, `ExtArrow.map`, `ExtArrow.toHom`, `ExtArrow.setoid` (equality of
-  interpreted carrier maps), `ExtModel.category`, `ExtArrow.exists_of_name` (§5.4.1:
+  interpreted carrier maps), `ExtModel.category`, `ExtArrow.exists_of_name` (§26.1:
   preservation is independent of the carrier trackers).
 * The equivalence: `internalize`, `internalize_faithful`, `internalize_full`
   (`exists_arrow_of_hom`), `internalize_essSurj` (`exists_extModel`, `extModel`,
@@ -147,7 +147,7 @@ instance ctxQuot_regularEpi (Γ : List S) :
   rw [h]
   exact isRegularEpi_comp _ _
 
-/-- The presented context, as a context of §5.3.2. -/
+/-- The presented context, as a context of §25.2. -/
 def nameCtx (Γ : List S) : NameContext.{u, v} p where
   names := ctxNames p per Γ
   obj := ctx (perCarrier p per) Γ
@@ -340,7 +340,7 @@ theorem pullback_exists_comp_iso {C : Type*} [Category C] [HasPullbacks C] [HasI
   rw [Subobject.exists_iso_map, Subobject.pullback_map_self]
 
 variable {p} in
-/-- **Proposition 5.9**, the image form: with tracked equality transport, the image of the
+/-- **Proposition 25.1**, the image form: with tracked equality transport, the image of the
 proof-name endpoint is the pulled-back regular image of the relation. -/
 theorem imageSubobject_eq_of_transport {PR P X : Assembly.{u, max u v} p}
     [Assembly.IsPartitioned PR] [Assembly.IsPartitioned P] (q : P ⟶ X) (d : PR ⟶ P)
@@ -372,7 +372,7 @@ section External
 
 variable (T : Theory)
 
-/-- The data of a split external model of `T` (§5.4), apart from the axiom transformations. -/
+/-- The data of a split external model of `T` (§26), apart from the axiom transformations. -/
 structure ExtData where
   /-- PER presentations of the carriers. -/
   per : T.Sorts → PER A
@@ -450,13 +450,13 @@ theorem pullback_pos (R : T.PosRel) :
   rw [pos, ctxCover_eq, pullback_exists_comp_iso,
     pullback_exists_streamClassifier_of_invariant _ _ (D.pos_saturated R)]
 
-/-- **Theorem 5.4**: a positive relation given by a saturated stream is `Σ`-classified. -/
+/-- **Theorem 4.7**: a positive relation given by a saturated stream is `Σ`-classified. -/
 theorem pos_semidecidable (R : T.PosRel) : Semidecidable p (D.pos R) :=
   semidecidable_of_cover (ctxCover p D.per _) _ (by
     rw [pullback_pos]
     exact streamClassifier_semidecidable _)
 
-/-- **Proposition 5.13**: a sort with a split search presentation is overt. -/
+/-- **Proposition 25.6**: a sort with a split search presentation is overt. -/
 theorem overt (s : T.Sorts) (hs : T.searchable s) :
     Overt truthRepresentation (sigmaTruth.{u, v} p) (D.carrier s) :=
   (overt_iff_splitSearchPresentation (D.per s)).mpr ⟨D.search s hs⟩
@@ -494,7 +494,7 @@ theorem cover_args {Γ Δ : List T.Sorts} (args : PositiveGeometric.Args T.toSig
   rw [nameArgs, nameTuple_ctxCover _ _ (fun t v => (D.cover_term (args t v)).symm),
     PositiveGeometric.comp_tuple]
 
-/-- The formula over the context cover with the selected atomic covers (§5.3.2). -/
+/-- The formula over the context cover with the selected atomic covers (§25.2). -/
 def translate : {Γ : List T.Sorts} → PositiveGeometric.Formula T.toSignature Γ →
     Formula (nameCtx.{u, v} p D.per Γ)
   | _, .eq a b => .eq (a.interp D.toStructure) (b.interp D.toStructure)
@@ -533,7 +533,7 @@ theorem interp_translate : {Γ : List T.Sorts} → (φ : PositiveGeometric.Formu
 
 end ExtData
 
-/-- A split external model of `T` (§5.4): external data with tracked proof transformations
+/-- A split external model of `T` (§26): external data with tracked proof transformations
 `P_φ → P_ψ` over the context names for the axioms `φ ⊢ ψ`. -/
 structure ExtModel extends ExtData.{u, v} p T where
   axiomProof : ∀ a, (toExtData.translate (T.premise a)).proofCover.obj ⟶
@@ -547,8 +547,8 @@ overt. -/
 abbrev InternalModel (T : Theory) :=
   Model (C := RealizabilityObject.{u, max u v} p) truthRepresentation (sigmaTruth.{u, v} p) T
 
-/-- **Theorem 5.14**, objects: internalization of a split external model. Axiom
-transformations give validity by Corollary 5.12. -/
+/-- **Theorem 26.1**, objects: internalization of a split external model. Axiom
+transformations give validity by Corollary 25.4. -/
 def ExtModel.toModel (M : ExtModel.{u, v} p T) : InternalModel.{u, v} p T where
   toStructure := M.toExtData.toStructure
   pos_admissible R := M.pos_semidecidable R
@@ -557,7 +557,7 @@ def ExtModel.toModel (M : ExtModel.{u, v} p T) : InternalModel.{u, v} p T where
     rw [← M.interp_translate, ← M.interp_translate]
     exact (Formula.sequent_valid_iff _ _).mpr ⟨M.axiomProof a, M.axiomProof_endpoint a⟩
 
-/-! ### Arrows of split external models (§5.4.1) -/
+/-! ### Arrows of split external models (§26.1) -/
 
 section Arrows
 
@@ -602,7 +602,7 @@ theorem map_eq_iff (f g : ExtArrow M N) (s : T.Sorts) :
   · intro h
     exact congrArg _ (Assembly.Hom.ext h)
 
-/-- **Theorem 5.14**, arrows: the internal homomorphism of an arrow. -/
+/-- **Theorem 26.1**, arrows: the internal homomorphism of an arrow. -/
 def toHom (f : ExtArrow M N) : Structure.Hom M.toModel.toStructure N.toModel.toStructure where
   map := f.map
   op ω := by
@@ -716,7 +716,7 @@ theorem perCarrier_modest {S : Type} (per : S → PER A) (s : S) :
   ⟨perAssembly (per s), inferInstance, ⟨Iso.refl _⟩⟩
 
 variable (p T) in
-/-- **Theorem 5.14**, the internalization functor. -/
+/-- **Theorem 26.1**, the internalization functor. -/
 def internalize : ExtModel.{u, v} p T ⥤ (modestModels p T).FullSubcategory where
   obj M := ⟨M.toModel, perCarrier_modest M.per⟩
   map {M N} := Quotient.lift (fun f => ObjectProperty.homMk f.toHom) fun f g h =>
@@ -744,7 +744,7 @@ instance internalize_faithful : (internalize p T).Faithful where
 
 /-- Fullness: an internal homomorphism lifts on the carrier covers. Operation preservation is
 equality after interpretation, ordinary relation preservation splits the pulled-back target
-proof cover (Corollary 5.12), and positive preservation is support inclusion (Lemma 5.3). -/
+proof cover (Corollary 25.4), and positive preservation is support inclusion (Lemma 4.6). -/
 theorem exists_arrow_of_names {M N : ExtModel.{u, v} p T}
     (h : Structure.Hom M.toModel.toStructure N.toModel.toStructure)
     (name : ∀ s, perCover.{u, v} (p := p) (M.per s) ⟶ perCover (N.per s))
@@ -796,7 +796,7 @@ theorem exists_arrow_of_hom {M N : ExtModel.{u, v} p T}
     rw [← hg s, ← quotientMap_comp, hname s]
   exact ⟨f, hf⟩
 
-/-- §5.4.1: preservation is independent of the chosen carrier trackers. Tracked carrier maps
+/-- §26.1: preservation is independent of the chosen carrier trackers. Tracked carrier maps
 with PER-equivalent values to those of an arrow carry the preservation witnesses of an arrow
 with the same interpreted carrier maps. -/
 theorem ExtArrow.exists_of_name {M N : ExtModel.{u, v} p T} (f : ExtArrow M N)
@@ -827,7 +827,7 @@ theorem ProofCover.nonempty {P : Assembly.{u, max u v} p} {X : RealizabilityObje
   exact ⟨⟨c.names, inferInstance, d, by
     rw [hd, imageSubobject_comp_of_strongEpi, imageSubobject_mono, Subobject.mk_arrow]⟩⟩
 
-/-- Proof covers over a presented context have tracked equality transport (Lemma 5.11). -/
+/-- Proof covers over a presented context have tracked equality transport (Lemma 25.3). -/
 theorem ProofCover.transport_ctx {S : Type} {per : S → PER A} {Γ : List S}
     {R : Subobject (ctx (perCarrier p per) Γ)} (N : ProofCover (ctxCover.{u, v} p per Γ) R) :
     Nonempty (EqualityTransport (ctxQuot p per Γ) N.endpoint) := by
@@ -890,7 +890,7 @@ theorem exists_posStream (R : T.PosRel) :
 /-- The external data of an internal model on PER carriers: operations lifted on the
 projective product of the source covers, projective proof covers of the ordinary relations
 with their equality transport, classifiers lifted to streams, and split search presentations
-(Proposition 5.13). -/
+(Proposition 25.6). -/
 def extData : ExtData.{u, v} p T where
   per := per
   opName ω := (exists_opName per K e ω).choose
@@ -934,7 +934,7 @@ theorem exists_axiomProof (a : T.Axiom) :
   exact hv
 
 /-- The split external model of an internal model on PER carriers. The axiom transformations
-are extracted from validity by Corollary 5.12. -/
+are extracted from validity by Corollary 25.4. -/
 def extModel : ExtModel.{u, v} p T where
   toExtData := extData per K e
   axiomProof a := (exists_axiomProof per K e a).choose
@@ -953,7 +953,7 @@ def extModelIso : (extModel per K e).toModel ≅ K :=
   modelIsoOfEq (extData_toStructure per K e) ≪≫ K.transportIso e
 
 /-- Every internal model on modest carriers is the internalization of a split external model:
-select PER covers of the carriers (Proposition 5.1). -/
+select PER covers of the carriers (Proposition 4.3). -/
 theorem exists_extModel (K : InternalModel.{u, v} p T) (hK : ∀ s, IsModestObject (K.carrier s)) :
     ∃ M : ExtModel.{u, v} p T, Nonempty (M.toModel ≅ K) := by
   choose X hX e using hK
@@ -969,7 +969,7 @@ instance internalize_essSurj : (internalize p T).EssSurj where
     obtain ⟨M, ⟨i⟩⟩ := exists_extModel K.obj K.property
     exact ⟨M, ⟨ObjectProperty.isoMk _ i⟩⟩
 
-/-- **Theorem 5.14** (Relative presentation theorem). Internalization is an equivalence between
+/-- **Theorem 26.1** (Relative presentation theorem). Internalization is an equivalence between
 split external models and internal models on modest carriers, with positive relations
 `Σ`-classified and designated searchable carriers overt. -/
 instance internalize_isEquivalence : (internalize p T).IsEquivalence where

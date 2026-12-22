@@ -2,13 +2,13 @@ import EffectiveDomainTheory.SliceIndexedFunctors
 import EffectiveDomainTheory.PredicateTransformers
 
 /-!
-# Lifting and positive predicate transformers under reindexing (§6.4.1, Proposition 6.10)
+# Lifting and positive predicate transformers under reindexing (§33.2, Proposition 33.3)
 
 The lifting `L : EDcpoΣ → EDcpoΣ` is an indexed functor over `E`, with comparison
 `u* L_S D ≅ L_T(u* D)` (`liftObsIso`), compatible with the identity and composition
 constraints by `partialIso_id` and `partialIso_comp`.
 
-The positive predicate transformers of Proposition 6.9 commute with the comparisons. A Kleisli
+The positive predicate transformers of Proposition 33.2 commute with the comparisons. A Kleisli
 arrow `f : D → L E` over `S` is transported to the Kleisli arrow
 `u♯ f = (u* f) ≫ (u* L_S E ≅ L_T(u* E))` over `T`. Then
 * `u♯` preserves Kleisli units and composites (`kleisliMap_eta`, `kleisliMap_comp`), because the
@@ -107,7 +107,7 @@ theorem lift_cmpComp : IndexedFunctor.CmpCompLaw (liftApp ρ σ) (@liftCmp _ _ _
   intro S T R u v X
   exact liftObsIso_comp u v X
 
-/-- **Proposition 6.10, lifting**: `L` is an indexed endofunctor of `EDcpoΣ` over `E`, with
+/-- **Proposition 33.3, lifting**: `L` is an indexed endofunctor of `EDcpoΣ` over `E`, with
 comparison `u* L_S D ≅ L_T(u* D)`. -/
 def liftIndexed : IndexedFunctor (observedIndexed ρ σ) (observedIndexed ρ σ) :=
   IndexedFunctor.ofComparison (liftApp ρ σ) (@liftCmp _ _ _ _ _ _ ρ σ)

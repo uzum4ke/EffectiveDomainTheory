@@ -3,7 +3,7 @@ import Mathlib.CategoryTheory.Enriched.Basic
 import Mathlib.CategoryTheory.Monoidal.Cartesian.InfSemilattice
 
 /-!
-# Internal Ω-categories and enriched functors (§3.1)
+# Internal Ω-categories and enriched functors (§7)
 
 The object of hom-values is the represented classifier Ω. In each context,
 its category of values is the fiber of subobjects, with monoidal tensor ∧.

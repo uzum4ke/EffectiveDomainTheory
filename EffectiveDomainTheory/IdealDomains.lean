@@ -2,17 +2,17 @@ import EffectiveDomainTheory.CountableIdeals
 import EffectiveDomainTheory.SearchableBases
 
 /-!
-# The countable-ideal completion is a domain (§6.6.2, for Proposition 6.35)
+# The countable-ideal completion is a domain (§35.2, for Proposition 35.5)
 
 Let the model principles hold and let `B` be a poset with a least element, a regular-epimorphic
-enumeration `N ↠ B` and decidable order. Then `JΣ B`, which is `ω Idl(B)` by Lemma 6.33, is a domain
-in the sense of §6.6.2 (`ModelPrinciples.isDomain_admitted`, after Bauer's Proposition 3.1):
+enumeration `N ↠ B` and decidable order. Then `JΣ B`, which is `ω Idl(B)` by Lemma 35.3, is a domain
+in the sense of §35.2 (`ModelPrinciples.isDomain_admitted`, after Bauer's Proposition 3.1):
 
 * suprema of increasing sequences are the suprema in the free algebra `JΣ B`, and membership in the
   supremum is membership in some term (`IdealDoctrine.mem_chainSup`);
 * the ideal `↓⊥` is least;
 * the principal ideals form a countable base with decidable order. The increasing sequence of basic
-  elements with supremum `I` is the cofinal chain of Lemma 6.34;
+  elements with supremum `I` is the cofinal chain of Lemma 35.4;
 * principal ideals are compact.
 
 Being a domain is invariant under isomorphism of Ω-categories (`IsDomain.of_iso`).
@@ -230,7 +230,7 @@ variable {P : OmegaCat ρ} (ν : 𝒩.N ⟶ P.carrier) [IsRegularEpi ν]
 include ν
 
 /-- **Every admitted ideal is, locally, the supremum of an increasing sequence of principal
-ideals**, by Lemmas 6.33 and 6.34. -/
+ideals**, by Lemmas 35.3 and 35.4. -/
 theorem exists_principal_chain (hle : Truth.IsDecidable ρ P.matrix)
     (heq : Truth.IsDecidable ρ (graph (𝟙 P.carrier)))
     (I : Γ ⟶ ((Admitted.doctrine ρ σ).obj P).carrier) :

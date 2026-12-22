@@ -2,23 +2,23 @@ import EffectiveDomainTheory.EffectivePoints
 import EffectiveDomainTheory.AdmittedIdeals
 
 /-!
-# The effective-point adjunction (Theorem 4.32, the adjunction)
+# The effective-point adjunction (Theorem 18.1, the adjunction)
 
 The positive upper predicates `UΣ P = Pos(P, Σ)` embed in `Up(P)`; a `Σ`-valued upper
 predicate is positive. The canonical observed preorder of a poset is `(P, clΣ(UΣ P))`, and
 `FΣ P = T̂(P, clΣ(UΣ P)) = (Idl P, {u† | u ∈ clΣ(UΣ P)})` is the lifted free completion
 applied to it: the family is determined before taking the ideal completion.
 
-`PtΣ D` is the object of effective points with the order of `D` (Definition 4.16,
-Proposition 4.17). When `Σ` is a dominance, every element of `P` is an effective point of
-`(P, clΣ(UΣ P))` (Lemma 4.18), so a map of observed preorders `(P, clΣ(UΣ P)) → Y` factors
+`PtΣ D` is the object of effective points with the order of `D` (Definition 15.1,
+Proposition 15.2). When `Σ` is a dominance, every element of `P` is an effective point of
+`(P, clΣ(UΣ P))` (Lemma 15.3), so a map of observed preorders `(P, clΣ(UΣ P)) → Y` factors
 through `PtΣ Y`. Conversely `V f` is `Σ`-valued for a monotone `f : P → PtΣ Y` and an
 observation `V`, hence positive. This is an order isomorphism
 
   `OPreΣ((P, clΣ(UΣ P)), Y) ≅ Pos(P, PtΣ Y)`,
 
-natural in both variables. Composing with the free extension of Proposition 4.15 gives the
-internally enriched, locally ordered adjunction `FΣ ⊣ PtΣ` of Theorem 4.32: an effective Scott
+natural in both variables. Composing with the free extension of Proposition 14.6 gives the
+internally enriched, locally ordered adjunction `FΣ ⊣ PtΣ` of Theorem 18.1: an effective Scott
 map `FΣ P → D` restricts on principal ideals to a monotone `P → PtΣ D`, and a monotone map
 into `PtΣ D` has a unique effective Scott extension.
 -/
@@ -140,7 +140,7 @@ abbrev ptCat (Y : ObservedPreorder ρ σ) : OmegaCat ρ := Y.carrier.induced Y.p
 abbrev ptIncl (Y : ObservedPreorder ρ σ) : ptCat Y ⟶ Y.carrier :=
   Y.carrier.inductionMap Y.points.arrow
 
-/-- Proposition 4.17 with the induced orders: `PtΣ : OPreΣ ⥤ Pos`. -/
+/-- Proposition 15.2 with the induced orders: `PtΣ : OPreΣ ⥤ Pos`. -/
 def ptFunctor : ObservedPreorder ρ σ ⥤ OmegaCat ρ where
   obj := ptCat
   map f := OmegaFunctor.ofArrow (pointsFunctor.map f) (by
@@ -154,7 +154,7 @@ def ptFunctor : ObservedPreorder ρ σ ⥤ OmegaCat ρ where
 @[simp] theorem ptFunctor_map_arrow {X Y : ObservedPreorder ρ σ} (f : X ⟶ Y) :
     (ptFunctor.map f).arrow = pointsFunctor.map f := rfl
 
-/-- Lemma 4.18: if `Σ` is a dominance, every element of `P` is an effective point of
+/-- Lemma 15.3: if `Σ` is a dominance, every element of `P` is an effective point of
 `(P, clΣ(UΣ P))`. -/
 theorem canonical_points (hD : IsDominance ρ σ) (P : OmegaCat ρ) :
     (canonical (σ := σ) P).points.Factors (𝟙 P.carrier) := by
@@ -208,7 +208,7 @@ def pointsExt {P : OmegaCat ρ} {Y : ObservedPreorder ρ σ} (g : P ⟶ ptCat Y)
 @[simp] theorem pointsExt_map {P : OmegaCat ρ} {Y : ObservedPreorder ρ σ} (g : P ⟶ ptCat Y) :
     (pointsExt g).map = g ≫ ptIncl Y := rfl
 
-/-- Theorem 4.32, first step: maps of observed preorders `(P, clΣ(UΣ P)) → Y` are exactly
+/-- Theorem 18.1, first step: maps of observed preorders `(P, clΣ(UΣ P)) → Y` are exactly
 the monotone maps `P → PtΣ Y`, as an order isomorphism. -/
 def pointsEquiv (hD : IsDominance ρ σ) (P : OmegaCat ρ) (Y : ObservedPreorder ρ σ) :
     (canonical (σ := σ) P ⟶ Y) ≃o (P ⟶ ptCat Y) where
@@ -270,11 +270,11 @@ variable (ρ σ) in
 abbrev effectivePoints : EffectiveDcpo ρ σ ⥤ OmegaCat ρ :=
   ObservedPreorder.completionMonad.forget ⋙ ptFunctor
 
-/-- **Theorem 4.32 (effective-point adjunction).** `FΣ ⊣ PtΣ`. -/
+/-- **Theorem 18.1 (effective-point adjunction).** `FΣ ⊣ PtΣ`. -/
 def effectivePointAdj (hD : IsDominance ρ σ) : semanticFree ρ σ ⊣ effectivePoints ρ σ :=
   (canonicalAdj hD).comp ObservedPreorder.completionMonad.adj
 
-/-- Theorem 4.32: the hom-isomorphism of `FΣ ⊣ PtΣ`, restriction to principal ideals followed
+/-- Theorem 18.1: the hom-isomorphism of `FΣ ⊣ PtΣ`, restriction to principal ideals followed
 by corestriction to effective points, is an order isomorphism. -/
 def effectivePointHomIso (hD : IsDominance ρ σ) (P : OmegaCat ρ) (D : EffectiveDcpo ρ σ) :
     ((semanticFree ρ σ).obj P ⟶ D) ≃o (P ⟶ (effectivePoints ρ σ).obj D) :=

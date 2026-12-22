@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.InverseLimits
 
 /-!
-# The later functor and its pointing (§6.5.6)
+# The later functor and its pointing (§34.6)
 
 The later diagram `▷A` has `(▷A)₀ = X` and `(▷A)ₙ₊₁ = Aₙ` (for `X = 1` this is `(▷A)₀ = 1`). Its
 total object is `X + A`, where `x` has stage zero over `x` and `a` has the stage `stage a + 1` over

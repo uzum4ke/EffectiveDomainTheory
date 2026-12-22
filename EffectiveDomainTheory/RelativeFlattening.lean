@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.RelativePartialMaps
 
 /-!
-# Guarded flattening and the multiplication of `LΣ` (Part I, §5.5.1)
+# Guarded flattening and the multiplication of `LΣ` (§27.1)
 
 A nested partial element `P → LΣ LΣ X_τ` over a partitioned parameter `P` is presented by an
 outer stream `α` on `P` and an inner presentation `(β, w)` over the hit assembly `H_α`
@@ -11,7 +11,7 @@ hits over the same parameter have equal supports and equivalent outputs
 (`NestedPresentation.independent`, `independent_of_descends`).
 
 * `NestedPresentation.toNested`: the presented map `P → LΣ LΣ X_τ`.
-  `toNested_surjective`: every such map is presented (nested applications of §5.5.1).
+  `toNested_surjective`: every such map is presented (nested applications of §27.1).
 * `guardedFlatten α β`: the guarded flattening of a stream `α` on `P` and a stream `β` on
   `H_α`, `γ_p(⟨n, k⟩) = β_(p,n)(k)` if `α_p(n) = 1`, and `0` otherwise, built from
   `compositeCode`. `mem_hit_guardedFlatten` computes its support. `guardedIso : H_γ ≅ H_β`,
@@ -321,7 +321,7 @@ def guardedHitsInv : hitAssembly β ⟶ hitAssembly (guardedFlatten α β) where
     rintro _ h ⟨_, rfl, a, rfl, ha⟩
     exact ⟨_, by rw [Programs.app_unflattenCode]; exact Part.mem_some _, a, rfl, ha⟩⟩
 
-/-- **§5.5.1**: the tracked isomorphism of hit assemblies `H_γ ≅ H_β`,
+/-- **§27.1**: the tracked isomorphism of hit assemblies `H_γ ≅ H_β`,
 `(p, ⟨n, k⟩) ↔ ((p, n), k)`. -/
 def guardedIso : hitAssembly (guardedFlatten α β) ≅ hitAssembly β where
   hom := guardedHits α β
@@ -374,7 +374,7 @@ variable {τ : PER A} {P : Assembly.{u, max u v} p}
 
 namespace PartialPresentation
 
-/-- §5.5.1: a presentation-level witness that `R` and `R'` present the same partial element.
+/-- §27.1: a presentation-level witness that `R` and `R'` present the same partial element.
 It consists of tracked maps of hit assemblies over the parameter, each way, with the values of
 `R` those of `R'` after the forward map. -/
 structure Witness (R R' : PartialPresentation τ P) where
@@ -410,7 +410,7 @@ theorem Witness.toPartial_eq [Assembly.IsPartitioned P] {R R' : PartialPresentat
 
 end PartialPresentation
 
-/-- §5.5.1: a presentation of a nested partial element `P → LΣ LΣ X_τ`. It is an outer stream
+/-- §27.1: a presentation of a nested partial element `P → LΣ LΣ X_τ`. It is an outer stream
 `α`, an inner presentation over the hit assembly `H_α`, and independence of the outer hit:
 inner presentations at two outer hits over the same parameter have equal supports and
 equivalent outputs. -/
@@ -497,7 +497,7 @@ theorem toNested_test (N : NestedPresentation τ P) {T : RealizabilityObject p}
         w ≫ (streamClassifier N.outer).arrow = x ∧ w ≫ N.outerValue L = y :=
   L'.value_iff (L'.name_pullback _ _ _) x y
 
-/-- §5.5.1: every nested partial element over a partitioned parameter is presented. The proof
+/-- §27.1: every nested partial element over a partitioned parameter is presented. The proof
 applies the classification of partial elements twice. -/
 theorem toNested_surjective :
     Function.Surjective (toNested (τ := τ) (P := P) L L') := by
@@ -565,7 +565,7 @@ abbrev flattenHits (N : NestedPresentation τ P) :
     hitAssembly N.flattenStream ⟶ hitAssembly N.inner.stream :=
   guardedHits N.outer N.inner.stream
 
-/-- **§5.5.1**: the tracked isomorphism of hit assemblies `H_γ ≅ H_β`,
+/-- **§27.1**: the tracked isomorphism of hit assemblies `H_γ ≅ H_β`,
 `(p, ⟨n, k⟩) ↔ ((p, n), k)`. -/
 abbrev flattenIso (N : NestedPresentation τ P) :
     hitAssembly N.flattenStream ≅ hitAssembly N.inner.stream :=
@@ -581,7 +581,7 @@ def flatten (N : NestedPresentation τ P) : PartialPresentation τ P where
 variable (Lf : ∀ Y : RealizabilityObject.{u, max u v} p,
   PartialMapClassifier truthRepresentation (sigmaTruth.{u, v} p) Y)
 
-/-- **§5.5.1**: guarded flattening presents the multiplication `μ` of `LΣ`. -/
+/-- **§27.1**: guarded flattening presents the multiplication `μ` of `LΣ`. -/
 theorem toPartial_flatten [Assembly.IsPartitioned P] (N : NestedPresentation τ P) :
     N.flatten.toPartial (Lf _) = N.toNested (Lf _) (Lf _) ≫
       PartialMapClassifier.bind rosoliniDominance Lf (𝟙 (Lf _).obj) := by
@@ -655,7 +655,7 @@ def unitInner (R : PartialPresentation τ P) : NestedPresentation τ P where
     rintro k k' rfl rfl
     exact R.extensional _ _ hh⟩
 
-/-- **§5.5.1, left unit**: flattening removes the constantly true outer stage. -/
+/-- **§27.1, left unit**: flattening removes the constantly true outer stage. -/
 def unitOuterWitness (R : PartialPresentation τ P) :
     PartialPresentation.Witness (unitOuter R).flatten R where
   hom := guardedHits (trueStreams P) (hitProj (trueStreams P) ≫ R.stream) ≫
@@ -666,7 +666,7 @@ def unitOuterWitness (R : PartialPresentation τ P) :
   inv_proj := Assembly.Hom.ext fun _ => rfl
   value := Category.assoc _ _ _
 
-/-- **§5.5.1, right unit**: flattening removes the constantly true inner stage. -/
+/-- **§27.1, right unit**: flattening removes the constantly true inner stage. -/
 def unitInnerWitness (R : PartialPresentation τ P) :
     PartialPresentation.Witness (unitInner R).flatten R where
   hom := guardedHits R.stream (trueStreams _) ≫ hitProj (trueStreams _)
@@ -692,7 +692,7 @@ end Units
 
 end NestedPresentation
 
-/-- §5.5.1: a presentation of a triply nested partial element `P → LΣ LΣ LΣ X_τ`. It is an
+/-- §27.1: a presentation of a triply nested partial element `P → LΣ LΣ LΣ X_τ`. It is an
 outer stream `α` and a nested presentation `(β, γ, w)` over `H_α`, with independence of the
 outer hit at each later stage. -/
 structure TriplePresentation (τ : PER A) (P : Assembly.{u, max u v} p) where
@@ -742,7 +742,7 @@ def flattenOuter : NestedPresentation τ P where
     exact key.2 (PartialPresentation.hitReindex _ _ l) (PartialPresentation.hitReindex _ _ l')
       rfl rfl
 
-/-- **§5.5.1, associativity**: both multiplication orders decode to the triple hit witnesses
+/-- **§27.1, associativity**: both multiplication orders decode to the triple hit witnesses
 `H_γ` by pairing and unpairing stage codes, with the same final value `w`. -/
 def assocWitness : PartialPresentation.Witness T.flattenOuter.flatten T.flattenInner.flatten where
   hom := guardedHits (guardedFlatten T.outer T.inner.outer)
@@ -769,7 +769,7 @@ def assocWitness : PartialPresentation.Witness T.flattenOuter.flatten T.flattenI
 variable (L : PartialMapClassifier truthRepresentation (sigmaTruth.{u, v} p)
   (Assembly.quotientObject (perAssembly.{u, v} (p := p) τ)))
 
-/-- **§5.5.1**: the two multiplication orders present the same partial element. -/
+/-- **§27.1**: the two multiplication orders present the same partial element. -/
 theorem toPartial_assoc [Assembly.IsPartitioned P] :
     T.flattenOuter.flatten.toPartial L = T.flattenInner.flatten.toPartial L :=
   T.assocWitness.toPartial_eq L

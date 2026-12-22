@@ -1,26 +1,26 @@
 import EffectiveDomainTheory.NumericalGraphCode
 
 /-!
-# The finite-information theorem on program indices (Theorem 7.24, by descent)
+# The finite-information theorem on program indices (Theorem 43.3, by descent)
 
-Theorem 7.24: "For an extensional c.e. index set `W`, define the c.e. set of finite graphs
-`S_W = {g ∈ G | j(g) ∈ W}`. For every partial recursive `f`, `f ∈ A ⇔ ∃g ∈ S_W (g ⊆ f)` (7.11).
-[...] Consequently restriction to effective points gives an isomorphism `O_F ≅ Σ^PC` (7.12).
-*Proof.* By Proposition 7.10, the saturated classifier `N → Σ` descends to a map `u : P → Σ`.
-Apply Theorem 6.38. Its finite trace is `S_u(g) = u(↓g) = u(q(j(g)))`, which is exactly the
-predicate `j(g) ∈ W`. The trace-extension formula gives (7.11), and (7.12) is the intrinsic
-isomorphism already proved there."
+Theorem 43.3: "For an extensional c.e. index set `W`, define the c.e. set of finite graphs
+`S_W = {g ∈ G | j(g) ∈ W}`. For every partial computable `f`, `f ∈ A ⇔ ∃g ∈ S_W (g ⊆ f)` (43.1).
+[...] Consequently restriction to effective points gives an isomorphism in `Eff`
+`O_F ≅ Σ^PC` (43.2). *Proof.* By Proposition 39.3, the saturated classifier `N → Σ` descends to a
+map `u : PC → Σ`. Apply Theorem 36.3. Its finite trace is `S_u(g) = u(↓g) = u(q(j(g)))`, which is
+exactly the predicate `j(g) ∈ W`. The trace-extension formula gives (43.1), and (43.2) is the
+intrinsic isomorphism already proved there."
 
 * **`q ∘ j` is the principal ideal map** `G → PC`, `g ↦ ↓g` (`graphCode_principal`).
-* **(7.11), internally and in a parameter** (`factors_iff_graphCode`): a `Σ`-predicate `K` on
+* **(43.1), internally and in a parameter** (`factors_iff_graphCode`): a `Σ`-predicate `K` on
   `N × Γ` that is saturated along `q` holds at `(c, γ)` exactly when, locally, some finite graph
   `g` of the ideal `q(c)` has `K(j(g), γ)`. The parameter `Γ` is arbitrary, so this is the
-  object-level statement of §7.6.1.
-* **(7.12)** is `ModelPrinciples.computationObsIso` (Theorem 6.38) at the program cover
+  object-level statement of §43.1.
+* **(43.2)** is `ModelPrinciples.computationObsIso` (Theorem 36.3) at the program cover
   (`observationIso_programCover`), and the correspondence of `Σ`-predicates on indices with
   observations of `F` is `indexObservationEquiv` at `q` (`indexObservationEquiv_programCover`).
 
-For the explicit witness transformations (Lemmas 7.22 and 7.23) the internal statements are read on
+For the explicit witness transformations (Lemmas 43.1 and 43.2) the internal statements are read on
 numerals:
 
 * inclusion of enumerated graphs is decided by a tracked `I(l, l')` (`exists_inclDecision`);
@@ -84,10 +84,10 @@ theorem graphCode_principal :
   exact k.trans ((k₂.trans (Ideal.mem_yoneda _ a e)).symm.trans
     (Iff.of_eq (congrArg (Ideal.Mem _ a) (Category.assoc _ _ _))))
 
-/-! ## (7.11) and (7.12) -/
+/-! ## (43.1) and (43.2) -/
 
 include hδ in
-/-- **(7.11), internally and uniformly in a parameter.** A `Σ`-predicate on indices and
+/-- **(43.1), internally and uniformly in a parameter.** A `Σ`-predicate on indices and
 parameters that is saturated along `q` holds at `(c, γ)` exactly when, locally, a finite graph `g`
 of the ideal `q(c)` has `K(j(g), γ)`: its finite trace is `S(g) ⇔ K(j(g), γ)`. -/
 theorem factors_iff_graphCode {Γ : RealizabilityObject.{0, v} p}
@@ -112,7 +112,7 @@ end Principal
 
 variable (R : RegisterRealization p o)
 
-/-- **(7.12)**: restriction to effective points is an isomorphism `O_F ≅ Σ^PC`. -/
+/-- **(43.2)**: restriction to effective points is an isomorphism `O_F ≅ Σ^PC`. -/
 def observationIso_programCover :
     ((observed (sigmaTruth.{0, v} p) (modelNumerals.{0, v} p)
         R.numerical.modelPrinciples.dominance).obs : RealizabilityObject.{0, v} p) ≅
@@ -120,7 +120,7 @@ def observationIso_programCover :
   R.numerical.modelPrinciples.computationObsIso
 
 /-- **Saturated `Σ`-predicates on indices are the observations of `F`**, naturally in the
-parameter `Γ` (Proposition 7.10 with (7.12)). -/
+parameter `Γ` (Proposition 39.3 with (43.2)). -/
 def indexObservationEquiv_programCover (Γ : RealizabilityObject.{0, v} p) :
     {u : (modelNumerals.{0, v} p).N ⊗ Γ ⟶ (sigmaTruth.{0, v} p : RealizabilityObject.{0, v} p) //
         Respects (programCover.{v} R) u} ≃

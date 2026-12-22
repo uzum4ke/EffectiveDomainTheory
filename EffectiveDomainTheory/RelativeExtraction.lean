@@ -2,20 +2,20 @@ import EffectiveDomainTheory.ProjectiveExtraction
 import EffectiveDomainTheory.RelativeModel
 
 /-!
-# Projective extraction of witnesses in `RT(B, A)` (§5.3)
+# Projective extraction of witnesses in `RT(B, A)` (§25)
 
 This file specializes the categorical results of `EffectiveDomainTheory.ProjectiveExtraction`
 to the relative realizability topos. Embedded partitioned assemblies are projective. For carriers
 given by assemblies, the transport domain `P_R ×_{∂,P,d₀} E_P` is itself a partitioned assembly,
-so the equality transport of Proposition 5.9 is a map of assemblies with a permitted tracker.
+so the equality transport of Proposition 25.1 is a map of assemblies with a permitted tracker.
 
 * `regularProjective_quotientObject`: partitioned assemblies are projective in `RT(B, A)`.
 * `equalityNames`, `transportNames`: the equality-name object `E_P` (tuples of pairs with equal
   denotations) and the transport domain.
 * `EqualityTransport`: a tracked equality-transport operation `tr` with `∂ ∘ tr = d₁ ∘ π₂`.
-* `relative_extensional_cover_criterion`: **Proposition 5.9** in `RT(B, A)`.
+* `relative_extensional_cover_criterion`: **Proposition 25.1** in `RT(B, A)`.
 * `partitionedProofNames`: a selected partitioned proof-name cover of any subobject.
-* `relative_witness_extraction`: **Lemma 5.10** in `RT(B, A)`, with tracked transformations.
+* `relative_witness_extraction`: **Lemma 25.2** in `RT(B, A)`, with tracked transformations.
 -/
 
 noncomputable section
@@ -55,7 +55,7 @@ theorem isPullback_quotientMap_fiber {X Y Z : Assembly.{u, max u v} p} (f : X �
       (Assembly.quotientMap g) :=
   (Assembly.fiberIsPullback f g).map Assembly.embedding
 
-/-! ### Proposition 5.9 in `RT(B, A)` -/
+/-! ### Proposition 25.1 in `RT(B, A)` -/
 
 section Criterion
 
@@ -77,7 +77,7 @@ structure EqualityTransport where
   map : transportNames q d ⟶ PR
   endpoint : ∀ t, d (map t) = t.val.2.val.2
 
-/-- **Proposition 5.9** (Extensional cover criterion) in `RT(B, A)`. The comparison
+/-- **Proposition 25.1** (Extensional cover criterion) in `RT(B, A)`. The comparison
 `∂̄ : P_R → P ×_X R` is regular epic iff there is a tracked equality-transport operation. -/
 theorem relative_extensional_cover_criterion [Assembly.IsPartitioned PR]
     [Assembly.IsPartitioned P] :
@@ -102,7 +102,7 @@ theorem relative_extensional_cover_criterion [Assembly.IsPartitioned PR]
 
 end Criterion
 
-/-! ### Lemma 5.10 in `RT(B, A)` -/
+/-! ### Lemma 25.2 in `RT(B, A)` -/
 
 section Extraction
 
@@ -123,7 +123,7 @@ def partitionedProofNames_base (q : Assembly.quotientObject P ⟶ X) (R : Subobj
   let c := (exists_partitionedPresentation ((Subobject.pullback q).obj R : _)).some
   ⟨c.base, c.partitioned, rfl⟩
 
-/-- **Lemma 5.10** (Witness extraction) in `RT(B, A)`. For proof-name presentations by
+/-- **Lemma 25.2** (Witness extraction) in `RT(B, A)`. For proof-name presentations by
 assemblies, an internal implication `R ⇒ S` holds exactly when there is a map of assemblies
 between the proof names over the context names. Its tracker is permitted. -/
 theorem relative_witness_extraction (q : Assembly.quotientObject P ⟶ X) [IsRegularEpi q]

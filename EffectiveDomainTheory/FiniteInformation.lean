@@ -2,7 +2,7 @@ import EffectiveDomainTheory.RestrictionNotOnto
 import EffectiveDomainTheory.RationalCuts
 
 /-!
-# The intrinsic finite-information theorem (Theorem 6.7)
+# The intrinsic finite-information theorem (Theorem 32.1)
 
 Let `(B, r)` be a searchable presentation and `D_r` its observed rounded completion.
 
@@ -11,9 +11,9 @@ Let `(B, r)` be a searchable presentation and `D_r` its observed rounded complet
   (`factors_roundedObs_iff`).
 * Restriction to the basic-point family `β_D : B → P_D` is `R_D` followed by `Σ^{β_D}`
   (`basicRestrict`, `basicRestrict_locus`). Read in `Up(B)` it is the trace `tr = κ*` of
-  Proposition 4.37 (`basicRestrict_toUpper`), so it lands in `RO_Σ(B, r)`.
-* **Theorem 6.7.** Restriction is an isomorphism of Ω-categories `O_D ≅ RO_Σ(B, r)`
-  (`finiteInfoIso`). Its inverse sends `S` to `U_S(I) ⇔ ∃b [I(b) ∧ S(b)]` (6.8), as an equation
+  Proposition 19.5 (`basicRestrict_toUpper`), so it lands in `RO_Σ(B, r)`.
+* **Theorem 32.1.** Restriction is an isomorphism of Ω-categories `O_D ≅ RO_Σ(B, r)`
+  (`finiteInfoIso`). Its inverse sends `S` to `U_S(I) ⇔ ∃b [I(b) ∧ S(b)]` (32.1), as an equation
   of truth values in every context (`value_finiteInfoIso_inv`, `mem_finiteInfoIso_inv`). For an
   effective point `I` both conjuncts are `Σ`-classified and `B` is overt, so the right side is
   a `Σ`-classified existential (`admissible_finiteInfo_conj`, `admissible_finiteInfo`), and it is
@@ -22,7 +22,7 @@ Let `(B, r)` be a searchable presentation and `D_r` its observed rounded complet
   `W_U = {(I, b) ∈ P_D × B | I(b) ∧ U(r(b))}` (`witness`) has image exactly the subobject of
   `P_D` classified by `R_D(U)` (`ObservedPreorder.classifiedObs`) under the projection to `P_D`
   (`image_witness`). No section of the epimorphism `W_U ↠ R_D(U)` is chosen.
-* Example 4.45, the rational cuts, satisfies the theorem although it has no compact elements
+* Example 19.12, the rational cuts, satisfies the theorem although it has no compact elements
   (`RationalOrder.finiteInfoIso`).
 * **General searchable `D`.** For `iD : D ≅ D_r` the basic-point family is
   `β_D = P(iD⁻¹) ∘ β` (`basicPointOf`), and the same statements hold for `D`
@@ -195,7 +195,7 @@ theorem mem_basicRestrict (hR : R.IsSearchable σ)
     Category.assoc]
 
 /-- Read in `Up(B)`, restriction to the basic points is the trace `tr = κ*` of
-Proposition 4.37: this is the trace isomorphism interpreted through Proposition 6.4. -/
+Proposition 19.5: this is the trace isomorphism interpreted through Proposition 31.2. -/
 theorem basicRestrict_toUpper (hR : R.IsSearchable σ) :
     basicRestrict (hD := hD) hR ≫ toUpper σ R.B = (R.obs σ).arrow ≫ R.traceMap.arrow := by
   apply Upper.ext
@@ -234,8 +234,8 @@ def extendObs (σ : Subobject Ω) : (R.roundedObs σ : C) ⟶ (R.obs σ : C) :=
       (R.roundedObs σ).arrow ≫ toUpper σ R.B ≫ R.extensionMap.arrow :=
   Subobject.factorThru_arrow _ _ _
 
-/-- **Theorem 6.7.** Restriction to the basic-point family is an isomorphism of Ω-categories
-`O_D ≅ RO_Σ(B, r)`, with inverse `S ↦ U_S` (6.8). -/
+/-- **Theorem 32.1.** Restriction to the basic-point family is an isomorphism of Ω-categories
+`O_D ≅ RO_Σ(B, r)`, with inverse `S ↦ U_S` (32.1). -/
 def finiteInfoIso (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
     (Upper.obj R.rounded).induced (R.obs σ).arrow ≅
       (Positive.obj σ R.B).induced (R.roundedObs σ).arrow where
@@ -275,7 +275,7 @@ theorem finiteInfoIso_hom_arrow (hR : R.IsSearchable σ) :
     (finiteInfoIso hD hR).hom.arrow ≫ (R.roundedObs σ).arrow = basicRestrict (hD := hD) hR :=
   Subobject.factorThru_arrow _ _ (basicRestrict_factors hR)
 
-/-- Theorem 6.7: the isomorphism is restriction to the basic-point family,
+/-- Theorem 32.1: the isomorphism is restriction to the basic-point family,
 `Σ^{β_D} ∘ R_D`. -/
 theorem finiteInfoIso_hom_locus (hR : R.IsSearchable σ) :
     (finiteInfoIso hD hR).hom.arrow ≫ (R.roundedObs σ).arrow ≫ (Positive.locus σ R.B).arrow =
@@ -283,7 +283,7 @@ theorem finiteInfoIso_hom_locus (hR : R.IsSearchable σ) :
         Code.pre (basicPointArrow hR) := by
   rw [← Category.assoc, finiteInfoIso_hom_arrow, basicRestrict_locus]
 
-/-- Theorem 6.7: in `Up(B)` the isomorphism is the trace of Proposition 4.37. -/
+/-- Theorem 32.1: in `Up(B)` the isomorphism is the trace of Proposition 19.5. -/
 theorem finiteInfoIso_hom_toUpper (hR : R.IsSearchable σ) :
     (finiteInfoIso hD hR).hom.arrow ≫ (R.roundedObs σ).arrow ≫ toUpper σ R.B =
       (R.obs σ).arrow ≫ R.traceMap.arrow := by
@@ -294,7 +294,7 @@ theorem finiteInfoIso_inv_arrow (hR : R.IsSearchable σ) :
       (R.roundedObs σ).arrow ≫ toUpper σ R.B ≫ R.extensionMap.arrow :=
   extendObs_arrow
 
-/-- (6.8): `U_S(I) ⇔ ∃b [I(b) ∧ S(b)]`, an equation of truth values in every context and for
+/-- (32.1): `U_S(I) ⇔ ∃b [I(b) ∧ S(b)]`, an equation of truth values in every context and for
 every rounded ideal `I`. -/
 theorem value_finiteInfoIso_inv (hR : R.IsSearchable σ) (S : Γ ⟶ (R.roundedObs σ : C))
     (I : Γ ⟶ R.rounded.carrier) :
@@ -325,7 +325,7 @@ theorem mem_finiteInfoIso_inv (hR : R.IsSearchable σ) (S : Γ ⟶ (R.roundedObs
   · rwa [← Category.assoc S, mem_comp_toUpper] at hS
   · rwa [← Category.assoc S, mem_comp_toUpper]
 
-/-- For every effective point `I`, both conjuncts of (6.8) are `Σ`-classified. -/
+/-- For every effective point `I`, both conjuncts of (32.1) are `Σ`-classified. -/
 theorem admissible_finiteInfo_conj (hR : R.IsSearchable σ) (S : Γ ⟶ (R.roundedObs σ : C))
     (x : Γ ⟶ ((underlying (R.observedCompletion hD)).points : C)) :
     Admissible ρ σ (R.memberFamily (x ≫ (underlying (R.observedCompletion hD)).points.arrow) ⊓
@@ -337,7 +337,7 @@ theorem admissible_finiteInfo_conj (hR : R.IsSearchable σ) (S : Γ ⟶ (R.round
     exact Subobject.factors_comp_arrow x
   exact (R.factors_sigmaRounded_iff _).mp hx
 
-/-- **Theorem 6.7**, last clause: at every effective point the right side of (6.8) is a
+/-- **Theorem 32.1**, last clause: at every effective point the right side of (32.1) is a
 `Σ`-classified existential over the overt object `B`. -/
 theorem admissible_finiteInfo (hR : R.IsSearchable σ) (S : Γ ⟶ (R.roundedObs σ : C))
     (x : Γ ⟶ ((underlying (R.observedCompletion hD)).points : C)) :
@@ -346,7 +346,7 @@ theorem admissible_finiteInfo (hR : R.IsSearchable σ) (S : Γ ⟶ (R.roundedObs
         R.familyOf (S ≫ (R.roundedObs σ).arrow ≫ toUpper σ R.B))) :=
   hR.overt _ _ (admissible_finiteInfo_conj hR S x)
 
-/-- At an effective point the pairing `Obs_D(I, U_S) ∈ Σ` names the existential of (6.8). -/
+/-- At an effective point the pairing `Obs_D(I, U_S) ∈ Σ` names the existential of (32.1). -/
 theorem observe_finiteInfoIso_inv (hR : R.IsSearchable σ) (S : Γ ⟶ (R.roundedObs σ : C))
     (x : Γ ⟶ ((underlying (R.observedCompletion hD)).points : C)) :
     lift (S ≫ (finiteInfoIso hD hR).inv.arrow) x ≫
@@ -551,7 +551,7 @@ theorem mem_basicPointOf_iff (hR : R.IsSearchable σ) (iD : D ≅ R.observedComp
       Upper.Mem R.rounded (b ≫ R.basic.arrow) ((U ≫ obsMap iD.inv) ≫ (R.obs σ).arrow) := by
   rw [mem_iff_completion iD, Category.assoc, Category.assoc, basicPointOf_points]
 
-/-- **Theorem 6.7** for a searchable presentation `iD : D ≅ D_r`: restriction to the basic-point
+/-- **Theorem 32.1** for a searchable presentation `iD : D ≅ D_r`: restriction to the basic-point
 family is an isomorphism of Ω-categories `O_D ≅ RO_Σ(B, r)`. -/
 def finiteInfoIsoOf (hR : R.IsSearchable σ) (iD : D ≅ R.observedCompletion hD) :
     (Upper.obj D.dcpo.A).induced D.obs.arrow ≅
@@ -568,7 +568,7 @@ theorem finiteInfoIsoOf_inv_arrow (hR : R.IsSearchable σ) (iD : D ≅ R.observe
       (finiteInfoIso hD hR).inv.arrow ≫ (obsOmegaIso iD).hom.arrow := by
   rw [finiteInfoIsoOf, Iso.trans_inv, OmegaFunctor.arrow_comp, Iso.symm_inv]
 
-/-- Theorem 6.7: the isomorphism is restriction to the basic-point family,
+/-- Theorem 32.1: the isomorphism is restriction to the basic-point family,
 `Σ^{β_D} ∘ R_D : O_D → Σ^{P_D} → Σ^B`. -/
 theorem finiteInfoIsoOf_hom_locus (hR : R.IsSearchable σ) (iD : D ≅ R.observedCompletion hD) :
     (finiteInfoIsoOf hR iD).hom.arrow ≫ (R.roundedObs σ).arrow ≫ (Positive.locus σ R.B).arrow =
@@ -577,7 +577,7 @@ theorem finiteInfoIsoOf_hom_locus (hR : R.IsSearchable σ) (iD : D ≅ R.observe
     restrictObs_naturality (toObservedPreorder.map iD.inv), Category.assoc, Code.pre_comp]
   rfl
 
-/-- (6.8) for `D`: `U_S(I) ⇔ ∃b [I(b) ∧ S(b)]`, where `I(b)` is membership of `b` in the rounded
+/-- (32.1) for `D`: `U_S(I) ⇔ ∃b [I(b) ∧ S(b)]`, where `I(b)` is membership of `b` in the rounded
 ideal `iD(I)`. -/
 theorem mem_finiteInfoIsoOf_inv (hR : R.IsSearchable σ) (iD : D ≅ R.observedCompletion hD)
     (S : Γ ⟶ (R.roundedObs σ : C)) (I : Γ ⟶ D.dcpo.A.carrier) :
@@ -588,7 +588,7 @@ theorem mem_finiteInfoIsoOf_inv (hR : R.IsSearchable σ) (iD : D ≅ R.observedC
     ← Category.assoc (finiteInfoIso hD hR).inv.arrow, ← Category.assoc S, Upper.mem_comap]
   exact (mem_finiteInfoIso_inv (hD := hD) hR S (I ≫ iD.hom.map.f.arrow)).trans Iff.rfl
 
-/-- Theorem 6.7, last clause, for `D`: at every effective point the right side of (6.8) is a
+/-- Theorem 32.1, last clause, for `D`: at every effective point the right side of (32.1) is a
 `Σ`-classified existential over the overt object `B`. -/
 theorem admissible_finiteInfoOf (hR : R.IsSearchable σ) (iD : D ≅ R.observedCompletion hD)
     (S : Γ ⟶ (R.roundedObs σ : C)) (x : Γ ⟶ ((underlying D).points : C)) :
@@ -666,8 +666,8 @@ theorem image_witnessOf (hR : R.IsSearchable σ) (iD : D ≅ R.observedCompletio
 
 end ApproximationPresentation
 
-/-- Theorem 6.7 needs no compact elements or literal finite sets: the rational-cut domain of
-Example 4.45 is continuous without being algebraic (`RationalOrder.not_isAlgebraic`), and its
+/-- Theorem 32.1 needs no compact elements or literal finite sets: the rational-cut domain of
+Example 19.12 is continuous without being algebraic (`RationalOrder.not_isAlgebraic`), and its
 observations are still the rounded `Σ`-valued predicates on the basic rationals. -/
 def RationalOrder.finiteInfoIso (O : RationalOrder ρ σ) (hD : IsDominance ρ σ) :
     (Upper.obj O.presentation.rounded).induced (O.presentation.obs σ).arrow ≅

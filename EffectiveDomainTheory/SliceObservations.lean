@@ -2,7 +2,7 @@ import EffectiveDomainTheory.SliceIdeals
 import EffectiveDomainTheory.EffectiveDcpos
 
 /-!
-# Observations and effective dcpos under reindexing (§6.4.1, Proposition 6.10)
+# Observations and effective dcpos under reindexing (§33.2, Proposition 33.3)
 
 Truth values over `T` at a stage `W` are truth values over `S` at `Σ_u W`: both are maps
 `W → Ω` in the ambient topos, and they hold and lie in `Σ` together. Relative overtness of a

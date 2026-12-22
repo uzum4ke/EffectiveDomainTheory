@@ -3,7 +3,7 @@ import EffectiveDomainTheory.FeedbackWitnesses
 import EffectiveDomainTheory.NumeralSearch
 
 /-!
-# Finite completion of a running family (Definition 6.27)
+# Finite completion of a running family (Definition 34.18)
 
 A **running family** (`RunningFamily`) is an internally indexed family
 `(ρ_n : C_n → X, w_n : C_n → Y)_{n : N}`, given by its dependent sum `∑_n C_n` with the index, the
@@ -47,7 +47,7 @@ variable {S T U V W X Y Z Γ Δ : C}
 /-! ## Running families -/
 
 variable (ρ σ) in
-/-- **A running family** `(ρ_n : C_n → X, w_n : C_n → Y)_{n : N}` (Definition 6.27), given by its
+/-- **A running family** `(ρ_n : C_n → X, w_n : C_n → Y)_{n : N}` (Definition 34.18), given by its
 dependent sum over `N`. -/
 structure RunningFamily (𝒩 : NumeralObject C) (X Y : C) where
   /-- The dependent sum `∑_{n : N} C_n`. -/
@@ -150,7 +150,7 @@ theorem domain_admissible (hN : Overt ρ σ 𝒩.N) :
 
 variable (L : ∀ A : C, PartialMapClassifier ρ σ A) (hN : Overt ρ σ 𝒩.N)
 
-/-- **The finite completion** (Definition 6.27): the Σ-partial map `X ⇀ Y` represented by
+/-- **The finite completion** (Definition 34.18): the Σ-partial map `X ⇀ Y` represented by
 `X ↩ ∑_{n : N} C_n → Y`. -/
 def finComp : X ⟶ (L Y).obj :=
   haveI := F.mono_domain

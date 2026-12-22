@@ -3,30 +3,30 @@ import EffectiveDomainTheory.ImplementedOperations
 import EffectiveDomainTheory.IntrinsicModels
 
 /-!
-# The canonical coding enhancement (Part I, Theorems 7.8 and 7.9 and Proposition 5.24)
+# The canonical coding enhancement (Theorems 39.1 and 39.2 and Proposition 29.3)
 
 The semantic image of Theorem B is `C_ad = Search_Σ,mod` (`SearchMod p`), and `adPoints p` is `PtΣ`
 on it.
 
-* **Theorem 7.8(1).** `canonicalCover X` is the cover `q_D : C_D ↠ PtΣ D` by the valid names of the
+* **Theorem 39.1(1).** `canonicalCover X` is the cover `q_D : C_D ↠ PtΣ D` by the valid names of the
   PER `idealPER X`. `nameCover D` is the cover of an arbitrary object of `C_ad`. The reindexings
   are cartesian in the presentation fibration over `C_ad` (`nameCover_cartesian`), and every map of
   characterized domains has an implementation on canonical names (`exists_canonical_code`).
-* **Theorem 7.8(2).** `coding M L` is an implemented presentation of the computational signature
+* **Theorem 39.1(2).** `coding M L` is an implemented presentation of the computational signature
   `compSignature`. The domain sorts have their canonical names (`coding_names_dom`), and the other
   sorts have a partitioned cover of the actual object of `RT(B, A)` (`coding_partitioned`). The
   equations of its codes are those of `ImplementedOperations`.
-* **Theorem 7.8(3).** `canonicalEquivalence`: the quotient of projective presentations by equality
+* **Theorem 39.1(3).** `canonicalEquivalence`: the quotient of projective presentations by equality
   of denotation is equivalent to `C_ad`. `canonicalEquivalence_eq_iff`: parallel implementations are
   identified exactly when their interpreted maps agree.
 * **Stability.** `coding_independent` compares `coding M L` with any other implemented presentation
   on common projective refinements, for values and for classified domains.
   `exists_substituted_code` is parameter substitution.
-* **Proposition 5.24**, last clause. `presentationFibres` and `changeFibres`: inverse rounded maps
+* **Proposition 29.3**, last clause. `presentationFibres` and `changeFibres`: inverse rounded maps
   induce equivalent fibres of the presentation fibration. `exists_change_refinement` compares the
   two canonical covers on a common projective refinement.
-* **Theorem 7.9** in `RT(B, A)`. `exists_iterCode` and `exists_feedbackCode` on arbitrary projective
-  covers, `presentedEquivalence` and `interactionEquivalence`.
+* **Theorem 39.2** in `RT(B, A)`. `exists_iterCode` and `exists_feedbackCode` on arbitrary
+  projective covers, `presentedEquivalence` and `interactionEquivalence`.
 -/
 
 noncomputable section
@@ -52,7 +52,7 @@ def PresOver.transport {B : Type*} [Category* B] {C : Type*} [Category* C] {F : 
   cover := P.cover ≫ F.map e.hom
   regular := isRegularEpi_comp_iso _ _
 
-/-! ## Proposition 5.24: equivalent fibres, over a general topos -/
+/-! ## Proposition 29.3: equivalent fibres, over a general topos -/
 
 namespace SearchablePresentation
 
@@ -68,7 +68,7 @@ def pointsIsoOfIso (e : P ≅ Q) :
       (EffectiveDcpo.pointsFunctor : EffectiveDcpo ρ σ ⥤ C).obj ((toEffective hD).obj Q) :=
   EffectiveDcpo.pointsFunctor.mapIso (semanticIsoOfIso hD e)
 
-/-- **Proposition 5.24**, last clause: inverse rounded maps induce equivalent fibres of the
+/-- **Proposition 29.3**, last clause: inverse rounded maps induce equivalent fibres of the
 presentation fibration. The equivalence composes a name cover with the isomorphism of points. -/
 def presentationFibres (e : P ≅ Q) :
     Functor.Fiber (PresOver.proj (EffectiveDcpo.pointsFunctor : EffectiveDcpo ρ σ ⥤ C))
@@ -91,7 +91,7 @@ open Partial (algebraMonad)
 
 variable {A : Type u}
 
-/-! ## Theorem 7.8(1): the canonical name covers -/
+/-! ## Theorem 39.1(1): the canonical name covers -/
 
 /-- `PtΣ` on the semantic image `C_ad = Search_Σ,mod` of Theorem B. -/
 abbrev adPoints (p : RelativePCA A) : SearchMod.{u, v} p ⥤ RealizabilityObject.{u, max u v} p :=
@@ -125,7 +125,7 @@ def presentationOfIso (D : SearchMod.{u, v} p) :
     (trackedSemanticEquiv.{u, v} p).functor.obj (presentationOf D) ≅ D :=
   (trackedSemanticEquiv.{u, v} p).functor.objObjPreimageIso D
 
-/-- **Theorem 7.8(1)**: every characterized domain `D` has a name cover `C_D ↠ PtΣ D`. -/
+/-- **Theorem 39.1(1)**: every characterized domain `D` has a name cover `C_D ↠ PtΣ D`. -/
 def nameCover (D : SearchMod.{u, v} p) : PresOver (adPoints.{u, v} p) :=
   (canonicalCover (presentationOf D)).transport (presentationOfIso D)
 
@@ -136,7 +136,7 @@ theorem nameCover_names (D : SearchMod.{u, v} p) : (nameCover D).names =
 theorem nameCover_projective (D : SearchMod.{u, v} p) : RegularProjective (nameCover D).names :=
   canonicalCover_projective _
 
-/-- **Theorem 7.8(1)**: the name covers and their reindexings belong to the presentation fibration
+/-- **Theorem 39.1(1)**: the name covers and their reindexings belong to the presentation fibration
 over `C_ad`. The reindexing of `C_D` along `f` is its pullback, and is cartesian. -/
 theorem nameCover_cartesian {D E : SearchMod.{u, v} p} (f : D ⟶ E) :
     (PresOver.proj (adPoints.{u, v} p)).IsStronglyCartesian f ((nameCover E).pullHom f) :=
@@ -147,15 +147,15 @@ theorem exists_canonical_code {D E : SearchMod.{u, v} p} (f : D ⟶ E) :
     ∃ φ : nameCover D ⟶ nameCover E, φ.base = f :=
   PresOver.exists_implementation (P := nameCover D) (Q := nameCover E) (nameCover_projective D) f
 
-/-! ## Theorem 7.8(3): the quotient by equality of denotation -/
+/-! ## Theorem 39.1(3): the quotient by equality of denotation -/
 
-/-- **Theorem 7.8(3)**: projective presentations over `C_ad`, modulo equality of denotation, are
+/-- **Theorem 39.1(3)**: projective presentations over `C_ad`, modulo equality of denotation, are
 equivalent to `C_ad`. -/
 def canonicalEquivalence :
     CategoryTheory.Quotient (PresOver.denRel (adPoints.{u, v} p)) ≌ SearchMod.{u, v} p :=
   (PresOver.denFunctor (adPoints.{u, v} p)).asEquivalence
 
-/-- **Theorem 7.8(3)**: parallel implementations are identified exactly when they have the same
+/-- **Theorem 39.1(3)**: parallel implementations are identified exactly when they have the same
 interpreted map. -/
 theorem canonicalEquivalence_eq_iff {P Q : PresOver.Proj (adPoints.{u, v} p)} (φ ψ : P ⟶ Q) :
     (CategoryTheory.Quotient.functor (PresOver.denRel (adPoints.{u, v} p))).map φ =
@@ -171,7 +171,7 @@ def canonicalObject (D : SearchMod.{u, v} p) :
 theorem canonicalEquivalence_canonicalObject (D : SearchMod.{u, v} p) :
     canonicalEquivalence.functor.obj (canonicalObject D) = D := rfl
 
-/-! ## Theorem 7.8(2): the computational signature -/
+/-! ## Theorem 39.1(2): the computational signature -/
 
 instance : HasFiniteCoproducts (doctrine (truthRepresentation.{u, v} (p := p))
     (sigmaTruth.{u, v} p)).Algebra := algebra_hasFiniteCoproducts bot_mem_sigma
@@ -270,7 +270,7 @@ theorem codeNames_projective (s : CompSort ι κ) :
   have := codeAssembly_partitioned M L s
   regularProjective_quotientObject _
 
-/-- **Theorem 7.8(2), the coding enhancement**: implementations of all total and all `Σ`-partial
+/-- **Theorem 39.1(2), the coding enhancement**: implementations of all total and all `Σ`-partial
 operations of the signature, on the canonical names of the domains and on partitioned covers of the
 parameter objects. -/
 def coding : ImplementedPresentation rosoliniDominance.{u, v} L (M.model L) where
@@ -309,7 +309,7 @@ theorem coding_partitioned (s : CompSort ι κ) : ∃ V : Assembly.{u, max u v} 
 theorem coding_projective (s : CompSort ι κ) : RegularProjective ((coding M L).names s) :=
   codeNames_projective M L s
 
-/-- **Theorem 7.8, independence of the selected representatives.** Let `J` be another implemented
+/-- **Theorem 39.1, independence of the selected representatives.** Let `J` be another implemented
 presentation of the same signature, on any covers. On common projective refinements of the covers,
 the implementations of each total operation have the same denotation, and those of each partial
 operation have the same classified domain and the same denotation. -/
@@ -349,8 +349,8 @@ variable (L : ∀ Y : RealizabilityObject.{u, max u v} p,
   PartialMapClassifier truthRepresentation (sigmaTruth.{u, v} p) Y)
 variable {Γ Δ X Y NΓ NΔ N D : RealizabilityObject.{u, max u v} p}
 
-/-- **Theorem 7.8(2) for parameter families**: a partial operation `Γ × X ⇀ Y` has an implementation
-on names of its parameters and arguments. -/
+/-- **Theorem 39.1(2) for parameter families**: a partial operation `Γ × X ⇀ Y` has an
+implementation on names of its parameters and arguments. -/
 theorem exists_parametrized_code (hΓ : RegularProjective NΓ) (hN : RegularProjective N)
     (qΓ : NΓ ⟶ Γ) (q : N ⟶ X) (r : D ⟶ Y) [IsRegularEpi r] (U : Γ ⊗ X ⟶ (L Y).obj) :
     ∃ u : NΓ ⊗ N ⟶ (L D).obj, Adequate rosoliniDominance.{u, v} L (qΓ ⊗ₘ q) r U u :=
@@ -368,7 +368,7 @@ theorem exists_substituted_code (hΔ : RegularProjective NΔ) {qΓ : NΓ ⟶ Γ}
 
 end Parameters
 
-/-! ## Proposition 5.24 in `RT(B, A)` -/
+/-! ## Proposition 29.3 in `RT(B, A)` -/
 
 section Change
 
@@ -380,7 +380,7 @@ variable {X Y : TrackedApprox.{u, v} p} (f : TrackedRoundedRel X Y) (g : Tracked
 def changeIso : (canonicalCover X).base ≅ (canonicalCover Y).base :=
   (trackedSemanticEquiv.{u, v} p).functor.mapIso ⟨f.interpret, g.interpret, h₁, h₂⟩
 
-/-- **Proposition 5.24**, last clause, in `RT(B, A)`: inverse tracked rounded relations induce
+/-- **Proposition 29.3**, last clause, in `RT(B, A)`: inverse tracked rounded relations induce
 equivalent fibres of the presentation fibration over `C_ad`. -/
 def changeFibres :
     Functor.Fiber (PresOver.proj (adPoints.{u, v} p)) (canonicalCover X).base ≌
@@ -389,7 +389,7 @@ def changeFibres :
     ((PresAt.congr ((adPoints.{u, v} p).mapIso (changeIso f g h₁ h₂))).trans
       (Functor.Fiber.inducedFunctor (PresAt.incl_proj _)).asEquivalence)
 
-/-- **Proposition 5.24**, common refinements: the canonical covers of two inverse presentations have
+/-- **Proposition 29.3**, common refinements: the canonical covers of two inverse presentations have
 a common projective refinement, whose comparisons interpret the identity and the induced
 isomorphism. -/
 theorem exists_change_refinement :
@@ -408,7 +408,7 @@ theorem changeIso_congr {f' : TrackedRoundedRel X Y} {g' : TrackedRoundedRel Y X
 
 end Change
 
-/-! ## Theorem 7.9 in `RT(B, A)` -/
+/-! ## Theorem 39.2 in `RT(B, A)` -/
 
 section Iteration
 
@@ -423,8 +423,8 @@ instance liftsPartial : LiftsPartial L rosoliniDominance.{u, v} :=
 variable (X Y U : (doctrine (truthRepresentation.{u, v} (p := p)) (sigmaTruth.{u, v} p)).Algebra)
 variable {N D : RealizabilityObject.{u, max u v} p}
 
-/-- **Theorem 7.9**, the code of iteration, for arbitrary covers with projective source. Its values,
-extents, parametrized form and finite executions are in `PresentedIteration`. -/
+/-- **Theorem 39.2**, the code of iteration, for arbitrary covers with projective source. Its
+values, extents, parametrized form and finite executions are in `PresentedIteration`. -/
 theorem exists_iterCode (hN : RegularProjective N)
     (q : N ⟶ (AlgebraIteration.equations L rosoliniDominance.{u, v} X Y).A.carrier)
     (r : D ⟶ (AlgebraIteration.solutions L rosoliniDominance.{u, v} X Y).A.carrier)
@@ -432,7 +432,7 @@ theorem exists_iterCode (hN : RegularProjective N)
       rosoliniDominance.{u, v} X Y bot_mem_sigma modelNumerals_overt.{u, v}).f.arrow :=
   exists_total_implementation hN q r _
 
-/-- **Theorem 7.9**, the code of feedback. -/
+/-- **Theorem 39.2**, the code of feedback. -/
 theorem exists_feedbackCode (hN : RegularProjective N)
     (q : N ⟶ (AlgebraTrace.entries L rosoliniDominance.{u, v} (X ⨿ U) Y U).A.carrier)
     (r : D ⟶ (AlgebraIteration.solutions L rosoliniDominance.{u, v} X Y).A.carrier)
@@ -440,7 +440,7 @@ theorem exists_feedbackCode (hN : RegularProjective N)
       rosoliniDominance.{u, v} bot_mem_sigma modelNumerals_overt.{u, v} X Y U).f.arrow :=
   exists_total_implementation hN q r _
 
-/-- **Theorem 7.9**: presented partial computations, modulo equality of denotation, are equivalent
+/-- **Theorem 39.2**: presented partial computations, modulo equality of denotation, are equivalent
 to the Kleisli category of `L_Σ` on domains. -/
 def presentedEquivalence : Presented L rosoliniDominance.{u, v} ≌
     Kleisli (algebraMonad rosoliniDominance.{u, v} L) :=
@@ -448,7 +448,7 @@ def presentedEquivalence : Presented L rosoliniDominance.{u, v} ≌
     enoughRegularProjectives
   (interpretation L rosoliniDominance.{u, v}).asEquivalence
 
-/-- **Theorem 7.9**: the interpretation equivalence preserves the coproduct trace. -/
+/-- **Theorem 39.2**: the interpretation equivalence preserves the coproduct trace. -/
 theorem presentedEquivalence_tr {X Y U : Presented L rosoliniDominance.{u, v}}
     (f : (sums bot_mem_sigma L rosoliniDominance.{u, v}).sum X U ⟶
       (sums bot_mem_sigma L rosoliniDominance.{u, v}).sum Y U) :
@@ -459,7 +459,7 @@ theorem presentedEquivalence_tr {X Y U : Presented L rosoliniDominance.{u, v}}
           ((sumComparison bot_mem_sigma L rosoliniDominance.{u, v}).conj f) :=
   interpretation_tr bot_mem_sigma modelNumerals_overt.{u, v} f
 
-/-- **Theorem 7.9, last clause**: the induced equivalence of `Int` interaction categories. -/
+/-- **Theorem 39.2, last clause**: the induced equivalence of `Int` interaction categories. -/
 def interactionEquivalence :
     PresentedInteraction bot_mem_sigma L rosoliniDominance.{u, v} modelNumerals_overt.{u, v} ≌
       AlgebraInteraction.InteractionAlgebra L rosoliniDominance.{u, v} bot_mem_sigma

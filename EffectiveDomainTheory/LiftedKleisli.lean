@@ -2,7 +2,7 @@ import EffectiveDomainTheory.LiftedPoints
 import EffectiveDomainTheory.Restriction
 
 /-!
-# The monad comparison on partial computations (§4.12.1)
+# The monad comparison on partial computations (§22.1)
 
 An effective map `f : D → E⊥` is interpreted on points as the `Σ`-partial map classified by
 
@@ -12,7 +12,7 @@ An effective map `f : D → E⊥` is interpreted on points as the `Σ`-partial m
   and the value. No Boolean decision replaces a partial extent.
 * `Partial.kleisliComparison`: a functor from the Kleisli category of domain lifting to
   `ParΣ(E)`. Kleisli composition is preserved by the multiplication compatibility of
-  Theorem 4.53 (`Partial.lambda_mult`) and the naturality of `λ`.
+  Theorem 22.2 (`Partial.lambda_mult`) and the naturality of `λ`.
 * `Partial.factors_extent_interpret_comp`: the interpreted composite has extent "`f` is
   defined and its value is in the domain of `g`".
 * `Partial.kleisliComparison_restriction`: restriction to definedness is preserved whenever it
@@ -91,7 +91,7 @@ theorem extent_interpret (f : X ⟶ observed Y) :
 /-! ## The functor from the Kleisli category -/
 
 /-- Kleisli composites are interpreted as composites of `Σ`-partial maps: this is the
-multiplication compatibility of Theorem 4.53 together with the naturality of `λ`. -/
+multiplication compatibility of Theorem 22.2 together with the naturality of `λ`. -/
 theorem interpret_comp {Z : ObservedDcpo ρ σ} (f : X ⟶ observed Y) (g : Y ⟶ observed Z) :
     interpret hD L (f ≫ mapObs g ≫ multObs Z) =
       interpret hD L f ≫ (liftingFunctor hD L).map (interpret hD L g) ≫
@@ -104,7 +104,7 @@ theorem interpret_comp {Z : ObservedDcpo ρ σ} (f : X ⟶ observed Y) (g : Y �
 theorem interpret_eta : interpret hD L (etaObs X) = (L (pts X : C)).defined :=
   lambda_eta X hD L
 
-/-- §4.12.1: the comparison from the Kleisli category of domain lifting to `ParΣ(E)`. -/
+/-- §22.1: the comparison from the Kleisli category of domain lifting to `ParΣ(E)`. -/
 def kleisliComparison : Kleisli (observedMonad ρ σ) ⥤ PartialCategory hD L where
   obj X := Kleisli.mk _ (pts X.of : C)
   map f := ⟨interpret hD L f.of⟩

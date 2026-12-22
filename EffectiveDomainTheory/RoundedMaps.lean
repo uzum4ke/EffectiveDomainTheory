@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.RoundedPoints
 
 /-!
-# Effective maps and rounded distributors (§4.10: Theorem 4.46, Remark 4.47)
+# Effective maps and rounded distributors (§20: Theorem 20.1, Remark 20.4)
 
 Let `(B, r)` and `(C, s)` be searchable. A Scott-continuous `F : D_r → D_s` has the
 ideal-valued Kleisli arrow
@@ -10,13 +10,13 @@ ideal-valued Kleisli arrow
 
 whose rows already lie in `D_s`.
 
-*Theorem 4.46.* The following are equivalent: `F` is an effective dcpo morphism; `m_F` is
+*Theorem 20.1.* The following are equivalent: `F` is an effective dcpo morphism; `m_F` is
 `Σ`-classified; `F` restricts to `PtΣ(D_r) → PtΣ(D_s)` (`effective_tfae`). Effective maps
-are in bijection with `Σ`-classified `m : B → Idl(C)` satisfying `m = s ⋆ m ⋆ r` (4.16),
+are in bijection with `Σ`-classified `m : B → Idl(C)` satisfying `m = s ⋆ m ⋆ r` (20.1),
 with inverse `F_m(I) = m♯ I` (`effectiveEquiv`). Identities correspond to `r` and
 composition to `⋆`. The free extensions and the splittings fit into the square
 `q_r ; F_m = m♯ ; q_s`, and roundedness is exactly compatibility of `m♯` with both
-splittings (`isRoundedArrow_iff_extend`). The trace formula (4.17) is `trace_comap`.
+splittings (`isRoundedArrow_iff_extend`). The trace formula (20.2) is `trace_comap`.
 
 The paragraph after the theorem identifies the searchable presentation category with
 the full subcategory of `EDcpoΣ` on the generated objects. We define that category
@@ -26,7 +26,7 @@ faithful into effective dcpos (`toEffectiveFullyFaithful`). The algebraic specia
 `r = y_B` is `algebraic`: searchability is overtness plus a `Σ`-classified order; the
 completion is `Idl(B)`; the effective observations are the `Σ`-valued upper predicates.
 
-*Remark 4.47.* `I(b) ⇒ r(b) ≪ I` always holds. For an exact presentation,
+*Remark 20.4.* `I(b) ⇒ r(b) ≪ I` always holds. For an exact presentation,
 `ρ(a, b) ⇔ r(a) ≪ r(b)`, the converse also holds, and then `m_F(b, c) ⇔ s(c) ≪ F(r(b))`.
 -/
 
@@ -88,15 +88,15 @@ theorem mapKleisli_factors (F : R.rounded ⟶ S.rounded) :
 theorem mapKleisli_id : R.mapKleisli R (𝟙 R.rounded) = R.r := by
   rw [mapKleisli, Category.id_comp, basic_incl]
 
-/-! ## (4.16): `m = s ⋆ m ⋆ r` -/
+/-! ## (20.1): `m = s ⋆ m ⋆ r` -/
 
-/-- (4.16): `m = s ⋆ m ⋆ r`, the Kleisli composite being `r ; m♯ ; s♯`. -/
+/-- (20.1): `m = s ⋆ m ⋆ r`, the Kleisli composite being `r ; m♯ ; s♯`. -/
 def IsRoundedArrow (m : R.B ⟶ Ideal.obj S.B) : Prop :=
   R.r ≫ Ideal.extend m ≫ Ideal.extend S.r = m
 
 variable {R S T}
 
-/-- (4.16) splits into `s ⋆ m = m` and `m ⋆ r = m`. -/
+/-- (20.1) splits into `s ⋆ m = m` and `m ⋆ r = m`. -/
 theorem isRoundedArrow_iff (m : R.B ⟶ Ideal.obj S.B) :
     R.IsRoundedArrow S m ↔ m ≫ Ideal.extend S.r = m ∧ R.r ≫ Ideal.extend m = m := by
   constructor
@@ -116,7 +116,7 @@ theorem isRoundedArrow_iff (m : R.B ⟶ Ideal.obj S.B) :
     change R.r ≫ Ideal.extend m ≫ Ideal.extend S.r = m
     rw [Ideal.extend_assoc, h₁, h₂]
 
-/-- Theorem 4.46: roundedness is exactly compatibility of `m♯` with both splittings,
+/-- Theorem 20.1: roundedness is exactly compatibility of `m♯` with both splittings,
 `r♯ ; m♯ ; s♯ = m♯`. -/
 theorem isRoundedArrow_iff_extend (m : R.B ⟶ Ideal.obj S.B) :
     R.IsRoundedArrow S m ↔ R.ext ≫ Ideal.extend m ≫ S.ext = Ideal.extend m := by
@@ -147,7 +147,7 @@ theorem isRoundedArrow_r : R.IsRoundedArrow R R.r := by
 
 /-! ## Scott-continuous maps and their matrices -/
 
-/-- (4.12) for `F`: `j_r ; m_F♯ = F ; j_s`, from Scott continuity of `F` applied to the
+/-- (19.2) for `F`: `j_r ; m_F♯ = F ; j_s`, from Scott continuity of `F` applied to the
 reconstruction of a rounded ideal from its basic elements. -/
 theorem incl_extend_mapKleisli (F : R.completion ⟶ S.completion) :
     R.incl ≫ Ideal.extend (R.mapKleisli S F.f) = F.f ≫ S.incl := by
@@ -165,7 +165,7 @@ theorem incl_extend_mapKleisli (F : R.completion ⟶ S.completion) :
   simp only [← Category.assoc]
   rw [Category.assoc R.incl, R.reconstruct, Category.id_comp]
 
-/-- Theorem 4.46: `m_F` satisfies (4.16). -/
+/-- Theorem 19.3: `m_F` satisfies (20.1). -/
 theorem mapKleisli_rounded (F : R.completion ⟶ S.completion) :
     R.IsRoundedArrow S (R.mapKleisli S F.f) := by
   rw [isRoundedArrow_iff]
@@ -198,7 +198,7 @@ theorem mapOf_incl {m : R.B ⟶ Ideal.obj S.B} (hm : R.IsRoundedArrow S m) :
   rw [mapOf_f, Category.assoc, Category.assoc, proj_incl, ext, Ideal.extend_assoc,
     ((isRoundedArrow_iff m).mp hm).1]
 
-/-- Theorem 4.46, the square: `q_r ; F_m = m♯ ; q_s`. -/
+/-- Theorem 20.1, the square: `q_r ; F_m = m♯ ; q_s`. -/
 theorem proj_mapOf {m : R.B ⟶ Ideal.obj S.B} (hm : R.IsRoundedArrow S m) :
     R.proj ≫ (R.mapOf S m).f = Ideal.extend m ≫ S.proj := by
   apply OmegaCat.inductionMap_cancel
@@ -206,19 +206,19 @@ theorem proj_mapOf {m : R.B ⟶ Ideal.obj S.B} (hm : R.IsRoundedArrow S m) :
     ext, ext, Ideal.extend_assoc, Ideal.extend_assoc, ((isRoundedArrow_iff m).mp hm).1,
     ((isRoundedArrow_iff m).mp hm).2]
 
-/-- Theorem 4.46, the factorization: `m♯ = q_r ; F_m ; j_s` for a rounded `m`. -/
+/-- Theorem 20.1, the factorization: `m♯ = q_r ; F_m ; j_s` for a rounded `m`. -/
 theorem extend_eq_proj_mapOf_incl {m : R.B ⟶ Ideal.obj S.B} (hm : R.IsRoundedArrow S m) :
     Ideal.extend m = R.proj ≫ (R.mapOf S m).f ≫ S.incl := by
   rw [mapOf_incl hm, ← Category.assoc, proj_incl, ext, Ideal.extend_assoc,
     ((isRoundedArrow_iff m).mp hm).2]
 
-/-- Theorem 4.46: `F_m(r(b)) = (m ⋆ r)(b) = m(b)`, so `m` is the trace relation of `F_m`. -/
+/-- Theorem 19.3: `F_m(r(b)) = (m ⋆ r)(b) = m(b)`, so `m` is the trace relation of `F_m`. -/
 theorem mapKleisli_mapOf {m : R.B ⟶ Ideal.obj S.B} (hm : R.IsRoundedArrow S m) :
     R.mapKleisli S (R.mapOf S m).f = m := by
   change R.basic ≫ (R.mapOf S m).f ≫ S.incl = m
   rw [mapOf_incl hm, ← Category.assoc, basic_incl, ((isRoundedArrow_iff m).mp hm).2]
 
-/-- Theorem 4.46: `F_(m_F) = F`, by (4.12). -/
+/-- Theorem 19.3: `F_(m_F) = F`, by (19.2). -/
 theorem mapOf_mapKleisli (F : R.completion ⟶ S.completion) :
     R.mapOf S (R.mapKleisli S F.f) = F := by
   apply Monad.Algebra.Hom.ext
@@ -243,9 +243,9 @@ theorem mapOf_comp {m : R.B ⟶ Ideal.obj S.B} {n : S.B ⟶ Ideal.obj T.B}
   rw [mapKleisli_mapOf (hm.comp hn), Monad.Algebra.comp_f, mapKleisli_comp,
     mapKleisli_mapOf hm, mapKleisli_mapOf hn]
 
-/-! ## (4.17) and effectivity -/
+/-! ## (20.2) and effectivity -/
 
-/-- (4.17): for a Scott open `V` of `D_s`, `tr(F*V)(b) = ∃_C c [m_F(b, c) ∧ tr(V)(c)]`. The
+/-- (20.2): for a Scott open `V` of `D_s`, `tr(F*V)(b) = ∃_C c [m_F(b, c) ∧ tr(V)(c)]`. The
 right side is the restricted existential over the basis `C`, in context `B × Γ`. -/
 theorem trace_comap (F : R.rounded ⟶ S.rounded) {V : Γ ⟶ (Upper.obj S.rounded).carrier}
     (hV : S.scottLocus.Factors V) :
@@ -298,7 +298,7 @@ theorem effective_hom_ext {hD : IsDominance ρ σ} {f g : R.effective hD ⟶ S.e
     (h : f.f.map = g.f.map) : f = g :=
   Monad.Algebra.Hom.ext (ObservedPreorder.hom_ext h)
 
-/-- Theorem 4.46, item 1: `F` is an effective dcpo morphism. -/
+/-- Theorem 20.1, item 1: `F` is an effective dcpo morphism. -/
 theorem isEffectiveMap_iff_exists (hD : IsDominance ρ σ) (F : R.completion ⟶ S.completion) :
     R.IsEffectiveMap S σ F ↔ ∃ f : R.effective hD ⟶ S.effective hD, f.f.map = F.f := by
   constructor
@@ -316,14 +316,14 @@ theorem IsEffectiveMap.comp {F : R.completion ⟶ S.completion} {G : S.completio
   rw [Monad.Algebra.comp_f, Upper.comap_comp, ← Category.assoc]
   exact hF _ (hG V hV)
 
-/-- Theorem 4.46, 1 ⇒ 3: an effective map restricts on effective points. -/
+/-- Theorem 20.1, 1 ⇒ 3: an effective map restricts on effective points. -/
 theorem points_of_isEffectiveMap (hD : IsDominance ρ σ) {F : R.completion ⟶ S.completion}
     (hF : R.IsEffectiveMap S σ F) :
     (Points.points σ S.rounded (S.obs σ)).Factors
       ((Points.points σ R.rounded (R.obs σ)).arrow ≫ F.f.arrow) :=
   ObservedPreorder.points_map_factors (R.effectiveHom hD F hF).f
 
-/-- Theorem 4.46, 3 ⇒ 2: the restriction, composed with the effective basic family, makes
+/-- Theorem 20.1, 3 ⇒ 2: the restriction, composed with the effective basic family, makes
 `F(r(b))(c)` jointly `Σ`-valued. -/
 theorem classified_of_points (hD : IsDominance ρ σ) (hR : R.IsSearchable σ)
     (hS : S.IsSearchable σ) {F : R.rounded ⟶ S.rounded}
@@ -335,7 +335,7 @@ theorem classified_of_points (hD : IsDominance ρ σ) (hR : R.IsSearchable σ)
     ((Points.points σ R.rounded (R.obs σ)).factorThru R.basic.arrow (basic_mem_points hD hR))
   rwa [← Category.assoc, Subobject.factorThru_arrow] at h'
 
-/-- Theorem 4.46, 2 ⇒ 1: a `Σ`-classified `m_F` preserves observations, by (4.17) and
+/-- Theorem 20.1, 2 ⇒ 1: a `Σ`-classified `m_F` preserves observations, by (20.2) and
 overtness of `C`. -/
 theorem isEffectiveMap_of_classified (hD : IsDominance ρ σ) (hS : S.IsSearchable σ)
     (F : R.completion ⟶ S.completion)
@@ -359,7 +359,7 @@ theorem isEffectiveMap_of_classified (hD : IsDominance ρ σ) (hS : S.IsSearchab
   rw [Category.assoc]
   exact key
 
-/-- **Theorem 4.46 (effective-map recognition).** For a Scott-continuous `F : D_r → D_s`
+/-- **Theorem 20.1 (effective-map recognition).** For a Scott-continuous `F : D_r → D_s`
 between searchable completions, the following are equivalent:
 1. `F` is an effective dcpo morphism;
 2. `m_F` is `Σ`-classified;
@@ -383,14 +383,14 @@ def pointsMap (hD : IsDominance ρ σ) {F : R.completion ⟶ S.completion}
     ObservedPreorder.ptCat (R.effective hD).A ⟶ ObservedPreorder.ptCat (S.effective hD).A :=
   (ObservedPreorder.ptFunctor).map (R.effectiveHom hD F hF).f
 
-/-- Theorem 4.46: rounded `Σ`-classified matrices give effective maps. -/
+/-- Theorem 20.1: rounded `Σ`-classified matrices give effective maps. -/
 theorem isEffectiveMap_mapOf (hD : IsDominance ρ σ) (hS : S.IsSearchable σ)
     {m : R.B ⟶ Ideal.obj S.B} (hm : R.IsRoundedArrow S m)
     (hc : Admissible ρ σ (Ideal.kleisliMatrix m).relation) :
     R.IsEffectiveMap S σ (R.mapOf S m) :=
   isEffectiveMap_of_classified hD hS _ (by rwa [mapKleisli_mapOf hm])
 
-/-- Theorem 4.46, composition: `(n ⋆ m)(b, d) = ∃^Σ_C c [m(b, c) ∧ n(c, d)]` is
+/-- Theorem 20.1, composition: `(n ⋆ m)(b, d) = ∃^Σ_C c [m(b, c) ∧ n(c, d)]` is
 `Σ`-classified. This uses semidecidable approximation and search over the middle
 presentation only, not semidecidable inclusion of completed ideals. -/
 theorem classified_comp (hD : IsDominance ρ σ) (hS : Overt ρ σ S.B.carrier)
@@ -402,7 +402,7 @@ theorem classified_comp (hD : IsDominance ρ σ) (hS : Overt ρ σ S.B.carrier)
   exact Matrix.admissible_convolve hD hS hcm hcn
 
 variable (R S) in
-/-- **Theorem 4.46.** Effective maps `D_r → D_s` are in bijection with the `Σ`-classified
+/-- **Theorem 20.1.** Effective maps `D_r → D_s` are in bijection with the `Σ`-classified
 ideal-valued relations `m : B → Idl(C)` satisfying `m = s ⋆ m ⋆ r`. The inverse
 correspondence is `F_m(I) = m♯ I`. -/
 def effectiveEquiv (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) (hS : S.IsSearchable σ) :
@@ -423,12 +423,12 @@ def effectiveEquiv (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) (hS : S.IsS
     (hS : S.IsSearchable σ) (m) :
     ((R.effectiveEquiv S hD hR hS).symm m).f.map = (R.mapOf S m.1).f := rfl
 
-/-- Theorem 4.46: identities correspond to `r`. -/
+/-- Theorem 20.1: identities correspond to `r`. -/
 theorem effectiveEquiv_id (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
     (R.effectiveEquiv R hD hR hR (𝟙 _)).1 = R.r :=
   mapKleisli_id R
 
-/-- Theorem 4.46: composition corresponds to `⋆`. -/
+/-- Theorem 20.1: composition corresponds to `⋆`. -/
 theorem effectiveEquiv_comp (hD : IsDominance ρ σ) (hR : R.IsSearchable σ)
     (hS : S.IsSearchable σ) (hT : T.IsSearchable σ) (f : R.effective hD ⟶ S.effective hD)
     (g : S.effective hD ⟶ T.effective hD) :
@@ -436,15 +436,15 @@ theorem effectiveEquiv_comp (hD : IsDominance ρ σ) (hR : R.IsSearchable σ)
       (R.effectiveEquiv S hD hR hS f).1 ≫ Ideal.extend (S.effectiveEquiv T hD hS hT g).1 :=
   mapKleisli_comp f.f.map (scottMap g)
 
-/-! ## Remark 4.47: exact bases -/
+/-! ## Remark 20.4: exact bases -/
 
 variable (R) in
-/-- Remark 4.47: the presentation is exact if `ρ(a, b) ⇔ r(a) ≪ r(b)`. -/
+/-- Remark 20.4: the presentation is exact if `ρ(a, b) ⇔ r(a) ≪ r(b)`. -/
 def IsExact : Prop :=
   ∀ ⦃T : C⦄ (a b : T ⟶ R.B.carrier),
     R.Approx a b ↔ (Ideal.wayBelow R.completion).Holds (a ≫ R.basic.arrow) (b ≫ R.basic.arrow)
 
-/-- Remark 4.47: for an exact presentation, `I(b) ⇔ r(b) ≪ I`. The forward direction holds
+/-- Remark 20.4: for an exact presentation, `I(b) ⇔ r(b) ≪ I`. The forward direction holds
 for every presentation (`basic_wayBelow`). -/
 theorem mem_iff_wayBelow (hx : R.IsExact) (b : Γ ⟶ R.B.carrier) (I : Γ ⟶ R.rounded.carrier) :
     R.Mem b I ↔ (Ideal.wayBelow R.completion).Holds (b ≫ R.basic.arrow) I := by
@@ -482,7 +482,7 @@ theorem mem_iff_wayBelow (hx : R.IsExact) (b : Γ ⟶ R.B.carrier) (I : Γ ⟶ R
   have := he
   exact Mem.reflect e h
 
-/-- Remark 4.47: under an exact target presentation, `m_F(b, c) ⇔ s(c) ≪ F(r(b))`. -/
+/-- Remark 20.4: under an exact target presentation, `m_F(b, c) ⇔ s(c) ≪ F(r(b))`. -/
 theorem mem_mapKleisli_iff_wayBelow (hx : S.IsExact) (F : R.rounded ⟶ S.rounded)
     (b : Γ ⟶ R.B.carrier) (c : Γ ⟶ S.B.carrier) :
     Ideal.Mem S.B c (b ≫ (R.mapKleisli S F).arrow) ↔
@@ -578,7 +578,7 @@ end ApproximationPresentation
 
 /-! ## The searchable presentation category -/
 
-/-- A searchable approximation presentation (Definition 4.36, with the dominance fixed). -/
+/-- A searchable approximation presentation (Definition 19.1, with the dominance fixed). -/
 structure SearchablePresentation (hD : IsDominance ρ σ) where
   pres : ApproximationPresentation ρ
   searchable : pres.IsSearchable σ
@@ -589,7 +589,7 @@ open ApproximationPresentation
 
 variable {hD : IsDominance ρ σ}
 
-/-- Arrows are the rounded `Σ`-classified ideal-valued relations (4.16). -/
+/-- Arrows are the rounded `Σ`-classified ideal-valued relations (20.1). -/
 def Hom (P Q : SearchablePresentation hD) :=
   {m : P.pres.B ⟶ Ideal.obj Q.pres.B //
     P.pres.IsRoundedArrow Q.pres m ∧ Admissible ρ σ (Ideal.kleisliMatrix m).relation}
@@ -621,7 +621,7 @@ def toEffective : SearchablePresentation hD ⥤ EffectiveDcpo ρ σ where
   map_id P := effective_hom_ext (congrArg Monad.Algebra.Hom.f P.pres.mapOf_r)
   map_comp m n := effective_hom_ext (congrArg Monad.Algebra.Hom.f (mapOf_comp m.2.1 n.2.1))
 
-/-- **Theorem 4.46** (with the paragraph after it): the searchable presentation category is
+/-- **Theorem 20.1** (with the paragraph after it): the searchable presentation category is
 identified with the full subcategory of `EDcpoΣ` on its generated objects. -/
 def toEffectiveFullyFaithful : (toEffective hD).FullyFaithful where
   preimage {P Q} f := (P.pres.effectiveEquiv Q.pres hD P.searchable Q.searchable f)

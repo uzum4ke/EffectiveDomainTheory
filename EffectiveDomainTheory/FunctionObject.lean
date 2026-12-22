@@ -2,19 +2,19 @@ import EffectiveDomainTheory.FiniteGraphs
 import EffectiveDomainTheory.FiniteInformation
 
 /-!
-# The typed function object (§6.1, Proposition 6.1 and formula (6.3))
+# The typed function object (§30, Proposition 30.1 and formula (30.3))
 
 Let `N` be a natural numbers object (`NumeralObject`) and `G` the object of finite partial graphs
 from `N` to `N` (`FiniteGraph.obj`), a positive basis when `N` is overt
 (`FiniteGraph.isPositiveBasis`).
 
-* **(6.1).** `F = Idl(G)` with `O_F = {U ∈ Sc(F) | U(↓g) ∈ Σ uniformly in g}` is the observed
+* **(30.1).** `F = Idl(G)` with `O_F = {U ∈ Sc(F) | U(↓g) ∈ Σ uniformly in g}` is the observed
   rounded completion of the algebraic presentation `(G, y_G)` (`FunctionObject.pres`,
   `FunctionObject.observed`). It is searchable (`FunctionObject.isSearchable`).
 * **The graph of an ideal.** `R_I(n, m) ⇔ ∃g ∈ I. (n, m) ∈ g` (`FunctionObject.graph`,
   `FunctionObject.mem_graph`). Directedness of `I` makes `R_I` functional
   (`FunctionObject.graph_functional`): two witnesses lie in a common graph of `I`.
-* **Proposition 6.1, first part.** `I ↦ R_I` is an isomorphism of Ω-categories from the
+* **Proposition 30.1, first part.** `I ↦ R_I` is an isomorphism of Ω-categories from the
   underlying dcpo of `F` onto the Ω-partial maps `N ⇀ N` ordered by graph inclusion
   (`FunctionObject.partialMaps`, `FunctionObject.graphIso`). Its inverse sends a partial graph `R`
   to its finite subgraphs (`FunctionObject.subgraphs`, `FunctionObject.mem_subgraphs`): these
@@ -271,7 +271,7 @@ theorem isSearchable (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ))
     ⟨(isPositiveBasis 𝒩 hD hbot hN).overt, (isPositiveBasis 𝒩 hD hbot hN).classified⟩
 
 variable (σ) in
-/-- **The function object** (6.1): `F = Idl(G)` with the Scott opens whose traces on the
+/-- **The function object** (30.1): `F = Idl(G)` with the Scott opens whose traces on the
 principal ideals `↓g` are `Σ`-valued, uniformly in `g`. -/
 abbrev observed (hD : IsDominance ρ σ) : ObservedDcpo ρ σ where
   dcpo := (pres ρ 𝒩).completion
@@ -279,7 +279,7 @@ abbrev observed (hD : IsDominance ρ σ) : ObservedDcpo ρ σ where
   isObservation := (pres ρ 𝒩).obs_isObservation hD
   scott _ U hU := (((pres ρ 𝒩).factors_obs_iff U).mp hU).1
 
-/-- `F` is the observed rounded completion of `(G, y_G)` (Lemma 4.39). -/
+/-- `F` is the observed rounded completion of `(G, y_G)` (Lemma 19.7). -/
 theorem observed_eq (hD : IsDominance ρ σ) : observed σ 𝒩 hD = (pres ρ 𝒩).observed hD := rfl
 
 theorem pres_locus : (pres ρ 𝒩).locus = ⊤ :=
@@ -348,7 +348,7 @@ theorem graph_functional (I : T ⟶ carrier ρ 𝒩) : IsFunctional ρ 𝒩 (I �
     (by simpa only [Category.id_comp] using hqc) (by simp only [Category.assoc, hpq])
   simpa only [Category.assoc] using k
 
-/-! ### Proposition 6.1: partial maps -/
+/-! ### Proposition 30.1: partial maps -/
 
 variable (ρ) in
 /-- **The Ω-partial maps `N ⇀ N`**, as functional relations ordered by graph inclusion. -/
@@ -471,7 +471,7 @@ def graphArrow : carrier ρ 𝒩 ⟶ (partialMaps ρ 𝒩).carrier :=
   Subobject.factorThru_arrow _ _ _
 
 variable (ρ) in
-/-- **Proposition 6.1**: the underlying dcpo of `F` is isomorphic to the Ω-partial maps
+/-- **Proposition 30.1**: the underlying dcpo of `F` is isomorphic to the Ω-partial maps
 `N ⇀ N` ordered by graph inclusion, by `I ↦ R_I`, with inverse `R ↦ {g | g ⊆ R}`. -/
 def graphIso : (pres ρ 𝒩).rounded ≅ partialMaps ρ 𝒩 where
   hom := OmegaFunctor.ofArrow (graphArrow 𝒩) fun T I J hIJ =>
@@ -544,7 +544,7 @@ theorem mem_graph_sup (K : T ⟶ (Ideal.obj (pres ρ 𝒩).rounded).carrier) (p 
         by rwa [Category.id_comp]⟩)
     simpa only [Category.assoc] using k
 
-/-! ### The finite graph tests and formula (6.3) -/
+/-! ### The finite graph tests and formula (30.3) -/
 
 /-- `{(I, g) | g ∈ I}`. -/
 private def deltaFamily (ρ : SubobjectRepresentableBy Ω) (𝒩 : NumeralObject C) :
@@ -604,7 +604,7 @@ theorem delta_mem_obs (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ)
     rw [e]
     exact admissible_pullback ρ σ _ (admissible_obj_matrix 𝒩 hD hbot)
 
-/-- **Formula (6.3).** Every observation `U` of `F` satisfies `U(I) ⇔ ∃g [I(g) ∧ S_U(g)]`, where
+/-- **Formula (30.3).** Every observation `U` of `F` satisfies `U(I) ⇔ ∃g [I(g) ∧ S_U(g)]`, where
 `S_U(g) = U(↓g)`. -/
 theorem mem_obs_iff {U : Γ ⟶ (Upper.obj (pres ρ 𝒩).rounded).carrier}
     (hU : ((pres ρ 𝒩).obs σ).Factors U) (I : Γ ⟶ carrier ρ 𝒩) :
@@ -613,7 +613,7 @@ theorem mem_obs_iff {U : Γ ⟶ (Upper.obj (pres ρ 𝒩).rounded).carrier}
         Upper.Mem (pres ρ 𝒩).rounded (g ≫ (pres ρ 𝒩).basic.arrow) (e ≫ U)) :=
   ApproximationPresentation.mem_obs_iff_basic hU I
 
-/-- Formula (6.3): `S_U(g) = U(↓g)` is `Σ`-valued. -/
+/-- Formula (30.3): `S_U(g) = U(↓g)` is `Σ`-valued. -/
 theorem trace_sigma {U : Γ ⟶ (Upper.obj (pres ρ 𝒩).rounded).carrier}
     (hU : ((pres ρ 𝒩).obs σ).Factors U) :
     (Positive.uppers σ (FiniteGraph.obj ρ 𝒩)).Factors (U ≫ (pres ρ 𝒩).traceMap.arrow) :=

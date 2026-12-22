@@ -2,7 +2,7 @@ import EffectiveDomainTheory.AlgebraElgot
 import EffectiveDomainTheory.LiftedAlgebras
 
 /-!
-# Sums of observed dcpos and their effective points (Theorem 6.20, semantic comparison)
+# Sums of observed dcpos and their effective points (Theorem 34.10, semantic comparison)
 
 The equations `X → (Y + X)⊥` to which the semantic comparison applies have a disjoint sum of
 observed dcpos in their target. We construct it and show that the comparison functor
@@ -10,7 +10,7 @@ observed dcpos in their target. We construct it and show that the comparison fun
 
 * **Every ideal is admitted for the dominance `Ω`** (`FullIdeals.inclIso`), so dcpos are the
   algebras of `J_Ω` (`FullIdeals.full`, `FullIdeals.ofFull`), and a map of `J_Ω`-algebras is a
-  Scott-continuous map (`FullIdeals.scottOf`). The disjoint sum of Lemma 6.16, for `J_Ω`, is
+  Scott-continuous map (`FullIdeals.scottOf`). The disjoint sum of Lemma 34.6, for `J_Ω`, is
   therefore the disjoint sum of dcpos (`FullIdeals.sumDcpo`).
 * **Observations.** An upper predicate on `D + E` is determined by its restrictions, and every pair
   of upper predicates is the pair of restrictions of one (`OmegaCat.IsDisjointSum.upper_ext`,

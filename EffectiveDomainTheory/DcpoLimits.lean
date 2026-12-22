@@ -2,10 +2,10 @@ import EffectiveDomainTheory.DcpoProducts
 import EffectiveDomainTheory.AdmittedProducts
 
 /-!
-# Terminal object and equalizers of internal dcpos (used in Proposition 4.19)
+# Terminal object and equalizers of internal dcpos (used in Proposition 15.5)
 
 The one-object Ω-category is a dcpo: the unique map `Idl 1 → 1` is a retraction of Yoneda,
-which by the recognition theorem of §3 makes it an algebra.
+which by the recognition theorem of §§7–9 makes it an algebra.
 
 An equalizer of Scott-continuous maps `f, g : D → E` is the subobject `K = {x | f x = g x}`
 with the induced Ω-order. It is closed under internal directed suprema: for an ideal `I`

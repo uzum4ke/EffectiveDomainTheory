@@ -4,7 +4,7 @@ A Lean 4 formalization of Conor Sheridan's *Synthetic Computability via Effectiv
 
 ## Status
 
-The completed ledger covers Part I of *Synthetic Algorithmic Information and Randomness*. The standalone *Synthetic Computability via Effective Domain Theory* reorganizes that development and adds results in the effective topos. Theorems A and B have close Lean counterparts. Theorem C currently formalizes the projective route. The [formalization plan](docs/formalization-plan.md) tracks the arbitrary-cover quotient and the separate modest-target construction.
+The completed ledger covers Part I of *Synthetic Algorithmic Information and Randomness*. The standalone *Synthetic Computability via Effective Domain Theory* reorganizes that development and adds results in the effective topos. The [index](docs/standalone-index.md) maps each of its numbered statements and displays to the Lean declarations that prove it, and names the milestone that closes each open row. Theorems A and B have close Lean counterparts. Theorem C is formalized on projective covers and, through covered spans, on arbitrary covers. The [formalization plan](docs/formalization-plan.md) tracks the remaining work, including the modest-target construction. Module docstrings cite the standalone's numbering, except in the modules listed as Extensions in the index.
 
 ## Sources
 
@@ -12,7 +12,7 @@ Both manuscripts are dated 20 October 2026, so the source revisions below are wh
 
 | Manuscript | Source revision | Lean map |
 | --- | --- | --- |
-| *Synthetic Computability via Effective Domain Theory* (standalone) | LaTeX source with SHA-256 `ad62fd3aa1fd7cec208146521e761fd6a016fe6d99c9da8b004d4513b011cf09`: [PDF](docs/manuscript/Synthetic_Computability_via_Effective_Domain_Theory.pdf), [LaTeX](docs/manuscript/Synthetic_Computability_via_Effective_Domain_Theory.tex) | [formalization plan](docs/formalization-plan.md) |
+| *Synthetic Computability via Effective Domain Theory* (standalone) | LaTeX source with SHA-256 `ad62fd3aa1fd7cec208146521e761fd6a016fe6d99c9da8b004d4513b011cf09`: [PDF](docs/manuscript/Synthetic_Computability_via_Effective_Domain_Theory.pdf), [LaTeX](docs/manuscript/Synthetic_Computability_via_Effective_Domain_Theory.tex) | [index](docs/standalone-index.md), [formalization plan](docs/formalization-plan.md) |
 | *Synthetic Algorithmic Information and Randomness*, Part I | The [PDF](https://github.com/uzum4ke/EffectiveDomainTheory/blob/6c36b558fadbc3654e580068719c29440028603d/docs/manuscript/Synthetic_Algorithmic_Probability_and_Randomness.pdf) at commit `6c36b55` | [Part I ledger](https://github.com/uzum4ke/EffectiveDomainTheory/blob/6c36b558fadbc3654e580068719c29440028603d/docs/part-i-formalization-plan.md) |
 
 ## Building

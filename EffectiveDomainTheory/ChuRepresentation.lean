@@ -4,7 +4,7 @@ import EffectiveDomainTheory.ObservationComparison
 import EffectiveDomainTheory.AbstractRice
 
 /-!
-# Separation and the Chu representation (§6.2.2, Theorem 6.5)
+# Separation and the Chu representation (§31.2, Theorem 31.3)
 
 **`Chu(E, Σ)`.** An object is a pairing `e : P × O → Σ`; a morphism
 `(P, O, e) → (Q, V, d)` is a pair `f : P → Q`, `g : V → O` with `d(f(p), v) = e(p, g(v))`, that
@@ -13,28 +13,28 @@ subobject of `Q^P × O^V` on the pairs satisfying the equation (`ChuSpace.homLoc
 of families (`ChuSpace.compPairs`, `ChuSpace.homComp`) makes `Chu(E, Σ)` an `E`-enriched category.
 
 **The representation.** `D ↦ (P_D, O_D, Obs_D)` is a functor from observed dcpos to
-`Chu(E, Σ)`, sending `F` to `(PF, F*)` (`chuFunctor`); the Chu condition is Proposition 4.17. On
+`Chu(E, Σ)`, sending `F` to `(PF, F*)` (`chuFunctor`); the Chu condition is Proposition 15.2. On
 hom-objects it is `chuHom : EDcpoΣ(D, E) → Chu(E, Σ)(D, E)`, built from the families
 `F ↦ (PF, F*)`; it preserves enriched composition and identities (`homComp_chuHom`,
 `homName_id_chuHom`).
 
 **Separation.** For a searchable presentation `(B, r)` the basic points `β_D(b) = r(b)` are
-effective, observations of `D_r` are determined by their traces on them (Proposition 4.37), so
+effective, observations of `D_r` are determined by their traces on them (Proposition 19.5), so
 `R_D : O_D → Σ^{P_D}` is monic (`ApproximationPresentation.restrictObs_mono`). This uses
 generalized effective points only, never global points of `E`.
 
-**Theorem 6.5.** Let `SearchΣ(E)` be the full subcategory of observed dcpos isomorphic to rounded
+**Theorem 31.3.** Let `SearchΣ(E)` be the full subcategory of observed dcpos isomorphic to rounded
 completions of searchable presentations (`ObservedDcpo.IsSearchable`, `ObservedDcpo.SearchCat`).
 * Sufficiency: from a family of Chu morphisms `(f, g)` the matrix
   `m(b, c) = Obs_E(f β_D(b), δ_c)` (`rowFamily`) is rounded in its source variable
-  (`rowFamily_rounded`), because by the Chu condition it is the trace of `g(δ_c)`; Theorem 4.46
+  (`rowFamily_rounded`), because by the Chu condition it is the trace of `g(δ_c)`; Theorem 20.1
   turns it into a family of effective maps (`chuExtension`) whose restriction to effective points
   is `f` (`valueAt_chuExtension`). Isomorphisms `D ≅ D_r`, `E ≅ E_s` are handled by Chu pre- and
   postcomposition (`ChuSpace.prePost`, `chuExtend`).
 * Uniqueness of `F`: families agreeing on effective points agree on basic points, hence are equal
   (`family_ext_basic`, `family_ext_points`, `eq_of_ptMap_eq`).
 * `g = F*`: since `R_D` is monic (`gval_eq_comapAt`, `eq_obsMap_of_square`).
-* The square (6.6) is the Chu condition (`square_iff`); the extension criterion is
+* The square (31.2) is the Chu condition (`square_iff`); the extension criterion is
   `extends_iff`.
 * Enriched full faithfulness: `chuHom D E` is an isomorphism (`isIso_chuHom`), and the ordinary
   functor `SearchΣ(E) → Chu(E, Σ)` is fully faithful (`searchChuFullyFaithful`).
@@ -279,7 +279,7 @@ abbrev ptMap' {D E : ObservedDcpo ρ σ} (F : D ⟶ E) :
     ((underlying D).points : C) ⟶ ((underlying E).points : C) :=
   pointsFunctor.map F
 
-/-- Proposition 4.17 for observed dcpos. -/
+/-- Proposition 15.2 for observed dcpos. -/
 theorem observe_ptMap {D E : ObservedDcpo ρ σ} (F : D ⟶ E) (V : T ⟶ (E.obs : C))
     (x : T ⟶ ((underlying D).points : C)) :
     lift V (x ≫ ptMap' F) ≫ observe σ E.dcpo.A E.obs =
@@ -289,7 +289,7 @@ theorem observe_ptMap {D E : ObservedDcpo ρ σ} (F : D ⟶ E) (V : T ⟶ (E.obs
 
 variable (ρ σ) in
 /-- **The Chu representation** `D ↦ (P_D, O_D, Obs_D)`, `F ↦ (PF, F*)`. The Chu condition is
-Proposition 4.17: `Obs_E(PF(x), V) = Obs_D(x, F*V)`. -/
+Proposition 15.2: `Obs_E(PF(x), V) = Obs_D(x, F*V)`. -/
 @[simps] def chuFunctor : ObservedDcpo ρ σ ⥤ ChuSpace C σ where
   obj := toChu
   map {D E} F := ChuSpace.Hom.mk' (ptMap' F) (obsMap F) fun _ x V => by
@@ -331,7 +331,7 @@ theorem observe_eq_iff (U : Γ ⟶ (O : C)) (x : Γ ⟶ (points σ P O : C)) (U'
 
 end Points
 
-/-! ## Separation (§6.2.2) -/
+/-! ## Separation (§31.2) -/
 
 namespace ApproximationPresentation
 
@@ -339,7 +339,7 @@ open Points ObservedDcpo ObservedPreorder
 
 variable {hD : IsDominance ρ σ} {R : ApproximationPresentation ρ}
 
-/-- **Proposition 4.37**, pointwise: an observation of `D_r` holds at `I` exactly when it holds
+/-- **Proposition 19.5**, pointwise: an observation of `D_r` holds at `I` exactly when it holds
 at some basic point `r(b)` with `b ∈ I`. -/
 theorem mem_obs_iff_basic {U : Γ ⟶ (Upper.obj R.rounded).carrier} (hU : (R.obs σ).Factors U)
     (I : Γ ⟶ R.rounded.carrier) :
@@ -364,7 +364,7 @@ theorem mem_of_basic {U : Γ ⟶ (Upper.obj R.rounded).carrier} {b : Γ ⟶ R.B.
   Upper.upper R.rounded (R.basic_le hb) h
 
 /-- Observations of `D_r` are determined by their traces on basic points
-(Proposition 4.37). -/
+(Proposition 19.5). -/
 theorem obs_ext {U U' : Γ ⟶ (R.obs σ : C)}
     (h : ∀ ⦃T : C⦄ (e : T ⟶ Γ) (b : T ⟶ R.B.carrier),
       Upper.Mem R.rounded (b ≫ R.basic.arrow) (e ≫ U ≫ (R.obs σ).arrow) ↔
@@ -393,7 +393,7 @@ is defined because the approximation relation is `Σ`-valued. -/
   congrArg OmegaFunctor.arrow (R.basicPoint_ptIncl hD hR)
 
 /-- **`R_D` is monic** for searchable `D`: an observation is determined by its composite with
-`β_D` (Proposition 4.37). This is separation by a family of generalized effective points; it
+`β_D` (Proposition 19.5). This is separation by a family of generalized effective points; it
 does not use global points. -/
 theorem restrictObs_mono (hR : R.IsSearchable σ) :
     Mono (restrictObs (underlying (R.observedCompletion hD))) := by
@@ -438,7 +438,7 @@ theorem mem_coordObs (hR : R.IsSearchable σ) (c : Γ ⟶ R.B.carrier) (I : Γ �
 
 end ApproximationPresentation
 
-/-! ## The extension of a Chu morphism (proof of Theorem 6.5) -/
+/-! ## The extension of a Chu morphism (proof of Theorem 31.3) -/
 
 namespace ApproximationPresentation
 
@@ -510,7 +510,7 @@ theorem mem_row_iff (γ : T ⟶ Γ) (b : T ⟶ R.B.carrier) (c : T ⟶ S.B.carri
       exact hm
 
 variable (h) in
-/-- The rows `m_γ(b) = f_γ(β_D(b))` of the matrix (6.7), as rounded ideals of `C`. -/
+/-- The rows `m_γ(b) = f_γ(β_D(b))` of the matrix (31.3), as rounded ideals of `C`. -/
 abbrev row (γ : T ⟶ Γ) (b : T ⟶ R.B.carrier) : T ⟶ S.rounded.carrier :=
   fval h γ (b ≫ (R.basicPoint hD hR).arrow) ≫ (underlying (S.observedCompletion hD)).points.arrow
 
@@ -576,7 +576,7 @@ theorem rowCode_monotone :
   exact Upper.upper R.rounded (R.basic.map_rel (R.B.reindex d hb)) hc
 
 include hS hh in
-/-- The matrix (6.7) as a family of monotone maps `m_γ : B → PtΣ E`, `b ↦ f_γ(β_D(b))`. -/
+/-- The matrix (31.3) as a family of monotone maps `m_γ : B → PtΣ E`, `b ↦ f_γ(β_D(b))`. -/
 def rowFamily : Γ ⟶ (functorObject R.B (ptCat (underlying (S.observedCompletion hD)))).carrier :=
   (functorLocus _ _).factorThru (rowCode hR h) (rowCode_monotone hR hS hh)
 
@@ -587,7 +587,7 @@ theorem functorValue_rowFamily (γ : T ⟶ Γ) (b : T ⟶ R.B.carrier) :
   rw [Category.assoc, rowFamily, Subobject.factorThru_arrow]
 
 /-- The matrix is rounded in its source variable: `m(b) = ⊔ {m(a) | ρ(a, b)}`, so it is the
-rounded distributor required by Theorem 4.46. -/
+rounded distributor required by Theorem 20.1. -/
 theorem rowFamily_rounded :
     (R.roundedMapLocus hD hR (S.observedCompletion hD)).Factors (rowFamily hR hS hh) := by
   refine (factors_roundedMapLocus_iff _).mpr fun T e b z => ?_
@@ -598,8 +598,8 @@ theorem rowFamily_rounded :
   rw [← Category.assoc d e, functorValue_rowFamily]
   exact Iff.rfl
 
-/-- **The extension** `F = m♯ ∘ j_r` of a family of Chu morphisms (Theorem 4.46 applied to the
-matrix (6.7)): `F(I)(c) ⇔ ∃b [I(b) ∧ m(b, c)]`. -/
+/-- **The extension** `F = m♯ ∘ j_r` of a family of Chu morphisms (Theorem 20.1 applied to the
+matrix (31.3)): `F(I)(c) ⇔ ∃b [I(b) ∧ m(b, c)]`. -/
 def chuExtension : Γ ⟶ (homObject (R.observedCompletion hD) (S.observedCompletion hD)).carrier :=
   rowFamily hR hS hh ≫ (R.mapOfMatrix hD hR (S.observedCompletion hD)).arrow
 
@@ -662,7 +662,7 @@ theorem valueAt_chuExtension (γ : T ⟶ Γ)
 end Extension
 
 /-- **Uniqueness.** Two families of effective maps out of a searchable `D_r` that agree on the
-basic points `r(b)` are equal: both are `m♯ ∘ j_r` for the same matrix (Theorem 4.46). -/
+basic points `r(b)` are equal: both are `m♯ ∘ j_r` for the same matrix (Theorem 20.1). -/
 theorem family_ext_basic (hR : R.IsSearchable σ) {E : ObservedDcpo ρ σ}
     {F F' : Γ ⟶ (homObject (R.observedCompletion hD) E).carrier}
     (h : ∀ ⦃T : C⦄ (e : T ⟶ Γ) (b : T ⟶ R.B.carrier),
@@ -849,7 +849,7 @@ theorem gval_chuCode (γ : T ⟶ (homObject D E).carrier) (V : T ⟶ (E.obs : C)
   rw [lift_snd, obsCode, Code.curry_ev, Category.assoc (lift V γ), Subobject.factorThru_arrow,
     comp_comapAt, lift_snd, lift_fst_assoc]
 
-/-- `(PF, F*)` satisfies the Chu condition (Proposition 4.17, for families). -/
+/-- `(PF, F*)` satisfies the Chu condition (Proposition 15.2, for families). -/
 theorem chuCode_factors : (ChuSpace.homLocus (toChu D) (toChu E)).Factors (chuCode D E) := by
   refine (factors_homLocus_iff _).mpr fun T e p v => ?_
   change lift (fval (chuCode D E) e p) v ≫ (toChu E).pair =
@@ -1004,7 +1004,7 @@ theorem homName_id_chuHom : homName (𝟙 D) ≫ chuHom D D = ChuSpace.name (�
 
 /-! ### `SearchΣ(E)` -/
 
-/-- **`SearchΣ(E)`** (§6): an observed dcpo is searchable when it is isomorphic to the rounded
+/-- **`SearchΣ(E)`** (Part V): an observed dcpo is searchable when it is isomorphic to the rounded
 completion `D_r` of a searchable presentation. -/
 def IsSearchable (hD : IsDominance ρ σ) : ObjectProperty (ObservedDcpo ρ σ) :=
   fun D => ∃ (R : ApproximationPresentation ρ) (_ : R.IsSearchable σ),
@@ -1021,9 +1021,9 @@ section Searchable
 
 variable {hD : IsDominance ρ σ} {R S : ApproximationPresentation ρ}
 
-/-- **Uniqueness of `F`** (Theorem 6.5): families of effective maps out of a domain isomorphic to
+/-- **Uniqueness of `F`** (Theorem 31.3): families of effective maps out of a domain isomorphic to
 a searchable `D_r` that agree on effective points are equal. They agree on the basic points, which
-determine them (Theorem 4.46). -/
+determine them (Theorem 20.1). -/
 theorem family_ext_points (hR : R.IsSearchable σ) (i : D ≅ R.observedCompletion hD)
     {F F' : Γ ⟶ (homObject D E).carrier}
     (h : ∀ ⦃T : C⦄ (e : T ⟶ Γ) (x : T ⟶ ((underlying D).points : C)),
@@ -1048,7 +1048,7 @@ theorem family_ext_points (hR : R.IsSearchable σ) (i : D ≅ R.observedCompleti
         rw [← Category.assoc, k, Category.assoc]
     _ = F' := by rw [hr, Category.comp_id]
 
-/-- **Existence** (Theorem 6.5): for `D ≅ D_r` and `E ≅ E_s` searchable, a family of Chu
+/-- **Existence** (Theorem 31.3): for `D ≅ D_r` and `E ≅ E_s` searchable, a family of Chu
 morphisms is transported to `D_r`, `E_s`, extended there (`chuExtension`), and transported
 back. -/
 def chuExtend (hR : R.IsSearchable σ) (hS : S.IsSearchable σ) (iD : D ≅ R.observedCompletion hD)
@@ -1074,7 +1074,7 @@ theorem valueAt_chuExtend (hR : R.IsSearchable σ) (hS : S.IsSearchable σ)
     Category.assoc, Category.assoc, ← ptMap'_arrow, ← Category.assoc (ptMap' iE.hom),
     ← ptMap'_comp, iE.hom_inv_id, ptMap'_id, Category.id_comp]
 
-/-- **Theorem 6.5, enriched full faithfulness.** For `D` and `E` isomorphic to searchable
+/-- **Theorem 31.3, enriched full faithfulness.** For `D` and `E` isomorphic to searchable
 rounded completions, `F ↦ (PF, F*)` is an isomorphism of hom-objects of `E`,
 `EDcpoΣ(D, E) ≅ Chu(E, Σ)((P_D, O_D, Obs_D), (P_E, O_E, Obs_E))`. -/
 theorem isIso_chuHom (hR : R.IsSearchable σ) (hS : S.IsSearchable σ)
@@ -1108,7 +1108,7 @@ theorem isIso_chuHom_of_searchable (hDs : IsSearchable hD D) (hEs : IsSearchable
   obtain ⟨S, hS, ⟨iE⟩⟩ := hEs
   exact isIso_chuHom hR hS iD iE
 
-/-- **(6.6) is the Chu condition**: `R_D ∘ g = Σ^f ∘ R_E` exactly when
+/-- **(31.2) is the Chu condition**: `R_D ∘ g = Σ^f ∘ R_E` exactly when
 `Obs_E(f(p), v) = Obs_D(p, g(v))`. -/
 theorem square_iff (f : ((underlying D).points : C) ⟶ ((underlying E).points : C))
     (g : (E.obs : C) ⟶ (D.obs : C)) :
@@ -1134,7 +1134,7 @@ theorem square_iff (f : ((underlying D).points : C) ⟶ ((underlying E).points :
     rw [← Category.assoc e g, ← Category.assoc e (ObservedPreorder.restrictObs (underlying E))]
     exact e3.trans (e4.symm.trans (e1.symm.trans e2.symm))
 
-/-- **Theorem 6.5: `F` is unique.** An effective map out of a searchable domain is determined
+/-- **Theorem 31.3: `F` is unique.** An effective map out of a searchable domain is determined
 by its restriction to effective points. -/
 theorem eq_of_ptMap_eq (hDs : IsSearchable hD D) {F F' : D ⟶ E} (h : ptMap' F = ptMap' F') :
     F = F' := by
@@ -1145,7 +1145,7 @@ theorem eq_of_ptMap_eq (hDs : IsSearchable hD D) {F F' : D ⟶ E} (h : ptMap' F 
   rw [valueAt_homName, valueAt_homName, Category.assoc, Category.assoc, ← ptMap'_arrow,
     ← ptMap'_arrow, h]
 
-/-- **Theorem 6.5: `g` is unique, and `g = F*`.** -/
+/-- **Theorem 31.3: `g` is unique, and `g = F*`.** -/
 theorem eq_obsMap_of_square (hDs : IsSearchable hD D) (F : D ⟶ E)
     {g : (E.obs : C) ⟶ (D.obs : C)}
     (hsq : g ≫ ObservedPreorder.restrictObs (underlying D) =
@@ -1164,9 +1164,9 @@ theorem chuMap_surjective (hDs : IsSearchable hD D) (hEs : IsSearchable hD E)
   refine ⟨homOfName (ChuSpace.name φ ≫ inv (chuHom D E)), ChuSpace.name_injective ?_⟩
   rw [name_chuMap, homName_homOfName, Category.assoc, IsIso.inv_hom_id, Category.comp_id]
 
-/-- **Theorem 6.5 (intrinsic extension criterion).** For searchable `D` and `E`, a morphism
+/-- **Theorem 31.3 (intrinsic extension criterion).** For searchable `D` and `E`, a morphism
 `f : P_D → P_E` extends to an effective Scott-continuous map `F : D → E` if and only if some
-`g : O_E → O_D` makes (6.6) commute. -/
+`g : O_E → O_D` makes (31.2) commute. -/
 theorem extends_iff (hDs : IsSearchable hD D) (hEs : IsSearchable hD E)
     (f : ((underlying D).points : C) ⟶ ((underlying E).points : C)) :
     (∃ F : D ⟶ E, ptMap' F = f) ↔ ∃ g : (E.obs : C) ⟶ (D.obs : C),
@@ -1193,7 +1193,7 @@ instance : (searchChuFunctor hD).Faithful where
     ObjectProperty.hom_ext _ (eq_of_ptMap_eq X.property (congrArg ChuSpace.Hom.f h))
 
 variable (hD) in
-/-- **Theorem 6.5: `D ↦ (P_D, O_D, Obs_D)` is fully faithful** from `SearchΣ(E)` to
+/-- **Theorem 31.3: `D ↦ (P_D, O_D, Obs_D)` is fully faithful** from `SearchΣ(E)` to
 `Chu(E, Σ)`; on hom-objects it is the isomorphism `isIso_chuHom`. -/
 def searchChuFullyFaithful : (searchChuFunctor hD).FullyFaithful :=
   .ofFullyFaithful _

@@ -3,7 +3,7 @@ import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Pseudo
 
 /-!
-# Indexed categories over `E` (§6.4.1, Proposition 6.10)
+# Indexed categories over `E` (§33.2, Proposition 33.3)
 
 Slice pullback makes `S ↦ E/S` an indexed category: a pseudofunctor `Eᵒᵖ → Cat` whose identity
 and composition constraints are the canonical isomorphisms `𝟙* ≅ id` and `(v u)* ≅ v* u*` of

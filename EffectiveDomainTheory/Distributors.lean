@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.OmegaEnrichment
 
 /-!
-# Ω-distributors (§3.1)
+# Ω-distributors (§7)
 
 The matrix of Φ : P ↛ Q takes its target coordinate first: Φ(q,p).
 Composition is the regular existential image of the tensor of the two

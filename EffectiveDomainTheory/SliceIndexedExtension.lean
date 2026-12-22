@@ -2,12 +2,12 @@ import EffectiveDomainTheory.SliceIndexedLift
 import EffectiveDomainTheory.ChuRepresentation
 
 /-!
-# The extension theorem under reindexing (§6.4.1, Proposition 6.10)
+# The extension theorem under reindexing (§33.2, Proposition 33.3)
 
-The extension theorem (Theorem 6.5) commutes with the comparison isomorphisms
+The extension theorem (Theorem 31.3) commutes with the comparison isomorphisms
 `u* P_S D ≅ P_T(u* D)` and `u* O_S D ≅ O_T(u* D)`.
 
-As in the proof of Proposition 6.10, the argument is applied to the presentations from which
+As in the proof of Proposition 33.3, the argument is applied to the presentations from which
 the extension is built. A searchable presentation `(B, r)` over `S` is carried to the
 presentation `(u* B, u* r)` over `T` (`presObj`), with `u* r` read through
 `u* Idl_S(B) ≅ Idl_T(u* B)`:
@@ -22,8 +22,8 @@ presentation `(u* B, u* r)` over `T` (`presObj`), with `u* r` read through
 
 Hence `u*` preserves searchable effective domains (`isSearchable_observedObj`). For searchable
 `D`, `E` over `S`:
-* a pair `(f, g)` making (6.6) commute over `S` is carried by the comparisons to a pair making
-  (6.6) commute over `T` (`square_comparison`);
+* a pair `(f, g)` making (31.2) commute over `S` is carried by the comparisons to a pair making
+  (31.2) commute over `T` (`square_comparison`);
 * the extension of the transported point map is the reindexed extension `u* F`
   (`extension_comparison`), and its transpose is `(u* F)* = u*(F*)` (`obsMap_observedMap`).
 -/
@@ -334,8 +334,8 @@ theorem ptMap_observedMap (F : D ⟶ E) : ptMap' (observedMap u F) = ptTransport
 theorem obsMap_observedMap (F : D ⟶ E) : obsMap (observedMap u F) = obsTransport u (obsMap F) := by
   rw [obsTransport, obsIsoD_natural, Iso.inv_hom_id_assoc]
 
-/-- **The extension criterion commutes with the comparisons**: if `(f, g)` makes (6.6)
-commute over `S`, then the transported pair makes (6.6) commute over `T`. -/
+/-- **The extension criterion commutes with the comparisons**: if `(f, g)` makes (31.2)
+commute over `S`, then the transported pair makes (31.2) commute over `T`. -/
 theorem square_comparison (hDs : IsSearchable (isDominance hD S) D)
     (hEs : IsSearchable (isDominance hD S) E)
     {f : ((underlying D).points : Over S) ⟶ ((underlying E).points : Over S)}

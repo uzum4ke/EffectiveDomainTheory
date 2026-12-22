@@ -4,6 +4,12 @@ import EffectiveDomainTheory.Approximation
 /-!
 # Dcpos in Set and a noncontinuous effective dcpo (Example 4.25)
 
+This file works in the model in sets, which the standalone manuscript, *Synthetic Computability via
+Effective Domain Theory*, does not use. It is an extension (see the Extensions section of
+`docs/standalone-index.md`), and its numbers refer to the earlier manuscript *Synthetic Algorithmic
+Information and Randomness*. The standalone's Example 16.6 states the corresponding example in
+`Eff`.
+
 In the Set model a subobject contains a map exactly when it contains each of its values. So a
 partial order on a set, read through its characteristic map, is an Ω-category whose relation
 holds pointwise. If every nonempty directed subset has a supremum, the map sending an internal

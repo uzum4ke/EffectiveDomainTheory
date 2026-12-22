@@ -4,18 +4,18 @@ import EffectiveDomainTheory.ProjectiveExtraction
 import EffectiveDomainTheory.RecursionWitnesses
 
 /-!
-# The numerical cover is a regular epimorphism (Proposition 7.17, §7.4.1)
+# The numerical cover is a regular epimorphism (Proposition 41.1, §41.1)
 
-Proposition 7.17: "The map `q` is a regular epimorphism." The proof in the manuscript: "Cover `PC`
+Proposition 41.1: "The map `q` is a regular epimorphism." The proof in the manuscript: "Cover `PC`
 by a partitioned assembly `P`. Its point-membership predicate on `P × G` is `Σ`-classified. Lift it
-through the stream cover on this projective source, obtaining a total recursive stream evaluator
+through the stream cover on this projective source, obtaining a total computable stream evaluator
 on names. Given a parameter name `a` and input `n`, search the enumerated finite graphs and their
 hit stages until a graph containing a pair `(n, m)` is found, then return `m`. The ideal properties
 ensure functionality; the resulting function has exactly the graph represented by the parameter
 point. This search is compiled uniformly from `a`, giving a tracked map `P → N` whose composite with
 `q` is the cover `P ↠ PC`."
 
-§7.4.1 spells out the witnesses with a recursive enumeration `ν : N ↠ G`: the program produced from
+§41.1 spells out the witnesses with a computable enumeration `ν : N ↠ G`: the program produced from
 a point name `a` checks pairs `(l, k)` and returns `m` when `θ(a, ν(l), k) = 1` and
 `(n, m) ∈ ν(l)`. This file makes each step:
 
@@ -25,7 +25,7 @@ a point name `a` checks pairs `(l, k)` and returns `m` when `θ(a, ν(l), k) = 1
   * `exists_decision`: a decidable predicate is decided by a tracked bit function.
   * `IsNumerical.exists_search`: first-hit search with output, with its exact domain (the
     `IsNumerical.halt` guard makes the absence of a hit diverge).
-* `graphEnum = ν : N ↠ G` (the list enumeration of §6.1), and `exists_graphDecision`: the
+* `graphEnum = ν : N ↠ G` (the list enumeration of §30), and `exists_graphDecision`: the
   recursive test `(n, m) ∈ ν(l)`.
 * `exists_memberStream`: **the stream evaluator on names**, `θ(v, l)` with hits exactly
   `ν(l) ∈ c(v)`.
@@ -33,7 +33,7 @@ a point name `a` checks pairs `(l, k)` and returns `m` when `θ(a, ν(l), k) = 1
   `found_functional`: **the ideal properties give functionality**.
 * `exists_programFamily`: **the search compiled uniformly from the name**, a tracked map
   `f : P → N` with `q ∘ f = c`.
-* `isRegularEpi_programCover`: **Proposition 7.17**, `q : N ↠ PC`.
+* `isRegularEpi_programCover`: **Proposition 41.1**, `q : N ↠ PC`.
 -/
 
 noncomputable section
@@ -226,7 +226,7 @@ end IsNumerical
 variable {p : RelativePCA ℕ} {o : Registers.Syntax}
 
 variable (p) in
-/-- **The enumeration `ν : N ↠ G`** of the finite partial graphs by lists (§6.1). -/
+/-- **The enumeration `ν : N ↠ G`** of the finite partial graphs by lists (§30). -/
 def graphEnum : (modelNumerals.{0, v} p).N ⟶
     (FiniteGraph.obj truthRepresentation (modelNumerals.{0, v} p)).carrier :=
   FiniteGraph.enumerate truthRepresentation _
@@ -277,7 +277,7 @@ def GraphDecision (δ : (ℕ × ℕ) × ℕ → Bool) : Prop :=
       ∀ w, δ (((α w).down, (β w).down), (γ w).down) = true
 
 variable (p) in
-/-- **The recursive test `(n, m) ∈ ν(l)`** of §7.4.1: finite graph membership is decided by a
+/-- **The recursive test `(n, m) ∈ ν(l)`** of §41.1: finite graph membership is decided by a
 total recursive function of the codes. -/
 theorem exists_graphDecision : ∃ δ : (ℕ × ℕ) × ℕ → Bool, Tracked p δ ∧ GraphDecision.{v} p δ := by
   obtain ⟨d, hd⟩ := exists_decision (X := triples.{v} p)
@@ -297,7 +297,7 @@ theorem exists_graphDecision : ∃ δ : (ℕ × ℕ) × ℕ → Bool, Tracked p 
 
 variable (R : RegisterRealization p o)
 
-/-- **Point membership of `PC` is `Σ`-classified**: `PtΣ(F) = F ×_{Ω^G} Σ^G` (Theorem 4.41). -/
+/-- **Point membership of `PC` is `Σ`-classified**: `PtΣ(F) = F ×_{Ω^G} Σ^G` (Theorem 19.9). -/
 theorem semidecidable_memberFamily {Γ : RealizabilityObject.{0, v} p} (c : Γ ⟶ PC.{v} R) :
     Semidecidable p ((pres truthRepresentation (modelNumerals.{0, v} p)).memberFamily
       (c ≫ (pts (observed (sigmaTruth.{0, v} p) (modelNumerals.{0, v} p)
@@ -323,7 +323,7 @@ def MemberStream (c : Assembly.quotientObject V ⟶ PC.{v} R)
         (Assembly.quotientMap x ≫ c ≫ (pts (observed (sigmaTruth.{0, v} p)
           (modelNumerals.{0, v} p) R.numerical.modelPrinciples.dominance)).arrow)
 
-/-- **The stream evaluator on names** (Proposition 7.17): the point-membership predicate on
+/-- **The stream evaluator on names** (Proposition 41.1): the point-membership predicate on
 `P × G`, pulled back along `ν`, lifted through the stream cover on the projective source. -/
 theorem exists_memberStream (c : Assembly.quotientObject V ⟶ PC.{v} R) :
     ∃ θ : Assembly.product V (numerals.{0, v} p) ⟶ streams.{0, v} p, MemberStream R c θ := by
@@ -350,7 +350,7 @@ variable {R} {c : Assembly.quotientObject V ⟶ PC.{v} R}
   {θ : Assembly.product V (numerals.{0, v} p) ⟶ streams.{0, v} p} {δ : (ℕ × ℕ) × ℕ → Bool}
 
 variable (θ δ) in
-/-- **What the search of §7.4.1 finds**: an enumerated graph `ν(l)` with a hit `θ(v, l, k) = 1`
+/-- **What the search of §41.1 finds**: an enumerated graph `ν(l)` with a hit `θ(v, l, k) = 1`
 containing `(n, m)`. -/
 def Found (x : V) (n m : ℕ) : Prop :=
   ∃ l k, streamBits p (θ (x, ULift.up l)) k = true ∧ δ ((n, m), l) = true
@@ -407,7 +407,7 @@ theorem found_iff_mem_graph (hθ : MemberStream R c θ) (hδ : GraphDecision.{v}
       exact k2
 
 omit [Assembly.IsPartitioned V] in
-/-- **Functionality** (Proposition 7.17: "The ideal properties ensure functionality"): two
+/-- **Functionality** (Proposition 41.1: "The ideal properties ensure functionality"): two
 discoveries at the same input return the same value. -/
 theorem found_functional (hθ : MemberStream R c θ) (hδ : GraphDecision.{v} p δ) {x : V} {n m m' : ℕ}
     (h : Found θ δ x n m) (h' : Found θ δ x n m') : m = m' := by
@@ -470,7 +470,7 @@ theorem tracked_searchBits (hδ : Tracked p δ) :
   simp only [searchBits]
   cases streamBits p (θ (z.1.1, ULift.up (fstN z.2))) (sndN (sndN z.2)) <;> rfl
 
-/-- **The search program of §7.4.1**, on the name of `v` and the input `n`: the output at the first
+/-- **The search program of §41.1**, on the name of `v` and the input `n`: the output at the first
 discovery, divergence when there is none. -/
 theorem exists_searchProgram (hp : IsNumerical p) (hδ : Tracked p δ) :
     ∃ r ∈ p.permitted, ∀ (x : V) (n c' : ℕ),
@@ -532,7 +532,7 @@ theorem exists_programTracker (hθ : MemberStream R c θ) (hδt : Tracked p δ)
       exact found_functional hθ hδ hf
         (found_iff_exists_searchBits.mpr ⟨_, Nat.find_spec h, rfl⟩)
 
-/-- **The tracked map `P → N` of Proposition 7.17**: the program index of the search compiled from
+/-- **The tracked map `P → N` of Proposition 41.1**: the program index of the search compiled from
 the name of each point. -/
 theorem exists_programHom (hθ : MemberStream R c θ) (hδt : Tracked p δ)
     (hδ : GraphDecision.{v} p δ) :
@@ -652,7 +652,7 @@ theorem semidecidable_pointGraph (c : Assembly.quotientObject V ⟶ PC.{v} R) :
   exact semidecidable_pullback _ (admissible_graph_defined (modelNumerals.{0, v} p)
     R.numerical.modelPrinciples.dominance L R.numerical.modelPrinciples.bot_mem)
 
-/-! ## Proposition 7.17 -/
+/-! ## Proposition 41.1 -/
 
 section Cover
 
@@ -683,7 +683,7 @@ theorem streamClassifier_dovetail_graph (hθ : MemberStream R c θ) (hδ : Graph
 
 variable (R) in
 /-- **The search compiled uniformly from the name is a tracked map `P → N` whose composite with
-`q` is the cover** (Proposition 7.17). -/
+`q` is the cover** (Proposition 41.1). -/
 theorem exists_programFamily (c : Assembly.quotientObject V ⟶ PC.{v} R) :
     ∃ f : V ⟶ numerals.{0, v} p, numQ f ≫ programCover R = c := by
   obtain ⟨θ, hθ⟩ := exists_memberStream R c
@@ -730,7 +730,7 @@ theorem exists_programFamily (c : Assembly.quotientObject V ⟶ PC.{v} R) :
 
 end Cover
 
-/-- **Proposition 7.17.** The numerical presentation `q : N → PC` is a regular epimorphism. -/
+/-- **Proposition 41.1.** The numerical presentation `q : N → PC` is a regular epimorphism. -/
 theorem isRegularEpi_programCover : IsRegularEpi (programCover.{v} R) := by
   obtain ⟨V, _, c, hc⟩ := exists_partitioned_cover (PC.{v} R)
   obtain ⟨f, hf⟩ := exists_programFamily R c

@@ -2,7 +2,7 @@ import EffectiveDomainTheory.SlicePullback
 import EffectiveDomainTheory.Presheaves
 
 /-!
-# Internal Ω-categories under reindexing (§6.4.1)
+# Internal Ω-categories under reindexing (§33.2)
 
 Reindexing `u* : E/S → E/T` carries an internal Ω-category `P` over `S` to one over `T`: its
 hom-matrix is the reindexed matrix, so `x ≤ y` in `u* P` exactly when the corresponding
@@ -13,7 +13,7 @@ Families parametrized by `Σ_u B` correspond bijectively and order-isomorphicall
 parametrized by `B`, compatibly with change of parameter. Consequently an Ω-category of
 families cut out of a power object by a locus, such as the upper sets or the ideals of `P`,
 is carried by `u*` to the Ω-category cut out by the corresponding locus over `T`
-(`restrictIso`). This is the mechanism of the comparison isomorphisms of Proposition 6.10.
+(`restrictIso`). This is the mechanism of the comparison isomorphisms of Proposition 33.3.
 -/
 
 noncomputable section

@@ -3,7 +3,7 @@ import EffectiveDomainTheory.Dcpo
 import EffectiveDomainTheory.UpperPredicates
 
 /-!
-# Ideals, upper sets and dcpos under reindexing (§6.4.1, Proposition 6.10)
+# Ideals, upper sets and dcpos under reindexing (§33.2, Proposition 33.3)
 
 The ideals of an internal Ω-category are cut out of its power object by the bounded formula
 "lower, inhabited and directed", and the upper sets by "upper". A family over `S`

@@ -5,7 +5,7 @@ import EffectiveTopos.Topos.LogicAgreement
 import EffectiveTopos.Topos.Partiality.Domains
 
 /-!
-# Finite-hit predicates and their witnesses (§5.1, Lemma 5.3, §5.1.1)
+# Finite-hit predicates and their witnesses (§4, Lemma 4.6, §4.1)
 
 A morphism `θ : P → 2ᴺ` is a family of total binary streams. Evaluation on a name of `p` is
 uniformly tracked in `B`. This file covers the following.
@@ -15,7 +15,7 @@ uniformly tracked in `B`. This file covers the following.
 * `hitAssembly θ`: the hit assembly `H_θ = {(p, n) | θ_p(n) = 1}`, which is partitioned when
   `P` is. `hitProj_image` shows that its projection to `P` has regular image classified by
   `e θ`.
-* `support_order`: Lemma 5.3, `e θ ≤ e η ↔ Hit θ ⊆ Hit η`.
+* `support_order`: Lemma 4.6, `e θ ≤ e η ↔ Hit θ ⊆ Hit η`.
 * `hitSearch`: first-hit search, a tracked map `H_θ → H_η` over `P`. Equal supports give maps
   both ways and therefore the same classifier (`streamClassifier_eq_iff`).
 * `Presents θ Q`: the stream presentation, on the canonical partitioned cover, of a
@@ -210,7 +210,7 @@ theorem app_hitSearchCode {t a b c : A} {s : ℕ → Bool} (hc : c ∈ p.app t a
   simp [hitSearchCode, p.app_abstract, PartialCombinatoryAlgebra.evaluate,
     Part.eq_some_iff.mpr hc, search_spec p hs h]
 
-/-- Lemma 5.3, reverse direction, at the witness level: first-hit search is a tracked map of hit
+/-- Lemma 4.6, reverse direction, at the witness level: first-hit search is a tracked map of hit
 assemblies over the parameter. Support inclusion guarantees termination. -/
 def hitSearch (θ η : X ⟶ streams.{u, v} p) (h : Hit θ ⊆ Hit η) : hitAssembly θ ⟶ hitAssembly η where
   toFun xn := ⟨(xn.val.1, ULift.up (Nat.find (h ⟨xn.val.2.down, xn.property⟩))),
@@ -227,7 +227,7 @@ def hitSearch (θ η : X ⟶ streams.{u, v} p) (h : Hit θ ⊆ Hit η) : hitAsse
 theorem hitSearch_proj (θ η : X ⟶ streams.{u, v} p) (h : Hit θ ⊆ Hit η) :
     hitSearch θ η h ≫ hitProj η = hitProj θ := Assembly.Hom.ext fun _ => rfl
 
-/-- **Lemma 5.3** (support order). The statement in the manuscript is for a partitioned
+/-- **Lemma 4.6** (support order). The statement in the manuscript is for a partitioned
 assembly. This proof works for any assembly. -/
 theorem support_order (θ η : X ⟶ streams.{u, v} p) :
     streamClassifier θ ≤ streamClassifier η ↔ Hit θ ⊆ Hit η := by

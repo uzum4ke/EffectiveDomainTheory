@@ -2,15 +2,15 @@ import EffectiveDomainTheory.CountableObjects
 import EffectiveDomainTheory.OmegaCpos
 
 /-!
-# Rosolini ideals are the countable ideals (Lemmas 6.33 and 6.34)
+# Rosolini ideals are the countable ideals (Lemmas 35.3 and 35.4)
 
 * `NumeralObject.countableIdeals 𝒩 P`: the subobject `ω Idl(B)` of `Idl(B)`. An ideal `I` belongs to
   it when internally there is a map `e : N → 1 + B` whose non-dummy values have image exactly `I`.
   This is a property of the ideal (`factors_countableIdeals`).
-* **Lemma 6.33** (`ModelPrinciples.locus_eq_countableIdeals`): for an internal poset `B` with a
+* **Lemma 35.3** (`ModelPrinciples.locus_eq_countableIdeals`): for an internal poset `B` with a
   regular-epimorphic enumeration `ν : N ↠ B`, decidable equality and decidable order,
   `JΣ B = ω Idl(B)` as subobjects of `Idl(B)`.
-* **Lemma 6.34**: let `e : N → 1 + B` enumerate an inhabited directed ideal `I` of a poset with
+* **Lemma 35.4**: let `e : N → 1 + B` enumerate an inhabited directed ideal `I` of a poset with
   decidable order, and let `b₀` be a member. Then `cofinalChain` is the sequence with `b₀` at zero,
   which stays at `bₙ` if `e(n)` is a dummy, and otherwise moves to the first emitted value above
   `bₙ` and `e(n)`. It is increasing, its terms belong to `I` and it is cofinal in `I`. The sequence
@@ -165,7 +165,7 @@ abbrev countableCompletion : OmegaCat ρ :=
 
 end NumeralObject
 
-/-! ## Lemma 6.33 -/
+/-! ## Lemma 35.3 -/
 
 namespace ModelPrinciples
 
@@ -247,7 +247,7 @@ theorem isPositiveBasis : IsPositiveBasis σ P where
   overt := Overt.of_cover ν hM.overt
   classified := hM.admissible_of_decidable hle
 
-/-- **Lemma 6.33**, at a generalized ideal: an ideal in the parameter context `Γ` is admitted
+/-- **Lemma 35.3**, at a generalized ideal: an ideal in the parameter context `Γ` is admitted
 exactly when it is countable. -/
 theorem factors_locus_iff_countable (heq : Truth.IsDecidable ρ (graph (𝟙 P.carrier)))
     (I : Γ ⟶ (Ideal.obj P).carrier) :
@@ -255,14 +255,14 @@ theorem factors_locus_iff_countable (heq : Truth.IsDecidable ρ (graph (𝟙 P.c
   rw [Admitted.factors_locus_iff hM.dominance (hM.isPositiveBasis ν hle) I,
     NumeralObject.factors_countableIdeals, hM.admissible_iff_isCountableFamily ν heq]
 
-/-- **Lemma 6.33 (Rosolini ideals are the countable ideals).** Let `B` be an internal poset with a
+/-- **Lemma 35.3 (Rosolini ideals are the countable ideals).** Let `B` be an internal poset with a
 regular-epimorphic enumeration `N ↠ B`, decidable equality and decidable order. Then
 `JΣ B = ω Idl(B)` as subobjects of `Idl(B)`. -/
 theorem locus_eq_countableIdeals (heq : Truth.IsDecidable ρ (graph (𝟙 P.carrier))) :
     Admitted.locus σ P = 𝒩.countableIdeals P :=
   eq_of_holds fun _ I => hM.factors_locus_iff_countable ν hle heq I
 
-/-- **Lemma 6.33, in a parameter context**: the two subobjects pull back to the same subobject of
+/-- **Lemma 35.3, in a parameter context**: the two subobjects pull back to the same subobject of
 every context along every family of ideals. -/
 theorem pull_locus_eq (heq : Truth.IsDecidable ρ (graph (𝟙 P.carrier)))
     (I : Γ ⟶ (Ideal.obj P).carrier) :
@@ -276,7 +276,7 @@ def countableIso (heq : Truth.IsDecidable ρ (graph (𝟙 P.carrier))) :
 
 end ModelPrinciples
 
-/-! ## Lemma 6.34 -/
+/-! ## Lemma 35.4 -/
 
 namespace NumeralObject
 
@@ -383,7 +383,7 @@ theorem exists_isFirstBound (hle : Truth.IsDecidable ρ P.matrix)
     rw [Category.id_comp] at hl
     exact Truth.degenerate_of_neg hl (hFm k' s d' he' hm' hc')
 
-/-- **The sequence of Lemma 6.34**: it starts at the selected member, stays if the enumeration
+/-- **The sequence of Lemma 35.4**: it starts at the selected member, stays if the enumeration
 emits the dummy, and otherwise moves to the first emitted value above the present term and the
 value emitted. -/
 structure IsCofinalSearch (P : OmegaCat ρ) (e : 𝒩.N ⊗ Γ ⟶ 𝟙_ C ⨿ P.carrier) (b₀ : Γ ⟶ P.carrier)
@@ -529,7 +529,7 @@ theorem unique (h : IsCofinalSearch P e b₀ a) {a' : 𝒩.N ⊗ Γ ⟶ P.carrie
 
 end IsCofinalSearch
 
-/-- **Lemma 6.34, the construction**: unique choice for the least-index relation and recursion on
+/-- **Lemma 35.4, the construction**: unique choice for the least-index relation and recursion on
 `N`, with the membership in `I` carried along. -/
 theorem exists_isCofinalSearch (hle : Truth.IsDecidable ρ P.matrix)
     {e : 𝒩.N ⊗ Γ ⟶ 𝟙_ C ⨿ P.carrier} {I : Subobject (P.carrier ⊗ Γ)} (he : Enumerates e I)
@@ -628,7 +628,7 @@ variable (hle : Truth.IsDecidable ρ P.matrix) {e : 𝒩.N ⊗ Γ ⟶ 𝟙_ C �
 variable {I : Subobject (P.carrier ⊗ Γ)} (he : Enumerates e I) (hI : Ideal.IsIdeal P I)
 variable {b₀ : Γ ⟶ P.carrier} (hb : I.Factors (lift b₀ (𝟙 Γ)))
 
-/-- **Lemma 6.34 (Cofinal chains from ideal enumerations).** The increasing cofinal sequence of
+/-- **Lemma 35.4 (Cofinal chains from ideal enumerations).** The increasing cofinal sequence of
 members built from the enumeration `e` and the selected member `b₀`. -/
 def cofinalChain : 𝒩.N ⊗ Γ ⟶ P.carrier := (exists_isCofinalSearch hle he hI hb).choose
 
@@ -671,7 +671,7 @@ theorem isChainSup_yoneda {a : 𝒩.N ⊗ Γ ⟶ P.carrier} {I : Γ ⟶ (Ideal.o
     rw [← Ideal.yoneda_relates]
     simpa only [Category.assoc] using h (v ≫ s) n
 
-/-- **Lemma 6.34, for a countable ideal**: locally it has an increasing cofinal sequence of members,
+/-- **Lemma 35.4, for a countable ideal**: locally it has an increasing cofinal sequence of members,
 and it is the supremum of the principal ideals of the terms. -/
 theorem exists_cofinalChain (hle : Truth.IsDecidable ρ P.matrix) {I : Γ ⟶ (Ideal.obj P).carrier}
     (hI : (𝒩.countableIdeals P).Factors I) :

@@ -2,15 +2,15 @@ import EffectiveDomainTheory.AdmittedProducts
 import EffectiveDomainTheory.DoctrineAlgebras
 
 /-!
-# Finite products of doctrine algebras (§4.3)
+# Finite products of doctrine algebras (§13)
 
 For an ideal doctrine `D`, the product of two algebras is the product Ω-category, with the
 supremum of a selected ideal `K` of `A × B` computed by its two lower-image projections,
 `(a (D π₁ K), b (D π₂ K))`. The one-point Ω-category is the terminal algebra. These are the
 cartesian products of `Alg(D)`; for `JΣ` they are the products of `AΣ` used in
-Theorem 4.9.
+Theorem 13.2.
 
-When the doctrine is closed under products of selected ideals (Lemma 4.8 for `JΣ`), the
+When the doctrine is closed under products of selected ideals (Lemma 13.1 for `JΣ`), the
 supremum of `I × J` is `(a I, b J)`.
 -/
 

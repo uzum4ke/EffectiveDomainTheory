@@ -2,9 +2,9 @@ import EffectiveDomainTheory.FiniteOvertness
 import EffectiveDomainTheory.SearchableBases
 
 /-!
-# Finite partial graphs (§6.1)
+# Finite partial graphs (§30)
 
-§6.1 starts from "the object `G` of finite partial graphs from `N` to `N`". The manuscript
+§30 starts from "the object `G` of finite partial graphs from `N` to `N`". The manuscript
 represents a graph by a sorted list of pairs and notes that "membership, inclusion,
 compatibility, and compatible union are decidable", that `G` is overt and that its inclusion
 order is `Σ`-classified. Here the same object is described directly:

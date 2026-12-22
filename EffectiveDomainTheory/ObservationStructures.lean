@@ -2,17 +2,17 @@ import EffectiveDomainTheory.OvertFamilies
 import EffectiveDomainTheory.TruthValues
 
 /-!
-# Observation structures (§4.4: Definition 4.10, Lemma 4.11, Appendix C.6)
+# Observation structures (§14: Definition 14.1, Lemma 14.2, §14)
 
 An observation structure on an internal preorder `P` is a subobject `O ↪ Up(P)`
 containing the Σ-valued constants and closed under finite meets and unions of overt
 subfamilies. All clauses are stated for families in a variable context, so they hold
 uniformly in parameters.
 
-Following Appendix C.6, the clauses are also expressed by a bounded formula on the
+Following §14, the clauses are also expressed by a bounded formula on the
 power object `P(Up(P))`, using the internal formula `OvertΣ` of `OvertFamilies`. This
 gives the object of observation structures. The observation closure `clΣ(A)` of
-Lemma 4.11 is the internal intersection of all observation structures containing `A`,
+Lemma 14.2 is the internal intersection of all observation structures containing `A`,
 formed by universal quantification over that object. Its formation commutes with
 substitution of the parameter, which is the slice argument of C.6. A monotone map whose
 inverse image sends generators to observations sends the whole closure to observations.
@@ -109,7 +109,7 @@ theorem holds_family_comp {X : C} (g : Γ ⟶ Power (Ω := Ω) X) (d : Δ ⟶ Γ
 theorem classify_family {X : C} (g : Γ ⟶ Power (Ω := Ω) X) : classify ρ (family ρ g) = g :=
   (powerEquiv ρ X Γ).symm_apply_apply g
 
-/-- Definition 4.10, for a family `O` of upper predicates on `P` in context `J`:
+/-- Definition 14.1, for a family `O` of upper predicates on `P` in context `J`:
 the Σ-valued constants belong to `O`, and `O` is closed under finite meets and under
 unions of overt subfamilies. Every clause quantifies over further contexts. -/
 structure IsObservation (σ : Subobject Ω) (P : OmegaCat ρ)
@@ -164,7 +164,7 @@ section Locus
 
 variable (σ) (P : OmegaCat ρ)
 
-/-- The constant clause of Definition 4.10 as a predicate on `P(Up(P))`. -/
+/-- The constant clause of Definition 14.1 as a predicate on `P(Up(P))`. -/
 def constantClause : Subobject (Power (Ω := Ω) (Upper.obj P).carrier) :=
   forallOn ρ (σ : C)
     (pull (lift (fst (σ : C) _ ≫ σ.arrow ≫ Upper.constant P) (snd (σ : C) _))
@@ -182,7 +182,7 @@ def meetClause : Subobject (Power (Ω := Ω) (Upper.obj P).carrier) :=
     (pull (lift (fst _ _ ≫ Upper.meet P) (snd _ _)) (Family.universal ρ (Upper.obj P).carrier))
 
 /-- The clause for unions of overt subfamilies: for every `S ∈ P(Up(P))` with
-`S ⊆ O` and `OvertΣ(S)`, the union `⋁ S` belongs to `O` (Appendix C.6). -/
+`S ⊆ O` and `OvertΣ(S)`, the union `⋁ S` belongs to `O` (§14). -/
 def unionClause : Subobject (Power (Ω := Ω) (Upper.obj P).carrier) :=
   includesOn ρ (Power (Ω := Ω) (Upper.obj P).carrier)
     (Family.inclusionMatrix ρ (Family.universal ρ (Upper.obj P).carrier) ⊓
@@ -277,7 +277,7 @@ theorem unionClause_iff (g : J ⟶ Power (Ω := Ω) (Upper.obj P).carrier) :
     rw [(unfold e s).2]
     exact h e _ hs.1 hs.2
 
-/-- Appendix C.6: the generalized elements of the object of observation structures are
+/-- §14: the generalized elements of the object of observation structures are
 exactly the observation structures in context. -/
 theorem factors_observationLocus_iff (g : J ⟶ Power (Ω := Ω) (Upper.obj P).carrier) :
     (observationLocus σ P).Factors g ↔ IsObservation σ P (family ρ g) := by
@@ -301,7 +301,7 @@ section Closure
 
 variable (σ) (P : OmegaCat ρ)
 
-/-- Lemma 4.11: the observation closure of a family `A₀` in context `J`. A predicate
+/-- Lemma 14.2: the observation closure of a family `A₀` in context `J`. A predicate
 `U` belongs to it when it belongs to every observation structure containing `A₀`; the
 quantifier ranges over the object of observation structures. -/
 def closure (A₀ : Subobject ((Upper.obj P).carrier ⊗ J)) :
@@ -377,7 +377,7 @@ theorem closure_isObservation (A₀ : Subobject ((Upper.obj P).carrier ⊗ J)) :
     rw [holds_family_comp] at hU'
     simpa only [Category.id_comp, Category.comp_id] using hU'
 
-/-- Minimality of the closure (Lemma 4.11). -/
+/-- Minimality of the closure (Lemma 14.2). -/
 theorem closure_le {A₀ O : Subobject ((Upper.obj P).carrier ⊗ J)} (hO : IsObservation σ P O)
     (h : ∀ ⦃T : C⦄ (U : T ⟶ (Upper.obj P).carrier) (j : T ⟶ J),
       Family.Holds A₀ U j → Family.Holds O U j)
@@ -392,7 +392,7 @@ theorem closure_le {A₀ O : Subobject ((Upper.obj P).carrier ⊗ J)} (hO : IsOb
   simpa only [Category.id_comp] using hc
 
 /-- The closure is formed uniformly in the parameter: substitution commutes with it.
-This is the slice argument of Appendix C.6. -/
+This is the slice argument of §14. -/
 theorem closure_substitute (A₀ : Subobject ((Upper.obj P).carrier ⊗ J)) (g : Γ ⟶ J) :
     Family.changeParam (closure σ P A₀) g = closure σ P (Family.changeParam A₀ g) := by
   apply Matrix.eq_of_pairs
@@ -402,7 +402,7 @@ theorem closure_substitute (A₀ : Subobject ((Upper.obj P).carrier ⊗ J)) (g :
   rw [Family.holds_changeParam, holds_closure, holds_closure]
   simp only [Family.holds_changeParam, Category.assoc]
 
-/-- Lemma 4.11: inverse image commutes with the tests for membership in an observation
+/-- Lemma 14.2: inverse image commutes with the tests for membership in an observation
 structure. A monotone map whose inverse image sends the generators into an observation
 structure sends the whole closure there. -/
 theorem comap_closure {P Q : OmegaCat ρ} (f : P ⟶ Q)
@@ -430,11 +430,11 @@ omit [MonoidalClosed C] in
 
 variable (σ) (P : OmegaCat ρ)
 
-/-- Definition 4.10: an observation structure on `P`. -/
+/-- Definition 14.1: an observation structure on `P`. -/
 abbrev IsObservationStructure (O : Subobject (Upper.obj P).carrier) : Prop :=
   IsObservation σ P (globalFamily O)
 
-/-- The observation structure `clΣ(G)` generated by `G` (Lemma 4.11). -/
+/-- The observation structure `clΣ(G)` generated by `G` (Lemma 14.2). -/
 def generated (G : Subobject (Upper.obj P).carrier) : Subobject (Upper.obj P).carrier :=
   pull (lift (𝟙 _) (toUnit _)) (closure σ P (globalFamily G))
 
@@ -528,7 +528,7 @@ def ofGenerators (P : OmegaCat ρ) (G : Subobject (Upper.obj P).carrier) :
     ObservedPreorder ρ σ :=
   ⟨P, generated σ P G, generated_isObservation G⟩
 
-/-- Lemma 4.11: a monotone map whose inverse image sends generators to observations is
+/-- Lemma 14.2: a monotone map whose inverse image sends generators to observations is
 a map of observed preorders. -/
 def homOfGenerators (X : ObservedPreorder ρ σ) {P : OmegaCat ρ}
     (G : Subobject (Upper.obj P).carrier) (f : X.carrier ⟶ P)

@@ -4,7 +4,7 @@ import EffectiveDomainTheory.IdealCompletion
 import Mathlib.CategoryTheory.Monad.Adjunction
 
 /-!
-# Characters of upper presheaves are flat weights (§3.2.1)
+# Characters of upper presheaves are flat weights (§8.1)
 
 The two transformations are predicate matrices on internal objects. One
 pairs with an ideal; the other evaluates at principal upper presheaves.

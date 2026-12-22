@@ -2,13 +2,14 @@ import EffectiveDomainTheory.RegisterRealization
 import EffectiveTopos.Computability.TuringMachine.Compiler.NativeRegister
 
 /-!
-# Kleene's first algebra realizes the register syntax (§7.4)
+# Kleene's first algebra realizes the register syntax (§41)
 
-§7.4 presents `PC` by "the usual partial-recursive enumeration used to present `K₁`". The native
-and register presentations are related "by translations which preserve complete partial values,
-including divergence, and not codes". `RegisterRealization` packages what such a relation needs
-of an algebra, and `Oracle.registerRealization` provides it for `K₁^Z`. This file provides it for
-Kleene's first algebra `K₁` itself, in its native presentation by finite-table machines.
+§41 presents `PC` by "the numbering of partial computable functions used to present `K₁`"
+(§3.1). The native and register presentations are related by translations which preserve
+complete partial values, including divergence, and not codes. `RegisterRealization` packages what
+such a relation needs of an algebra, and `Oracle.registerRealization` provides it for `K₁^Z`.
+This file provides it for Kleene's first algebra `K₁` itself, in its native presentation by
+finite-table machines.
 
 * `EffectiveTopos` gives one unlimited-register-machine (URM) program which computes native
   application on `⟨a, b⟩`, with the same domain (`exists_native_register_program`).

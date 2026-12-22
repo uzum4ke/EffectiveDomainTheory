@@ -4,6 +4,11 @@ import EffectiveDomainTheory.RoundedMaps
 /-!
 # A redundant presentation (Remark 4.47)
 
+This file works in the model in sets, which the standalone manuscript, *Synthetic Computability via
+Effective Domain Theory*, does not use. It is an extension (see the Extensions section of
+`docs/standalone-index.md`), and its numbers refer to the earlier manuscript *Synthetic Algorithmic
+Information and Randomness*. The standalone's Remark 20.4 states the converse failure in `Eff`.
+
 For every presentation `I(b) ⇒ r(b) ≪ I` (`ApproximationPresentation.basic_wayBelow`).
 Remark 4.47 says the converse need not hold for a redundant presentation. Here is a witness in
 the Set model. Take the two-element order `B = {false < true}` and let every row be

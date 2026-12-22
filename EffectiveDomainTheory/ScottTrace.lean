@@ -2,7 +2,7 @@ import EffectiveDomainTheory.Dcpo
 import EffectiveDomainTheory.IdealPairing
 
 /-!
-# The Scott trace on the free completion (§3.2.3)
+# The Scott trace on the free completion (§8.3)
 
 Upper predicates and Scott opens are families in a variable context.
 Restriction is substitution along enriched Yoneda. Extension is the

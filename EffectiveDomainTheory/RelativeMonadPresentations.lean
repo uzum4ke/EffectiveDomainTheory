@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.RelativeFlattening
 
 /-!
-# What the presentation-level monad equations present (Part I, §5.5.1)
+# What the presentation-level monad equations present (§27.1)
 
-The last paragraph of §5.5.1 gives the monad equations of `LΣ` explicit presentation-level
+The last paragraph of §27.1 gives the monad equations of `LΣ` explicit presentation-level
 witnesses, "while their equality remains equality of represented partial elements".
 `RelativeFlattening` constructs the witnesses. This module proves what each presentation in them
 presents, at every partial element.
@@ -127,7 +127,7 @@ section Units
 variable (Lf : ∀ Y : RealizabilityObject.{u, max u v} p,
   PartialMapClassifier truthRepresentation (sigmaTruth.{u, v} p) Y)
 
-/-- **§5.5.1, left unit, semantically**: over a presentation `R` of `z : P → LΣ X_τ`, the
+/-- **§27.1, left unit, semantically**: over a presentation `R` of `z : P → LΣ X_τ`, the
 constantly true outer stage `unitOuter R` presents `η ∘ z : P → LΣ LΣ X_τ`. -/
 theorem toNested_unitOuter (R : PartialPresentation τ P) :
     (unitOuter R).toNested (Lf _) (Lf _) =
@@ -148,7 +148,7 @@ theorem toNested_unitOuter (R : PartialPresentation τ P) :
     change Assembly.quotientMap _ ≫ (R.reindex (hitProj _)).toPartial _ = _
     rw [PartialPresentation.toPartial_reindex, ← Category.assoc, ← quotientMap_comp, hx]
 
-/-- **§5.5.1, right unit, semantically**: under a presentation `R` of `z : P → LΣ X_τ`, the
+/-- **§27.1, right unit, semantically**: under a presentation `R` of `z : P → LΣ X_τ`, the
 constantly true inner stage `unitInner R` presents `LΣ η ∘ z : P → LΣ LΣ X_τ`. -/
 theorem toNested_unitInner (R : PartialPresentation τ P) :
     (unitInner R).toNested (Lf _) (Lf _) =
@@ -319,7 +319,7 @@ theorem hitCover_outerValue :
 
 variable (L'' : PartialMapClassifier truthRepresentation (sigmaTruth.{u, v} p) L'.obj)
 
-/-- **§5.5.1**: the triply nested partial element `P → LΣ LΣ LΣ X_τ` presented. Its extent is
+/-- **§27.1**: the triply nested partial element `P → LΣ LΣ LΣ X_τ` presented. Its extent is
 the classifier `D_α` of the outer stream, and its value at an outer hit is the nested element
 presented there. -/
 def toTriple : Assembly.quotientObject P ⟶ L''.obj :=
@@ -343,7 +343,7 @@ theorem toTriple_test_partitioned {Q : Assembly.{u, max u v} p} [Assembly.IsPart
   rw [toTriple, streamName_test]
   simp only [hitCover_outerValue]
 
-/-- **§5.5.1**: every triply nested partial element over a partitioned parameter is presented.
+/-- **§27.1**: every triply nested partial element over a partitioned parameter is presented.
 The proof classifies the extent by a stream and then the nested value over its hits. -/
 theorem toTriple_surjective :
     Function.Surjective fun T : TriplePresentation τ P => T.toTriple L L' L'' := by
@@ -400,7 +400,7 @@ variable (T : TriplePresentation τ P)
 variable (Lf : ∀ Y : RealizabilityObject.{u, max u v} p,
   PartialMapClassifier truthRepresentation (sigmaTruth.{u, v} p) Y)
 
-/-- **§5.5.1, associativity, semantically**: flattening the outer two stages of a presentation
+/-- **§27.1, associativity, semantically**: flattening the outer two stages of a presentation
 of `t : P → LΣ LΣ LΣ X_τ` presents `μ ∘ t`, with `μ` the multiplication at `LΣ X_τ`. -/
 theorem toNested_flattenOuter :
     T.flattenOuter.toNested (Lf _) (Lf _) =
@@ -436,7 +436,7 @@ theorem toNested_flattenOuter :
     rw [PartialPresentation.toPartial_reindex, ← Category.assoc, ← quotientMap_comp,
       Category.assoc, guardedHitsInv_guardedHits, Category.comp_id]
 
-/-- **§5.5.1, associativity, semantically**: flattening the inner two stages of a presentation
+/-- **§27.1, associativity, semantically**: flattening the inner two stages of a presentation
 of `t : P → LΣ LΣ LΣ X_τ` presents `LΣ μ ∘ t`. -/
 theorem toNested_flattenInner :
     T.flattenInner.toNested (Lf _) (Lf _) =
@@ -481,7 +481,7 @@ section Equations
 variable (Lf : ∀ Y : RealizabilityObject.{u, max u v} p,
   PartialMapClassifier truthRepresentation (sigmaTruth.{u, v} p) Y)
 
-/-- **§5.5.1, the unit equations**: every partial element `z : P → LΣ X_τ` has a presentation
+/-- **§27.1, the unit equations**: every partial element `z : P → LΣ X_τ` has a presentation
 `R` whose constantly true outer and inner stages present `η ∘ z` and `LΣ η ∘ z`. Their guarded
 flattenings present `μ ∘ η ∘ z` and `μ ∘ LΣ η ∘ z`. Each is related to `R` itself by an explicit
 presentation-level witness (`NestedPresentation.unitOuterWitness R` and
@@ -503,7 +503,7 @@ theorem exists_unit_presentation
     NestedPresentation.toPartial_flatten_unitOuter _ R,
     NestedPresentation.toPartial_flatten_unitInner _ R⟩
 
-/-- **§5.5.1, the associativity equation**: every triply nested partial element
+/-- **§27.1, the associativity equation**: every triply nested partial element
 `t : P → LΣ LΣ LΣ X_τ` has a presentation `T` whose two guarded flattenings present `μ ∘ t` and
 `LΣ μ ∘ t`. Flattening once more presents `μ ∘ μ ∘ t` and `μ ∘ LΣ μ ∘ t`, which are related by
 the explicit presentation-level witness `TriplePresentation.assocWitness T`, so they are equal. -/

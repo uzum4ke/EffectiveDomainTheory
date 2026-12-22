@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.StructuredRegisters
 
 /-!
-# Register macros (§7.4)
+# Register macros (§3.1)
 
-§7.4: "the standard constructions of composition, primitive recursion, and minimization are
+§3.1: "the register-program constructions of composition, primitive recursion, and minimization are
 executable by register programs". This file writes the arithmetic of coded pairs as structured
 register programs.
 

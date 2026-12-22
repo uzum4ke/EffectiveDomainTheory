@@ -5,10 +5,10 @@ import EffectiveDomainTheory.EffectiveLimits
 import Mathlib.CategoryTheory.Monad.Limits
 
 /-!
-# Finite products in the adequacy square (Theorem 5.22; Appendix C.4)
+# Finite products in the adequacy square (Theorem 29.1; §20.1)
 
-The square of Theorem 5.22 preserves finite products. Products of searchable presentations use
-the product carrier and the conjunction of the approximation relations (Appendix C.4). The
+The square of Theorem 29.1 preserves finite products. Products of searchable presentations use
+the product carrier and the conjunction of the approximation relations (§20.1). The
 empty product is the one-point basis.
 
 * `ApproximationPresentation.unit`: the one-point presentation `(1, y)`. It is searchable
@@ -17,8 +17,8 @@ empty product is the one-point basis.
 * `SearchablePresentation.unitIsTerminal`: the one-point presentation is terminal. The unique
   arrow is the full relation, since every rounded relation into `1` relates everything.
 * `SearchablePresentation.prodIsLimit`: the product presentation with the two projection
-  matrices is a binary product. Proposition C.4.1 gives the product of completions in
-  `EDcpoΣ`, and completion is fully faithful (Theorem 4.46), so it reflects the product.
+  matrices is a binary product. Proposition 20.3 gives the product of completions in
+  `EDcpoΣ`, and completion is fully faithful (Theorem 20.1), so it reflects the product.
 * `D_(-)` preserves both: `effectiveProdIsLimit'`, and `unitEffectiveIsTerminal` identifies
   `D_1` with the terminal effective dcpo. A map into `D_1` is unique because the carrier is
   subterminal, and the constant map is effective because each observation of `D_1` takes a
@@ -145,7 +145,7 @@ end ApproximationPresentation
 universe w w'
 
 /-- `PtΣ : EDcpoΣ → AΣ` preserves limits. Followed by the forgetful functor of `JΣ`-algebras,
-which reflects limits, it is the right adjoint of `FΣ ⊣ PtΣ` (Theorem 4.32). -/
+which reflects limits, it is the right adjoint of `FΣ ⊣ PtΣ` (Theorem 18.1). -/
 theorem pointComparison_preservesLimits (hD : IsDominance ρ σ) :
     PreservesLimitsOfSize.{w, w'} (pointComparison hD) := by
   have e : pointComparison hD ⋙ Monad.forget (Admitted.monad ρ σ) ≅ effectivePoints ρ σ :=
@@ -169,7 +169,7 @@ variable (hD : IsDominance ρ σ)
 /-- The one-point searchable presentation. -/
 abbrev unit : SearchablePresentation hD := ⟨ApproximationPresentation.unit ρ, IsSearchable.unit hD⟩
 
-/-- The one-point presentation is terminal: completion is fully faithful (Theorem 4.46), so it
+/-- The one-point presentation is terminal: completion is fully faithful (Theorem 20.1), so it
 reflects the terminal object `D_1`. -/
 def unitIsTerminal : IsTerminal (unit hD) :=
   IsTerminal.isTerminalOfObj (toEffective hD) _ (unitEffectiveIsTerminal hD)
@@ -178,7 +178,7 @@ def unitIsTerminal : IsTerminal (unit hD) :=
 
 variable (P Q : SearchablePresentation hD)
 
-/-- The product of searchable presentations (Appendix C.4). -/
+/-- The product of searchable presentations (§20.1). -/
 abbrev product : SearchablePresentation hD :=
   ⟨P.pres.prod Q.pres, IsSearchable.prod hD P.searchable Q.searchable⟩
 
@@ -190,7 +190,7 @@ def productFst : product hD P Q ⟶ P :=
 def productSnd : product hD P Q ⟶ Q :=
   ⟨P.pres.sndMatrix Q.pres, sndMatrix_isRoundedArrow, sndMatrix_admissible Q.searchable⟩
 
-/-- **Proposition C.4.1**: the completion of the product presentation, with the completed
+/-- **Proposition 20.3**: the completion of the product presentation, with the completed
 projections, is a product in `EDcpoΣ`. -/
 def effectiveProductIsLimit :
     IsLimit (BinaryFan.mk ((toEffective hD).map (productFst hD P Q))
@@ -227,7 +227,7 @@ instance : PreservesLimitsOfShape (Discrete.{0} PEmpty) (toEffective hD) where
         ((isLimitMapConeEmptyConeEquiv _ _).symm (unitEffectiveIsTerminal hD))
     exact preservesLimit_of_iso_diagram _ (Functor.emptyExt (Functor.empty.{0} _) K)
 
-/-- **Theorem 5.22**, finite products: completion `D_(-)` preserves finite products. -/
+/-- **Theorem 29.1**, finite products: completion `D_(-)` preserves finite products. -/
 instance preservesFiniteProducts_toEffective : PreservesFiniteProducts (toEffective hD) :=
   .of_preserves_binary_and_terminal _
 
@@ -240,7 +240,7 @@ instance : PreservesLimitsOfShape (Discrete WalkingPair) (kleisliSplitting hD) :
 instance : PreservesLimitsOfShape (Discrete.{0} PEmpty) (kleisliSplitting hD) :=
   preservesLimitsOfShape_of_natIso (splittingComparison hD).symm
 
-/-- **Theorem 5.22**, finite products: Kleisli splitting preserves finite products. -/
+/-- **Theorem 29.1**, finite products: Kleisli splitting preserves finite products. -/
 instance preservesFiniteProducts_kleisliSplitting :
     PreservesFiniteProducts (kleisliSplitting hD) :=
   .of_preserves_binary_and_terminal _
@@ -306,7 +306,7 @@ theorem preservesFiniteProducts_ι :
       exact preservesLimit_of_iso_diagram _ (Functor.emptyExt (Functor.empty.{0} _) K)⟩
   exact .of_preserves_binary_and_terminal _
 
-/-- **Theorem 5.22**, finite products: on `Ap_Σ,M`, completion into `EDcpoΣ` preserves finite
+/-- **Theorem 29.1**, finite products: on `Ap_Σ,M`, completion into `EDcpoΣ` preserves finite
 products. -/
 theorem preservesFiniteProducts_semantic :
     PreservesFiniteProducts (ObjectProperty.ι (fun P : SearchablePresentation hD =>
@@ -314,7 +314,7 @@ theorem preservesFiniteProducts_semantic :
   have := preservesFiniteProducts_ι hD hM
   infer_instance
 
-/-- **Theorem 5.22**, finite products: on `Ap_Σ,M`, Kleisli splitting into `AΣ` preserves finite
+/-- **Theorem 29.1**, finite products: on `Ap_Σ,M`, Kleisli splitting into `AΣ` preserves finite
 products. -/
 theorem preservesFiniteProducts_splitting :
     PreservesFiniteProducts (ObjectProperty.ι (fun P : SearchablePresentation hD =>

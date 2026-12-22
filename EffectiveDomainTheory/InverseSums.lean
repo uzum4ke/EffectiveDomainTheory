@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.InverseSlices
 
 /-!
-# Sums of inverse diagrams (§6.5.7)
+# Sums of inverse diagrams (§34.7)
 
 The functor `Ψ_f(E) = ΔP_Y + Σ_{Δc_X} (Δν)* E` uses two kinds of sums in the temporal slices.
 

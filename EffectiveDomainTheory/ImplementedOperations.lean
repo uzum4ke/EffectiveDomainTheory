@@ -1,13 +1,13 @@
 import EffectiveDomainTheory.ComputationalOperations
 
 /-!
-# Implemented typed operations (Part I, Theorem 7.8(2) and §7.2.2)
+# Implemented typed operations (Theorem 39.1(2) and §39.1)
 
 Let `I` be an implemented presentation of the computational signature `compSignature`. Its codes
 satisfy the equations of the semantic operations **after interpretation**, at every stage `T`, with
 equal domains for the partial operations.
 
-* `runAt_adequate`, `runAt_value`: the **evaluation square** of §7.2.2 in `ParΣ`. The evaluator is
+* `runAt_adequate`, `runAt_value`: the **evaluation square** of §39.1 in `ParΣ`. The evaluator is
   defined on names exactly when the program is defined on the values they denote.
 * `runAt_specAt`, `evalAt_specAt`: the **evaluation–specialization equation** for the compiler.
 * `evalAt_constAt`, `evalAt_constAt_name`: evaluation of a name implemented as constant data denotes
@@ -15,7 +15,7 @@ equal domains for the partial operations.
 * `evalAt_compAt`, `runAt_kcompAt`: composition of programs.
 * `evalAt_lfpAt`, `lfpAt_least`, `evalAt_daggerAt`: the least-solution operators.
 * `iter_denotes`, `feedback_denotes`: the codes of iteration and feedback denote the algebra maps of
-  Theorems 6.20 and 6.22, so the statements of `PresentedIteration` apply to them.
+  Theorems 34.10 and 34.12, so the statements of `PresentedIteration` apply to them.
 * `observe_value`: a positive observation is defined exactly at the true values.
 -/
 
@@ -153,7 +153,7 @@ abbrev value (f : T ⟶ carrier M L hD (.fn a b)) (x : T ⟶ carrier M L hD a) :
     T ⟶ carrier M L hD b :=
   (doctrine ρ σ).valueAt (algebra M L hD a) (algebra M L hD b) f x
 
-/-- **The evaluation square** of §7.2.2, an equation in `ParΣ`. -/
+/-- **The evaluation square** of §39.1, an equation in `ParΣ`. -/
 theorem runAt_adequate (e : T ⟶ names I (.fn a (.lift b))) (x : T ⟶ names I a) :
     runAt I e x ≫ (liftingFunctor hD L).map (cover I b) =
       value (b := .lift b) (e ≫ cover I _) (x ≫ cover I a) := by
@@ -230,7 +230,7 @@ theorem evalAt_constAt (x : T ⟶ names I a) (t : T ⟶ names I .one) :
   rw [evalAt_denotes, constAt_denotes]
   exact Operations.value_constantMap (X := algebra M L hD a) _ _
 
-/-- **A name as constant data** (§7.2.2). Let the parameter sort `k` be a name object `C`, as a
+/-- **A name as constant data** (§39.1). Let the parameter sort `k` be a name object `C`, as a
 discrete algebra. Evaluation of the program compiled from a presented name denotes that name, as an
 element of `C` itself. -/
 theorem evalAt_constAt_name {k : κ} (x : T ⟶ names I (.par k)) (n : T ⟶ M.param k)
@@ -325,7 +325,7 @@ def iterCode (a b : CompSort ι κ) :
     names I (.fn a (.lift (.sum b a))) ⟶ names I (.fn a (.lift b)) :=
   args₁ (X := I.names) (𝟙 (names I (.fn a (.lift (.sum b a))))) ≫ I.total (.iter a b)
 
-/-- **The code of iteration denotes the iteration map of Theorem 6.20.** -/
+/-- **The code of iteration denotes the iteration map of Theorem 34.10.** -/
 theorem iter_denotes (a b : CompSort ι κ) :
     Denotes (cover I (.fn a (.lift (.sum b a)))) (cover I (.fn a (.lift b))) (iterCode I a b)
       (AlgebraIteration.iterationMap L hD (algebra M L hD a) (algebra M L hD b) hb hN).f.arrow := by
@@ -340,7 +340,7 @@ def feedbackCode (a b c : CompSort ι κ) :
   args₁ (X := I.names) (𝟙 (names I (.fn (.sum a c) (.lift (.sum b c))))) ≫
     I.total (.feedback a b c)
 
-/-- **The code of feedback denotes the trace map of Theorem 6.22.** -/
+/-- **The code of feedback denotes the trace map of Theorem 34.12.** -/
 theorem feedback_denotes (a b c : CompSort ι κ) :
     Denotes (cover I (.fn (.sum a c) (.lift (.sum b c)))) (cover I (.fn a (.lift b)))
       (feedbackCode I a b c) (AlgebraTrace.traceMorphism L hD hb hN (algebra M L hD a)

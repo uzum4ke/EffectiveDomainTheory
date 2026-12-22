@@ -1,10 +1,10 @@
 import EffectiveDomainTheory.NumericalNames
 
 /-!
-# Halting and recursion on program indices (§7.5)
+# Halting and recursion on program indices (§42)
 
 Fix a register realization `R : RegisterRealization p o`. The register indices `e` present the
-partial functions `φ_e` (7.5), and `q : N ↠ PC` is the numerical cover (7.6).
+partial functions `φ_e` (3.1), and `q : N ↠ PC` is the numerical cover (41.1).
 
 * `RegisterRealization.exists_index_of_tracked`: **a total function tracked by `p` has a
   register index**. The index runs the tracker through the simulation of `p`, between quotation and
@@ -12,18 +12,18 @@ partial functions `φ_e` (7.5), and `q : N ↠ PC` is the numerical cover (7.6).
   of the register presentation.
 * `diagonalHalting R`: the `Σ`-classified diagonal `K(e) = H(e, e)`, `∃ m, φ_e(e) = m`
   (`admissible_diagonalHalting`).
-* **Theorem 7.19.** `no_diagonal_decider`: the program which returns `0` when `d(n) = 0` and loops
+* **Theorem 42.1.** `no_diagonal_decider`: the program which returns `0` when `d(n) = 0` and loops
   when `d(n) = 1` has an index `a` with `H(a, a) ⇔ d(a) = 0`. Hence `K` is not decidable in
   `RT(p)` (`not_isDecidable_diagonalHalting`), and no decision morphism `N → 2` classifies it
   (`no_decision_diagonalHalting`). Externally `K` is c.e. (`diagonal_ce`) and not recursive
   (`diagonal_not_recursive`).
-* **Corollary 7.20**, first assertion: the complement `¬K` is not `Σ`-classified
+* **Corollary 42.2**, first assertion: the complement `¬K` is not `Σ`-classified
   (`neg_diagonalHalting_not_admissible`). If it were, `K` would be decidable
   (`ModelPrinciples.isDecidable_of_admissible_neg`).
-* **(7.10).** `exists_recursion`: for partial recursive `h(e, z, x)` there is a primitive recursive
-  `k` with `φ_{k(z)}(x) ≃ h(k(z), z, x)`. The proof is the one of Theorem 7.21, with `z` as a
+* **(42.2).** `exists_recursion`: for partial recursive `h(e, z, x)` there is a primitive recursive
+  `k` with `φ_{k(z)}(x) ≃ h(k(z), z, x)`. The proof is the one of Theorem 42.3, with `z` as a
   parameter.
-* **Theorem 7.21.** `exists_fixedPoint_index`: uniformly in a program `z` for a total `t`, the index
+* **Theorem 42.3.** `exists_fixedPoint_index`: uniformly in a program `z` for a total `t`, the index
   `k(z)` has `φ_{k(z)} = φ_{t(k(z))}`. In `RT(p)`, every arrow `t : N → N` has a numeral `e` with
   `q(e) = q(t(e))` (`exists_fixedPoint`). The equation holds after `q`. It does not assert
   `e = t(e)`.
@@ -154,7 +154,7 @@ theorem factors_diagonalHalting_numPt (a : ℕ) :
     exact factors_diagonalHalting_of_eval R _
       (Assembly.constPoint (Assembly.partitionedUnit p) (numeralPoint p m)) fun _ => hm
 
-/-! ## Theorem 7.19 -/
+/-! ## Theorem 42.1 -/
 
 /-- The partial function `y ↦ 0` for `y ≠ 1`, undefined at `1`. -/
 theorem partrecIn_zeroUnlessOne (Z : Set ℕ) : PartrecIn Z fun y m => y ≠ 1 ∧ m = 0 := by
@@ -172,7 +172,7 @@ theorem partrecIn_zeroUnlessOne (Z : Set ℕ) : PartrecIn Z fun y m => y ≠ 1 �
   · rintro ⟨h1, rfl⟩
     exact ⟨by simp [h1], fun j hj => absurd hj (Nat.not_lt_zero _)⟩
 
-/-- **The diagonal argument of Theorem 7.19**, on register indices. Let `d` be total with a
+/-- **The diagonal argument of Theorem 42.1**, on register indices. Let `d` be total with a
 register index. The program which returns `0` when `d(n) ≠ 1` and loops when `d(n) = 1` has an
 index `a`, and `φ_a(a)` halts exactly when `d(a) ≠ 1`. So `d(e) = 1` cannot mean `H(e, e)`. -/
 theorem no_diagonal_decider (d : ℕ → ℕ) (hd : ∃ w, ∀ n m, Registers.Eval o w n m ↔ m = d n) :
@@ -191,7 +191,7 @@ theorem no_diagonal_decider (d : ℕ → ℕ) (hd : ∃ w, ∀ n m, Registers.Ev
     exact ((key m).mp hm).1 hda
   · exact hda ((h _).mpr ⟨0, (key 0).mpr ⟨hda, rfl⟩⟩)
 
-/-- **Theorem 7.19 (Halting)**: diagonal halting is not decidable in `RT(p)`. A decision is
+/-- **Theorem 42.1 (Halting)**: diagonal halting is not decidable in `RT(p)`. A decision is
 tracked by a total bit function, which has a register index. -/
 theorem not_isDecidable_diagonalHalting :
     ¬ Truth.IsDecidable truthRepresentation.{0, v} (diagonalHalting.{v} R) := by
@@ -210,7 +210,7 @@ theorem not_isDecidable_diagonalHalting :
   · intro h1
     simp only [show (δ (ULift.up a)).down = true from h1 PUnit.unit, ↓reduceIte]
 
-/-- **Theorem 7.19**: no decision morphism `d : N → 2` classifies `K`. -/
+/-- **Theorem 42.1**: no decision morphism `d : N → 2` classifies `K`. -/
 theorem no_decision_diagonalHalting
     (d : (modelNumerals.{0, v} p).N ⟶ (Two.obj truthRepresentation).carrier) :
     ¬ ∀ ⦃T : RealizabilityObject.{0, v} p⦄ (e : T ⟶ (modelNumerals.{0, v} p).N),
@@ -218,7 +218,7 @@ theorem no_decision_diagonalHalting
   fun h => not_isDecidable_diagonalHalting R ((Two.isDecidable_support d).of_eq
     (eq_of_holds fun _ e => (Two.holds_support d e).trans (h e)))
 
-/-- **Theorem 7.19, externally**: the diagonal halting set is c.e., the domain of a register
+/-- **Theorem 42.1, externally**: the diagonal halting set is c.e., the domain of a register
 program. -/
 theorem diagonal_ce : ∃ w, ∀ e, (∃ m, Registers.Eval o w e m) ↔ ∃ m, Registers.Eval o e e m := by
   obtain ⟨w, hw⟩ := Registers.exists_index (o := o)
@@ -227,29 +227,29 @@ theorem diagonal_ce : ∃ w, ∀ e, (∃ m, Registers.Eval o w e m) ↔ ∃ m, R
   rw [← hw]
   simp
 
-/-- **Theorem 7.19, externally**: the diagonal halting set is not recursive. -/
+/-- **Theorem 42.1, externally**: the diagonal halting set is not recursive. -/
 theorem diagonal_not_recursive :
     ¬ ∃ d : ℕ → ℕ, TotalIn o.oracle d ∧ ∀ e, d e = 1 ↔ ∃ m, Registers.Eval o e e m := by
   rintro ⟨d, hd, h⟩
   obtain ⟨w, hw⟩ := Registers.exists_index (o := o) hd
   exact no_diagonal_decider d ⟨w, fun n m => (hw n m).symm⟩ h
 
-/-! ## Corollary 7.20 -/
+/-! ## Corollary 42.2 -/
 
-/-- **Corollary 7.20**: the complement of diagonal halting is not `Σ`-classified. -/
+/-- **Corollary 42.2**: the complement of diagonal halting is not `Σ`-classified. -/
 theorem neg_diagonalHalting_not_admissible :
     ¬ Admissible truthRepresentation (sigmaTruth.{0, v} p)
       (Truth.neg truthRepresentation (diagonalHalting.{v} R)) := fun h =>
   not_isDecidable_diagonalHalting R
     (R.numerical.modelPrinciples.isDecidable_of_admissible_neg (admissible_diagonalHalting R) h)
 
-/-! ## Theorem 7.21 and (7.10) -/
+/-! ## Theorem 42.3 and (42.2) -/
 
 theorem primrec_spec₂ {f g : ℕ → ℕ} (hf : PrimrecIn o.oracle f) (hg : PrimrecIn o.oracle g) :
     PrimrecIn o.oracle fun y => Registers.spec o (f y) (g y) :=
   ((Registers.primrec_spec o (Z := o.oracle)).comp (hf.pair hg)).of_eq fun y => by simp
 
-/-- **(7.10), recursion with parameters**: for a partial recursive `h(e, z, x)`, given by its graph
+/-- **(42.2), recursion with parameters**: for a partial recursive `h(e, z, x)`, given by its graph
 `H(⟨e, ⟨z, x⟩⟩)`, a primitive recursive `k` satisfies `φ_{k(z)}(x) ≃ h(k(z), z, x)`. The index
 `t(e, z) = s(s(h, e), z)` of `x ↦ h(e, z, x)` is total recursive by specialization, even when `h`
 is partial. A code `a(z)` of `(u, x) ↦ φ_{t(s(u, u), z)}(x)` is obtained by specialization, and
@@ -271,7 +271,7 @@ theorem exists_recursion {H : ℕ → ℕ → Prop} (hH : PartrecIn o.oracle H) 
   rw [Registers.eval_spec, Registers.eval_spec, ← ha₀]
   simp only [Oracle.fstN_pair, Oracle.sndN_pair, exists_eq_left, Registers.eval_spec_spec, ← hh₀]
 
-/-- **Theorem 7.21 (Recursion on codes)**, uniformly in a program for `t`: for every index `z` of a
+/-- **Theorem 42.3 (Recursion on codes)**, uniformly in a program for `t`: for every index `z` of a
 total `t`, the index `k(z)` satisfies `φ_{k(z)} = φ_{t(k(z))}`. -/
 theorem exists_fixedPoint_index :
     ∃ k : ℕ → ℕ, PrimrecIn o.oracle k ∧ ∀ z y, Registers.Eval o z (k z) y →
@@ -296,7 +296,7 @@ theorem exists_fixedPoint_index :
   simp only [Oracle.fstN_pair, Oracle.sndN_pair]
   exact ⟨fun ⟨y', hy', hm⟩ => Registers.Eval.det hy' hy ▸ hm, fun hm => ⟨y, hy, hm⟩⟩
 
-/-- **Theorem 7.21 in `RT(p)`**: every arrow `t : N → N` has a numeral `e` with
+/-- **Theorem 42.3 in `RT(p)`**: every arrow `t : N → N` has a numeral `e` with
 `q(e) = q(t(e))`, equivalently `φ_e = φ_{t(e)}`. The arrow is tracked, so it has a register index,
 and `e = k(z)` is computed from that index. -/
 theorem exists_fixedPoint (t : (modelNumerals.{0, v} p).N ⟶ (modelNumerals.{0, v} p).N) :

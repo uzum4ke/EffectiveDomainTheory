@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.LiftedStrength
 
 /-!
-# Domain lifting is a commutative strong monad (Proposition 4.54)
+# Domain lifting is a commutative strong monad (Proposition 22.3)
 
-* `Partial.observedCartesian`: the finite products of Proposition 4.19, chosen as a cartesian
+* `Partial.observedCartesian`: the finite products of Proposition 15.5, chosen as a cartesian
   monoidal structure on effective dcpos. Its structure maps have the underlying arrows of the
   products of `E` (`Partial.associator_hom_arrow` and the lemmas before it).
 * `Partial.observedStrength`: the strength and monad equations. They hold on extents and
@@ -157,7 +157,7 @@ open ObservedDcpo (pts)
 
 variable [MonoidalClosed C]
 
-/-- The finite products of effective dcpos (Proposition 4.19), chosen. -/
+/-- The finite products of effective dcpos (Proposition 15.5), chosen. -/
 instance observedCartesian : CartesianMonoidalCategory (ObservedDcpo ρ σ) :=
   .ofChosenFiniteProducts ⟨asEmptyCone ObservedDcpo.terminal, ObservedDcpo.terminalIsTerminal⟩
     (fun X Y => ⟨BinaryFan.mk (ObservedDcpo.prodFst X Y) (ObservedDcpo.prodSnd X Y),
@@ -240,7 +240,7 @@ variable (X Y) in
 
 /-! ## The strength and monad equations -/
 
-/-- Proposition 4.54: domain lifting is a strong monad on `EDcpoΣ(E)`. The equations hold on
+/-- Proposition 22.3: domain lifting is a strong monad on `EDcpoΣ(E)`. The equations hold on
 extents and values, where they are those of the Ω-extent lift. -/
 def observedStrength : TensorialStrength (observedMonad ρ σ) where
   app X Y := strengthObs X Y
@@ -266,7 +266,7 @@ theorem observedStrength_app_arrow (X Y : ObservedDcpo ρ σ) :
     (observedStrength.app X Y).map.f.arrow =
       strength (omegaLift ρ) X.dcpo.A.carrier Y.dcpo.A.carrier := rfl
 
-/-- Proposition 4.54: domain lifting is commutative. -/
+/-- Proposition 22.3: domain lifting is commutative. -/
 theorem observedStrength_isCommutative :
     IsCommutativeStrength (observedStrength (ρ := ρ) (σ := σ)) := by
   intro X Y
@@ -323,7 +323,7 @@ theorem strength_points_iff {A B T : C} {PA : Subobject A} {PB : Subobject B}
       · apply (cancel_mono PB.arrow).mp
         simp only [Category.assoc, hp₂, Subobject.factorThru_arrow_assoc, lift_snd]
 
-/-- Proposition 4.54: under the product comparison `PtΣ(D × E) ≅ PtΣ(D) × PtΣ(E)`, `λ` carries
+/-- Proposition 22.3: under the product comparison `PtΣ(D × E) ≅ PtΣ(D) × PtΣ(E)`, `λ` carries
 the strength of domain lifting to the strength of `LΣ`. -/
 theorem lambda_strength (hD : IsDominance ρ σ) (L : ∀ A : C, PartialMapClassifier ρ σ A)
     (X Y : ObservedDcpo ρ σ) :

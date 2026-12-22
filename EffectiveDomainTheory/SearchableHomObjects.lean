@@ -2,21 +2,21 @@ import EffectiveDomainTheory.SearchableSquare
 import EffectiveDomainTheory.PointHomObjects
 
 /-!
-# The adequacy square on internal hom-objects (Theorem 5.22, parameters)
+# The adequacy square on internal hom-objects (Theorem 29.1, parameters)
 
-The proof of Theorem 5.22 says: "On free objects the comparison is the hom-isomorphism of
+The proof of Theorem 29.1 says: "On free objects the comparison is the hom-isomorphism of
 `FΣ ⊣ PtΣ`; on splittings it is its unique restriction." It also says: "All constructions
 retain a parameter." This file proves the arrow part of that internally. The comparison is an
 isomorphism of internal Ω-categories, so it holds for families of arrows over every parameter
 `Γ` and commutes with substitution `Δ → Γ`.
 
-Let `(B, r)` be searchable. By Proposition 4.40, `D_r` is an effective retract of `FΣ B`
+Let `(B, r)` be searchable. By Proposition 19.8, `D_r` is an effective retract of `FΣ B`
 through `j_r : D_r → FΣ B` and `q_r : FΣ B → D_r` (`inclEff`, `projEff`). For an effective
 dcpo `D`:
 
 * `matrixOf`, `F ↦ m_F` with `m_F(b) = F(r(b))`, is precomposition with `q_r` followed by the
-  internal hom-isomorphism `EDcpoΣ(FΣ B, D) ≅ Pos(B, PtΣ D)` of Theorem 4.32
-  (`ObservedDcpo.effectivePointHomIso`). This is the formula of Theorem 4.46
+  internal hom-isomorphism `EDcpoΣ(FΣ B, D) ≅ Pos(B, PtΣ D)` of Theorem 18.1
+  (`ObservedDcpo.effectivePointHomIso`). This is the formula of Theorem 20.1
   (`functorValue_matrixOf`).
 * `mapOfMatrix`, `m ↦ F_m = m♯ ∘ j_r`, is the inverse hom-isomorphism followed by
   precomposition with `j_r`. Its values are `F_m(I) = ⊔ {m(b) | b ∈ I}`
@@ -28,12 +28,12 @@ dcpo `D`:
 The object of rounded maps `roundedMapObject` is the sub-Ω-category of `Pos(B, PtΣ D)` on the
 fixed points of `m ↦ m ⋆ r`. `factors_roundedMapLocus_iff` characterizes it at the level of
 presentations. A family `m` lies in it exactly when `m(b) = ⊔ {m(a) | ρ(a, b)}` in every
-context: these are the rounded maps of (4.16), source side.
+context: these are the rounded maps of (20.1), source side.
 
 `roundedHomIso : EDcpoΣ(D_r, D) ≅ Rnd_r(B, PtΣ D)` is an isomorphism of Ω-categories.
 
 For searchable `(C, s)` and `D = D_s`, the effective points of `D_s` are the `Σ`-classified
-rounded ideals of `C` (Theorem 4.46, item 3; `fixedAlgebraIso` identifies them with `A_s`).
+rounded ideals of `C` (Theorem 20.1, item 3; `fixedAlgebraIso` identifies them with `A_s`).
 So the rounded object is the object of positive rounded matrices: the arrows of `Ap_Σ`. It is
 also the hom-object of the Kleisli splittings `A_r → A_s`, as rounded maps `B → A_s` (the
 right edge of the square).
@@ -87,7 +87,7 @@ theorem homPre_homPost (m : X' ⟶ X) (k : Y ⟶ Y') :
 
 end ObservedDcpo
 
-/-! ## Theorem 4.46 on hom-objects -/
+/-! ## Theorem 20.1 on hom-objects -/
 
 namespace ApproximationPresentation
 
@@ -97,25 +97,25 @@ variable (D : ObservedDcpo ρ σ)
 /-- `(D_r, O_r)` as an observed dcpo. -/
 abbrev observedCompletion : ObservedDcpo ρ σ := EffectiveDcpo.toObservedDcpo.obj (R.effective hD)
 
-/-- Proposition 4.40: the inclusion `j_r : D_r → FΣ B`. -/
+/-- Proposition 19.8: the inclusion `j_r : D_r → FΣ B`. -/
 abbrev inclObs : R.observedCompletion hD ⟶ freeObs (canonical (σ := σ) R.B) :=
   EffectiveDcpo.toObservedDcpo.map (R.inclEff hD hR)
 
-/-- Proposition 4.40: the corestriction `q_r : FΣ B → D_r` of `r♯`. -/
+/-- Proposition 19.8: the corestriction `q_r : FΣ B → D_r` of `r♯`. -/
 abbrev projObs : freeObs (canonical (σ := σ) R.B) ⟶ R.observedCompletion hD :=
   EffectiveDcpo.toObservedDcpo.map (R.projEff hD)
 
 theorem inclObs_projObs : R.inclObs hD hR ≫ R.projObs hD = 𝟙 _ := by
   rw [← Functor.map_comp, inclEff_projEff, CategoryTheory.Functor.map_id]
 
-/-- Theorem 4.46 on hom-objects: `F ↦ m_F`, precomposition with `q_r` followed by the internal
+/-- Theorem 20.1 on hom-objects: `F ↦ m_F`, precomposition with `q_r` followed by the internal
 hom-isomorphism of `FΣ ⊣ PtΣ`. -/
 def matrixOf :
     ObservedDcpo.homObject (R.observedCompletion hD) D ⟶
       functorObject R.B (ptCat (underlying D)) :=
   ObservedDcpo.homPre D (R.projObs hD) ≫ (ObservedDcpo.effectivePointHomIso hD R.B D).hom
 
-/-- Theorem 4.46 on hom-objects: `m ↦ F_m = m♯ ∘ j_r`. -/
+/-- Theorem 20.1 on hom-objects: `m ↦ F_m = m♯ ∘ j_r`. -/
 def mapOfMatrix :
     functorObject R.B (ptCat (underlying D)) ⟶
       ObservedDcpo.homObject (R.observedCompletion hD) D :=
@@ -128,7 +128,7 @@ theorem matrixOf_mapOfMatrix : R.matrixOf hD D ≫ R.mapOfMatrix hD hR D = 𝟙 
 
 variable {hD R hR D}
 
-/-- Theorem 4.46: `m_F(b) = F(r(b))`, for every member of a family. -/
+/-- Theorem 20.1: `m_F(b) = F(r(b))`, for every member of a family. -/
 theorem functorValue_matrixOf
     (F : Γ ⟶ (ObservedDcpo.homObject (R.observedCompletion hD) D).carrier)
     (b : Γ ⟶ R.B.carrier) :
@@ -139,7 +139,7 @@ theorem functorValue_matrixOf
   congr 2
   exact congrArg OmegaFunctor.arrow R.yoneda_proj
 
-/-- Theorem 4.46: `F_m(I) = ⊔ {m(b) | b ∈ I}`, for every member of a family. -/
+/-- Theorem 20.1: `F_m(I) = ⊔ {m(b) | b ∈ I}`, for every member of a family. -/
 theorem valueAt_mapOfMatrix_le
     (G : Γ ⟶ (functorObject R.B (ptCat (underlying D))).carrier)
     (I : Γ ⟶ (R.observedCompletion hD).dcpo.A.carrier) (z : Γ ⟶ D.dcpo.A.carrier) :
@@ -194,7 +194,7 @@ private theorem eq_of_upper {x y : Γ ⟶ (ptCat (underlying D)).carrier}
   (cancel_mono (underlying D).points.arrow).mp
     (algebra_separated D.dcpo ((h _).mpr (D.dcpo.A.refl _)) ((h _).mp (D.dcpo.A.refl _)))
 
-/-- **Theorem 4.46 (4.16), internally.** A family `m` of monotone maps `B → PtΣ D` is rounded
+/-- **Theorem 20.1 (20.1), internally.** A family `m` of monotone maps `B → PtΣ D` is rounded
 exactly when `m(b) = ⊔ {m(a) | ρ(a, b)}` in every context. -/
 theorem factors_roundedMapLocus_iff (G : Γ ⟶ (functorObject R.B (ptCat (underlying D))).carrier) :
     (R.roundedMapLocus hD hR D).Factors G ↔
@@ -243,7 +243,7 @@ private theorem section_toRoundedMaps :
   exact (equalizerSubobject_arrow_comp (𝟙 _) (R.roundIdem hD hR D).arrow).symm.trans
     (Category.comp_id _)
 
-/-- **Theorem 4.46 on hom-objects.** `F ↦ m_F` is an isomorphism of Ω-categories
+/-- **Theorem 20.1 on hom-objects.** `F ↦ m_F` is an isomorphism of Ω-categories
 `EDcpoΣ(D_r, D) ≅ Rnd_r(B, PtΣ D)`. It is the hom-isomorphism of `FΣ ⊣ PtΣ` restricted to the
 splitting `D_r` of `FΣ B`. Its inverse is `m ↦ m♯ ∘ j_r`. -/
 def roundedHomIso :
@@ -278,7 +278,7 @@ variable {hD : IsDominance ρ σ} (P Q : SearchablePresentation hD)
 /-- The completion `D_P` as an observed dcpo. -/
 abbrev observedOf : ObservedDcpo ρ σ := P.pres.observedCompletion hD
 
-/-- **Theorem 5.22 on hom-objects.** The comparison of the square on arrows is an isomorphism
+/-- **Theorem 29.1 on hom-objects.** The comparison of the square on arrows is an isomorphism
 of internal Ω-categories `EDcpoΣ(D_P, D_Q) ≅ Rnd_P(B, PtΣ D_Q)`, from effective maps to
 positive rounded matrices. -/
 def homObjectIso :
@@ -286,7 +286,7 @@ def homObjectIso :
       P.pres.roundedMapObject hD P.searchable (observedOf Q) :=
   P.pres.roundedHomIso hD P.searchable (observedOf Q)
 
-/-- **Theorem 5.22, parameters.** Families of effective maps `D_P → D_Q` over a parameter `Γ`
+/-- **Theorem 29.1, parameters.** Families of effective maps `D_P → D_Q` over a parameter `Γ`
 are families of positive rounded matrices over `Γ`. -/
 def familyEquiv (Γ : C) :
     (Γ ⟶ (ObservedDcpo.homObject (observedOf P) (observedOf Q)).carrier) ≃
@@ -302,13 +302,13 @@ def familyEquiv (Γ : C) :
     rw [Category.assoc, ← OmegaFunctor.arrow_comp, Iso.inv_hom_id, OmegaFunctor.arrow_id,
       Category.comp_id]
 
-/-- **Theorem 5.22, parameters.** The family comparison commutes with substitution. -/
+/-- **Theorem 29.1, parameters.** The family comparison commutes with substitution. -/
 theorem familyEquiv_subst {Γ Δ : C} (s : Δ ⟶ Γ)
     (φ : Γ ⟶ (ObservedDcpo.homObject (observedOf P) (observedOf Q)).carrier) :
     familyEquiv P Q Δ (s ≫ φ) = s ≫ familyEquiv P Q Γ φ :=
   Category.assoc s φ _
 
-/-- **Theorem 5.22, parameters.** The family comparison preserves and reflects the pointwise
+/-- **Theorem 29.1, parameters.** The family comparison preserves and reflects the pointwise
 order of families. -/
 theorem familyEquiv_le_iff {Γ : C}
     (φ ψ : Γ ⟶ (ObservedDcpo.homObject (observedOf P) (observedOf Q)).carrier) :
@@ -322,7 +322,7 @@ theorem familyEquiv_le_iff {Γ : C}
       Iso.hom_inv_id, OmegaFunctor.arrow_id, Category.comp_id] using h'
   · exact fun h => (homObjectIso P Q).hom.map_rel h
 
-/-- On global elements the family comparison is the matrix of Theorem 4.46: the value of
+/-- On global elements the family comparison is the matrix of Theorem 20.1: the value of
 `m_F` at `b` is `F(r(b))`. -/
 theorem familyEquiv_value {Γ : C}
     (φ : Γ ⟶ (ObservedDcpo.homObject (observedOf P) (observedOf Q)).carrier)

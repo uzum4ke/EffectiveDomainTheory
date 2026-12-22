@@ -3,6 +3,10 @@ import EffectiveDomainTheory.OracleAlgebra
 /-!
 # Kleene's second algebra `K₂` and its recursive sub-algebra (Part I, §C.2.1)
 
+This file is an extension: the standalone manuscript, *Synthetic Computability via Effective Domain
+Theory*, has no counterpart (see the Extensions section of `docs/standalone-index.md`). Its numbers
+refer to the earlier manuscript *Synthetic Algorithmic Information and Randomness*.
+
 Elements are total functions `ℕ → ℕ`. The `n`th output of `α · β` is found by searching the finite
 prefixes of `β` for the first positive value of `α(⟨n, β ↾ k⟩)` and subtracting one. Application is
 defined as an element of `ℕ^ℕ` when this search succeeds for every `n`.

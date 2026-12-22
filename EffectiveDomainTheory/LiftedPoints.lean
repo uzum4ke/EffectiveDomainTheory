@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.LiftedObservations
 
 /-!
-# Effective points of the domain lift (§4.12, Theorem 4.53, (4.21))
+# Effective points of the domain lift (§22, Theorem 22.2, (22.1))
 
 For an observed dcpo `D` and a dominance `Σ` with partial map classifier `LΣ`,
 
@@ -13,7 +13,7 @@ natural in `D` and compatible with units and multiplication.
   point of `D⊥` exactly when `p ∈ Σ` and `x` is an effective point of `D` under `p`. Evaluating
   definedness `⊤⁺` shows `p ∈ Σ`; under `p`, evaluation of `U⁺` is evaluation of `U` at `x`.
   Conversely each `U⁺(p, x)` lies in `Σ` because `Σ` is a dominance, and the observations
-  taking a `Σ`-value at a partial element form an observation structure (Lemma 4.18).
+  taking a `Σ`-value at a partial element form an observation structure (Lemma 15.3).
 * `Partial.lambda`: an effective point `(p, x)` gives the `Σ`-partial element of `PtΣ(D)`
   with the same extent and value (`Partial.lambda_value`). `Partial.lambdaInv` sends a
   `Σ`-partial element to the Ω-partial element with the same extent and value
@@ -255,7 +255,7 @@ theorem lambdaInv_lambda : lambdaInv X hD L ≫ lambda X hD L = 𝟙 _ := by
   · intro h
     exact ⟨y, h, rfl⟩
 
-/-- (4.21): `PtΣ(D⊥) ≅ LΣ PtΣ(D)`. -/
+/-- (22.1): `PtΣ(D⊥) ≅ LΣ PtΣ(D)`. -/
 @[simps] def lambdaIso : (pts (observed X) : C) ≅ (L (pts X : C)).obj where
   hom := lambda X hD L
   inv := lambdaInv X hD L

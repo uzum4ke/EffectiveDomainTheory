@@ -1,14 +1,14 @@
 import EffectiveDomainTheory.ContinuousComparison
 
 /-!
-# Comparison of approximation (Proposition 4.34)
+# Comparison of approximation (Proposition 18.3)
 
 For `D ∈ CΣ` the `JΣ`-way-below relation on `PtΣ D` is the restriction of the ordinary
 way-below relation of `D`, along the inclusion `j : PtΣ D ↪ D`.
 
 *From ordinary to admitted.* This direction holds for every effective dcpo. If `j b ≪ j x`
 in `D` and `I` is an admitted ideal of effective points with `x ≤ sup I`, then the lower
-image `j[I]` is an ideal of `D` whose supremum is `j(sup I)` (Theorem 4.32), so it contains
+image `j[I]` is an ideal of `D` whose supremum is `j(sup I)` (Theorem 18.1), so it contains
 `j b`. Since `j` reflects the order, `b ∈ I`.
 
 *From admitted to ordinary.* Let `s : D → FΣ B` and `q : FΣ B → D` be effective with
@@ -101,7 +101,7 @@ theorem IdealDoctrine.wayBelow_retract (D : IdealDoctrine ρ) (X : D.Algebra) {B
   rw [Category.id_comp, ← Category.assoc, D.mem_map] at hm
   simpa only [Category.assoc, OmegaFunctor.arrow_comp] using hm
 
-/-! ## Proposition 4.34 -/
+/-! ## Proposition 18.3 -/
 
 /-- Ordinary way-below between effective points is admitted way-below, for every effective
 dcpo. -/
@@ -216,7 +216,7 @@ theorem wayBelow_of_pointComparison_wayBelow (hD : IsDominance ρ σ) {D : Effec
     rw [hQ] at hh
     simpa only [Category.assoc] using hh
 
-/-- **Proposition 4.34 (comparison of approximation):** for `D ∈ CΣ`, the `JΣ`-way-below
+/-- **Proposition 18.3 (comparison of approximation):** for `D ∈ CΣ`, the `JΣ`-way-below
 relation on `PtΣ D` is the restriction of the ordinary way-below relation of `D`. -/
 theorem pointComparison_wayBelow_iff (hD : IsDominance ρ σ) {D : EffectiveDcpo ρ σ}
     (hDr : IsCanonicalRetract ρ σ D) (b x : Γ ⟶ ((pointComparison hD).obj D).A.carrier) :

@@ -4,7 +4,7 @@ import EffectiveDomainTheory.RelativeDominance
 import EffectiveDomainTheory.Restriction
 
 /-!
-# Partial-map adequacy (Part I, Theorem 5.20)
+# Partial-map adequacy (Theorem 27.1)
 
 An external partial map `X_ρ ⇀ X_τ` (`ExtPartialMap ρ τ`) is a saturated stream `θ` on `P_ρ`
 together with a tracker `f ∈ B` that is defined on `Hit(θ)`, has values in `|τ|`, and is
@@ -16,7 +16,7 @@ outputs are `τ`-equivalent on that support.
   partitioned context. `hom_ext_partitioned`: maps into a classifier are determined by these
   tests.
 * `ExtPartialMap.toPartial`: the internal partial map `X_ρ → LΣ X_τ`. Saturation and
-  extensionality are exactly descent of the §5.5.1 presentation along `P_ρ ↠ X_ρ`.
+  extensionality are exactly descent of the §27.1 presentation along `P_ρ ↠ X_ρ`.
   `pullback_domain`: its domain is the hit support. `toPartial_eq_iff`: equality is support
   equality and `τ`-equivalence of outputs. `toPartial_surjective`: every internal partial map is
   represented, with a tracker that searches for a first hit (`firstHitCode`).
@@ -28,7 +28,7 @@ outputs are `τ`-equivalent on that support.
 * `ExternalPartial`: the category of external partial maps on PERs, with
   `ExternalPartial.restriction` its restriction structure. `ExternalPartial.realize` into `ParΣ(R)`
   (`SigmaPartial`) is full, faithful and preserves restriction (`realize_bar`).
-  `realizeModest` onto the modest objects is an equivalence: **Theorem 5.20**.
+  `realizeModest` onto the modest objects is an equivalence: **Theorem 27.1**.
 -/
 
 noncomputable section
@@ -178,7 +178,7 @@ theorem app_firstHitCode {t w a c : A} {s : ℕ → Bool} (hc : c ∈ p.app t a)
 /-! ### External partial maps -/
 
 variable (p) in
-/-- §5.5: an external partial map `X_ρ ⇀ X_τ`. It is a saturated stream `θ` on `P_ρ` and a
+/-- §27: an external partial map `X_ρ ⇀ X_τ`. It is a saturated stream `θ` on `P_ρ` and a
 tracker `f ∈ B`, defined on `Hit(θ)` with values in `|τ|` and extensional there. -/
 structure ExtPartialMap (ρ τ : PER A) where
   /-- The domain stream `θ` on `P_ρ`. -/
@@ -311,7 +311,7 @@ theorem pullback_domain (F : ExtPartialMap p ρ τ) :
   rw [← Subobject.pullback_comp, toPartial_spec, PartialPresentation.pullback_toPartial]
   rfl
 
-/-- **Theorem 5.20**, equality: two representatives give the same internal partial map iff their
+/-- **Theorem 27.1**, equality: two representatives give the same internal partial map iff their
 hit supports agree and their outputs are `τ`-equivalent there. -/
 theorem toPartial_eq_iff (F G : ExtPartialMap p ρ τ) :
     F.toPartial L = G.toPartial L ↔ F.Equiv G := by
@@ -329,7 +329,7 @@ theorem toPartial_eq_iff (F G : ExtPartialMap p ρ τ) :
     rintro ⟨⟨a, n⟩, hn⟩ ⟨⟨a', m⟩, hm⟩ rfl
     exact hval a ⟨n.down, hn⟩ _ (F.value_mem a ⟨n.down, hn⟩) _ (G.value_mem a ⟨m.down, hm⟩)
 
-/-- **Theorem 5.20**, externalization: every internal partial map `X_ρ → LΣ X_τ` is represented.
+/-- **Theorem 27.1**, externalization: every internal partial map `X_ρ → LΣ X_τ` is represented.
 The tracker searches for a first hit and outputs the lifted value there. -/
 theorem toPartial_surjective : Function.Surjective (toPartial (p := p) (ρ := ρ) L) := by
   intro z
@@ -430,7 +430,7 @@ def compStreamFun (F : ExtPartialMap p ρ τ) (G : ExtPartialMap p τ π)
     streamBits p (G.stream (F.value a ⟨_, hi⟩)) (Programs.diag k).2
   else false
 
-/-- The guarded composite is tracked by `compositeCode` of Theorem 5.5. -/
+/-- The guarded composite is tracked by `compositeCode` of Theorem 4.8. -/
 theorem exists_compStream (F : ExtPartialMap p ρ τ) (G : ExtPartialMap p τ π) :
     ∃ γ : perCover.{u, v} (p := p) ρ ⟶ streams.{u, v} p,
       ∀ a, streamBits p (γ a) = compStreamFun F G a := by
@@ -539,7 +539,7 @@ theorem exists_perLift {Q : Assembly.{u, max u v} p} [Assembly.IsPartitioned Q]
   obtain ⟨w, rfl⟩ := Assembly.embedding_full y₀
   exact ⟨w, by rw [quotientMap_comp, hy₀]⟩
 
-/-- **Theorem 5.20**, unit: the identity presents the unit of `LΣ`. -/
+/-- **Theorem 27.1**, unit: the identity presents the unit of `LΣ`. -/
 theorem toPartial_id : (ExtPartialMap.id ρ).toPartial (L _) = (L _).defined := by
   apply (cancel_epi (Assembly.quotientMap (perQuotient ρ))).mp
   rw [toPartial_spec]
@@ -554,7 +554,7 @@ theorem toPartial_id : (ExtPartialMap.id ρ).toPartial (L _) = (L _).defined := 
     exact a.down.property
   rw [e, PartialPresentation.toPartial_total, Category.id_comp]
 
-/-- **Theorem 5.20**, composition: the guarded composite presents Kleisli composition. -/
+/-- **Theorem 27.1**, composition: the guarded composite presents Kleisli composition. -/
 theorem toPartial_comp (F : ExtPartialMap p ρ τ) (G : ExtPartialMap p τ π) :
     (F.comp G).toPartial (L _) =
       F.toPartial (L _) ≫ PartialMapClassifier.bind (rosoliniDominance (p := p)) L
@@ -598,7 +598,7 @@ theorem toPartial_comp (F : ExtPartialMap p ρ τ) (G : ExtPartialMap p τ π) :
     rw [comp_value F G _ (hα q) (hβ' q)]
     exact π.trans (G.value_rel (hβ' q) (hβ q) (hrel q)) (hval₂ (firstHit _ (hβ q)) q rfl)
 
-/-- **Theorem 5.20**, restriction: the restriction presents the restriction to the domain. -/
+/-- **Theorem 27.1**, restriction: the restriction presents the restriction to the domain. -/
 theorem toPartial_restrict (F : ExtPartialMap p ρ τ) :
     F.restrict.toPartial (L _) = PartialMapClassifier.restrictToDomain L (F.toPartial (L _)) := by
   apply (cancel_epi (Assembly.quotientMap (perQuotient ρ))).mp
@@ -648,7 +648,7 @@ abbrev sigmaLift (Y : RealizabilityObject.{u, max u v} p) :
 
 variable (p) in
 /-- `ParΣ(R)`: the Kleisli category of the lifting monad, whose arrows are the `Σ`-classified
-partial maps (Proposition 2.8). -/
+partial maps (Proposition 5.2). -/
 abbrev SigmaPartial :=
   PartialMapClassifier.PartialCategory (rosoliniDominance.{u, v} (p := p)) sigmaLift
 
@@ -715,7 +715,7 @@ def bar {X Y : ExternalPartial.{u, v} p} (f : X ⟶ Y) : X ⟶ X :=
   Quotient.map ExtPartialMap.restrict (fun _ _ h => restrict_equiv h) f
 
 
-/-- **Theorem 5.20**: internalization, `X_ρ` on objects and the represented `Σ`-partial map on
+/-- **Theorem 27.1**: internalization, `X_ρ` on objects and the represented `Σ`-partial map on
 arrows. -/
 def realize : ExternalPartial.{u, v} p ⥤ SigmaPartial.{u, v} p where
   obj X := Kleisli.mk _ (Assembly.quotientObject (perAssembly.{u, v} (p := p) X.per))
@@ -741,14 +741,14 @@ instance : (realize (p := p)).Full where
     obtain ⟨F, hF⟩ := toPartial_surjective (sigmaLift _) φ.of
     exact ⟨⟦F⟧, Kleisli.hom_ext hF⟩
 
-/-- **Theorem 5.20**, restriction: internalization sends `f̄` to the restriction of `ParΣ(R)`. -/
+/-- **Theorem 27.1**, restriction: internalization sends `f̄` to the restriction of `ParΣ(R)`. -/
 theorem realize_bar {X Y : ExternalPartial.{u, v} p} (f : X ⟶ Y) :
     realize.map (bar f) =
       (PartialMapClassifier.restriction rosoliniDominance sigmaLift).bar (realize.map f) := by
   induction f using Quotient.inductionOn with
   | h F => exact Kleisli.hom_ext (toPartial_restrict sigmaLift F)
 
-/-- **Theorem 5.20**: external partial maps form a restriction category. -/
+/-- **Theorem 27.1**: external partial maps form a restriction category. -/
 def restriction : Restriction (ExternalPartial.{u, v} p) where
   bar := bar
   defined f := realize.map_injective (by
@@ -779,7 +779,7 @@ instance : (realizeModest (p := p)).EssSurj where
     refine ⟨⟨kernelPER X⟩, ⟨ObjectProperty.isoMk _ ((Kleisli.Adjunction.toKleisli _).mapIso
       ((Assembly.embedding.mapIso (modest_iso_perAssembly X)).symm ≪≫ e))⟩⟩
 
-/-- **Theorem 5.20** (partial-map adequacy): external partial maps are equivalent to the full
+/-- **Theorem 27.1** (partial-map adequacy): external partial maps are equivalent to the full
 subcategory of `ParΣ(R)` on modest objects. -/
 instance isEquivalence_realizeModest : (realizeModest (p := p)).IsEquivalence where
 

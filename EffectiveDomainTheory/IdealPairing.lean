@@ -2,7 +2,7 @@ import EffectiveDomainTheory.IdealCompletion
 import EffectiveDomainTheory.UpperPredicates
 
 /-!
-# The flat pairing of a lower weight with an upper presheaf (§3.1–3.2)
+# The flat pairing of a lower weight with an upper presheaf (§§7–8)
 
 The value is the convolution of the two presheaf variances. Directedness
 is precisely what combines two local hits into one for a binary meet.

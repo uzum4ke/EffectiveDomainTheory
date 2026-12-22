@@ -4,7 +4,7 @@ import EffectiveTopos.Topos.NaturalNumbersObject
 import EffectiveTopos.Topos.Projective
 
 /-!
-# Numerals, bits and binary streams in `RT(B, A)` (§5.1)
+# Numerals, bits and binary streams in `RT(B, A)` (§4)
 
 Here `R = RT(B, A) = PAsm(B, A)_ex`, and `Programs` supplies the representations in `B`.
 
@@ -15,9 +15,9 @@ Here `R = RT(B, A) = PAsm(B, A)_ex`, and `Programs` supplies the representations
 * `Relative.bitObject`: the Boolean object, with `bitCoproduct : 2 ≅ 1 + 1`. The proof also
   covers maps into objects that are not assemblies.
 * `Relative.streamObject ≅ 2ᴺ`: tracked maps into it are the families of total binary streams
-  `θ` of §5.1. `streams_realizes_iff` identifies a stream name with `Programs.StreamName`.
+  `θ` of §4. `streams_realizes_iff` identifies a stream name with `Programs.StreamName`.
 
-Global elements are tracked maps out of the terminal object. Following §5.6, they are the
+Global elements are tracked maps out of the terminal object. Following §4, they are the
 elements with a *permitted* name (`Assembly.Point`). No statement here assumes that an ambient
 name supplies one.
 -/

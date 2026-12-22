@@ -2,7 +2,7 @@ import EffectiveDomainTheory.Interpolation
 import EffectiveDomainTheory.OmegaObjects
 import EffectiveDomainTheory.Separation
 
-/-! # Reconstruction from compact elements (§3.3) -/
+/-! # Reconstruction from compact elements (§9) -/
 
 noncomputable section
 

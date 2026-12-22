@@ -5,23 +5,23 @@ import EffectiveDomainTheory.Signatures
 import Mathlib.CategoryTheory.Quotient
 
 /-!
-# Presentation enhancement and the adequacy square (Part I, §§7.1.2–7.1.5)
+# Presentation enhancement and the adequacy square (§38)
 
 This file works over a functor `F : B ⥤ C` into a regular category with enough regular
 projectives. The realizability instances are in `EffectiveDomainTheory.RelativeEnhancement`.
 
 * `PresOver.Proj F`: presentations with projective names. It supplies implementation lifts and is
   not claimed to inherit the cartesian arrows of `PresOver F`.
-* `isEquivalence_denFunctor`: the categorical content of **Theorem 7.6**. When `F` is faithful,
+* `isEquivalence_denFunctor`: the categorical content of **Theorem 38.18**. When `F` is faithful,
   projective presentations with implementations of equal denotation identified form a category
-  equivalent to `B`. `isEquivalence_semFunctor` is the content of **Theorem 7.7**, where the
+  equivalent to `B`. `isEquivalence_semFunctor` is the content of **Theorem 38.18**, where the
   semantic arrow is retained and `F` is arbitrary. `denRel_iff` compares the two relations.
 * `exists_common_refinement`, `exists_refined_implementation`: independence of the choices.
-* `ComputationalSignature`, `SemanticModel`, `ImplementedPresentation`: **Definition 7.5**.
-* `Adequate`: the adequacy square (7.4) in `ParΣ`. `adequate_iff` separates agreement of
+* `ComputationalSignature`, `SemanticModel`, `ImplementedPresentation`: **Definition 38.17**.
+* `Adequate`: the adequacy square (38.4) in `ParΣ`. `adequate_iff` separates agreement of
   definedness from agreement of values. `Adequate.compiler` is invariance under a compiler,
   `Adequate.reindex` the parameterized equation, and `adequate_coherence`,
-  `semantic_eq_iff_obligations`, `code_obligations` the statements of §7.1.5.
+  `semantic_eq_iff_obligations`, `code_obligations` the statements of §38.5.
 -/
 
 noncomputable section
@@ -38,7 +38,7 @@ open EffectiveTopos.Partiality PositiveGeometric
 
 variable {C : Type u} [Category.{v} C] {B : Type u₁} [Category.{v₁} B]
 
-/-! ## Theorems 7.6 and 7.7: quotients of implementations -/
+/-! ## Theorem 38.18: quotients of implementations -/
 
 namespace PresOver
 
@@ -47,11 +47,11 @@ variable (F : B ⥤ C)
 /-- Presentations with regular-projective names. -/
 abbrev Proj := ObjectProperty.FullSubcategory fun P : PresOver F => RegularProjective P.names
 
-/-- Two implementations have the same retained semantic component (Theorem 7.7). -/
+/-- Two implementations have the same retained semantic component (Theorem 38.18). -/
 def semRel : HomRel (Proj F) := fun _ _ φ ψ => φ.hom.base = ψ.hom.base
 
 /-- Two implementations have the same denotation: they agree after the target interpretation
-(Theorem 7.6). -/
+(Theorem 38.18). -/
 def denRel : HomRel (Proj F) := fun _ Q φ ψ =>
   φ.hom.names ≫ Q.obj.cover = ψ.hom.names ≫ Q.obj.cover
 
@@ -107,7 +107,7 @@ theorem exists_proj (hC : EnoughRegularProjectives C) (b : B) : ∃ P : Proj F, 
   obtain ⟨W, q, hW, hq⟩ := hC (F.obj b)
   exact ⟨⟨⟨b, W, q, hq⟩, hW⟩, rfl⟩
 
-/-- **Theorem 7.7**, the categorical content. Projective presentations with the semantic arrow
+/-- **Theorem 38.18**, the categorical content. Projective presentations with the semantic arrow
 retained, identified when the semantic arrows agree, are equivalent to `B`. -/
 theorem isEquivalence_semFunctor (hC : EnoughRegularProjectives C) :
     (semFunctor F).IsEquivalence where
@@ -122,7 +122,7 @@ theorem isEquivalence_semFunctor (hC : EnoughRegularProjectives C) :
     obtain ⟨P, rfl⟩ := exists_proj (F := F) hC b
     exact ⟨⟨P⟩, ⟨Iso.refl _⟩⟩⟩
 
-/-- **Theorem 7.6**, the categorical content. When `F` is faithful, projective presentations with
+/-- **Theorem 38.18**, the categorical content. When `F` is faithful, projective presentations with
 implementations of equal denotation identified are equivalent to `B`. -/
 theorem isEquivalence_denFunctor [F.Faithful] (hC : EnoughRegularProjectives C) :
     (denFunctor F).IsEquivalence where
@@ -160,7 +160,7 @@ theorem exists_common_refinement (hC : EnoughRegularProjectives C) (P Q : PresOv
   refine Eq.trans ?_ (congrArg (· ≫ F.map e.hom) wb)
   simp [← F.map_comp]
 
-/-- **Theorem 7.6**, independence of the choices. Two implementations of one semantic arrow
+/-- **Theorem 38.18**, independence of the choices. Two implementations of one semantic arrow
 between two systems of covers are compared by an implementation on common projective
 refinements. -/
 theorem exists_refined_implementation (hC : EnoughRegularProjectives C) {P P' Q Q' : PresOver F}
@@ -186,7 +186,7 @@ end Refinement
 
 end PresOver
 
-/-! ## Definition 7.5: implemented presentations of a computational signature -/
+/-! ## Definition 38.17: implemented presentations of a computational signature -/
 
 section Signature
 
@@ -266,7 +266,7 @@ structure SemanticModel (S : ComputationalSignature) where
   /-- The partial operations. -/
   partialOp : ∀ ω, ctx carrier (S.partialArgs ω) ⟶ (L (carrier (S.partialRes ω))).obj
 
-/-- **Definition 7.5.** An implemented presentation: name presentations of the semantic sorts
+/-- **Definition 38.17.** An implemented presentation: name presentations of the semantic sorts
 together with implementations of the operations. A partial operation is implemented by a `Σ`-partial
 map of names with the same domain and value after interpretation. -/
 structure ImplementedPresentation {S : ComputationalSignature} (M : SemanticModel L S) where
@@ -285,7 +285,7 @@ structure ImplementedPresentation {S : ComputationalSignature} (M : SemanticMode
 
 end Signature
 
-/-! ## The adequacy square (7.4) -/
+/-! ## The adequacy square (38.4) -/
 
 section Adequacy
 
@@ -295,7 +295,7 @@ variable {N N' A A' D Y S T W : C}
 
 open PartialMapClassifier (liftingFunctor bind_value)
 
-/-- **Equation (7.4).** A partial evaluator `u` on names implements `U` at the presentations `q`
+/-- **Equation (38.4).** A partial evaluator `u` on names implements `U` at the presentations `q`
 of its input and `r` of its output: `r ∘ u = U ∘ q` in `ParΣ`. -/
 def Adequate (q : N ⟶ A) (r : D ⟶ Y) (U : A ⟶ (L Y).obj) (u : N ⟶ (L D).obj) : Prop :=
   u ≫ (liftingFunctor hD L).map r = q ≫ U
@@ -371,7 +371,7 @@ theorem partial_eq_iff (f g : N ⟶ (L Y).obj) : f = g ↔ domainOf L f = domain
 
 variable {L hD}
 
-/-- **Equation (7.4)** consists of agreement of definedness and agreement of the interpreted
+/-- **Equation (38.4)** consists of agreement of definedness and agreement of the interpreted
 values. -/
 theorem adequate_iff {q : N ⟶ A} {r : D ⟶ Y} {U : A ⟶ (L Y).obj} {u : N ⟶ (L D).obj} :
     Adequate hD L q r U u ↔ domainOf L u = (Subobject.pullback q).obj (domainOf L U) ∧
@@ -400,7 +400,7 @@ theorem Adequate.same_denotation {q : N ⟶ A} {r : D ⟶ Y} {U : A ⟶ (L Y).ob
   h.trans h'.symm
 
 /-- **Section 7.1.4**, invariance of evaluation under a compiler. A compiler `c` is a map of
-program names over the semantic map `f`. Composing (7.4) with it gives an adequate evaluator for
+program names over the semantic map `f`. Composing (38.4) with it gives an adequate evaluator for
 the reindexed operation. -/
 theorem Adequate.compiler {q : N ⟶ A} {r : D ⟶ Y} {U : A ⟶ (L Y).obj} {u : N ⟶ (L D).obj}
     (h : Adequate hD L q r U u) {q' : N' ⟶ A'} (c : N' ⟶ N) (f : A' ⟶ A)

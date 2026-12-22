@@ -4,7 +4,7 @@ import EffectiveDomainTheory.AdmittedIdeals
 import Mathlib.CategoryTheory.Monad.Limits
 
 /-!
-# Disjoint sums of computational algebras (§6.5.2, Lemma 6.16)
+# Disjoint sums of computational algebras (§34.2, Lemma 34.6)
 
 The disjoint sum `P + Q` of two internal posets has the order of `P` on the left summand, the
 order of `Q` on the right one, and no relations between them (`OmegaCat.sum`). We describe it by
@@ -18,7 +18,7 @@ posets (`OmegaCat.IsDisjointSum.isColimit`).
 * **Admission.** A positive upper predicate on a summand is extended by false
   (`Positive.exists_extend`), so an ideal of a summand is admitted there when it is admitted in
   the sum (`Admitted.reflectsSummands`). Conversely predicates restrict.
-* **Lemma 6.16.** So `JΣ P → JΣ (P + Q) ← JΣ Q` is again a disjoint sum
+* **Lemma 34.6.** So `JΣ P → JΣ (P + Q) ← JΣ Q` is again a disjoint sum
   (`IdealDoctrine.map_isDisjointSum`), which is the isomorphism `JΣ (P + Q) ≅ JΣ P + JΣ Q`
   (`Admitted.sumIso`). It is natural (`sumIso_natural`) and commutes with the unit
   (`sumIso_unit`) and the multiplication (`sumIso_mult`). An ideal of the empty poset is
@@ -485,7 +485,7 @@ theorem exists_restrict (hD : D.ReflectsSummands) (h : IsDisjointSum i j)
     congrArg OmegaFunctor.arrow (D.map_incl i)
   rw [Category.assoc, e₁, D.restrict_arrow_assoc, eq]
 
-/-- **Lemma 6.16, for a disjoint sum**: the selected ideals of `P + Q` are the disjoint sum of the
+/-- **Lemma 34.6, for a disjoint sum**: the selected ideals of `P + Q` are the disjoint sum of the
 selected ideals of `P` and those of `Q`. -/
 theorem map_isDisjointSum (hD : D.ReflectsSummands) (h : IsDisjointSum i j) :
     IsDisjointSum (D.map i) (D.map j) := by
@@ -607,7 +607,7 @@ theorem sum_image :
     IsDisjointSum ((monad ρ σ).map (sumInl P Q)) ((monad ρ σ).map (sumInr P Q)) :=
   map_isDisjointSum hb (sum_isDisjointSum P Q)
 
-/-- **Lemma 6.16**: `JΣ (P + Q) ≅ JΣ P + JΣ Q`. The inverse is the copairing of the images of the
+/-- **Lemma 34.6**: `JΣ (P + Q) ≅ JΣ P + JΣ Q`. The inverse is the copairing of the images of the
 injections. -/
 def sumIso : (monad ρ σ).obj (OmegaCat.sum P Q) ≅
     OmegaCat.sum ((monad ρ σ).obj P) ((monad ρ σ).obj Q) where
@@ -677,7 +677,7 @@ theorem obj_degenerate {P : OmegaCat ρ} (h : Truth.Degenerate ρ P.carrier) :
   IdealDoctrine.obj_degenerate (D := doctrine ρ σ) h
 
 variable (ρ σ) in
-/-- **Lemma 6.16**: `JΣ 0 ≅ 0`, because an ideal is inhabited. It commutes with the unit and the
+/-- **Lemma 34.6**: `JΣ 0 ≅ 0`, because an ideal is inhabited. It commutes with the unit and the
 multiplication, because all the objects are initial. -/
 def emptyIso : (monad ρ σ).obj (empty ρ) ≅ empty ρ :=
   (isInitialOfDegenerate (obj_degenerate (empty_degenerate ρ))).uniqueUpToIso (emptyIsInitial ρ)
@@ -764,7 +764,7 @@ def sumAlgebraDesc {Z : (monad ρ σ).Algebra} (f : X ⟶ Z) (g : Y ⟶ Z) : sum
 
 variable (X Y)
 
-/-- **Lemma 6.16: the sum of algebras is their coproduct in `AΣ`.** -/
+/-- **Lemma 34.6: the sum of algebras is their coproduct in `AΣ`.** -/
 def sumAlgebraIsColimit :
     IsColimit (BinaryCofan.mk (sumAlgebraInl hb X Y) (sumAlgebraInr hb X Y)) :=
   BinaryCofan.isColimitMk (fun s => sumAlgebraDesc hb s.inl s.inr)

@@ -2,16 +2,16 @@ import EffectiveDomainTheory.NumericalExponential
 import EffectiveDomainTheory.LiftedStrength
 
 /-!
-# Typed composition (§6.1.1)
+# Typed composition (§30.1)
 
-The exponential universal property of `F` (Theorem 6.2) gives a semantic composition operation
+The exponential universal property of `F` (Theorem 30.2) gives a semantic composition operation
 `comp : F × F → F`. No program index is assigned to either input function.
 
 * **Evaluation at generalized elements.** `(n, m) ∈ R_I ⇔ ev(I, n) = η m`
   (`FunctionObject.mem_graph_iff_ev`), and `ev(λh(x), n) = h(x, n)` (`FunctionObject.ev_lam`).
 * **Sequential evaluation** `((f, g), n) ↦ μ_N L(ev_f)(ev_g(n))` is effective
-  (`FunctionObject.seqEval`). Strength supplies the retained parameter `f` (Proposition 4.54);
-  lifting and multiplication are effective (Theorem 4.53). It is defined with value `m` exactly
+  (`FunctionObject.seqEval`). Strength supplies the retained parameter `f` (Proposition 22.3);
+  lifting and multiplication are effective (Theorem 22.2). It is defined with value `m` exactly
   when `ev_g(n) = η k` and `ev_f(k) = η m` for some `k` (`FunctionObject.seqEval_value`).
 * **Composition** is the transpose of sequential evaluation (`FunctionObject.comp`), characterized
   by its evaluation triangle (`FunctionObject.ev_comp`). Its graph is the relational composite
@@ -22,7 +22,7 @@ The exponential universal property of `F` (Theorem 6.2) gives a semantic composi
   (`FunctionObject.mem_graph_idPoint`, `FunctionObject.comp_id`, `FunctionObject.id_comp`).
 * Since `comp` is a map of `EDcpoΣ`, functions given in an arbitrary context `X`, as effective
   maps `X → F`, are composed by `⟨k₁, k₂⟩ ≫ comp`. They are evaluated by `ev` and specialized by
-  the transpose of Theorem 6.2, without code.
+  the transpose of Theorem 30.2, without code.
 
 At effective points, composition is composition of `Σ`-partial functions
 (`FunctionObject.usem_compPt_value`, in `FunctionPoints`).
@@ -82,7 +82,7 @@ variable (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ)) (hN : Overt
 variable (σ) in
 /-- **Sequential evaluation** `((f, g), n) ↦ μ_N L(ev_f)(ev_g(n))`: the inner function `g` is
 evaluated at `n` and the outer function `f` at the result. Strength supplies the retained
-parameter `f` (Proposition 4.54); lifting and multiplication are effective (Theorem 4.53). -/
+parameter `f` (Proposition 22.3); lifting and multiplication are effective (Theorem 22.2). -/
 def seqEval :
     ObservedDcpo.prod (ObservedDcpo.prod (observed σ 𝒩 hD) (observed σ 𝒩 hD))
         (numeralsObs σ 𝒩 hD) ⟶ liftedObs σ 𝒩 hD :=
@@ -131,7 +131,7 @@ theorem seqEval_value (f g : T ⟶ carrier ρ 𝒩) (n m : T ⟶ 𝒩.N) :
 
 variable (σ) in
 /-- **Typed composition** `comp : F × F → F`, `comp(f, g) = f ∘ g`: the transpose of sequential
-evaluation under the exponential universal property (Theorem 6.2). No program index is assigned
+evaluation under the exponential universal property (Theorem 30.2). No program index is assigned
 to either input function. -/
 def comp : ObservedDcpo.prod (observed σ 𝒩 hD) (observed σ 𝒩 hD) ⟶ observed σ 𝒩 hD :=
   lam σ 𝒩 hD hbot hN (seqEval σ 𝒩 hD hbot hN)

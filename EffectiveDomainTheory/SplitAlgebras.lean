@@ -2,13 +2,13 @@ import EffectiveDomainTheory.DoctrineAlgebras
 import EffectiveDomainTheory.Distributors
 
 /-!
-# Split algebras and approximation as adjunctions (§4.2, Proposition 4.6, §4.2.1)
+# Split algebras and approximation as adjunctions (§12, Proposition 12.2, §12.1)
 
 An algebra is continuous, or split, when its structure map `a` has a section in the
 algebra category: an algebra map `t : (A, a) → (D A, μ_A)` with `a t = id`. A section of
 the underlying arrow alone is not this datum.
 
-Proposition 4.6 identifies split algebras with those whose structure map has a left
+Proposition 12.2 identifies split algebras with those whose structure map has a left
 adjoint, `t ⊣ a ⊣ η_A`; the left adjoint is then the algebra-homomorphic section. The
 arguments use only the KZ adjoint string `D η ⊣ μ ⊣ η D` and preservation of selected
 suprema by left adjoints. A retract of a free algebra is split, with
@@ -106,12 +106,12 @@ theorem adjoint_of_section (X : D.Algebra) (t : X ⟶ D.monad.free.obj X.A)
     change D.map t.f ≫ D.mult X.A ≤ D.map (D.unit X.A) ≫ D.mult X.A at hm
     exact hm.trans (show D.map (D.unit X.A) ≫ D.mult X.A = 𝟙 _ from D.monad.right_unit X.A).le
 
-/-- Definition 4.5: an algebra is continuous, or split, when its structure map has a section
+/-- Definition 12.1: an algebra is continuous, or split, when its structure map has a section
 in the algebra category, an algebra map `t : (A, a) → (D A, μ_A)` with `a t = id`. -/
 def IsSplit (X : D.Algebra) : Prop :=
   ∃ t : X ⟶ D.monad.free.obj X.A, t.f ≫ X.a = 𝟙 X.A
 
-/-- Proposition 4.6: an algebra is split precisely when its structure map has a left
+/-- Proposition 12.2: an algebra is split precisely when its structure map has a left
 adjoint, `t ⊣ a ⊣ η_A`. -/
 theorem isSplit_iff_adjoint (X : D.Algebra) :
     D.IsSplit X ↔ ∃ t : X.A ⟶ D.obj X.A, IsAdjoint t X.a := by
@@ -122,7 +122,7 @@ theorem isSplit_iff_adjoint (X : D.Algebra) :
     exact ⟨⟨t, D.leftAdjoint_preservesSup (Y := D.monad.free.obj X.A) ht⟩,
       D.adjoint_section X ht⟩
 
-/-- Proposition 4.6: for `t ⊣ a`, `a t = id`, `t a ≤ id`, `t ≤ η_A`, `t` is an algebra map,
+/-- Proposition 12.2: for `t ⊣ a`, `a t = id`, `t a ≤ id`, `t ≤ η_A`, `t` is an algebra map,
 and `μ_A (D t) t = t`. -/
 theorem adjoint_triple (X : D.Algebra) {t : X.A ⟶ D.obj X.A} (h : IsAdjoint t X.a) :
     t ≫ X.a = 𝟙 X.A ∧ X.a ≫ t ≤ 𝟙 (D.obj X.A) ∧ t ≤ D.unit X.A ∧
@@ -175,7 +175,7 @@ theorem isSplit_iff_free_retract (X : D.Algebra) :
   · rintro ⟨B, s, q, h⟩
     exact D.isSplit_of_free_retract X s q h
 
-/-! ## Way-below by a universal property (§4.2.1) -/
+/-! ## Way-below by a universal property (§12.1) -/
 
 /-- The way-below distributor `W_A = Ran_{a_*}(η_A^*)`. -/
 def wayBelow (X : D.Algebra) : Distributor X.A X.A :=
@@ -190,7 +190,7 @@ theorem wayBelow_iff (X : D.Algebra) (b x : Γ ⟶ X.A.carrier) :
   exact forall_congr' fun T => forall_congr' fun e => forall_congr' fun I =>
     imp_congr_right fun _ => D.unit_relates X.A (e ≫ b) I
 
-/-- The universal property (4.2): `Φ a_* ≤ η_A^* ⇔ Φ ≤ W_A`. -/
+/-- The universal property (12.1): `Φ a_* ≤ η_A^* ⇔ Φ ≤ W_A`. -/
 theorem wayBelow_universal (X : D.Algebra) (Φ : Distributor X.A X.A) :
     (Distributor.companion X.a).comp Φ ≤ Distributor.conjoint (D.unit X.A) ↔
       Φ ≤ D.wayBelow X :=

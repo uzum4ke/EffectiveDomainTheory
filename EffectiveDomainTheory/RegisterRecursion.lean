@@ -2,9 +2,9 @@ import EffectiveDomainTheory.RegisterPrograms
 import EffectiveDomainTheory.PrimitiveRecursion
 
 /-!
-# Bounded simulation of register programs is primitive recursive (§7.4)
+# Bounded simulation of register programs is primitive recursive (§41)
 
-§7.4: "Configurations, one-step execution, and bounded simulation are primitive recursive. A
+§41: "Configurations, one-step execution, and bounded simulation are primitive recursive. A
 universal interpreter runs the coded configuration step by step. Thus there are primitive-recursive
 predicates and output functions giving `φ_e(n) = m ⇐⇒ ∃s T(e, n, s, m)`." For a syntax `o`, all of
 this is primitive recursive in the oracle of `o` (`Syntax.oracle`), the empty set for the plain
@@ -423,7 +423,7 @@ def haltsC (o : Syntax) (e n s : ℕ) : ℕ :=
 /-- **The output function**: register `0` after `s` steps. -/
 def outC (o : Syntax) (e n s : ℕ) : ℕ := get (sndN (stepsC o.oracle e s (initC n))) 0
 
-/-- **The display (7.5)**, with primitive-recursive halting predicate and output function. -/
+/-- **The display (3.1)**, with primitive-recursive halting predicate and output function. -/
 theorem T_iff (o : Syntax) (e n s m : ℕ) : T o e n s m ↔ haltsC o e n s = 0 ∧ outC o e n s = m := by
   constructor
   · rintro ⟨P, hP, hh, rfl⟩

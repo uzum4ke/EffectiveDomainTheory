@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.RegisterPrograms
 
 /-!
-# Structured register programs and their compilation (§7.4)
+# Structured register programs and their compilation (§3.1)
 
-§7.4: "the standard constructions of composition, primitive recursion, and minimization are
+§3.1: "the register-program constructions of composition, primitive recursion, and minimization are
 executable by register programs". Programs with jumps are written here through a small structured
 language and compiled.
 

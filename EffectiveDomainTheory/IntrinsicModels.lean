@@ -3,17 +3,17 @@ import EffectiveDomainTheory.OracleEnumeration
 import EffectiveDomainTheory.FiniteSums
 
 /-!
-# The intrinsic theorems in the effective and oracle-effective toposes (§§6.6–6.8)
+# The intrinsic theorems in the effective and oracle-effective toposes (§§35–37)
 
-The model theorems of §§6.6–6.8 are proved from the model principles in the files before this one.
+The model theorems of §§35–37 are proved from the model principles in the files before this one.
 Here they are stated in the models, with no hypothesis left.
 
-* `SyntheticModel ρ 𝒩` is the statement of Theorem 6.32: fixed points of maps and of total
+* `SyntheticModel ρ 𝒩` is the statement of Theorem 35.2: fixed points of maps and of total
   relations on countably generated ω-cppos, and continuity of maps into domains, in every
   parameter context.
 * `IntrinsicTheory hM L` lists the further statements about the function object
-  `P = PtΣ(F) ≅ (LΣ N)ᴺ` and the enumerable subsets `W ≅ Σᴺ`: Lemma 6.33, Proposition 6.35,
-  Theorems 6.37 and 6.38, Corollaries 6.39 and 6.40, and Proposition 6.41 for every presentation
+  `P = PtΣ(F) ≅ (LΣ N)ᴺ` and the enumerable subsets `W ≅ Σᴺ`: Lemma 35.3, Proposition 35.5,
+  Theorems 36.2 and 36.3, Corollaries 36.4 and 36.5, and Proposition 37.1 for every presentation
   of `P` and of `W`.
 * `NativeComparison.syntheticModel` and `NativeComparison.intrinsicTheory` are the instances in the
   effective topos, `Oracle.syntheticModel` and `Oracle.intrinsicTheory` those in
@@ -23,8 +23,8 @@ A statement "there is no such arrow" is internal: if it exists in a context, the
 degenerate. The global context of a realizability topos is not (`Relative.not_degenerate_unit`), so
 the plain forms follow: `NativeComparison.halting_undecidable` and `Oracle.halting_undecidable`.
 
-Theorem 6.31 (`FixedPoints.lawvere`), Lemma 6.34 (`NumeralObject.IsCofinalSearch`), Lemma 6.36
-(`FixedPoints.decision_constant`) and Proposition 6.41 (`Relational.transport`) hold in every topos
+Theorem 35.1 (`FixedPoints.lawvere`), Lemma 35.4 (`NumeralObject.IsCofinalSearch`), Lemma 36.1
+(`FixedPoints.decision_constant`) and Proposition 37.1 (`Relational.transport`) hold in every topos
 and need no instance.
 -/
 
@@ -55,7 +55,7 @@ open FunctionObject
 /-! ## The statements -/
 
 variable (ρ) in
-/-- **Theorem 6.32 (Synthetic model theorem)**, as a statement about a topos with numerals. The
+/-- **Theorem 35.2 (Synthetic model theorem)**, as a statement about a topos with numerals. The
 parameters are the objects `Γ`. -/
 structure SyntheticModel (𝒩 : NumeralObject C) : Prop where
   /-- Every countably generated ω-cppo has the fixed-point property. -/
@@ -75,16 +75,16 @@ structure SyntheticModel (𝒩 : NumeralObject C) : Prop where
 
 variable {𝒩 : NumeralObject C}
 
-/-- **Lemma 6.33, Proposition 6.35, Theorems 6.37 and 6.38, Corollaries 6.39 and 6.40 and
-Proposition 6.41**, as statements about a model. `P` is the object of effective points of the
+/-- **Lemma 35.3, Proposition 35.5, Theorems 36.2 and 36.3, Corollaries 36.4 and 36.5 and
+Proposition 37.1**, as statements about a model. `P` is the object of effective points of the
 function object, `W` that of the enumerable subsets. -/
 structure IntrinsicTheory (hM : ModelPrinciples ρ σ 𝒩)
     (L : ∀ A : C, PartialMapClassifier ρ σ A) : Prop where
-  /-- **Lemma 6.33**: `JΣ B = ω Idl(B)`. -/
+  /-- **Lemma 35.3**: `JΣ B = ω Idl(B)`. -/
   locus_eq : ∀ ⦃B : OmegaCat ρ⦄ (ν : 𝒩.N ⟶ B.carrier), IsRegularEpi ν →
     Truth.IsDecidable ρ B.matrix → Truth.IsDecidable ρ (graph (𝟙 B.carrier)) →
       Admitted.locus σ B = 𝒩.countableIdeals B
-  /-- **Proposition 6.35**: `P ≅ ω Idl(G)`. -/
+  /-- **Proposition 35.5**: `P ≅ ω Idl(G)`. -/
   computation_iso : Nonempty
     (computation σ 𝒩 hM.dominance ≅ 𝒩.countableCompletion (FiniteGraph.obj ρ 𝒩))
   /-- `P` is a domain. -/
@@ -103,7 +103,7 @@ structure IntrinsicTheory (hM : ModelPrinciples ρ σ 𝒩)
   sigma_iso : Nonempty (Positive.sigma ρ σ ≅ 𝒩.countableCompletion (Two.obj ρ))
   /-- `Σ` is a domain. -/
   isDomain_sigma : 𝒩.IsDomain (Positive.sigma ρ σ)
-  /-- **Theorem 6.37**: decisions on `P` are constant. -/
+  /-- **Theorem 36.2**: decisions on `P` are constant. -/
   decision_computation : ∀ ⦃Γ : C⦄
     (d : (pts (observed σ 𝒩 hM.dominance) : C) ⊗ Γ ⟶ (Two.obj ρ).carrier),
       ∃! c : Γ ⟶ (Two.obj ρ).carrier, d = snd _ Γ ≫ c
@@ -132,12 +132,12 @@ structure IntrinsicTheory (hM : ModelPrinciples ρ σ 𝒩)
   defined_no_complement : ∀ ⦃Γ : C⦄ (K : Subobject ((L 𝒩.N).obj ⊗ Γ)), Admissible ρ σ K →
     Truth.IsComplementary ρ (pull (fst (L 𝒩.N).obj Γ) (Subobject.mk (L 𝒩.N).defined)) K →
       Truth.Degenerate ρ Γ
-  /-- **Theorem 6.38**: restriction `O_F → Σ^P` is an isomorphism. -/
+  /-- **Theorem 36.3**: restriction `O_F → Σ^P` is an isomorphism. -/
   isIso_restrict : IsIso (restrictObs (underlying (observed σ 𝒩 hM.dominance)))
   /-- Restriction `O_W → Σ^W` is an isomorphism. -/
   isIso_restrict_subsets :
     IsIso (restrictObs (underlying (EnumerableSubsets.observed σ 𝒩 hM.dominance)))
-  /-- **Corollary 6.39**: every map `P → P` extends uniquely to an effective Scott map. -/
+  /-- **Corollary 36.4**: every map `P → P` extends uniquely to an effective Scott map. -/
   extension : ∀ f : ((underlying (observed σ 𝒩 hM.dominance)).points : C) ⟶
       ((underlying (observed σ 𝒩 hM.dominance)).points : C),
     ∃! F : observed σ 𝒩 hM.dominance ⟶ observed σ 𝒩 hM.dominance, ptMap' F = f
@@ -156,17 +156,17 @@ structure IntrinsicTheory (hM : ModelPrinciples ρ σ 𝒩)
     ∀ f : ((underlying (EnumerableSubsets.observed σ 𝒩 hM.dominance)).points : C) ⟶
       ((underlying (observed σ 𝒩 hM.dominance)).points : C),
     ∃! F : EnumerableSubsets.observed σ 𝒩 hM.dominance ⟶ observed σ 𝒩 hM.dominance, ptMap' F = f
-  /-- **Corollary 6.40**: totality is not a `Σ`-predicate on `P`. -/
+  /-- **Corollary 36.5**: totality is not a `Σ`-predicate on `P`. -/
   totality : ∀ ⦃Γ : C⦄, Admissible ρ σ (pull (fst (pts (observed σ 𝒩 hM.dominance) : C) Γ)
       (pull (pts (observed σ 𝒩 hM.dominance)).arrow (totalLocus ρ 𝒩))) → Truth.Degenerate ρ Γ
   /-- Being the nowhere-defined element is not a `Σ`-predicate on `P`. -/
   undefinedness : ∀ ⦃Γ : C⦄, Admissible ρ σ (pull (fst (pts (observed σ 𝒩 hM.dominance) : C) Γ)
       (hM.isUndefined 𝒩)) → Truth.Degenerate ρ Γ
-  /-- **Proposition 6.41** for every presentation `q : C ↠ P`, numerical or not. -/
+  /-- **Proposition 37.1** for every presentation `q : C ↠ P`, numerical or not. -/
   transport : ∀ ⦃B : C⦄ (q : B ⟶ (pts (observed σ 𝒩 hM.dominance) : C)), Epi q → ∀ ⦃Γ : C⦄
     (h : B ⊗ Γ ⟶ (pts (observed σ 𝒩 hM.dominance) : C)),
       Locally Γ (fun S e => ∃ c : S ⟶ B, c ≫ q = lift c e ≫ h)
-  /-- Proposition 6.41 for every presentation of `W`. -/
+  /-- Proposition 37.1 for every presentation of `W`. -/
   transport_subsets : ∀ ⦃B : C⦄
     (q : B ⟶ (pts (EnumerableSubsets.observed σ 𝒩 hM.dominance) : C)), Epi q → ∀ ⦃Γ : C⦄
     (h : B ⊗ Γ ⟶ (pts (EnumerableSubsets.observed σ 𝒩 hM.dominance) : C)),
@@ -177,7 +177,7 @@ namespace ModelPrinciples
 variable (hM : ModelPrinciples ρ σ 𝒩)
 include hM
 
-/-- **Theorem 6.32 from the model principles.** -/
+/-- **Theorem 35.2 from the model principles.** -/
 theorem syntheticModel : SyntheticModel ρ 𝒩 where
   fixedPoints _ hD := hM.hasFixedPoints hD
   relational _ hD := hM.relational_hasFixedPoints hD
@@ -266,12 +266,12 @@ abbrev partialMaps (Y : RealizabilityObject.{0, v} K₁) :
     PartialMapClassifier truthRepresentation semidecidableTruth.{v} Y :=
   PartialSingleton.classifier modelPrinciples.dominance Y
 
-/-- **Theorem 6.32 in the effective topos.** -/
+/-- **Theorem 35.2 in the effective topos.** -/
 theorem syntheticModel :
     SyntheticModel truthRepresentation.{0, v} (Relative.modelNumerals.{0, v} K₁) :=
   modelPrinciples.syntheticModel
 
-/-- **The intrinsic theory of §§6.6–6.8 in the effective topos.** -/
+/-- **The intrinsic theory of §§35–37 in the effective topos.** -/
 theorem intrinsicTheory : IntrinsicTheory modelPrinciples.{v} partialMaps :=
   modelPrinciples.intrinsicTheory partialMaps
 
@@ -293,12 +293,12 @@ abbrev partialMaps (Y : RealizabilityObject.{0, v} (algebra Z).absolute) :
       (Relative.sigmaTruth.{0, v} (algebra Z).absolute) Y :=
   PartialSingleton.classifier (modelPrinciples Z).dominance Y
 
-/-- **Theorem 6.32 in `RT(K₁^Z, K₁^Z)`.** -/
+/-- **Theorem 35.2 in `RT(K₁^Z, K₁^Z)`.** -/
 theorem syntheticModel : SyntheticModel truthRepresentation.{0, v}
     (Relative.modelNumerals.{0, v} (algebra Z).absolute) :=
   (modelPrinciples Z).syntheticModel
 
-/-- **The intrinsic theory of §§6.6–6.8 in `RT(K₁^Z, K₁^Z)`.** -/
+/-- **The intrinsic theory of §§35–37 in `RT(K₁^Z, K₁^Z)`.** -/
 theorem intrinsicTheory : IntrinsicTheory (modelPrinciples.{v} Z) (partialMaps Z) :=
   (modelPrinciples Z).intrinsicTheory (partialMaps Z)
 

@@ -2,14 +2,14 @@ import EffectiveDomainTheory.EffectivePoints
 import EffectiveDomainTheory.DcpoLimits
 
 /-!
-# Finite limits of effective dcpos (§4.5: Proposition 4.19)
+# Finite limits of effective dcpos (§15: Proposition 15.5)
 
 The Scott opens `Sc(D) ⊆ Up(D)` of an internal dcpo form an observation structure:
 constants, top and finite meets are Scott open, and a union of Scott opens is Scott open
 by existential interchange. Hence the observation closure of Scott-open generators
 consists of Scott opens, and a dcpo with such generators is an effective dcpo
-(Theorem 4.14). A Scott-continuous map into it is effective once it pulls the generators
-back to observations (Lemma 4.11).
+(Theorem 14.5). A Scott-continuous map into it is effective once it pulls the generators
+back to observations (Lemma 14.2).
 
 Finite limits are created on underlying dcpos:
 
@@ -19,7 +19,7 @@ Finite limits are created on underlying dcpos:
 * the equalizer `K ↪ D` carries the closure of the restrictions `ι* V`.
 
 `PtΣ` preserves these limits when `Σ` is a dominance. Testing the generators suffices
-(Lemma 4.18), and on generators the tests say exactly that each projected point is
+(Lemma 15.3), and on generators the tests say exactly that each projected point is
 effective. So `PtΣ(D × E) ≅ PtΣ(D) × PtΣ(E)` and
 `PtΣ(K) ≅ {x ∈ PtΣ(D) | PtΣ(f) x = PtΣ(g) x}` as objects, natural in the context.
 -/
@@ -168,7 +168,7 @@ theorem generator_mem {D : Ideal.Algebra ρ} {G : Subobject (obj D.A).carrier}
     (ofGenerators (σ := σ) D G hG).obs.Factors U :=
   Subobject.factors_of_le U (le_generated G) hU
 
-/-- Lemma 4.11 for observed dcpos: a Scott-continuous map pulling the generators back to
+/-- Lemma 14.2 for observed dcpos: a Scott-continuous map pulling the generators back to
 observations is effective. -/
 def homOfGenerators (X : ObservedDcpo ρ σ) {D : Ideal.Algebra ρ} {G : Subobject (obj D.A).carrier}
     {hG : ∀ ⦃T : C⦄ (U : T ⟶ (obj D.A).carrier), G.Factors U → IsScott D U}
@@ -285,7 +285,7 @@ def prodLift {B : ObservedDcpo ρ σ} (f : B ⟶ X) (g : B ⟶ Y) : B ⟶ prod X
 
 variable (X Y)
 
-/-- Proposition 4.19: the product of effective dcpos. -/
+/-- Proposition 15.5: the product of effective dcpos. -/
 def prodIsLimit : IsLimit (BinaryFan.mk (prodFst X Y) (prodSnd X Y)) :=
   BinaryFan.IsLimit.mk _ (fun f g => prodLift f g)
     (fun f g => Hom.ext (Ideal.productLift_first f.map g.map))
@@ -343,7 +343,7 @@ def eqLift {B : ObservedDcpo ρ σ} (h : B ⟶ X) (w : h ≫ f = h ≫ g) : B �
 
 variable (f g)
 
-/-- Proposition 4.19: the equalizer of effective dcpos. -/
+/-- Proposition 15.5: the equalizer of effective dcpos. -/
 def eqIsLimit : IsLimit (Fork.ofι (eqι f g) (eqι_comp f g)) :=
   Fork.IsLimit.mk' _ fun s =>
     ⟨eqLift s.ι s.condition, Hom.ext (Ideal.equalizerLift_ι _ _), fun hm =>
@@ -364,7 +364,7 @@ instance : HasEqualizers (ObservedDcpo ρ σ) :=
 
 instance : HasFiniteProducts (ObservedDcpo ρ σ) := hasFiniteProducts_of_has_binary_and_terminal
 
-/-- Proposition 4.19: effective dcpos have finite limits. -/
+/-- Proposition 15.5: effective dcpos have finite limits. -/
 instance : HasFiniteLimits (ObservedDcpo ρ σ) :=
   hasFiniteLimits_of_hasEqualizers_and_finite_products
 
@@ -580,7 +580,7 @@ theorem preservesEqualizers_pointsFunctor :
         ((isLimitMapConeForkEquiv _ _).symm (pointsEqIsLimit hD _ _))
     exact preservesLimit_of_iso_diagram _ (diagramIsoParallelPair K).symm
 
-/-- Proposition 4.19 (preservation): for a dominance `Σ`, `PtΣ` preserves finite limits. -/
+/-- Proposition 15.5 (preservation): for a dominance `Σ`, `PtΣ` preserves finite limits. -/
 theorem preservesFiniteLimits_pointsFunctor :
     PreservesFiniteLimits (pointsFunctor (ρ := ρ) (σ := σ)) := by
   have := preservesTerminal_pointsFunctor hD
@@ -599,18 +599,18 @@ end ObservedDcpo
 
 namespace EffectiveDcpo
 
-/-- Proposition 4.19: effective dcpos have finite limits, created on underlying dcpos. -/
+/-- Proposition 15.5: effective dcpos have finite limits, created on underlying dcpos. -/
 instance : HasFiniteLimits (EffectiveDcpo ρ σ) :=
   ⟨fun _ _ _ => Adjunction.hasLimitsOfShape_of_equivalence equivObservedDcpo.functor⟩
 
-/-- `PtΣ` on effective dcpos is `PtΣ` on observed dcpos along Theorem 4.14. -/
+/-- `PtΣ` on effective dcpos is `PtΣ` on observed dcpos along Theorem 14.5. -/
 def pointsFunctorIso :
     equivObservedDcpo.functor ⋙ ObservedDcpo.pointsFunctor ≅
       (pointsFunctor : EffectiveDcpo ρ σ ⥤ C) :=
   NatIso.ofComponents (fun _ => Iso.refl _) fun _ =>
     (Category.comp_id _).trans (Category.id_comp _).symm
 
-/-- Proposition 4.19: for a dominance `Σ`, `PtΣ : EffDcpo_Σ → Eff` preserves finite limits. -/
+/-- Proposition 15.5: for a dominance `Σ`, `PtΣ : EffDcpo_Σ → Eff` preserves finite limits. -/
 theorem preservesFiniteLimits_pointsFunctor (hD : IsDominance ρ σ) :
     PreservesFiniteLimits (pointsFunctor : EffectiveDcpo ρ σ ⥤ C) := by
   have := ObservedDcpo.preservesFiniteLimits_pointsFunctor hD

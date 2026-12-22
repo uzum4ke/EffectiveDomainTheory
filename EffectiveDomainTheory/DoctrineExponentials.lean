@@ -1,11 +1,11 @@
 import EffectiveDomainTheory.DoctrineFunctionObjects
 
 /-!
-# Cartesian closure of the computational algebras (§4.3, Theorem 4.9)
+# Cartesian closure of the computational algebras (§13, Theorem 13.2)
 
 For an ideal doctrine closed under products of selected ideals, `Alg(D)` is cartesian
 closed, with exponential `[A, B]`, the algebra maps with pointwise order and pointwise
-selected suprema. Lemma 4.8 supplies the closure for `JΣ`, so `AΣ = Alg(JΣ)` is cartesian
+selected suprema. Lemma 13.1 supplies the closure for `JΣ`, so `AΣ = Alg(JΣ)` is cartesian
 closed.
 
 * Evaluation preserves the selected suprema of `[A, B] × A`: a selected ideal of the
@@ -81,7 +81,7 @@ private def jointEval (X Y : D.Algebra) : (D.functionObject X Y).product X.A ⟶
     have h := (OmegaCat.product_relates ..).mp hab
     simpa only [comp_valueAt] using D.value_relates X Y h.1 h.2)
 
-/-- Theorem 4.9: evaluation `[A, B] × A → B` preserves the selected suprema. -/
+/-- Theorem 13.2: evaluation `[A, B] × A → B` preserves the selected suprema. -/
 def eval (X Y : D.Algebra) : D.productAlgebra (D.functionAlgebra X Y) X ⟶ Y where
   f := jointEval D X Y
   h := by
@@ -284,7 +284,7 @@ private def curryFunctor (hD : D.HasProducts) {B X Y : D.Algebra}
     exact (OmegaCat.product_relates ..).mpr (by
       simpa only [lift_fst, lift_snd] using And.intro (B.A.reindex e hab) (X.A.refl x)))
 
-/-- Theorem 4.9: the transpose `λh : C → [A, B]` is an algebra map. -/
+/-- Theorem 13.2: the transpose `λh : C → [A, B]` is an algebra map. -/
 def curry (hD : D.HasProducts) {B X Y : D.Algebra} (h : D.productAlgebra B X ⟶ Y) :
     B ⟶ D.functionAlgebra X Y where
   f := curryFunctor hD h
@@ -408,13 +408,13 @@ def exponential (hD : D.HasProducts) (X : D.Algebra) : D.Algebra ⥤ D.Algebra :
   Adjunction.rightAdjointOfEquiv (F := D.times X) (G_obj := D.functionAlgebra X)
     (fun B Y => exponentialHomEquiv hD B X Y) (exponential_natural hD X)
 
-/-- Theorem 4.9: `− × A ⊣ [A, −]`. -/
+/-- Theorem 13.2: `− × A ⊣ [A, −]`. -/
 def exponentialAdjunction (hD : D.HasProducts) (X : D.Algebra) :
     D.times X ⊣ exponential hD X :=
   Adjunction.adjunctionOfEquivRight (F := D.times X) (G_obj := D.functionAlgebra X)
     (fun B Y => exponentialHomEquiv hD B X Y) (exponential_natural hD X)
 
-/-- Theorem 4.9: for a doctrine closed under products of selected ideals, the category of
+/-- Theorem 13.2: for a doctrine closed under products of selected ideals, the category of
 algebras is cartesian closed with the chosen exponentials `[A, B]`. -/
 @[instance_reducible] def algebraMonoidalClosed (hD : D.HasProducts) :
     @MonoidalClosed D.Algebra _ D.algebraCartesian.toMonoidalCategory := by
@@ -433,7 +433,7 @@ algebras is cartesian closed with the chosen exponentials `[A, B]`. -/
 
 end IdealDoctrine
 
-/-! ## Theorem 4.9 for `JΣ` -/
+/-! ## Theorem 13.2 for `JΣ` -/
 
 namespace Admitted
 
@@ -447,7 +447,7 @@ abbrev algebraCartesian (ρ : SubobjectRepresentableBy Ω) (σ : Subobject Ω) :
     CartesianMonoidalCategory (doctrine ρ σ).Algebra :=
   (doctrine ρ σ).algebraCartesian
 
-/-- Theorem 4.9: `AΣ` is cartesian closed. Its exponential `[A, B]Σ` is the internal poset
+/-- Theorem 13.2: `AΣ` is cartesian closed. Its exponential `[A, B]Σ` is the internal poset
 of `JΣ`-algebra maps, with pointwise order and pointwise admitted suprema. -/
 @[instance_reducible] def algebraMonoidalClosed (ρ : SubobjectRepresentableBy Ω)
     (σ : Subobject Ω) :

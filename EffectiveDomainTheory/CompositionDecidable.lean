@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.CompositionMatrix
 
 /-!
-# The composition matrix (7.9) is decidable (§7.4.2)
+# The composition matrix (41.4) is decidable (§41.2)
 
-§7.4.2: "For finite graphs `a, b, c`, the matrix `M((a, b), c) ⇔ c ⊆ a ∘ b` (7.9) is decidable."
+§41.2: "For finite graphs `a, b, c`, the matrix `M((a, b), c) ⇔ c ⊆ a ∘ b` (41.4) is decidable."
 
 * `FinitePower.existsMem`: the bounded existential `∃x ∈ A. φ(x, γ)` over a code `A`. On finite
   subsets it is a finite disjunction. It is refuted at `∅`
@@ -14,7 +14,7 @@ import EffectiveDomainTheory.CompositionMatrix
   pairs of the finite graph `a`: `K(p, (a, b)) ⇔ ∃q ∈ a [q₁ = p₁ ∧ (q₂, p₂) ∈ b]`
   (`FunctionObject.stepFamily_iff_existsMem`). So `K` is decidable
   (`FunctionObject.isDecidable_stepFamily`), with no overtness hypothesis.
-* **(7.9) is decidable** (`FunctionObject.isDecidable_compMatrix`):
+* **(41.4) is decidable** (`FunctionObject.isDecidable_compMatrix`):
   `M(c, (a, b)) ⇔ ∀p ∈ c. K(p, (a, b))` is a finite conjunction of decidable predicates. That `M`
   computes composition is `FunctionObject.mem_comp_iff`.
 -/
@@ -210,7 +210,7 @@ theorem isDecidable_stepFamily : Truth.IsDecidable ρ (stepFamily ρ 𝒩) := by
     rwa [Category.assoc] at k
   exact existsMem_decidable 𝒩 (fun _ x γ => (isDecidable_stepWitness 𝒩).pull (lift x γ)) hA _
 
-/-- **(7.9) is decidable**: `M(c, (a, b)) ⇔ ∀p ∈ c. K(p, (a, b))` is a finite conjunction of
+/-- **(41.4) is decidable**: `M(c, (a, b)) ⇔ ∀p ∈ c. K(p, (a, b))` is a finite conjunction of
 decidable predicates. -/
 theorem isDecidable_compMatrix : Truth.IsDecidable ρ (compMatrix ρ 𝒩) := by
   rw [Truth.IsDecidable, compMatrix, Truth.name_pull]

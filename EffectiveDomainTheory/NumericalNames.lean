@@ -1,20 +1,20 @@
 import EffectiveDomainTheory.NumericalCoverEpi
 
 /-!
-# Program indices as names of `PC`, and the stream of a program (Proposition 7.17, §7.4.1)
+# Program indices as names of `PC`, and the stream of a program (Proposition 41.1, §41.1)
 
-Proposition 7.17: "The object `PC` is the modest object of partial recursive functions with
+Proposition 41.1: "The object `PC` is the modest object of partial computable functions with
 program indices as names, and the kernel pair of `q` is `e ∼ d ⟺ φ_e = φ_d`." Its proof: "Hence
-the map from codes descends through the PER of extensional equality, not merely through an
-external set quotient. The two translations just constructed, between point names and program
-indices, induce inverse maps between `PC` and this PER quotient. It is modest by Proposition 5.1."
+the map from codes descends through the PER of extensional equality. The two translations just
+constructed, between point names and program indices, induce inverse maps between `PC` and this
+PER quotient. It is modest by Proposition 4.3."
 
-§7.4.1, the second translation: "a program index `e` supplies the stream
+§41.1, the second translation: "a program index `e` supplies the stream
 `θ_e(g, s) = 1 ⟺ every pair (n, m) ∈ g is verified by an s-step run of e on n`. The empty graph is
-accepted immediately. This stream is total and recursive jointly in `(e, g, s)`. Its hit support is
-the ideal of finite subgraphs of `φ_e`." The uniform interpretation of the kernel pair: "given two
-extensionally equal codes and a hit witnessing finite graph containment for either one, search the
-other program for the same finitely many outputs. The search terminates and transforms the
+accepted immediately. This stream is total and computable jointly in `(e, g, s)`. Its hit support
+is the ideal of finite subgraphs of `φ_e`." The uniform interpretation of the kernel pair: "given
+two extensionally equal codes and a hit witnessing finite graph containment for either one, search
+the other program for the same finitely many outputs. The search terminates and transforms the
 witness."
 
 * `programPER`: the PER `e ∼ d ⟺ φ_e = φ_d` on the numerals, `programIndex : P_∼ ↠ N`.
@@ -125,7 +125,7 @@ theorem programNames_realizes_iff (a e : ℕ) :
 
 variable (R : RegisterRealization p o)
 
-/-- **The PER quotient is `PC`** (Proposition 7.17): the cover of the quotient of extensional
+/-- **The PER quotient is `PC`** (Proposition 41.1): the cover of the quotient of extensional
 equality by names and the cover `q ∘ index` by program indices present the same object, since the
 kernel pair of `q` is extensional equality. -/
 theorem exists_programNamesIso :
@@ -140,7 +140,7 @@ theorem exists_programNamesIso :
   exact forall_congr' fun v => programPER_rel_iff _ _
 
 /-- **`PC` is the modest object of partial recursive functions with program indices as names**
-(Proposition 7.17, by Proposition 5.1). -/
+(Proposition 41.1, by Proposition 4.3). -/
 theorem isModestObject_PC : IsModestObject (PC.{v} R) := by
   obtain ⟨e, -⟩ := exists_programNamesIso R
   exact ⟨_, inferInstance, ⟨e⟩⟩
@@ -559,7 +559,7 @@ def VerifyBits (Θ : (ℕ × ℕ) × ℕ → Bool) : Prop :=
     (verifiedFamily.{v} R).Factors (lift (lift (numQ γ) (numQ l)) (numQ σ)) ↔
       ∀ w, Θ (((γ w).down, (l w).down), (σ w).down) = true
 
-/-- **The stream of a program index is total and recursive jointly in `(e, g, s)`** (§7.4.1). -/
+/-- **The stream of a program index is total and recursive jointly in `(e, g, s)`** (§41.1). -/
 theorem exists_verifyBits : ∃ Θ : (ℕ × ℕ) × ℕ → Bool, Tracked p Θ ∧ VerifyBits.{v} R Θ := by
   obtain ⟨d, hd⟩ := exists_decision (X := triples.{v} p)
     ((isDecidable_verifiedFamily R).pull (tripleOut.{v} p))
@@ -637,7 +637,7 @@ theorem exists_verifyStreams (hΘt : Tracked p Θ) :
     (Z := ℕ × ℕ) (fun y => (y.1.down, y.2.down)) (by rintro _ y ⟨_, _, rfl, rfl, rfl⟩; rfl) hΘt
 
 /-- **The hit support of the stream of `e` is the ideal `q(e)`** of the finite subgraphs of `φ_e`
-(§7.4.1): the streams of the program indices are a stream evaluator for `q`. -/
+(§41.1): the streams of the program indices are a stream evaluator for `q`. -/
 theorem memberStream_verifyStreams (hΘ : VerifyBits.{v} R Θ) (hδ : GraphDecision.{v} p δ)
     {θ : Assembly.product (numerals.{0, v} p) (numerals.{0, v} p) ⟶ streams.{0, v} p}
     (hθ : ∀ y s, streamBits p (θ y) s = Θ ((y.1.down, y.2.down), s)) :
@@ -653,7 +653,7 @@ theorem memberStream_verifyStreams (hΘ : VerifyBits.{v} R Θ) (hδ : GraphDecis
   refine forall_congr' fun w => (exists_congr fun s => ?_).trans (exists_verifyBits_iff hΘ hδ _ _)
   rw [hθ]
 
-/-- **The witness transformation for extensional equality** (Proposition 7.17): one program,
+/-- **The witness transformation for extensional equality** (Proposition 41.1): one program,
 uniform in the pair of codes `(e, d)` and the graph code `l`, searches the stream of `d`. Its
 outputs are hits for `d`, and on extensionally equal codes it terminates whenever `θ_e(ν(l), -)`
 has a hit. -/

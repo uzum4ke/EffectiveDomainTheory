@@ -5,12 +5,12 @@ import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Equalizers
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
 /-!
-# Slices of a regular category (§6.4.1)
+# Slices of a regular category (§33.2)
 
 The slice `E/S` of a regular category is regular. Finite limits are computed fibrewise, and a
 map over `S` is a regular epimorphism exactly when its underlying map is one: the forgetful
 functor `E/S → E` is a left adjoint and creates connected colimits. This is the first part of
-the statement in §6.4.1 that the slices are again models of the ambient structure.
+the statement in §33.2 that the slices are again models of the ambient structure.
 -/
 
 noncomputable section

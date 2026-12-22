@@ -1,19 +1,19 @@
 import EffectiveDomainTheory.NumericalSubsets
 
 /-!
-# Rice's theorem on program indices and on indices of c.e. sets (Theorem 7.26)
+# Rice's theorem on program indices and on indices of c.e. sets (Theorem 44.1)
 
-Theorem 7.26 (Rice): "Every decidable extensional property of partial recursive functions is
-constant. Hence the index set of a nontrivial extensional property is not recursive. The analogous
-statement holds for c.e. subsets of `N`. *Proof.* The classifier of an extensional decidable index
-predicate equalizes the kernel pair of the program cover. By Proposition 7.10, it descends to a
-decision `P → 2`, which is constant by Theorem 6.37. The finite-subset statement uses the same
-descent to `W`."
+Theorem 44.1 (Rice): "Every decidable extensional property of partial computable functions is
+constant. Hence the index set of a nontrivial extensional property is not computable. The
+analogous statement holds for c.e. subsets of `N`. *Proof.* The classifier of an extensional
+decidable index predicate equalizes the kernel pair of the program cover. By Proposition 39.3, it
+descends to a decision `P → 2`, which is constant by Theorem 36.2. The finite-subset statement uses
+the same descent to `W`."
 
 * `ModelPrinciples.exists_eq_pull_snd_of_decidable` (and `_subsets`): **a decidable predicate on
   names and parameters that is saturated along a presentation `q : B ↠ PtΣ(F)` (resp. `PtΣ(W)`)
   does not depend on the name**: it descends to a decidable predicate on `PtΣ(F) × Γ`, whose
-  characteristic decision is constant by Theorem 6.37.
+  characteristic decision is constant by Theorem 36.2.
 * `rice_programCover`, `rice_subsetsCover`: the same at the numerical covers `q : N ↠ PC` and
   `e ↦ W_e`, and in the form of decisions `N × Γ → 2` respecting `q` (`riceDecision_programCover`,
   `riceDecision_subsetsCover`).
@@ -51,7 +51,7 @@ namespace ModelPrinciples
 
 variable (hM : ModelPrinciples ρ σ 𝒩)
 
-/-- **Rice, predicate form** (Theorem 7.26 by Proposition 7.10 and Theorem 6.37): a decidable
+/-- **Rice, predicate form** (Theorem 44.1 by Proposition 39.3 and Theorem 36.2): a decidable
 predicate on names and parameters, saturated along a presentation `q : B ↠ PtΣ(F)`, does not depend
 on the name. -/
 theorem exists_eq_pull_snd_of_decidable {B Γ : C}
@@ -97,7 +97,7 @@ variable {p : RelativePCA ℕ} {o : Registers.Syntax}
 
 variable (R : RegisterRealization p o)
 
-/-- **Theorem 7.26 (Rice), internally**: a decidable predicate on program indices and parameters
+/-- **Theorem 44.1 (Rice), internally**: a decidable predicate on program indices and parameters
 that is saturated along `q : N ↠ PC` does not depend on the index. -/
 theorem rice_programCover {Γ : RealizabilityObject.{0, v} p}
     {K : Subobject ((modelNumerals.{0, v} p).N ⊗ Γ)}
@@ -106,7 +106,7 @@ theorem rice_programCover {Γ : RealizabilityObject.{0, v} p}
   have := isRegularEpi_programCover R
   R.numerical.modelPrinciples.exists_eq_pull_snd_of_decidable (programCover.{v} R) hK hs
 
-/-- **Theorem 7.26 for c.e. sets, internally**: the same along the enumeration `e ↦ W_e`. -/
+/-- **Theorem 44.1 for c.e. sets, internally**: the same along the enumeration `e ↦ W_e`. -/
 theorem rice_subsetsCover {Γ : RealizabilityObject.{0, v} p}
     {K : Subobject ((modelNumerals.{0, v} p).N ⊗ Γ)}
     (hK : Truth.IsDecidable truthRepresentation K) (hs : Saturated (subsetsCover.{v} R) K) :
@@ -119,7 +119,7 @@ abbrev partialMaps (A : RealizabilityObject.{0, v} p) :
     PartialMapClassifier truthRepresentation (sigmaTruth.{0, v} p) A :=
   PartialSingleton.classifier R.numerical.modelPrinciples.dominance A
 
-/-- **Theorem 7.26, decision form**: a decision `N × Γ → 2` respecting `q` is constant in the
+/-- **Theorem 44.1, decision form**: a decision `N × Γ → 2` respecting `q` is constant in the
 index. -/
 theorem riceDecision_programCover {Γ : RealizabilityObject.{0, v} p}
     (d : (modelNumerals.{0, v} p).N ⊗ Γ ⟶ (Two.obj truthRepresentation).carrier)
@@ -128,7 +128,7 @@ theorem riceDecision_programCover {Γ : RealizabilityObject.{0, v} p}
   have := isRegularEpi_programCover R
   (R.numerical.modelPrinciples.indexTheory (partialMaps R)).rice (programCover.{v} R) d h
 
-/-- **Theorem 7.26 for c.e. sets, decision form.** -/
+/-- **Theorem 44.1 for c.e. sets, decision form.** -/
 theorem riceDecision_subsetsCover {Γ : RealizabilityObject.{0, v} p}
     (d : (modelNumerals.{0, v} p).N ⊗ Γ ⟶ (Two.obj truthRepresentation).carrier)
     (h : Respects (subsetsCover.{v} R) d) :
@@ -210,7 +210,7 @@ theorem tracked_isZero {d : ℕ → ℕ} (hd : TotalIn o.oracle d) :
   Tracked.ltPair.comp ((R.tracked hd).pair (Tracked.const (Y := ℕ) (y := 1) (numeral_mem p 1)))
 
 include R in
-/-- **Theorem 7.26 (Rice).** Every decidable extensional property of partial recursive functions
+/-- **Theorem 44.1 (Rice).** Every decidable extensional property of partial recursive functions
 is constant. -/
 theorem rice {A : Set ℕ} (hA : ∃ d, TotalIn o.oracle d ∧ ∀ e, d e = 0 ↔ e ∈ A)
     (hext : ∀ e e', ProgEq o e e' → e ∈ A → e' ∈ A) (e e' : ℕ) : e ∈ A ↔ e' ∈ A := by
@@ -223,14 +223,14 @@ theorem rice {A : Set ℕ} (hA : ∃ d, TotalIn o.oracle d ∧ ∀ e, d e = 0 �
   rw [← hb, ← hb, k]
 
 include R in
-/-- **Theorem 7.26: the index set of a nontrivial extensional property is not recursive.** -/
+/-- **Theorem 44.1: the index set of a nontrivial extensional property is not recursive.** -/
 theorem not_recursive_of_nontrivial {A : Set ℕ}
     (hext : ∀ e e', ProgEq o e e' → e ∈ A → e' ∈ A) {e₁ e₂ : ℕ} (h₁ : e₁ ∈ A) (h₂ : e₂ ∉ A) :
     ¬ ∃ d, TotalIn o.oracle d ∧ ∀ e, d e = 0 ↔ e ∈ A :=
   fun hA => h₂ ((rice R hA hext e₁ e₂).mp h₁)
 
 include R in
-/-- **Theorem 7.26 for c.e. subsets of `N`**: every decidable property of indices of c.e. sets
+/-- **Theorem 44.1 for c.e. subsets of `N`**: every decidable property of indices of c.e. sets
 that respects `W_e = W_d` is constant. -/
 theorem rice_subsets {A : Set ℕ} (hA : ∃ d, TotalIn o.oracle d ∧ ∀ e, d e = 0 ↔ e ∈ A)
     (hext : ∀ e e', DomEq o e e' → e ∈ A → e' ∈ A) (e e' : ℕ) : e ∈ A ↔ e' ∈ A := by
@@ -243,7 +243,7 @@ theorem rice_subsets {A : Set ℕ} (hA : ∃ d, TotalIn o.oracle d ∧ ∀ e, d 
   rw [← hb, ← hb, k]
 
 include R in
-/-- **Theorem 7.26 for c.e. sets: the index set of a nontrivial property of c.e. sets is not
+/-- **Theorem 44.1 for c.e. sets: the index set of a nontrivial property of c.e. sets is not
 recursive.** -/
 theorem not_recursive_of_nontrivial_subsets {A : Set ℕ}
     (hext : ∀ e e', DomEq o e e' → e ∈ A → e' ∈ A) {e₁ e₂ : ℕ} (h₁ : e₁ ∈ A) (h₂ : e₂ ∉ A) :

@@ -1,10 +1,10 @@
 import EffectiveDomainTheory.RunningStages
 
 /-!
-# Running processes under substitution (Proposition 6.26)
+# Running processes under substitution (Proposition 34.17)
 
 Let `r : Z → X` and `k : Z → L_Σ(Y + Z)` with `f ∘ r = L_Σ(Y + r) ∘ k`. The branches of `k` are the
-pullbacks of the branches of `f`, so the constructions of Proposition 6.26 are stable under
+pullbacks of the branches of `f`, so the constructions of Proposition 34.17 are stable under
 pullback.
 
 * `G_n(k) = r*(G_n(f))` (`FiniteReturns.running_uniform`), so `r*(Run f) ≅ Run k`
@@ -340,7 +340,7 @@ def fixedBaseChange : baseChange r (later ρ (stepDiagram L 𝒩 f (Run L 𝒩 f
     (laterFunctor ρ Z 𝒩).mapIso ((stepBaseChange h (Run L 𝒩 f)).symm ≪≫
       (stepFunctor L 𝒩 k).mapIso (runBaseChange hD h))
 
-/-- **Proposition 6.26: the fixed-object isomorphism is natural in substitution.** -/
+/-- **Proposition 34.17: the fixed-object isomorphism is natural in substitution.** -/
 theorem runFixed_natural :
     baseChangeMap r (runFixed L 𝒩 f).hom ≫ (fixedBaseChange 𝒩 h).hom =
       (runBaseChange hD h).hom ≫ (runFixed L 𝒩 k).hom :=
@@ -354,7 +354,7 @@ section Parameter
 
 variable (𝒩) (u : Δ ⟶ Γ) (g : Γ ⊗ X ⟶ (L (Y ⨿ X)).obj)
 
-/-- **Proposition 6.26: parameter substitution.** For `g : Γ × X → L_Σ(Y + X)` and `u : Δ → Γ`, the
+/-- **Proposition 34.17: parameter substitution.** For `g : Γ × X → L_Σ(Y + X)` and `u : Δ → Γ`, the
 running process of `g` pulls back along `u × X` to the running process of `g (u × X)`. -/
 def runParameter : baseChange (u ▷ X) (Run L 𝒩 (parametrized hD g)) ≅
     Run L 𝒩 (parametrized hD (u ▷ X ≫ g)) :=

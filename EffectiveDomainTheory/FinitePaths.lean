@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.ElgotIteration
 
 /-!
-# Finite paths through a partial transition (§6.5.5 and §6.5.7)
+# Finite paths through a partial transition (§34.5 and §34.7)
 
 Let `f : X → L_Σ(Y + U)`. Its two branches are the partial maps `X ⇀ Y` and `X ⇀ U`
 (`FiniteReturns.exitMap`, `FiniteReturns.nextMap`), with values `FiniteReturns.exitMap_value` and
@@ -12,7 +12,7 @@ Let `f : X → L_Σ(Y + U)`. Its two branches are the partial maps `X ⇀ Y` and
   `bⁿ⁺¹ = b ∘ bⁿ = bⁿ ∘ b` (`power_zero`, `power_succ_value`, `power_succ_value'`) and
   `bᵐ⁺ⁿ = bᵐ ∘ bⁿ` (`power_add_value`), which concatenates finite paths.
 * **Exact returns are complete paths.** For `f : U → L_Σ(Y + U)` with branches `b : U ⇀ U` and
-  `c : U ⇀ Y`, the relation `R_n` of Definition 6.18 is the graph of `c ∘ bⁿ`
+  `c : U ⇀ Y`, the relation `R_n` of Definition 34.8 is the graph of `c ∘ bⁿ`
   (`returnsIn_iff_power`).
 -/
 

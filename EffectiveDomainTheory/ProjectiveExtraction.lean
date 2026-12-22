@@ -2,18 +2,18 @@ import EffectiveTopos.Topos.Descent
 import Mathlib.CategoryTheory.Subobject.Limits
 
 /-!
-# Projective extraction of witnesses (Part I, §5.3)
+# Projective extraction of witnesses (§25)
 
-This file contains the categorical core of §5.3, in an arbitrary regular category. Projectivity
+This file contains the categorical core of §25, in an arbitrary regular category. Projectivity
 is taken relative to regular epimorphisms. The realizability instance, in which partitioned
 assemblies are projective, is in `EffectiveDomainTheory.RelativeExtraction`.
 
-* `extensional_cover_criterion`: **Proposition 5.9.** The comparison `∂̄ : P_R → P ×_X R` is a
+* `extensional_cover_criterion`: **Proposition 25.1.** The comparison `∂̄ : P_R → P ×_X R` is a
   regular epimorphism exactly when there is an equality-transport operation
   `tr : P_R ×_{∂,P,d₀} E_P → P_R` with `∂ ∘ tr = d₁ ∘ π₂`.
 * `ProofNames`: a proof-name presentation of a subobject `R ≤ X` over a cover `q : P → X`, a
   regular epimorphism from a projective object onto `P ×_X R`.
-* `witness_extraction`, `witness_extraction_exists`: **Lemma 5.10.** An inclusion of relations
+* `witness_extraction`, `witness_extraction_exists`: **Lemma 25.2.** An inclusion of relations
   holds exactly when there is a transformation of proof names over the context. For an
   existential conclusion, the transformation also returns the witness and its proof.
 -/
@@ -73,7 +73,7 @@ theorem pullback_lift_regularEpi {A B X P : C} (e : A ⟶ B) [IsRegularEpi e] (m
   exact Regular.regularEpiIsStableUnderBaseChange.of_isPullback sq.flip
     (show IsRegularEpi e from inferInstance)
 
-/-! ### Proposition 5.9: the extensional cover criterion -/
+/-! ### Proposition 25.1: the extensional cover criterion -/
 
 section Criterion
 
@@ -96,7 +96,7 @@ def transportComparison : T ⟶ pullback q (interpretedRelation q d).arrow :=
     simp only [Category.assoc, imageSubobject_arrow_comp]
     rw [← hE.w, ← reassoc_of% hT.w])
 
-/-- Proposition 5.9: `k` is regular epic. Every element of `P ×_X R` is locally in its image. -/
+/-- Proposition 25.1: `k` is regular epic. Every element of `P ×_X R` is locally in its image. -/
 theorem transportComparison_regularEpi : IsRegularEpi (transportComparison q d hE hT) := by
   let α : T ⟶ pullback (d ≫ q) q := pullback.lift π₁ (π₂ ≫ d₁) (by
     simp only [Category.assoc]
@@ -122,7 +122,7 @@ theorem transportComparison_regularEpi : IsRegularEpi (transportComparison q d h
   exact isRegularEpi_comp _ _
 
 include hE hT in
-/-- Proposition 5.9, transport implies cover: if `k = ∂̄ ∘ tr` with `k` regular epic, then
+/-- Proposition 25.1, transport implies cover: if `k = ∂̄ ∘ tr` with `k` regular epic, then
 `∂̄` is regular epic. -/
 theorem coverComparison_regularEpi_of_transport (tr : T ⟶ PR) (htr : tr ≫ d = π₂ ≫ d₁) :
     IsRegularEpi (coverComparison q d) := by
@@ -138,7 +138,7 @@ theorem coverComparison_regularEpi_of_transport (tr : T ⟶ PR) (htr : tr ≫ d 
   exact isRegularEpi_of_comp tr _
 
 include hE hT in
-/-- Proposition 5.9, cover implies transport, when `T` is projective. Lift `k` through `∂̄`. -/
+/-- Proposition 25.1, cover implies transport, when `T` is projective. Lift `k` through `∂̄`. -/
 theorem exists_transport_of_coverComparison (hproj : RegularProjective T)
     [IsRegularEpi (coverComparison q d)] : ∃ tr : T ⟶ PR, tr ≫ d = π₂ ≫ d₁ := by
   obtain ⟨tr, htr⟩ := hproj (coverComparison q d) (transportComparison q d hE hT)
@@ -147,7 +147,7 @@ theorem exists_transport_of_coverComparison (hproj : RegularProjective T)
   simpa [coverComparison, transportComparison] using this
 
 include hE hT in
-/-- **Proposition 5.9** (Extensional cover criterion). -/
+/-- **Proposition 25.1** (Extensional cover criterion). -/
 theorem extensional_cover_criterion (hproj : RegularProjective T) :
     IsRegularEpi (coverComparison q d) ↔ ∃ tr : T ⟶ PR, tr ≫ d = π₂ ≫ d₁ :=
   ⟨fun _ => exists_transport_of_coverComparison q d hE hT hproj,
@@ -155,7 +155,7 @@ theorem extensional_cover_criterion (hproj : RegularProjective T) :
 
 end Criterion
 
-/-! ### Proof-name presentations and Lemma 5.10 -/
+/-! ### Proof-name presentations and Lemma 25.2 -/
 
 section ProofNames
 
@@ -178,7 +178,7 @@ variable {P X : C} {q : P ⟶ X}
 def ProofNames.endpoint {R : Subobject X} (N : ProofNames q R) : N.obj ⟶ P :=
   N.cover ≫ ((Subobject.pullback q).obj R).arrow
 
-/-- **Lemma 5.10** (Witness extraction). An internal implication `R ⇒ S` holds exactly when
+/-- **Lemma 25.2** (Witness extraction). An internal implication `R ⇒ S` holds exactly when
 there is a transformation of proof names over the context. -/
 theorem witness_extraction [IsRegularEpi q] {R S : Subobject X} (NR : ProofNames q R)
     (NS : ProofNames q S) :
@@ -266,7 +266,7 @@ theorem ProofNames.exists_endpoint {Px Py X Y : C} {qx : Px ⟶ X} {qy : Py ⟶ 
     N.exists.endpoint = N.endpoint ≫ prod.fst :=
   N.forget_endpoint _ _ _
 
-/-- **Lemma 5.10**, existential conclusion. `R(x) ⇒ ∃ y, S(x, y)` holds exactly when there is a
+/-- **Lemma 25.2**, existential conclusion. `R(x) ⇒ ∃ y, S(x, y)` holds exactly when there is a
 transformation from proof names of `R` to proof names of `S` over the `x`-names. Composed with
 the `y`-endpoint, it also returns a name of the witness `y`. -/
 theorem witness_extraction_exists {Px Py X Y : C} {qx : Px ⟶ X} {qy : Py ⟶ Y}

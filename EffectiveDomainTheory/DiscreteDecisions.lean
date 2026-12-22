@@ -2,9 +2,9 @@ import EffectiveDomainTheory.AbstractRice
 import EffectiveDomainTheory.SierpinskiDomain
 
 /-!
-# Effective decisions are constant (Theorem 6.8, second part)
+# Effective decisions are constant (Theorem 32.2, second part)
 
-*Theorem 6.8, "in particular".* Every effective decision `D → 2` on an effective dcpo with an
+*Theorem 32.2, "in particular".* Every effective decision `D → 2` on an effective dcpo with an
 effective least element is constant, where `2` is discrete and carries the observations `Σ^2`.
 
 * **Discrete dcpos.** The discrete order on an object `A` (`OmegaCat.discrete`) is a dcpo: an
@@ -18,7 +18,7 @@ effective least element is constant, where `2` is discrete and carries the obser
 * **`2`.** The ambient category has no coproducts in general, so `2` is the object of decidable
   truth values (`Two.obj`), here with the discrete order and observations `Σ^2`
   (`DiscreteDcpo.two`).
-* **Theorem 6.8.** For `D` with an effective least element, `C(1, 2) ≅ C(D, 2)` on hom-objects
+* **Theorem 32.2.** For `D` with an effective least element, `C(1, 2) ≅ C(D, 2)` on hom-objects
   (`DiscreteDcpo.decisionIso`), and every effective decision `d : D → 2` is constant,
   `d = d(⊥) ∘ !` (`DiscreteDcpo.decision_const`).
 * Read on observations, a pointed domain has no nonconstant observational partition: if
@@ -193,14 +193,14 @@ abbrev two (hD : IsDominance ρ σ) : ObservedDcpo ρ σ := observed σ (Two.obj
 
 variable {D : ObservedDcpo ρ σ}
 
-/-- **Theorem 6.8** for `K = 2`: precomposition with `! : D → 1` is an isomorphism of
+/-- **Theorem 32.2** for `K = 2`: precomposition with `! : D → 1` is an isomorphism of
 hom-objects `C(1, 2) ≅ C(D, 2)`. -/
 def decisionIso (hD : IsDominance ρ σ) (hb : ObservedDcpo.HasEffectiveBottom D) :
     ObservedDcpo.homObject ObservedDcpo.terminal (two σ hD) ≅
       ObservedDcpo.homObject D (two σ hD) :=
   ObservedDcpo.riceIso (two σ hD) hb (observed_isDiscrete hD)
 
-/-- **Theorem 6.8.** Every effective decision `D → 2` on an effective dcpo with an effective
+/-- **Theorem 32.2.** Every effective decision `D → 2` on an effective dcpo with an effective
 least element is constant, with value `d(⊥)`. -/
 theorem decision_const (hD : IsDominance ρ σ) (hb : ObservedDcpo.HasEffectiveBottom D)
     (d : D ⟶ two σ hD) : d = ObservedDcpo.toTerminal D ≫ hb.bot ≫ d :=
@@ -212,7 +212,7 @@ namespace ObservedDcpo
 
 variable {D : ObservedDcpo ρ σ}
 
-/-- Theorem 6.8 read on observations: a pointed domain has no nonconstant observational
+/-- Theorem 32.2 read on observations: a pointed domain has no nonconstant observational
 partition. If `U ∧ V = ⊥` and `U ∨ V = ⊤`, then `U(x) ⇔ U(⊥)` for every `x`. Only upward
 closure of `U` and `V` is used. -/
 theorem partition_const (hb : HasEffectiveBottom D) {U V : Γ ⟶ (Upper.obj D.dcpo.A).carrier}

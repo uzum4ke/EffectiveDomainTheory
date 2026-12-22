@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.Separation
 import EffectiveDomainTheory.FrameHomomorphisms
 
-/-! # Presheaves and ideals descend to the separated quotient (§3.1) -/
+/-! # Presheaves and ideals descend to the separated quotient (§7) -/
 
 noncomputable section
 

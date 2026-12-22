@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.SplitAlgebras
 
 /-!
-# Compactness and algebraicity (§4.2.2, Proposition 4.7)
+# Compactness and algebraicity (§12.2, Proposition 12.3)
 
 For a split algebra with approximation map `t_A ⊣ a`, the compact part is the equalizer
 
@@ -11,7 +11,7 @@ and the comparison from the free algebra on it is `c_A = a ∘ D k : D K(A) → 
 
 With `t_A ⊣ a`, `x` is compact precisely when `x ∈ t_A(x)`, that is `x ≪ x`; this
 description does not depend on `t_A`, which is in any case unique. On a free algebra
-`D B` over an internal poset the approximation map is `D η_B`, and Proposition 4.7
+`D B` over an internal poset the approximation map is `D η_B`, and Proposition 12.3
 identifies `K(D B)` with `B` through `b ↦ ↓b`. A split algebra is algebraic, isomorphic as
 an algebra to a free algebra on an internal poset, precisely when `c_A` is an isomorphism.
 -/
@@ -76,7 +76,7 @@ variable (X : D.Algebra)
 
 /-! ## The compact part -/
 
-/-- §4.2.2: the compact part `K(A)`, the equalizer of `t_A` and `η_A`. -/
+/-- §12.2: the compact part `K(A)`, the equalizer of `t_A` and `η_A`. -/
 def compactLocus (t : X.A ⟶ D.obj X.A) : Subobject X.A.carrier :=
   equalizerSubobject t.arrow (D.unit X.A).arrow
 
@@ -217,11 +217,11 @@ theorem compactJoin_iso {X Y : D.Algebra} {tY : Y.A ⟶ D.obj Y.A} {tX : X.A ⟶
   rw [compactJoin, compactJoin, ← Category.assoc, ← D.map_comp, compactIso_hom_inclusion,
     D.map_comp, Category.assoc, hφ, Category.assoc]
 
-/-! ## Proposition 4.7 -/
+/-! ## Proposition 12.3 -/
 
 variable (X)
 
-/-- Definition 4.5: an algebra is algebraic when it is isomorphic, as an algebra, to a free
+/-- Definition 12.1: an algebra is algebraic when it is isomorphic, as an algebra, to a free
 algebra `(D P, μ_P)` on an internal poset `P`. -/
 def IsAlgebraic : Prop :=
   ∃ P : OmegaCat ρ, P.IsSeparated ∧ Nonempty (D.monad.free.obj P ≅ X)
@@ -297,7 +297,7 @@ def freeCompactsInv {B : OmegaCat ρ} (sep : B.IsSeparated) :
   have := D.unit_mono sep
   OmegaFunctor.ext (Subobject.ofLEMk_comp _)
 
-/-- Proposition 4.7: `K(D B) ≅ B`, via `b ↦ ↓b`. -/
+/-- Proposition 12.3: `K(D B) ≅ B`, via `b ↦ ↓b`. -/
 def freeCompactsIso {B : OmegaCat ρ} (sep : B.IsSeparated) :
     B ≅ D.compacts (D.monad.free.obj B) (D.map (D.unit B)) where
   hom := D.freeCompactsHom B
@@ -323,7 +323,7 @@ theorem free_compactJoin_isIso {B : OmegaCat ρ} (sep : B.IsSeparated) :
   rw [he]
   exact Functor.map_isIso D.functor ι.inv
 
-/-- Proposition 4.7: a split algebra is algebraic iff the comparison `c_A` is an
+/-- Proposition 12.3: a split algebra is algebraic iff the comparison `c_A` is an
 isomorphism. -/
 theorem isAlgebraic_iff_isIso {t : X.A ⟶ D.obj X.A} (h : IsAdjoint t X.a) :
     D.IsAlgebraic X ↔ IsIso (D.compactJoin X t) := by

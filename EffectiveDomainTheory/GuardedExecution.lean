@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.CompletedStrata
 
 /-!
-# Guarded execution, iteration and feedback agree (Theorem 6.28)
+# Guarded execution, iteration and feedback agree (Theorem 34.19)
 
 For `h : X + U → L_Σ(Y + U)` let `D_d ↪ X` and `m_a : D_a ↪ X` be the domains of the direct-exit
 branch `d` and the entering branch `a` (`FiniteReturns.directDomain`, `FiniteReturns.enterDomain`),
@@ -15,9 +15,9 @@ process** is
   `execFamily_later`). Its unfinished part consists of the runs of `h ι_U` which have not returned
   (`FiniteReturns.execUnfinished`), and the normal form of `GExec_U(h)` is the disjoint union of the
   two (`FiniteReturns.guardedExec_isNormalForm`).
-* **Theorem 6.28, the first equality**: `FinComp(Run(f)) = f‡` (`FiniteReturns.finComp_run`). It
+* **Theorem 34.19, the first equality**: `FinComp(Run(f)) = f‡` (`FiniteReturns.finComp_run`). It
   holds by definition: both are represented by the span `X ↩ ∑_k R_k(f) → Y`.
-* **Theorem 6.28, (6.20)**: `FinComp(GExec_U(h)) = Tr^U_+(h)` (`FiniteReturns.finComp_exec`).
+* **Theorem 34.19, (34.12)**: `FinComp(GExec_U(h)) = Tr^U_+(h)` (`FiniteReturns.finComp_exec`).
 * The equalities include the classified termination domains (`extent_iterate_eq`,
   `extent_traceMap_eq`), the returned values (`source_iterate`, `exec_traceMap`) and the positive
   observations (`observes_finComp_run`, `transformer_finComp_exec`, `observes_finComp_exec`).
@@ -373,7 +373,7 @@ section Iteration
 
 variable (f : X ⟶ (L (Y ⨿ X)).obj)
 
-/-- **Theorem 6.28, the first equality**: `FinComp(Run(f)) = f‡`. The two partial maps are
+/-- **Theorem 34.19, the first equality**: `FinComp(Run(f)) = f‡`. The two partial maps are
 represented by the same span `X ↩ ∑_k R_k(f) → Y`. -/
 theorem finComp_run : (runFamily 𝒩 hD hb f).finComp L hN = iterate hD hb hN f := rfl
 
@@ -404,7 +404,7 @@ section Feedback
 
 variable (h : X ⨿ U ⟶ (L (Y ⨿ U)).obj)
 
-/-- **Theorem 6.28, (6.20)**: `FinComp(GExec_U(h)) = Tr^U_+(h)`. The completion is
+/-- **Theorem 34.19, (34.12)**: `FinComp(GExec_U(h)) = Tr^U_+(h)`. The completion is
 `d ∨ ⋁_n c ∘ bⁿ ∘ a`. -/
 theorem finComp_exec : (execFamily 𝒩 hD hb h).finComp L hN = traceMap hD hb hN h :=
   PartialMapClassifier.hom_ext _ fun x y => (RunningFamily.ofPartial_value hN _ _ x y).trans
@@ -425,7 +425,7 @@ theorem exec_traceMap : (execFamily 𝒩 hD hb h).domain ≫ traceMap hD hb hN h
   exact ((execFamily 𝒩 hD hb h).finComp_isPullback L hN).w.symm
 
 /-- The equality includes the positive inverse-image transformer `d* ∨ ⋁_n a* (b*)ⁿ c*` of
-Corollary 6.24. -/
+Corollary 34.14. -/
 theorem transformer_finComp_exec :
     Transformer.transformer hD ((execFamily 𝒩 hD hb h).finComp L hN) =
       Transformer.overtJoin hN (Transformer.terms 𝒩 hD hb h) := by

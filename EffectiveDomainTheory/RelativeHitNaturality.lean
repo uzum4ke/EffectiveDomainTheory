@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.RelativeModest
 
 /-!
-# Theorem 5.4 is natural
+# Theorem 4.7 is natural
 
-Theorem 5.4 says that maps `X_ρ → Σ` correspond **naturally** to tracked streams on `P_ρ` with
+Theorem 4.7 says that maps `X_ρ → Σ` correspond **naturally** to tracked streams on `P_ρ` with
 `ρ`-invariant hit support, modulo equality of supports. Its proof ends: "Precomposition with a
 tracker substitutes its output name into the stream."
 
@@ -73,7 +73,7 @@ theorem presents_perMap (h : PER.Tracker p ρ τ b)
   rw [mc, Category.assoc, hθ, ← Category.assoc, ← mc, perCoverMap_perQuotient, mc,
     Category.assoc]
 
-/-- **Theorem 5.4**, naturality: the finite-hit classification commutes with precomposition by
+/-- **Theorem 4.7**, naturality: the finite-hit classification commutes with precomposition by
 a tracked map `perMap b : X_ρ → X_τ`, acting on streams by substituting the output name. -/
 theorem finiteHitClassification_natural (h : PER.Tracker p ρ τ b)
     (f : Assembly.quotientObject (perAssembly.{u, v} (p := p) τ) ⟶ sigmaObject.{u, v} p) :

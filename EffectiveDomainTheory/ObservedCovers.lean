@@ -2,23 +2,23 @@ import EffectiveDomainTheory.CoverTrace
 import EffectiveDomainTheory.EffectiveLimits
 
 /-!
-# Observed directed-cover presentations (Theorems 4.29 and 4.30)
+# Observed directed-cover presentations (Theorems 17.3 and 17.4)
 
 An observed presentation is a directed-cover presentation `(P, C, ℓ, I)` together with an
-observation structure `O_P` consisting of compatible upper predicates (Definition 4.27).
-The completion `D_C(P)` carries `O_{D_C(P)} = {ū | u ∈ O_P}`. By the trace isomorphism (4.9)
+observation structure `O_P` consisting of compatible upper predicates (Definition 17.1).
+The completion `D_C(P)` carries `O_{D_C(P)} = {ū | u ∈ O_P}`. By the trace isomorphism (17.2)
 this is the family of Scott opens of `D_C(P)` whose trace along `η_C` lies in `O_P`; we take
 that as the definition and prove the displayed description (`factors_dcObs_iff_ext`).
 Extension preserves constants, meets and overt unions because Scott opens and traces do:
 `O_{D_C(P)}` is the meet of the inverse image of `O_P` along `η_C` and of `Sc(D_C(P))`, both
 observation structures.
 
-Theorem 4.29: restriction along `η_C` is a natural order isomorphism between effective maps
+Theorem 17.3: restriction along `η_C` is a natural order isomorphism between effective maps
 `D_C(P) → E` and monotone `f : P → E` respecting the covers, with `V f ∈ O_P` uniformly for
 `V ∈ O_E`. Every clause is stated at generalized elements, so the comparison commutes with
 substitution in parameters.
 
-Theorem 4.30: every effective dcpo `D` is recovered from its canonical presentation
+Theorem 17.4: every effective dcpo `D` is recovered from its canonical presentation
 `P = D, C = Idl D, I_c = c, ℓ(c) = sup c, O_P = O_D`. For it, respecting covers is Scott
 continuity and compatibility is Scott openness. Observed presentations, with arrows the
 cover-preserving observation maps of generators into completed targets composed by extension,
@@ -74,8 +74,8 @@ instance homPreorder (X Y : ObservedDcpo ρ σ) : Preorder (X ⟶ Y) where
 
 end ObservedDcpo
 
-/-- Definition 4.27: an observed directed-cover presentation. The observation structure
-`O_P` consists of compatible upper predicates (4.8). -/
+/-- Definition 17.1: an observed directed-cover presentation. The observation structure
+`O_P` consists of compatible upper predicates (17.1). -/
 structure ObservedPresentation (ρ : SubobjectRepresentableBy Ω) (σ : Subobject Ω) where
   pres : CoverPresentation ρ
   obs : Subobject (Upper.obj pres.base).carrier
@@ -97,7 +97,7 @@ theorem factors_dcObs (V : Γ ⟶ (Upper.obj X.pres.dcCat).carrier) :
       X.obs.Factors (V ≫ Upper.comap X.pres.unitHom) ∧ Upper.IsScott X.pres.dcpo V := by
   rw [dcObs, holds_inf, holds_pull, Upper.factors_scottLocus]
 
-/-- Theorem 4.29: `O_{D_C(P)} = {ū | u ∈ O_P}`. -/
+/-- Theorem 17.3: `O_{D_C(P)} = {ū | u ∈ O_P}`. -/
 theorem factors_dcObs_iff_ext (V : Γ ⟶ (Upper.obj X.pres.dcCat).carrier) :
     X.dcObs.Factors V ↔ ∃ u, X.obs.Factors u ∧ u ≫ X.pres.traceExt = V := by
   rw [factors_dcObs]
@@ -122,13 +122,13 @@ theorem globalFamily_dcObs :
   simp only [holds_inf, holds_pull, lift_whiskerRight, lift_fst]
   rw [dcObs, holds_inf, holds_pull]
 
-/-- Theorem 4.29: `O_{D_C(P)}` is an observation structure. Extension preserves constants,
-finite meets and overt unions, by uniqueness in (4.9). -/
+/-- Theorem 17.3: `O_{D_C(P)}` is an observation structure. Extension preserves constants,
+finite meets and overt unions, by uniqueness in (17.2). -/
 theorem dcObs_isObservation : IsObservationStructure σ X.pres.dcCat X.dcObs := by
   rw [IsObservationStructure, globalFamily_dcObs]
   exact (X.isObservation.comap X.pres.unitHom).inf (Upper.scottLocus_isObservation X.pres.dcpo)
 
-/-- Theorem 4.29: the completion `(D_C(P), O_{D_C(P)})`, an observed dcpo. -/
+/-- Theorem 17.3: the completion `(D_C(P), O_{D_C(P)})`, an observed dcpo. -/
 abbrev completion : ObservedDcpo ρ σ where
   dcpo := X.pres.dcpo
   obs := X.dcObs
@@ -139,11 +139,11 @@ abbrev completion : ObservedDcpo ρ σ where
 abbrev effCompletion : EffectiveDcpo ρ σ :=
   EffectiveDcpo.ofObservedDcpo.obj X.completion
 
-/-! ## The universal property (Theorem 4.29) -/
+/-! ## The universal property (Theorem 17.3) -/
 
 variable (E : ObservedDcpo ρ σ)
 
-/-- The right-hand side of Theorem 4.29: a monotone map `P → E` respecting the covers, with
+/-- The right-hand side of Theorem 17.3: a monotone map `P → E` respecting the covers, with
 `V f ∈ O_P` uniformly for `V ∈ O_E`. -/
 structure IsObsMap (f : X.pres.base ⟶ E.dcpo.A) : Prop where
   respects : X.pres.Respects (D := E.dcpo) f
@@ -182,7 +182,7 @@ theorem hom_ext_unit {g h : X.completion ⟶ E}
 
 variable (X E)
 
-/-- **Theorem 4.29 (observed cover universal property).** Restriction along `η_C` is an order
+/-- **Theorem 17.3 (observed cover universal property).** Restriction along `η_C` is an order
 isomorphism between effective maps `D_C(P) → E` and monotone maps `f : P → E` respecting the
 covers with `V f ∈ O_P` uniformly for `V ∈ O_E`. -/
 def restrictIso : (X.completion ⟶ E) ≃o {f : X.pres.base ⟶ E.dcpo.A // X.IsObsMap E f} where
@@ -200,7 +200,7 @@ def restrictIso : (X.completion ⟶ E) ≃o {f : X.pres.base ⟶ E.dcpo.A // X.I
 
 variable {X E}
 
-/-- Naturality of Theorem 4.29 in the target: extension commutes with postcomposition. -/
+/-- Naturality of Theorem 17.3 in the target: extension commutes with postcomposition. -/
 theorem extend_comp {F : ObservedDcpo ρ σ} {f : X.pres.base ⟶ E.dcpo.A} (hf : X.IsObsMap E f)
     (k : E ⟶ F) (hfk : X.IsObsMap F (f ≫ k.map.f)) : X.extend hfk = X.extend hf ≫ k :=
   hom_ext_unit (by
@@ -267,7 +267,7 @@ instance : Category (ObservedPresentation ρ σ) where
 instance {X Y : ObservedPresentation ρ σ} : Preorder (X ⟶ Y) :=
   inferInstanceAs (Preorder (CovHom X Y))
 
-/-- Completion `Cov_Σ ⥤ EDcpo_Σ` (with effective dcpos as observed dcpos, Theorem 4.14):
+/-- Completion `Cov_Σ ⥤ EDcpo_Σ` (with effective dcpos as observed dcpos, Theorem 14.5):
 `X ↦ D_C(P)`, acting on arrows by extension. -/
 def completionFunctor : ObservedPresentation ρ σ ⥤ ObservedDcpo ρ σ where
   obj X := X.completion
@@ -275,20 +275,20 @@ def completionFunctor : ObservedPresentation ρ σ ⥤ ObservedDcpo ρ σ where
   map_id X := extend_unit X
   map_comp f g := extend_compHom f g
 
-/-- Full faithfulness is the universal property of Theorem 4.29. -/
+/-- Full faithfulness is the universal property of Theorem 17.3. -/
 def completionFullyFaithful : (completionFunctor (ρ := ρ) (σ := σ)).FullyFaithful where
   preimage {X Y} g := X.restrictIso Y.completion g
   map_preimage {X Y} g := (X.restrictIso Y.completion).symm_apply_apply g
   preimage_map {X Y} f := (X.restrictIso Y.completion).apply_symm_apply f
 
-/-- Theorem 4.30: completion preserves and reflects the local order. -/
+/-- Theorem 17.4: completion preserves and reflects the local order. -/
 theorem completionFunctor_order {X Y : ObservedPresentation ρ σ} (f g : X ⟶ Y) :
     completionFunctor.map f ≤ completionFunctor.map g ↔ f ≤ g :=
   (X.restrictIso Y.completion).symm.le_iff_le
 
 end ObservedPresentation
 
-/-! ## The canonical presentation (Theorem 4.30) -/
+/-! ## The canonical presentation (Theorem 17.4) -/
 
 namespace CoverPresentation
 
@@ -317,8 +317,8 @@ theorem canonical_respects_iff {D E : Ideal.Algebra ρ} (f : D.A ⟶ E.A) :
     rw [Category.id_comp, h]
     exact E.A.refl _
 
-/-- For the canonical presentation, compatible upper predicates (4.8) are exactly the Scott
-opens (4.5). -/
+/-- For the canonical presentation, compatible upper predicates (17.1) are exactly the Scott
+opens (14.3). -/
 theorem canonical_compatible_iff {D : Ideal.Algebra ρ} (u : Γ ⟶ (Upper.obj D.A).carrier) :
     (canonical D).compatible.Factors u ↔ Upper.IsScott D u := by
   rw [factors_compatible, Upper.isScott_iff_isOpen]
@@ -347,7 +347,7 @@ namespace ObservedPresentation
 
 variable (D : ObservedDcpo ρ σ)
 
-/-- Theorem 4.30: the canonical observed presentation of an effective dcpo, `O_P = O_D`. -/
+/-- Theorem 17.4: the canonical observed presentation of an effective dcpo, `O_P = O_D`. -/
 abbrev canonical : ObservedPresentation ρ σ where
   pres := CoverPresentation.canonical D.dcpo
   obs := D.obs
@@ -355,7 +355,7 @@ abbrev canonical : ObservedPresentation ρ σ where
   obs_compatible := le_iff_holds.mpr fun _ U hU =>
     (CoverPresentation.canonical_compatible_iff U).mpr (D.scott U hU)
 
-/-- For the canonical presentation, Theorem 4.29 is the universal property of `D` itself,
+/-- For the canonical presentation, Theorem 17.3 is the universal property of `D` itself,
 including its observations: the maps with the observation property are exactly the
 underlying maps of effective maps `D → E`. -/
 theorem canonical_isObsMap_iff (E : ObservedDcpo ρ σ) (f : D.dcpo.A ⟶ E.dcpo.A) :
@@ -382,7 +382,7 @@ theorem isObsMap_id : (canonical D).IsObsMap D (𝟙 D.dcpo.A) :=
 def counitMap : (canonical D).completion ⟶ D :=
   (canonical D).extend (isObsMap_id D)
 
-/-- **Theorem 4.30.** Every effective dcpo is canonically recovered, with its observations,
+/-- **Theorem 17.4.** Every effective dcpo is canonically recovered, with its observations,
 from its canonical presentation. -/
 def canonicalIso : (canonical D).completion ≅ D where
   hom := counitMap D
@@ -398,18 +398,18 @@ def canonicalIso : (canonical D).completion ≅ D where
 instance : (completionFunctor (ρ := ρ) (σ := σ)).EssSurj where
   mem_essImage D := ⟨canonical D, ⟨canonicalIso D⟩⟩
 
-/-- **Theorem 4.30 (characterization of all effective dcpos).** Completion is a locally
+/-- **Theorem 17.4 (characterization of all effective dcpos).** Completion is a locally
 ordered equivalence `Cov_Σ ≃ EDcpo_Σ`, with effective dcpos as observed dcpos. -/
 def covEquiv : ObservedPresentation ρ σ ≌ ObservedDcpo ρ σ := by
   letI : (completionFunctor (ρ := ρ) (σ := σ)).IsEquivalence :=
     ⟨completionFullyFaithful.faithful, completionFullyFaithful.full, inferInstance⟩
   exact completionFunctor.asEquivalence
 
-/-- Theorem 4.30 with `EDcpo_Σ` as the algebras of the lifted completion monad. -/
+/-- Theorem 17.4 with `EDcpo_Σ` as the algebras of the lifted completion monad. -/
 def covEquivEffective : ObservedPresentation ρ σ ≌ EffectiveDcpo ρ σ :=
   covEquiv.trans EffectiveDcpo.equivObservedDcpo.symm
 
-/-- Theorem 4.30: the equivalence is locally ordered. -/
+/-- Theorem 17.4: the equivalence is locally ordered. -/
 theorem covEquivEffective_order {X Y : ObservedPresentation ρ σ} (f g : X ⟶ Y) :
     covEquivEffective.functor.map f ≤ covEquivEffective.functor.map g ↔ f ≤ g :=
   completionFunctor_order f g

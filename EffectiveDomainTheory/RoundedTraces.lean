@@ -5,10 +5,10 @@ import EffectiveDomainTheory.ObservedCovers
 import EffectiveDomainTheory.ObservedContinuous
 
 /-!
-# Rounded traces and the observed rounded completion (§4.9: Proposition 4.37 to Lemma 4.39)
+# Rounded traces and the observed rounded completion (§19: 19.5, 19.6 and 19.7)
 
-*Proposition 4.37.* The Scott opens of `D_r` are in bijection with the fixed points of `ρ↑` in
-`Ω^B`. The inverse maps are (4.13)
+*Proposition 19.5.* The Scott opens of `D_r` are in bijection with the fixed points of `ρ↑` in
+`Ω^B`. The inverse maps are (19.3)
 
   `tr(U)(b) = U(r(b))`,     `⟨S⟩(I) ⇔ ∃b [I(b) ∧ S(b)]`.
 
@@ -20,14 +20,14 @@ predicates (`roundedTraceIso`). The upward rounding operator is the internal map
 `ρ↑ = r* ∘ (-)† : Up(B) → Up(B)`, and its fixed points in `Up(B)` are the fixed points in all
 of `Ω^B`, because a fixed point is upper (`isRounded_iff_factors_roundedLocus`).
 
-*Definition 4.38.* `O_r = {U ∈ Sc(D_r) | tr(U) factors through Σ^B}`. Equivalently `O_r` is
+*Definition 19.6.* `O_r = {U ∈ Sc(D_r) | tr(U) factors through Σ^B}`. Equivalently `O_r` is
 the object of `Σ`-valued rounded traces (`obsTraceIso`).
 
-*Lemma 4.39.* `(D_r, O_r)` is an effective continuous dcpo. Each coordinate open
+*Lemma 19.7.* `(D_r, O_r)` is an effective continuous dcpo. Each coordinate open
 `δ_a(I) = I(a)` belongs to `O_r`, uniformly in `a`, with trace `ρ(a, -)`.
 
 Two auxiliary facts are proved first. The `Σ`-valued upper predicates `UΣ(P) = Up(P) ∩ Σ^P`
-form an observation structure when `Σ` is a dominance (used in the proof of Proposition 4.40).
+form an observation structure when `Σ` is a dominance (used in the proof of Proposition 19.8).
 Inverse image `f*` is an Ω-functor on upper predicates.
 
 The observation-structure clauses for `O_r` hold without searchability. Searchability is used
@@ -137,7 +137,7 @@ theorem factors_uppers_iff {P : OmegaCat ρ} (U : Γ ⟶ (Upper.obj P).carrier) 
   · intro h
     exact factors_uppers_of_admissible U (h (snd _ _) (fst _ _))
 
-/-- The proof of Proposition 4.40: `O^Σ_P = Up(P) ∩ Σ^P` is an observation structure, by
+/-- The proof of Proposition 19.8: `O^Σ_P = Up(P) ∩ Σ^P` is an observation structure, by
 finite closure of the dominance and overt existential quantification. -/
 theorem uppers_isObservation (hD : IsDominance ρ σ) (P : OmegaCat ρ) :
     IsObservationStructure σ P (uppers σ P) where
@@ -200,7 +200,7 @@ theorem basic_le_of_approx {a b : Γ ⟶ R.B.carrier} (h : R.Approx a b) :
     R.rounded.relates (a ≫ R.basic.arrow) (b ≫ R.basic.arrow) :=
   R.basic.map_rel h.le
 
-/-! ## Proposition 4.37 for families in context -/
+/-! ## Proposition 19.5 for families in context -/
 
 /-- `tr(U)(b) = U(r(b))`. -/
 def trace (G : Subobject (R.rounded.carrier ⊗ Γ)) : Subobject (R.B.carrier ⊗ Γ) :=
@@ -210,7 +210,7 @@ def trace (G : Subobject (R.rounded.carrier ⊗ Γ)) : Subobject (R.B.carrier �
     (j : Δ ⟶ Γ) : Family.Holds (R.trace G) b j ↔ Family.Holds G (b ≫ R.basic.arrow) j := by
   simp only [Family.Holds, trace, holds_pull, lift_whiskerRight]
 
-/-- `⟨S⟩(I) ⇔ ∃b [I(b) ∧ S(b)]`: the extension `S†` of Lemma 3.10 restricted to `D_r`. -/
+/-- `⟨S⟩(I) ⇔ ∃b [I(b) ∧ S(b)]`: the extension `S†` of Lemma 8.7 restricted to `D_r`. -/
 def extension (S : Subobject (R.B.carrier ⊗ Γ)) : Subobject (R.rounded.carrier ⊗ Γ) :=
   pull (R.locus.arrow ▷ Γ) (Scott.extension R.B S)
 
@@ -261,13 +261,13 @@ theorem trace_extension_eq_roundUp (S : Subobject (R.B.carrier ⊗ Γ)) :
   · exact fun h => h.map fun _ e ⟨a, hS, ha⟩ => ⟨a, by
       simpa only [Mem, Category.assoc] using (R.mem_basic a (e ≫ b)).mpr ha, hS⟩
 
-/-- Prop 4.37: the trace of a rounded predicate is the predicate itself. -/
+/-- Proposition 19.5: the trace of a rounded predicate is the predicate itself. -/
 theorem trace_extension {S : Subobject (R.B.carrier ⊗ Γ)} (hS : R.IsRounded S) :
     R.trace (R.extension S) = S := by
   rw [trace_extension_eq_roundUp]
   exact hS
 
-/-- (4.12) at a rounded ideal: if a Scott open holds at `I`, it holds at some `r(b)` with
+/-- (19.2) at a rounded ideal: if a Scott open holds at `I`, it holds at some `r(b)` with
 `I(b)`. -/
 theorem isOpen_basic {G : Subobject (R.rounded.carrier ⊗ Γ)}
     (hG : Scott.IsOpen R.completion G) {I : Δ ⟶ R.rounded.carrier} {j : Δ ⟶ Γ}
@@ -288,7 +288,7 @@ theorem isOpen_basic {G : Subobject (R.rounded.carrier ⊗ Γ)}
   exact hJ'.map fun W d ⟨b, hb, hJb⟩ => ⟨b, by simpa only [Mem, Category.assoc, incl_arrow] using hb,
     by simpa only [Category.assoc] using hG.upper _ _ _ hJb (Family.reindex d hGJ)⟩
 
-/-- Prop 4.37: the trace of a Scott open is rounded. -/
+/-- Proposition 19.5: the trace of a Scott open is rounded. -/
 theorem trace_isRounded {G : Subobject (R.rounded.carrier ⊗ Γ)}
     (hG : Scott.IsOpen R.completion G) : R.IsRounded (R.trace G) := by
   rw [isRounded_iff]
@@ -307,7 +307,7 @@ theorem trace_isRounded {G : Subobject (R.rounded.carrier ⊗ Γ)}
       simpa only [Category.assoc] using R.basic_le_of_approx hab
     exact hG.upper _ _ _ hrel ha
 
-/-- Prop 4.37: a Scott open is the extension of its trace. -/
+/-- Proposition 19.5: a Scott open is the extension of its trace. -/
 theorem extension_trace {G : Subobject (R.rounded.carrier ⊗ Γ)}
     (hG : Scott.IsOpen R.completion G) : R.extension (R.trace G) = G := by
   apply Matrix.eq_of_pairs
@@ -335,7 +335,7 @@ theorem extension_substitute (S : Subobject (R.B.carrier ⊗ Γ)) (g : Δ ⟶ Γ
   change Family.Holds _ I j ↔ Family.Holds _ I j
   simp only [Family.holds_changeParam, holds_extension, Category.assoc]
 
-/-- **Proposition 4.37** for families in context `Γ`: Scott opens of `D_r` correspond to the
+/-- **Proposition 19.5** for families in context `Γ`: Scott opens of `D_r` correspond to the
 fixed points of `ρ↑`, by `tr` and `⟨-⟩`. Both maps commute with substitution
 (`trace_substitute`, `extension_substitute`). -/
 def roundedTraceOrderIso :
@@ -359,7 +359,7 @@ def roundedTraceOrderIso :
     · intro h
       exact leOfHom ((Subobject.pullback (R.basic.arrow ▷ Γ)).map (homOfLE h))
 
-/-! ## Proposition 4.37 for the internal objects -/
+/-! ## Proposition 19.5 for the internal objects -/
 
 /-- `tr = κ* : Up(D_r) → Up(B)`. -/
 abbrev traceMap : Upper.obj R.rounded ⟶ Upper.obj R.B := Upper.comapHom R.basic
@@ -521,7 +521,7 @@ theorem extensionMap_traceMap_apply {S : Γ ⟶ (Upper.obj R.B).carrier}
   rw [← OmegaFunctor.arrow_comp, extensionMap_traceMap]
   exact h
 
-/-- **Proposition 4.37**, internally: `tr` and `⟨-⟩` restrict to an isomorphism of
+/-- **Proposition 19.5**, internally: `tr` and `⟨-⟩` restrict to an isomorphism of
 Ω-categories between the Scott opens `Sc(D_r) ⊆ Up(D_r)` and the object of rounded
 predicates, the fixed points of `ρ↑`. -/
 def roundedTraceIso :
@@ -533,9 +533,9 @@ def roundedTraceIso :
     (R.traceMap_extensionMap (Subobject.factors_self _))
     (R.extensionMap_traceMap_apply (Subobject.factors_self _))
 
-/-! ## Definition 4.38 and Lemma 4.39 -/
+/-! ## Definition 19.6 and Lemma 19.7 -/
 
-/-- **Definition 4.38.** `O_r = {U ∈ Sc(D_r) | tr(U) factors through Σ^B}`. -/
+/-- **Definition 19.6.** `O_r = {U ∈ Sc(D_r) | tr(U) factors through Σ^B}`. -/
 def obs (σ : Subobject Ω) : Subobject (Upper.obj R.rounded).carrier :=
   R.scottLocus ⊓ pull R.traceMap.arrow (Positive.uppers σ R.B)
 
@@ -544,8 +544,8 @@ theorem factors_obs_iff (U : Γ ⟶ (Upper.obj R.rounded).carrier) :
       (Positive.uppers σ R.B).Factors (U ≫ R.traceMap.arrow) := by
   rw [obs, holds_inf, holds_pull, Upper.factors_scottLocus]
 
-/-- Definition 4.38, second form: `O_r` is the object of `Σ`-valued rounded traces, read
-through (4.13). -/
+/-- Definition 19.6, second form: `O_r` is the object of `Σ`-valued rounded traces, read
+through (19.3). -/
 def obsTraceIso :
     (Upper.obj R.rounded).induced (R.obs σ).arrow ≅
       (Upper.obj R.B).induced (R.roundedLocus ⊓ Positive.uppers σ R.B).arrow := by
@@ -563,7 +563,7 @@ def obsTraceIso :
   · exact R.extensionMap_traceMap_apply
       ((holds_inf ..).mp (Subobject.factors_self (R.roundedLocus ⊓ Positive.uppers σ R.B))).1
 
-/-- The proof of Lemma 4.39: `O_r` is an observation structure. Trace preserves constants,
+/-- The proof of Lemma 19.7: `O_r` is an observation structure. Trace preserves constants,
 finite meets, and unions of overt families, and `Σ`-valued predicates are closed under them. -/
 theorem obs_isObservation (hD : IsDominance ρ σ) :
     IsObservationStructure σ R.rounded (R.obs σ) := by
@@ -577,18 +577,18 @@ theorem obs_isObservation (hD : IsDominance ρ σ) :
   exact (Upper.scottLocus_isObservation R.completion).inf
     ((Positive.uppers_isObservation hD R.B).comap R.basic)
 
-/-- **Lemma 4.39.** `(D_r, O_r)` as a dcpo with Scott-open observations. -/
+/-- **Lemma 19.7.** `(D_r, O_r)` as a dcpo with Scott-open observations. -/
 def observed (hD : IsDominance ρ σ) : ObservedDcpo ρ σ where
   dcpo := R.completion
   obs := R.obs σ
   isObservation := R.obs_isObservation hD
   scott _ U hU := ((R.factors_obs_iff U).mp hU).1
 
-/-- Lemma 4.39: `(D_r, O_r)` as an effective dcpo, by Theorem 4.14. -/
+/-- Lemma 19.7: `(D_r, O_r)` as an effective dcpo, by Theorem 14.5. -/
 abbrev effective (hD : IsDominance ρ σ) : EffectiveDcpo ρ σ :=
   EffectiveDcpo.ofObservedDcpo.obj (R.observed hD)
 
-/-- **Lemma 4.39.** `(D_r, O_r)` is an effective continuous dcpo. -/
+/-- **Lemma 19.7.** `(D_r, O_r)` is an effective continuous dcpo. -/
 def effectiveContinuous (hD : IsDominance ρ σ) : ContinuousEffectiveDcpo ρ σ :=
   ⟨R.effective hD, R.continuous⟩
 
@@ -613,7 +613,7 @@ def coordinate : R.B.carrier ⟶ (Upper.obj R.rounded).carrier :=
     Upper.Mem R.rounded I (a ≫ R.coordinate) ↔ R.Mem a I := by
   rw [coordinate, Upper.mem_encode, holds_coordinateFamily]
 
-/-- Lemma 4.39: coordinate evaluation preserves directed unions. -/
+/-- Lemma 19.7: coordinate evaluation preserves directed unions. -/
 theorem coordinate_isScott : Upper.IsScott R.completion R.coordinate := by
   apply Upper.ext
   intro T e K
@@ -628,12 +628,12 @@ theorem coordinate_isScott : Upper.IsScott R.completion R.coordinate := by
   · exact fun h => h.map fun _ d ⟨I, hI, haI⟩ => ⟨I, hI, by
       rwa [← Category.assoc, mem_coordinate] at haI⟩
 
-/-- Lemma 4.39: the trace of `δ_a` is `ρ(a, -)`. -/
+/-- Lemma 19.7: the trace of `δ_a` is `ρ(a, -)`. -/
 @[simp] theorem mem_trace_coordinate (a b : Γ ⟶ R.B.carrier) :
     Upper.Mem R.B b (a ≫ R.coordinate ≫ R.traceMap.arrow) ↔ R.Approx a b := by
   rw [← Category.assoc, mem_traceMap, mem_coordinate, mem_basic]
 
-/-- **Lemma 4.39.** For a searchable presentation each coordinate open belongs to `O_r`,
+/-- **Lemma 19.7.** For a searchable presentation each coordinate open belongs to `O_r`,
 uniformly in `a`. -/
 theorem coordinate_mem_obs (hR : R.IsSearchable σ) : (R.obs σ).Factors R.coordinate := by
   refine (R.factors_obs_iff _).mpr ⟨R.coordinate_isScott, ?_⟩

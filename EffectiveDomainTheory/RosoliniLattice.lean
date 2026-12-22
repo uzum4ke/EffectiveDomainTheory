@@ -2,10 +2,10 @@ import EffectiveDomainTheory.RelativePrinciples
 import EffectiveDomainTheory.FiniteBounds
 
 /-!
-# The Rosolini object is a lattice (Lemma 2.4); finite sums are overt (Lemma 2.13)
+# The Rosolini object is a lattice (Lemma 3.2); finite sums are overt (Lemma 6.1)
 
-This file proves Lemma 2.4 in every topos `E` with a natural numbers object `N`, for the
-Rosolini object `Σ` of Definition 2.3: the image of the finite-hit map `2ᴺ → Ω` with
+This file proves Lemma 3.2 in every topos `E` with a natural numbers object `N`, for the
+Rosolini object `Σ` of Definition 3.1: the image of the finite-hit map `2ᴺ → Ω` with
 `2 = 1 + 1`. No hypothesis on `E` is used beyond the topos structure and `N`. In particular
 neither dominance nor overtness of `N` is assumed.
 
@@ -21,9 +21,9 @@ neither dominance nor overtness of `N` is assumed.
   existential of a decidable predicate is decidable, by induction on the bound
   (`NumeralObject.isDecidable_boundedExists`). This is the manuscript's stream whose `k`-th value
   is one exactly when each input stream has a hit at a stage below `k`.
-* `rosolini_lattice`: **Lemma 2.4**, bundled for `Σ = rosoliniObject ρ 𝒩`.
+* `rosolini_lattice`: **Lemma 3.2**, bundled for `Σ = rosoliniObject ρ 𝒩`.
 * `IsRosolini.overt_initial`, `IsRosolini.overt_sum`, `IsRosolini.overt_fin`: the clauses of
-  **Lemma 2.13** that need `⊥` and binary joins in `Σ`: `∅` and binary sums of overt objects
+  **Lemma 6.1** that need `⊥` and binary joins in `Σ`: `∅` and binary sums of overt objects
   are overt, and so is every finite discrete object `1 + ⋯ + 1`.
 * `Relative.semidecidable_inf`, `Relative.semidecidable_sup`, `Relative.semidecidable_bot`,
   `Relative.rosolini_lattice`: the case `E = RT(B, A)`, for its realizability `Σ`.
@@ -273,7 +273,7 @@ theorem admissible_inf {P Q : Subobject Γ} (hP : Admissible ρ σ P) (hQ : Admi
         rw [hPD, hQE, existsOn_substitute]
     _ = _ := 𝒩.existsOn_inf_eq _ _
 
-/-! ### Lemma 2.13: the clauses that use `⊥` and joins in `Σ` -/
+/-! ### Lemma 6.1: the clauses that use `⊥` and joins in `Σ` -/
 
 /-- `∅` is overt. -/
 theorem overt_initial [HasInitial C] [InitialMonoClass C] [BraidedCategory C] :
@@ -341,7 +341,7 @@ theorem overt_fin [HasFiniteCoproducts C] [InitialMonoClass C] [BraidedCategory 
 
 end IsRosolini
 
-/-! ## Lemma 2.4 -/
+/-! ## Lemma 3.2 -/
 
 /-- In a topos, every disjoint union `2` of two points gives a Rosolini object whose members are
 the countable disjunctions of decidable truth values. -/
@@ -360,7 +360,7 @@ theorem mono_two_inr [HasBinaryCoproducts C] : Mono (coprod.inr : 𝟙_ C ⟶ �
   (FiniteSums.coprod_isDisjointUnion ρ _ _).mono_right
 
 variable (ρ) in
-/-- The Rosolini object of Definition 2.3: the image of `2ᴺ → Ω` for `2 = 1 ⨿ 1`, whose true
+/-- The Rosolini object of Definition 3.1: the image of `2ᴺ → Ω` for `2 = 1 ⨿ 1`, whose true
 point is the right injection. -/
 abbrev rosoliniObject [HasBinaryCoproducts C] (𝒩 : NumeralObject C) : Subobject Ω :=
   have := mono_two_inr ρ (C := C)
@@ -371,7 +371,7 @@ theorem isRosolini_two [HasBinaryCoproducts C] (𝒩 : NumeralObject C) :
   have := mono_two_inr ρ (C := C)
   isRosolini_of_isDisjointUnion 𝒩 (FiniteSums.coprod_isDisjointUnion ρ _ _)
 
-/-- **Lemma 2.4.** The Rosolini object contains `⊥` and `⊤` and is closed under binary meets and
+/-- **Lemma 3.2.** The Rosolini object contains `⊥` and `⊤` and is closed under binary meets and
 joins, uniformly in parameters: in every context `Γ`, the `Σ`-classified subobjects of `Γ`
 contain `⊥` and `⊤` and are closed under `⊓` and `⊔`. -/
 theorem rosolini_lattice [HasBinaryCoproducts C] (𝒩 : NumeralObject C) :
@@ -413,7 +413,7 @@ theorem semidecidable_falsum (X : RealizabilityObject.{u, max u v} p) :
     Semidecidable p (Truth.falsum truthRepresentation X) :=
   isRosolini.admissible_falsum
 
-/-- **Lemma 2.4 in `RT(B, A)`**, for the realizability Rosolini object
+/-- **Lemma 3.2 in `RT(B, A)`**, for the realizability Rosolini object
 `Σ = rosoliniImage (finiteHit ρ N 1)` (`rosoliniImage_finiteHit`). -/
 theorem rosolini_lattice :
     (sigmaTruth.{u, v} p).Factors (Truth.bot truthRepresentation) ∧

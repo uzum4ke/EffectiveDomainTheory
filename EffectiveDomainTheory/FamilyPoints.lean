@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.FunctionPoints
 
 /-!
-# Effective points from families of graphs (§7.4, (7.6))
+# Effective points from families of graphs (§41, (41.1))
 
-(7.6) defines the numerical presentation by `q(e) = {g ∈ G | g ⊆ graph(φ_e)}`: the ideal of finite
+(41.1) defines the numerical presentation by `q(e) = {g ∈ G | g ⊆ graph(φ_e)}`: the ideal of finite
 subgraphs of a graph given by a `Σ`-classified family. This file makes the construction for an
 arbitrary single-valued family `K ⊆ (N × N) × Z` in a topos.
 

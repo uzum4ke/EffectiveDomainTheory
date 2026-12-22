@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.GuardedRecursion
 
 /-!
-# Exponentials of inverse diagrams (§6.5.6)
+# Exponentials of inverse diagrams (§34.6)
 
 The exponential has the finite-prefix presentation
 

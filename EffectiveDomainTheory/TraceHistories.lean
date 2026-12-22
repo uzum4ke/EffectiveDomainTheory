@@ -2,7 +2,7 @@ import EffectiveDomainTheory.ExecutionTrace
 import EffectiveDomainTheory.ListObjects
 
 /-!
-# Complete returning histories of the trace (§6.5.5, Lemma 6.23)
+# Complete returning histories of the trace (§34.5, Lemma 34.13)
 
 Let `f : X + U → L_Σ(Y + U)`. A **complete history** of `f` consists of one entry transition, a
 finite list of interface transitions and an exit transition, with the adjoining state equations.
@@ -15,7 +15,7 @@ It is represented by the finite list `l : U*` of the visited interface states.
 * **Determinism** (`valid_unique`): the history and its output are determined by the initial
   state. So the object of complete histories (`TraceHistory.historyObject`) has a monomorphism to
   `X` (`mono_initial`).
-* Histories of length `n` are the exact returns of Definition 6.18 (`valid_returnsIn`,
+* Histories of length `n` are the exact returns of Definition 34.8 (`valid_returnsIn`,
   `exists_valid_of_returnsIn`), and **the histories are the classified domain of the trace, with the
   output as its value** (`traceMap_iff`, `historyObject_isPullback`).
 * **Finite-history comparison** (`traceMap_eq_of_histories`, `historyIso`): witness maps over the

@@ -2,11 +2,11 @@ import EffectiveDomainTheory.Overtness
 import EffectiveDomainTheory.FrameHomomorphisms
 
 /-!
-# Overt subfamilies (Appendix C.6)
+# Overt subfamilies (§14)
 
 A subfamily `S ↪ X × Γ` in context `Γ` is overt when its projection to `Γ` is
 relatively overt: existential quantification over the members of `S` preserves
-Σ-valued predicates, in every base change. Appendix C.6 expresses the same
+Σ-valued predicates, in every base change. §14 expresses the same
 condition by a bounded formula on the power object,
 
   `OvertΣ(S) :⇔ ∀ V ∈ P(X). (∀ x ∈ S. [x ∈ V] ∈ Σ) ⇒ [∃ x ∈ S. x ∈ V] ∈ Σ`,
@@ -15,7 +15,7 @@ so that quantification over overt subfamilies is internal. We construct that
 subobject of `P(X)` and prove that its generalized elements are exactly the overt
 families. The factorization through Σ is unique; no representative of a
 semidecision is chosen. The image of an overt family is overt (the regular-image
-argument of Lemma 2.13), which gives the equivalence with overt-indexed families.
+argument of Lemma 6.1), which gives the equivalence with overt-indexed families.
 -/
 
 noncomputable section
@@ -86,7 +86,7 @@ theorem OvertFamily.changeParam {S : Subobject (A ⊗ Γ)} (h : OvertFamily ρ �
     OvertFamily ρ σ (Family.changeParam S g) :=
   RelativelyOvert.of_isPullback (changeParam_isPullback S g) h
 
-/-- The image of an overt subfamily is overt (the regular-image argument of Lemma 2.13). -/
+/-- The image of an overt subfamily is overt (the regular-image argument of Lemma 6.1). -/
 theorem OvertFamily.image (f : A ⟶ B) {S : Subobject (A ⊗ Γ)} (h : OvertFamily ρ σ S) :
     OvertFamily ρ σ (Family.image f S) := by
   unfold OvertFamily Family.image
@@ -111,7 +111,7 @@ private abbrev member (X : C) (f : Power (Ω := Ω) X ⊗ Power (Ω := Ω) X ⟶
     Subobject (X ⊗ (Power (Ω := Ω) X ⊗ Power (Ω := Ω) X)) :=
   Family.changeParam (Family.universal ρ X) f
 
-/-- The bounded formula `OvertΣ(S)` of Appendix C.6, as a subobject of `P(X)`. The
+/-- The bounded formula `OvertΣ(S)` of §14, as a subobject of `P(X)`. The
 first power-object variable is the bound predicate `V`, the second is `S`. -/
 def overtLocus (X : C) : Subobject (Power (Ω := Ω) X) :=
   includesOn ρ (Power (Ω := Ω) X)
@@ -172,7 +172,7 @@ theorem overtLocus_iff (S : Γ ⟶ Power (Ω := Ω) X) :
   refine forall_congr' fun T => forall_congr' fun e => forall_congr' fun V => ?_
   rw [hyp, inSigma_factors, concl]
 
-/-- Appendix C.6: the internal formula `OvertΣ` classifies exactly the overt subfamilies. -/
+/-- §14: the internal formula `OvertΣ` classifies exactly the overt subfamilies. -/
 theorem factors_overtLocus_iff (S : Γ ⟶ Power (Ω := Ω) X) :
     (overtLocus ρ σ X).Factors S ↔ OvertFamily ρ σ (family ρ S) := by
   rw [overtLocus_iff]

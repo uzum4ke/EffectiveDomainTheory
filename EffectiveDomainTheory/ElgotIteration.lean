@@ -3,13 +3,13 @@ import EffectiveDomainTheory.ElgotMonads
 import EffectiveDomainTheory.LiftOrder
 
 /-!
-# Iteration by exact finite returns (equation (6.12) and Theorem 6.20 on `E`)
+# Iteration by exact finite returns (equation (34.4) and Theorem 34.10 on `E`)
 
 Let `f : X → L_Σ(Y + X)` be an arbitrary arrow of the ambient topos. Its iteration
 `f‡ : X → L_Σ Y` (`FiniteReturns.iterate`) classifies the partial map `X ↩ Σ_n R_n(f) → Y` of
-Lemma 6.19: `f‡ x = η(y)` exactly when `R_n(x, y)` for some `n` (`iterate_value`).
+Lemma 34.9: `f‡ x = η(y)` exactly when `R_n(x, y)` for some `n` (`iterate_value`).
 
-* **Exposing the first step** (6.12): `f‡ = [η_Y, f‡]⋆ f` (`iterate_fixed`).
+* **Exposing the first step** (34.4): `f‡ = [η_Y, f‡]⋆ f` (`iterate_fixed`).
 * **Approximants.** `a₀ = ⊥` and `a_{n+1} = [η_Y, a_n]⋆ f` are defined by recursion in the function
   object `[X, L_Σ Y]` (`approx`, `approx_zero`, `approx_succ`). The domain of `a_n` is the sum of
   the `R_k` with `k < n`, with output `v_k` (`approx_value`), and `f‡` is their increasing union
@@ -326,7 +326,7 @@ theorem exists_step_of_iterate {x : T ⟶ X} {y : T ⟶ Y}
 
 variable (f)
 
-/-- **Exposing the first step** (6.12): `f‡ = [η_Y, f‡]⋆ f`. -/
+/-- **Exposing the first step** (34.4): `f‡ = [η_Y, f‡]⋆ f`. -/
 theorem iterate_fixed :
     f ≫ bind hD L (coprod.desc (L Y).defined (iterate hD hb hN f)) = iterate hD hb hN f := by
   have key : ∀ {T : C} (x : T ⟶ X) (w : T ⟶ Y ⨿ X), x ≫ f = w ≫ (L (Y ⨿ X)).defined →
@@ -343,7 +343,7 @@ theorem iterate_fixed :
   · obtain ⟨w, hw⟩ := exists_step_of_iterate hD hb hN h
     rw [key x w hw, h]
 
-/-- **`f‡` is the least solution** of (6.12) in the extension order: it is extended by every `b`
+/-- **`f‡` is the least solution** of (34.4) in the extension order: it is extended by every `b`
 with `[η_Y, b]⋆ f ≤ b`. -/
 theorem iterate_least {b : X ⟶ (L Y).obj}
     (h : ExtLE (f ≫ bind hD L (coprod.desc (L Y).defined b)) b) :
@@ -362,7 +362,7 @@ theorem iterate_least {b : X ⟶ (L Y).obj}
       rw [hc.bind hD, coprod.inr_desc, (hQ _ _ _).mp hq]))
 
 include hb hN in
-/-- Any solution of (6.12) agrees with `v_k` on `R_k`. -/
+/-- Any solution of (34.4) agrees with `v_k` on `R_k`. -/
 theorem solution_value {b : X ⟶ (L Y).obj}
     (h : f ≫ bind hD L (coprod.desc (L Y).defined b) = b) {n : T ⟶ 𝒩.N} {x : T ⟶ X}
     {y : T ⟶ Y} (hn : ReturnsIn L 𝒩 f n x y) : x ≫ b = y ≫ (L Y).defined :=
@@ -715,7 +715,7 @@ theorem iterate_bind_fixed (g : Y ⟶ (L Z).obj) :
   · rw [← Category.assoc, coprod.inl_desc, coprod.inl_desc, unit_bind]
   · rw [← Category.assoc, coprod.inr_desc, coprod.inr_desc]
 
-/-- **Naturality** (6.14): `g⋆ f‡ = ((g ⊕ η_X)⋆ f)‡`. -/
+/-- **Naturality** (34.6): `g⋆ f‡ = ((g ⊕ η_X)⋆ f)‡`. -/
 theorem iterate_naturality (g : Y ⟶ (L Z).obj) :
     iterate hD hb hN f ≫ bind hD L g = iterate hD hb hN (f ≫ bind hD L (coprod.desc
       (g ≫ (PartialMapClassifier.liftingFunctor hD L).map coprod.inl)
@@ -743,7 +743,7 @@ theorem iterate_naturality (g : Y ⟶ (L Z).obj) :
         rw [← (hQ _ _ _).mp hq, ← hF, hc.bind hD, coprod.inr_desc, hF])
   · rw [bind_natural, iterate_bind_fixed]
 
-/-- **The codiagonal law** (6.15): `(h‡)‡ = (L_Σ[id, ι_X] h)‡`. -/
+/-- **The codiagonal law** (34.7): `(h‡)‡ = (L_Σ[id, ι_X] h)‡`. -/
 theorem iterate_codiagonal (h : X ⟶ (L ((Y ⨿ X) ⨿ X)).obj) :
     iterate hD hb hN (iterate hD hb hN h) =
       iterate hD hb hN (h ≫ (PartialMapClassifier.liftingFunctor hD L).map
@@ -760,7 +760,7 @@ theorem iterate_codiagonal (h : X ⟶ (L ((Y ⨿ X) ⨿ X)).obj) :
     conv_rhs => rw [← iterate_fixed hD hb hN (iterate hD hb hN h)]
     rw [← iterate_bind_fixed hD hb hN h, iterate_fixed]
 
-/-- **Uniformity** (6.16): if `f u = L_Σ(id_Y + u) k` then `f‡ u = k‡`. -/
+/-- **Uniformity** (34.8): if `f u = L_Σ(id_Y + u) k` then `f‡ u = k‡`. -/
 theorem iterate_uniform {f : X ⟶ (L (Y ⨿ X)).obj} {k : Z ⟶ (L (Y ⨿ Z)).obj} {r : Z ⟶ X}
     (h : r ≫ f = k ≫ (PartialMapClassifier.liftingFunctor hD L).map (coprod.map (𝟙 Y) r)) :
     r ≫ iterate hD hb hN f = iterate hD hb hN k := by
@@ -768,7 +768,7 @@ theorem iterate_uniform {f : X ⟶ (L (Y ⨿ X)).obj} {k : Z ⟶ (L (Y ⨿ Z)).o
   rw [← Category.assoc, iterate_value, iterate_value]
   exact exists_congr fun n => returnsIn_uniform hD h n z y
 
-/-- **Theorem 6.20 on `E`: `L_Σ` is a complete Elgot monad**, with iteration by exact finite
+/-- **Theorem 34.10 on `E`: `L_Σ` is a complete Elgot monad**, with iteration by exact finite
 returns. -/
 def completeElgot : CompleteElgotMonad (PartialMapClassifier.liftingMonad hD L) where
   iterate f := iterate hD hb hN f

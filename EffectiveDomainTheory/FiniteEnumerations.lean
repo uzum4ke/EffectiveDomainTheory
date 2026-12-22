@@ -4,9 +4,9 @@ import EffectiveDomainTheory.EnumerableSubsets
 import EffectiveDomainTheory.FunctionObject
 
 /-!
-# Enumerations of the finite data (§6.1, used in Proposition 6.35)
+# Enumerations of the finite data (§30, used in Proposition 35.5)
 
-§6.1 enumerates the finite partial graphs by finite lists: "Finite lists over `N` admit an internal
+§30 enumerates the finite partial graphs by finite lists: "Finite lists over `N` admit an internal
 enumeration. Normalization of a valid list and replacement of an invalid list by the empty graph
 give a regular epimorphism `N ↠ G`."
 

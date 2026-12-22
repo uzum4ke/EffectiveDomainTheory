@@ -6,6 +6,12 @@ import EffectiveDomainTheory.SierpinskiDomain
 /-!
 # Algebraic objects without the algebraic presentation (§4.10, after Theorem 4.46)
 
+This file works in the model in sets, which the standalone manuscript, *Synthetic Computability via
+Effective Domain Theory*, does not use. It is an extension (see the Extensions section of
+`docs/standalone-index.md`), and its numbers refer to the earlier manuscript *Synthetic Algorithmic
+Information and Randomness*. The standalone makes the same remark after Proposition 20.2, and
+Example 19.4 witnesses it in `Eff`.
+
 After Theorem 4.46 the manuscript specializes to `r = y_B`. Searchability then means that `B`
 is overt with `Σ`-classified order, the completion is `Idl(B)`, effective points are the
 semidecidable ideals, and the effective observations are the semidecidable upper traces

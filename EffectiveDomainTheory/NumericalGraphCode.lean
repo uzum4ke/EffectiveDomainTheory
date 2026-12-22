@@ -1,11 +1,11 @@
 import EffectiveDomainTheory.NumericalCompilers
 
 /-!
-# The exact code of a finite graph (Proposition 7.18, `j : G → N`)
+# The exact code of a finite graph (Proposition 41.3, `j : G → N`)
 
-Proposition 7.18: "There is also a total recursive `j : G → N` coding each finite partial graph
-exactly. [...] For `j(g)` output a finite sequence of equality tests on the input, returning the
-corresponding value if present and entering a loop otherwise."
+Proposition 41.3: "There is also a total computable `j : G → N` coding each finite partial graph
+exactly. [...] For `j(g)`, output the finite list of input-equality tests returning the indicated
+value, with a loop if no test succeeds."
 
 `G` is presented by the enumeration `ν : N ↠ G` of finite lists of pairs (`graphEnum`). A map
 `G → N` is a tracked function of list codes which respects `ν` (descent along the regular
@@ -18,7 +18,7 @@ epimorphism `ν`).
   terminating search with `E`, so it is total recursive (`totalIn_canon`), and it depends only on
   `ν(l)` (`canon_eq`).
 * **The graph program** `e₀` on input `⟨l, x⟩` tests membership `(x, m) ∈ ν(l)` for
-  `m = 0, 1, ...` (the recursive test `δ` of §7.4.1) and returns the first hit. Membership is
+  `m = 0, 1, ...` (the recursive test `δ` of §41.1) and returns the first hit. Membership is
   functional, so `φ_{s(e₀, l)}(x) = m ⇔ (x, m) ∈ ν(l)` (`eval_graphProgram`).
 * **`j`** descends `l ↦ s(e₀, canon(l))` along `ν` (`graphCode`, `graphEnum_graphCode`).
   **It codes each finite partial graph exactly** (`mem_graph_graphCode`): the graph of

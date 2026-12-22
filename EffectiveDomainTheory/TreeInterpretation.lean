@@ -3,7 +3,7 @@ import EffectiveDomainTheory.ExtensionalDecisions
 import EffectiveDomainTheory.RelativeCoding
 
 /-!
-# Interpretation of finite trees in relative realizability (Part I, Proposition 7.14)
+# Interpretation of finite trees in relative realizability (Proposition 40.4)
 
 The typed finite trees of a finite fragment of the computational signature are interpreted by actual
 arrows of `RT(B, A)`.
@@ -22,11 +22,11 @@ arrows of `RT(B, A)`.
   recursion equations with the semantic operations. `interpretation_subst` is **the substitution
   equation after interpretation** and `interpretation_weaken` the shift equation.
 * `wellTyped`: the well-typed subcarrier of the raw tree object. `wellTypedNames` presents it by the
-  proof names of §5.4.2, the derivations, and `factors_wellTyped_iff` reads membership from them, so
+  proof names of §26.2, the derivations, and `factors_wellTyped_iff` reads membership from them, so
   no type checker is assumed. `derivation_mono`, `wellTypedIso`: when the raw constructors determine
   the rules, derivations are unique and the interpretation is defined on the subcarrier
   (`wellTypedInterpretation`).
-* `fragment`: the finite fragments of the computational signature of Theorem 7.8, total and partial
+* `fragment`: the finite fragments of the computational signature of Theorem 39.1, total and partial
   operations, over its canonical name carriers. `fragment_implementation`,
   `fragment_interpretation_node`, `fragment_interpretation_lit`: the statements for them.
 -/
@@ -1111,7 +1111,7 @@ instance : IsRegularEpi (factorThruImageSubobject (rawArrow 𝒮 ht Γ s)) := by
   unfold factorThruImageSubobject
   infer_instance
 
-/-- **The well-typed subcarrier is presented by proof names**, in the sense of §5.4.2. The proof
+/-- **The well-typed subcarrier is presented by proof names**, in the sense of §26.2. The proof
 names of well-typedness are the derivations. -/
 def wellTypedNames : ProofNames (𝟙 _) (wellTyped 𝒮 ht Γ s) where
   obj := Names.{u, v} p (Der 𝒮 Γ s)
@@ -1188,7 +1188,7 @@ theorem whisker_wellTypedInterpretation (hi : Function.Injective tag) :
 
 end WellTyped
 
-/-! ## Finite fragments of the computational signature of Theorem 7.8 -/
+/-! ## Finite fragments of the computational signature of Theorem 39.1 -/
 
 section Fragment
 

@@ -250,7 +250,7 @@ theorem evaluate_sup_le (D E : Ideal.Algebra ρ)
   rw [he, supEvaluate_le]
   simp only [valueAt, functionCode, s, Category.assoc]
 
-/-- The two orders of directed quantification in §3.2.3 have the same
+/-- The two orders of directed quantification in §8.3 have the same
 upper bounds, for families varying in an arbitrary context. -/
 theorem pointwiseValue_sup_le (D E : Ideal.Algebra ρ)
     (K : Γ ⟶ (Ideal.obj (functionObject D E)).carrier)

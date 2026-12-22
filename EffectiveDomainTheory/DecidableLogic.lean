@@ -2,12 +2,12 @@ import EffectiveDomainTheory.SierpinskiDomain
 import EffectiveDomainTheory.LiftedDcpo
 
 /-!
-# Disjunction and decidable predicates (§6.1)
+# Disjunction and decidable predicates (§30)
 
-The finite data of §6.1 (finite partial graphs, finite subsets) is decidable: membership,
+The finite data of §30 (finite partial graphs, finite subsets) is decidable: membership,
 inclusion and compatibility are `Σ`-classified because they are decidable and `⊥ ∈ Σ`. Since
 the regular category need not have chosen coproducts, disjunction is the impredicative one of
-§4.12,
+§22,
 
   `P ∨ Q := ∀r : Ω [(P ⇒ r) ⇒ (Q ⇒ r) ⇒ r]`  (`Truth.disj`),
 
