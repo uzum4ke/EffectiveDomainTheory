@@ -329,6 +329,31 @@ The root build passes. The axiom audit of all constants of the library finds onl
 - 38.15 is proved.
 - 41.2 and 42.3 hold in `Eff`.
 
+**Outcome.** Three modules carry S5. The tracked category is built over every relative combinatory algebra, so it holds in every `RT(B, A)`, and `Eff` is `RT(K₁, K₁)`. The statements about the program cover hold for every register realization, and the section `NativeComparison` of `ProgramCoverExposure` instantiates them in `Eff` at `NativeComparison.registerRealization`.
+- [`TrackedAssemblies`](../EffectiveDomainTheory/TrackedAssemblies.lean) covers 38.11–38.15:
+  - arrows `Relative.TrArrow`, with `∼` the equality of carrier maps, and `Relative.Exposure`, which reflects `∼` and need not preserve it;
+  - the chosen terminal `Relative.terminalStar` with the unique realizer `0`, and the product, associator, symmetry and unitor trackers;
+  - `Relative.exposed`, `Relative.expose`, the counit and the duplication; `Relative.realizerExposure`, naturality, the comonad equations, `m_{X,Y}` and `m₀` with their coherence, product beta and eta and terminal uniqueness up to `≡_Q`, and `Relative.quotation`;
+  - the test case: `Assembly.unit` is terminal up to `∼`, its exposure has one point for each realizer (`Relative.exposedUnitEquiv`), and the constant-zero and constant-one trackers of its identity have different exposures.
+- [`ExposedPresentations`](../EffectiveDomainTheory/ExposedPresentations.lean) covers 38.16, 38.17 and the remark `Q C ≅ C` for partitioned `C`:
+  - (i) `Relative.exposedPerIso`, with the counit as the name cover of `P_ρ`;
+  - (ii) the exposed implementation square `Relative.expose_implements`;
+  - (iii) refinements, parameter pullback followed by projective refinement, and the category of tracked presentations modulo semantic equality, equivalent to the semantic category (`Relative.trSemFunctor_isEquivalence`) and to the quotient of the presentation fibration (`Relative.trPresComparison_isEquivalence`), also on a full subcategory (`Relative.trackedSemanticEquivalence`);
+  - 38.17: `Relative.TrackedImplementation` retains the carrier map and tracker of every total and partial operation, `Relative.exists_trPartial` implements partial operations with exactly the pulled-back domain, and `Relative.exists_trackedImplementation` restates `Relative.exists_implementedPresentation`;
+  - `Relative.partitionedExpose` for `Q C ≅ C`.
+- [`ProgramCoverExposure`](../EffectiveDomainTheory/ProgramCoverExposure.lean) covers 41.2 and 42.3:
+  - `Relative.pcAssembly`, the PER presentation of `PC` with `Relative.programCodeCover_presents`, the tracked isomorphism `Relative.programExposeIso` and `ε ν = q`;
+  - no section of the counit (`Relative.not_exists_section_counit`) and the padding map with distinct exposures (`Relative.exists_padding_exposure`);
+  - the fixed point (42.1), uniform in the retained tracker (`Relative.intensional_recursion`);
+  - the last sentence for every construction of the theorem: `Relative.intensional_recursion_param` for the fixed point, `Relative.fixedPoint_param` for total transformers, and `Relative.recursion_param` for (42.2).
+
+Representation choices:
+- **Pair order.** Upstream's `Assembly.partitionedCover` writes the elements of `Q X` as `(a, x)`, with the realizer first. The manuscript writes `(x, a)`.
+- **No-section proof.** The manuscript compares `j x` with `j ⊥`, a nonconstant decision `PC → 2`, against Theorem 36.2. The proof reads this decision on program indices, as the decidable extensional set `{e | g e = g e₀}`, and applies Theorem 44.1. That theorem is the descent of such a decision along `q` (Proposition 39.3) followed by Theorem 36.2, so the contradiction is the same.
+- **Parameter names.** Supplied parameter names of a partitioned `W` are its unique realizers. In the register setting the algebra is over `ℕ`, so a name is a number and enters the index computation directly.
+
+The root build passes. The axiom audit of all constants of the library finds only `propext`, `Classical.choice` and `Quot.sound`.
+
 ### S6 — Syntax and semantics of partial values
 
 **Covers:** 40.3–40.8. **Depends on:** S1.

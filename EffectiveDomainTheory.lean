@@ -318,3 +318,6 @@ import EffectiveDomainTheory.ModestSearch
 import EffectiveDomainTheory.ModestPartialMaps
 import EffectiveDomainTheory.ModestPresentation
 import EffectiveDomainTheory.ModestIndexLift
+import EffectiveDomainTheory.TrackedAssemblies
+import EffectiveDomainTheory.ExposedPresentations
+import EffectiveDomainTheory.ProgramCoverExposure
