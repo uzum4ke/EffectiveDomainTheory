@@ -370,6 +370,31 @@ The root build passes. The axiom audit of all constants of the library finds onl
 
 **Exit:** The monad laws, (40.2), (40.3) and (40.4) hold as equalities of partial results, including extents. Each also holds in a parameter context.
 
+**Outcome.** Nine modules carry S6. The tree monad is proved twice: on the carriers of partitioned assembly families, with uniform trackers, and in `RT(B, A)` as a construction of the finite trees by their clauses and the uniqueness of tree recursion. `Eff` is `RT(K₁, K₁)`. The interpretation of descriptions is proved for every such construction in a regular category with a dominance-classified lifting, and then stated for the trees of `RT(B, A)` with the Rosolini dominance.
+- [`SubstitutionMonad`](../EffectiveDomainTheory/SubstitutionMonad.lean) covers 40.3 and the first sentence of 40.4:
+  - `Syn`, `Syns`, relabelling `Syn.map`, variable insertion `Syn.var`, substitution `Syn.bind` and flattening `Syn.join`, with naturality and the monad laws;
+  - names: a tree is named by its raw encoding `Syn.toRaw`, with the carrier labels kept in the tree (`name_synVar`, `name_synLit`, `name_synNode`);
+  - the monad on partitioned assembly families (`NamedFamily`, `NamedFamily.syn`, `synMonad`);
+  - trackers uniform in the sorts: `uniformlyTracked_var`, `uniformlyTracked_map`, `uniformlyTracked_bind`, `uniformlyTracked_join`, `uniformlyTracked_shift`; the constructors `tracked_synLit`, `tracked_synNode`; quotation `tracked_synQuote`.
+- [`SyntaxFolds`](../EffectiveDomainTheory/SyntaxFolds.lean): tree recursion `Syn.foldM` into any model, with one tracker for all sorts (`uniformlyTracked_foldM`) and a tracker at every sort (`Relative.tracked_foldM`), and from it `Relative.tracked_synBind` and `Relative.tracked_synMap`.
+- [`TermAlgebras`](../EffectiveDomainTheory/TermAlgebras.lean): what a construction of the finite trees in a category provides (`TermAlgebra`: constructors and unique tree recursion), and the monad on families derived from it, with substitution and recursion in a parameter context (`pfold`, `pbind`) and their change of parameter.
+- [`ChainQuotients`](../EffectiveDomainTheory/ChainQuotients.lean): the quotient of a named carrier by chains of tracked steps, as the coequalizer of the steps, also in a context.
+- [`SyntaxEff`](../EffectiveDomainTheory/SyntaxEff.lean) covers the second sentence of 40.4:
+  - the trees of an arbitrary family in `RT(B, A)` as the chain quotient of the names of trees over a name presentation, with constructors `Relative.varAt`, `Relative.litAt`, `Relative.nodeAt`;
+  - the internal induction principle `Relative.names_syn_ext`, tree recursion `Relative.exists_fold` and its uniqueness `Relative.tree_ext`, assembled as `Relative.termAlgebra`;
+  - agreement on the presented trees: `Relative.presented` is an isomorphism (`Relative.isIso_presented`) carrying the constructors, relabelling, substitution and flattening to those of `SubstitutionMonad`.
+- [`PartialInterpretation`](../EffectiveDomainTheory/PartialInterpretation.lean) covers 40.5 and 40.6: `seq`, `o♯` (40.1), `PartialSemantics`, `α_X`, (40.2), (40.3) with extents, and both in a parameter context.
+- [`ExactDescriptions`](../EffectiveDomainTheory/ExactDescriptions.lean) covers 40.7: (40.4), equal domains and values, substitution, and the square in a context with its change of parameter.
+- [`RefinementInvariance`](../EffectiveDomainTheory/RefinementInvariance.lean) covers 40.8: (40.5) with domains, substitution, further refinement, parameter change and its coherence, and in `RT(B, A)` the partitioned projective common refinements with paired primitive implementations lifted by first-hit search (`Relative.theorem_40_8`).
+- [`DescriptionsEff`](../EffectiveDomainTheory/DescriptionsEff.lean) states 40.4–40.8 for the trees of `RT(B, A)`: `Relative.effMonad`, `Relative.interp_eff`, `Relative.eval_bind_eff`, `Relative.interp_square_eff`, `Relative.theorem_40_8_eff`.
+
+Representation choices:
+- **Trees in `Eff`.** The proof of 40.4 says the internal construction has the same clauses and equations. `SyntaxEff` builds the trees of a family `Y` from a presentation `Names(V) ↠ Y` by names, and proves the clauses and unique recursion. Any two such constructions are isomorphic by uniqueness of recursion, so the chosen presentation does not matter. On presented families `Names(X)` the comparison `Relative.isIso_presented` is the manuscript's encoding and decoding.
+- **Steps.** Two names of trees present the same tree when a chain of tracked steps joins them. A step is a tree whose leaves name equalities of variables. Reversal and reflexivity of steps come from the presentation, so a step is again a tree.
+- **Parameter contexts.** A parameter is a product factor `Γ × -`. This is the slice construction over `Γ`, since pullback preserves the tree clauses.
+
+The root build passes. The axiom audit of all constants of the library finds only `propext`, `Classical.choice` and `Quot.sound`.
+
 ### S7 — Descent and temporal structure
 
 **Covers:** 34.15–34.16, 38.9–38.10. **Depends on:** S1.
