@@ -19,7 +19,7 @@ lake build
 lake env lean scripts/ChoiceWalk.lean
 ```
 
-The script [`scripts/ChoiceWalk.lean`](../scripts/ChoiceWalk.lean) uses Lean `v4.37.0-rc1` and EffectiveTopos at commit `b037068f0bdd7b4e9591458f12b909f8901ad632`. The results below are for the commit that adds this document.
+The script [`scripts/ChoiceWalk.lean`](../scripts/ChoiceWalk.lean) uses Lean `v4.37.0-rc1` and EffectiveTopos at commit `b037068f0bdd7b4e9591458f12b909f8901ad632`. The results below are for the commit that adds this document. Milestone S10 reran the walk at `7ad0c74` with identical output ([verification audit](verification-audit.md#the-choice-sensitive-constructions)).
 
 ## The walk
 
