@@ -63,6 +63,39 @@ open EffectiveTopos.Partiality hiding bind_value unit_bind bind_assoc bind_unit 
   pairWith_value
 open IndexedLogic InternalLogic
 
+namespace PresOver
+
+variable {C : Type*} [Category* C] {B : Type*} [Category* B] {F : B ⥤ C} [Regular C]
+
+/-- Implementations of the same arrow agree on common projective refinements (Theorem 7.6): the
+two refinements lie over the given denotations, their comparison arrows are regular epimorphisms
+on names interpreting identities, and one implementation between them interprets both arrows. -/
+theorem exists_refinement_implementation (hC : EnoughRegularProjectives C)
+    {P P' Q Q' : PresOver F} (hP : P.base = P'.base) (hQ : Q.base = Q'.base) (φ : P ⟶ Q)
+    (φ' : P' ⟶ Q') (h : φ.base ≫ eqToHom hQ = eqToHom hP ≫ φ'.base) :
+    ∃ (R S : Proj F) (hR : R.obj.base = P.base) (hS : S.obj.base = Q.base)
+      (a : R.obj ⟶ P) (a' : R.obj ⟶ P') (b : S.obj ⟶ Q) (b' : S.obj ⟶ Q') (ψ : R ⟶ S),
+        a.base = eqToHom hR ∧ a'.base = eqToHom hR ≫ eqToHom hP ∧
+        b.base = eqToHom hS ∧ b'.base = eqToHom hS ≫ eqToHom hQ ∧
+        IsRegularEpi a.names ∧ IsRegularEpi a'.names ∧
+        IsRegularEpi b.names ∧ IsRegularEpi b'.names ∧ (ψ.hom ≫ b).base = (a ≫ φ).base ∧
+          (ψ.hom ≫ b').base = (a' ≫ φ').base := by
+  obtain ⟨R, hR, a, a', ea, ea', ha, ha'⟩ := exists_common_refinement hC P P' (eqToIso hP)
+  obtain ⟨S, hS, b, b', eb, eb', hb, hb'⟩ := exists_common_refinement hC Q Q' (eqToIso hQ)
+  obtain ⟨ψ, hψ⟩ := exists_implementation (Q := S.obj) R.property
+    (eqToHom hR ≫ φ.base ≫ eqToHom hS.symm)
+  rw [eqToIso.hom] at ea' eb'
+  refine ⟨R, S, hR, hS, a, a', b, b', ObjectProperty.homMk ψ, ea, ea', eb, eb', ha, ha', hb, hb',
+    ?_, ?_⟩
+  · change ψ.base ≫ b.base = a.base ≫ φ.base
+    rw [hψ, ea, eb]
+    simp
+  · change ψ.base ≫ b'.base = a'.base ≫ φ'.base
+    rw [hψ, ea', eb']
+    simp [h]
+
+end PresOver
+
 namespace Relative
 
 open EffectiveTopos EffectiveTopos.Computability EffectiveTopos.Realizability
@@ -103,9 +136,15 @@ theorem theoremC_fibration :
   ⟨inferInstance, inferInstance, fun f => nameCover_cartesian f,
     fun hP f => PresOver.exists_implementation hP f, fun f g h₁ h₂ => ⟨changeFibres f g h₁ h₂⟩⟩
 
+-- Elaborating the statement runs many `Category` instance searches over `RT(B, A)` and its
+-- effective dcpos, which exceed the default budget.
+set_option maxHeartbeats 400000 in
 /-- **Theorem C, invariance under common refinement**, in `RT(B, A)` (Theorem 7.6). Any two name
-presentations of isomorphic effective domains have a common projective refinement, and
-implementations of the same arrow agree on common projective refinements. -/
+presentations of isomorphic effective domains have a common projective refinement, whose
+comparison arrows interpret the identity and the given isomorphism. Implementations of the same
+arrow agree on common projective refinements: the refinements lie over the same denotations, their
+comparison arrows interpret identities, and one implementation between them interprets the arrow
+on both sides. -/
 theorem theoremC_refinement :
     (∀ (P Q : PresOver (EffectiveDcpo.pointsFunctor :
         EffectiveDcpo (truthRepresentation.{u, v} (p := p)) (sigmaTruth.{u, v} p) ⥤
@@ -124,13 +163,17 @@ theorem theoremC_refinement :
       ∃ (R S : PresOver.Proj (EffectiveDcpo.pointsFunctor :
           EffectiveDcpo (truthRepresentation.{u, v} (p := p)) (sigmaTruth.{u, v} p) ⥤
             RealizabilityObject.{u, max u v} p))
+        (hR : R.obj.base = P.base) (hS : S.obj.base = Q.base)
         (a : R.obj ⟶ P) (a' : R.obj ⟶ P') (b : S.obj ⟶ Q)
-        (b' : S.obj ⟶ Q') (ψ : R ⟶ S), IsRegularEpi a.names ∧ IsRegularEpi a'.names ∧
+        (b' : S.obj ⟶ Q') (ψ : R ⟶ S),
+          a.base = eqToHom hR ∧ a'.base = eqToHom hR ≫ eqToHom hP ∧
+          b.base = eqToHom hS ∧ b'.base = eqToHom hS ≫ eqToHom hQ ∧
+          IsRegularEpi a.names ∧ IsRegularEpi a'.names ∧
           IsRegularEpi b.names ∧ IsRegularEpi b'.names ∧ (ψ.hom ≫ b).base = (a ≫ φ).base ∧
             (ψ.hom ≫ b').base = (a' ≫ φ').base) :=
   ⟨fun P Q e => PresOver.exists_common_refinement enoughRegularProjectives P Q e,
-    fun hP hQ φ φ' h =>
-      PresOver.exists_refined_implementation enoughRegularProjectives hP hQ φ φ' h⟩
+    fun hP hQ φ φ' h => PresOver.exists_refinement_implementation enoughRegularProjectives hP hQ φ
+      φ' h⟩
 
 /-- **Theorem C, implemented operations**, in `RT(B, A)`.
 * Projective presentations implement the total and `Σ`-partial operations of every computational

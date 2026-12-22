@@ -65,7 +65,8 @@ variable [MonoidalClosed C] {Ω : C} {ρ : SubobjectRepresentableBy Ω} {σ : Su
   computed through `i`, and it is terminal among them (Proposition 4.4).
 * `AΣ` is cartesian closed (Theorem 4.9). Free algebras are algebraic.
 * Continuous algebras are characterized by `t_A ⊣ a_A ⊣ η_A`, and
-  `Spl(AΣ) ≃ Kar Kl(JΣ)` (Proposition 4.6).
+  `Spl(AΣ) ≃ Kar Kl(JΣ)` as locally ordered categories (Proposition 4.6): the comparison
+  functor `karoubiToSplit` is an equivalence and preserves and reflects the order on arrows.
 * There is a distributive law `JΣ LΣ ⇒ LΣ JΣ`, which lifts partiality to `AΣ`
   (Theorem 4.55, Corollary 4.56). -/
 theorem theoremA (hD : IsDominance ρ σ) (L : ∀ A : C, PartialMapClassifier ρ σ A) :
@@ -95,7 +96,7 @@ theorem theoremA (hD : IsDominance ρ σ) (L : ∀ A : C, PartialMapClassifier �
           t ≤ (Admitted.doctrine ρ σ).unit X.A ∧
           (Admitted.doctrine ρ σ).map t ≫ (Admitted.doctrine ρ σ).mult X.A = X.a ≫ t ∧
           t ≫ (Admitted.doctrine ρ σ).map t ≫ (Admitted.doctrine ρ σ).mult X.A = t) ∧
-    Nonempty ((Admitted.doctrine ρ σ).KaroubiKleisli ≌ (Admitted.doctrine ρ σ).SplitCategory) ∧
+    (Admitted.doctrine ρ σ).karoubiToSplit.IsEquivalence ∧
     (∀ {A B : (Admitted.doctrine ρ σ).KaroubiKleisli} (f g : A ⟶ B),
       (Admitted.doctrine ρ σ).karoubiToSplit.map f ≤
           (Admitted.doctrine ρ σ).karoubiToSplit.map g ↔ f ≤ g) ∧
@@ -117,7 +118,8 @@ theorem theoremA (hD : IsDominance ρ σ) (L : ∀ A : C, PartialMapClassifier �
     fun X => (Admitted.doctrine ρ σ).isSplit_iff_adjoint X,
     fun X => (Admitted.doctrine ρ σ).algebra_sup_adjoint X,
     fun X _ h => (Admitted.doctrine ρ σ).adjoint_triple X h,
-    ⟨(Admitted.doctrine ρ σ).splitCompletionEquiv⟩,
+    ⟨(Admitted.doctrine ρ σ).karoubiToSplit_fullyFaithful.faithful,
+      (Admitted.doctrine ρ σ).karoubiToSplit_fullyFaithful.full, inferInstance⟩,
     fun f g => (Admitted.doctrine ρ σ).karoubiToSplit_order f g,
     ⟨Partial.distributiveLaw hD L⟩, rfl, fun _ => ⟨rfl, rfl⟩⟩
 
@@ -139,9 +141,11 @@ and partial-map classifiers `L`.
   are the iteration by finite returns (Theorem 6.20).
 * Iteration agrees with semantic lifting through `K(D⊥) ≅ LΣ(K D)` (Theorem 6.20).
 * `KΣ = Kl(LΣ on AΣ)` carries a trace for `+`, given by (6.17) (Theorem 6.22).
-* The finite returns are the completed strata of `Run(f)`, and the finite completion of `Run(f)`
-  is `f‡`. The guarded entering process `GExec_U(h)` has its normal form, and its finite
-  completion is `Tr^U(h)` (Proposition 6.26, Theorem 6.28, (6.20)).
+* The running object is the guarded fixed object `Run(f) ≅ ▷_X Ψ_f(Run(f))`, unique up to the
+  unique isomorphism of fixed objects (Proposition 6.26). The finite returns are the completed
+  strata of `Run(f)`, and the finite completion of `Run(f)` is `f‡`. The guarded entering
+  process `GExec_U(h)` has its normal form, and its finite completion is `Tr^U(h)`
+  (Proposition 6.26, Theorem 6.28, (6.20)).
 * For algebra morphisms these finite completions are the underlying arrows of `f‡` and of the
   trace of `KΣ` (Theorem 6.28). -/
 def TheoremARecursion (hD : IsDominance ρ σ) (hb : σ.Factors (Truth.bot ρ))
@@ -181,6 +185,11 @@ def TheoremARecursion (hD : IsDominance ρ σ) (hb : σ.Factors (Truth.bot ρ))
   (∀ {X Y : C} (f : X ⟶ (L (Y ⨿ X)).obj),
     (runFamily 𝒩 hD hb f).IsNormalForm (Run L 𝒩 f) (survive 𝒩 hD hb f) ∧
       (runFamily 𝒩 hD hb f).finComp L hN = iterate hD hb hN f) ∧
+  (∀ {X Y : C} (f : X ⟶ (L (Y ⨿ X)).obj),
+    Nonempty (Run L 𝒩 f ≅ InverseDiagram.later ρ (stepDiagram L 𝒩 f (Run L 𝒩 f))) ∧
+    ∀ {E : InverseDiagram 𝒩 X} (e : E ≅ InverseDiagram.later ρ (stepDiagram L 𝒩 f E)),
+      ∃! φ : Run L 𝒩 f ≅ E, φ.hom ≫ e.hom =
+        (runFixed L 𝒩 f).hom ≫ InverseDiagram.laterMap ρ (stepDiagramMap L 𝒩 f φ.hom)) ∧
   (∀ {X Y U : C} (h : X ⨿ U ⟶ (L (Y ⨿ U)).obj),
     (execFamily 𝒩 hD hb h).IsNormalForm (guardedExec 𝒩 hD hb h) (execUnfinished 𝒩 hD hb h) ∧
       (execFamily 𝒩 hD hb h).finComp L hN = traceMap hD hb hN h) ∧
@@ -205,6 +214,7 @@ theorem theoremA_recursion (hD : IsDominance ρ σ) (hb : σ.Factors (Truth.bot 
     fun f => Partial.comparison_elgot hD L hb hN f,
     ⟨executionTrace L hD hb hN, fun f => executionTrace_of hD hb hN f⟩,
     fun f => ⟨run_isNormalForm 𝒩 hD hb f, finComp_run 𝒩 hD hb hN f⟩,
+    fun f => ⟨⟨runFixed L 𝒩 f⟩, fun e => existsUnique_fixed_iso e⟩,
     fun h => ⟨guardedExec_isNormalForm 𝒩 hD hb h, finComp_exec 𝒩 hD hb hN h⟩,
     fun f => AlgebraTrace.finComp_iterateHom 𝒩 hD hb hN f,
     fun h => AlgebraTrace.finComp_traceHom 𝒩 hD hb hN h⟩

@@ -322,7 +322,8 @@ def setEquivalence : RealizabilityObject.{u, max u v} p ≌ Type (max u v) :=
 /-! ### Proposition 7.11 -/
 
 variable (p) in
-/-- The object of partial numerical functions, as the points of `W` in `RT(B, A)`. -/
+/-- The object `P` of partial numerical functions, the effective points of the function domain
+in `RT(B, A)`. -/
 abbrev computations : RealizabilityObject.{u, max u v} p :=
   ObservedDcpo.pts (FunctionObject.observed (sigmaTruth.{u, v} p) (modelNumerals.{u, v} p)
     rosoliniDominance.{u, v})

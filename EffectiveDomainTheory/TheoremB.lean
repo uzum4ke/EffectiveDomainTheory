@@ -8,6 +8,7 @@ import EffectiveDomainTheory.SearchableHomObjects
 import EffectiveDomainTheory.RelativeAdequacy
 import EffectiveDomainTheory.RelativeObservedCovers
 import EffectiveDomainTheory.RelativePartialMaps
+import EffectiveDomainTheory.RelativeLifting
 
 /-!
 # Theorem B (semantic and realizability adequacy)
@@ -105,7 +106,8 @@ bases.
 * The edges of the square are equivalences.
 * Kleisli splitting reflects equality of maps and preserves finite products.
 * Positive observations are trace homomorphisms on arrows and `Σ`-characters on points.
-* The comparison is compatible with domain lifting and with substitution in parameters. -/
+* The comparison is compatible with domain lifting, including unit and multiplication, and with
+  substitution in parameters. -/
 theorem theoremB_searchable (hD : IsDominance ρ σ) (M : ObjectProperty C) :
     Nonempty (kleisliSplitting hD ≅ toEffective hD ⋙ pointComparison hD) ∧
     (kleisliSplitting hD).Full ∧ (kleisliSplitting hD).Faithful ∧
@@ -127,7 +129,23 @@ theorem theoremB_searchable (hD : IsDominance ρ σ) (M : ObjectProperty C) :
     (∀ (hbot : σ.Factors (Truth.bot ρ)) (hover : Overt ρ σ (Two.obj ρ).carrier)
       (L : ∀ A : C, PartialMapClassifier ρ σ A) (P : SearchablePresentation hD),
       Nonempty ((kleisliSplitting hD).obj (onePlus hD hbot hover P) ≅
-        (Partial.algebraMonad hD L).obj ((kleisliSplitting hD).obj P))) ∧
+        (Partial.algebraMonad hD L).obj ((kleisliSplitting hD).obj P)) ∧
+      (splittingComparison hD).hom.app P ≫
+          (Partial.pointAlgebra hD).map (Partial.etaObs (P.pres.observed hD)) ≫
+            (pointComparison hD).map (onePlusEffectiveIso hD hbot hover P).inv ≫
+              (splittingComparison hD).inv.app (onePlus hD hbot hover P) ≫
+                (onePlusSplittingIso hD hbot hover P L).hom =
+        (Partial.algebraMonad hD L).η.app ((kleisliSplitting hD).obj P)) ∧
+    (∀ L : ∀ A : C, PartialMapClassifier ρ σ A,
+      Nonempty ((Partial.observedMonad ρ σ).toFunctor ⋙ Partial.pointAlgebra hD ≅
+        Partial.pointAlgebra hD ⋙ (Partial.algebraMonad hD L).toFunctor) ∧
+      ∀ X : ObservedDcpo ρ σ,
+        (Partial.pointAlgebra hD).map (Partial.etaObs X) ≫ (Partial.comparisonIso hD L X).hom =
+          (Partial.algebraMonad hD L).η.app ((Partial.pointAlgebra hD).obj X) ∧
+        (Partial.pointAlgebra hD).map (Partial.multObs X) ≫ (Partial.comparisonIso hD L X).hom =
+          (Partial.comparisonIso hD L (Partial.observed X)).hom ≫
+            (Partial.algebraMonad hD L).map (Partial.comparisonIso hD L X).hom ≫
+              (Partial.algebraMonad hD L).μ.app ((Partial.pointAlgebra hD).obj X)) ∧
     (∀ P Q : SearchablePresentation hD,
       Nonempty (ObservedDcpo.homObject (observedOf P) (observedOf Q) ≅
         P.pres.roundedMapObject hD P.searchable (observedOf Q)) ∧
@@ -139,7 +157,10 @@ theorem theoremB_searchable (hD : IsDominance ρ σ) (M : ObjectProperty C) :
     fun hM => ⟨ApOf.hasFiniteProducts hD hM, ApOf.preservesFiniteProducts_semantic hD hM,
       ApOf.preservesFiniteProducts_splitting hD hM⟩,
     fun _ _ => ⟨observationEquiv hD⟩, fun P => ⟨splittingSpecIso hD P⟩,
-    fun hbot hover L P => ⟨onePlusSplittingIso hD hbot hover P L⟩,
+    fun hbot hover L P => ⟨⟨onePlusSplittingIso hD hbot hover P L⟩,
+      onePlusSplittingIso_eta hD hbot hover P L⟩,
+    fun L => ⟨⟨Partial.comparisonNatIso hD L⟩, fun X =>
+      ⟨Partial.comparisonIso_eta hD L X, Partial.comparisonIso_mult hD L X⟩⟩,
     fun P Q => ⟨⟨homObjectIso P Q⟩, fun s φ => familyEquiv_subst P Q s φ⟩⟩
 
 end SearchablePresentation
@@ -163,7 +184,19 @@ variable {A : Type u} (p : RelativePCA A)
   commutes up to the canonical comparison, and its edges preserve finite products
   (Corollary 5.18, Theorem 5.22).
 * In the algebraic fragment, the presentation is recognized by the canonical compact part
-  (Corollary 5.23). -/
+  (Corollary 5.23), and empty-cover tracked presentations are the algebraic effective dcpos
+  (Theorem 5.17, algebraic clause).
+* The comparisons are compatible with substitution in parameters: for tracked covers
+  (`trackedFamilyEquiv_subst`) and for searchable presentations (`familyEquiv_subst`).
+* Positive observations: arrows are trace homomorphisms and points are `Σ`-characters.
+* Domain lifting: every searchable presentation lifts to `1 + B`, whose Kleisli splitting is
+  `L̃Σ A_r`. Here `⊥ ∈ Σ` and the overtness of `2` are discharged (`bot_mem_sigma`,
+  `two_overt`). The unit clause, and the naturality, unit and multiplication of the partiality
+  comparison, carry no hypothesis: they are the clauses of `theoremB_searchable` at
+  `rosoliniDominance`. When `A` has two distinct elements, the lift of a tracked
+  modest presentation is again tracked and modest, naturally in tracked rounded relations
+  (`liftedSplittingIso`, `trackedLiftComparison`). Over the one-element pca this fails
+  (`Relative.not_modest_onePlus_unit`). -/
 theorem theoremB_realizability :
     Nonempty (TrackedCov.{u, v} p ≌ RTEffectiveDcpo.{u, v} p) ∧
     (ExternalPartial.realizeModest (p := p)).IsEquivalence ∧
@@ -186,9 +219,47 @@ theorem theoremB_realizability :
       OmegaFunctor.IsAdjoint t X.a → Admitted.HasPositiveBasisIn (modest.{u, v} p) X →
       ∃ Y : ApTrk.{u, v} p,
         Nonempty ((kleisliSplitting (rosoliniDominance.{u, v} (p := p))).obj (interpretAp p Y) ≅
-          X)) :=
+          X)) ∧
+    Nonempty (EmptyCoverTrackedCov.{u, v} p ≌ RTAlgebraicEffectiveDcpo.{u, v} p) ∧
+    (∀ (X Y : TrackedCovPresentation.{u, v} p) {Γ Δ : RealizabilityObject.{u, max u v} p}
+      (s : Δ ⟶ Γ) (φ : Γ ⟶ (ObservedDcpo.homObject (interpretCov p X).completion
+        (interpretCov p Y).completion).carrier),
+      trackedFamilyEquiv X Y Δ (s ≫ φ) = s ≫ trackedFamilyEquiv X Y Γ φ) ∧
+    (∀ P Q : RTSearchable.{u, v} p,
+      Nonempty (ObservedDcpo.homObject (observedOf P) (observedOf Q) ≅
+        P.pres.roundedMapObject rosoliniDominance P.searchable (observedOf Q)) ∧
+      ∀ {Γ Δ : RealizabilityObject.{u, max u v} p} (s : Δ ⟶ Γ)
+        (φ : Γ ⟶ (ObservedDcpo.homObject (observedOf P) (observedOf Q)).carrier),
+        familyEquiv P Q Δ (s ≫ φ) = s ≫ familyEquiv P Q Γ φ) ∧
+    (∀ P Q : RTSearchable.{u, v} p, Nonempty ((P ⟶ Q) ≃
+      {h : (Q.pres.traceLocus (sigmaTruth.{u, v} p) : RealizabilityObject.{u, max u v} p) ⟶
+          (P.pres.traceLocus (sigmaTruth.{u, v} p) : RealizabilityObject.{u, max u v} p) //
+        ObservationAlgebra.IsHom
+          (ApproximationPresentation.traceLocus_isObservation rosoliniDominance)
+          (ApproximationPresentation.traceLocus_isObservation rosoliniDominance) h})) ∧
+    (∀ (L : ∀ Y : RealizabilityObject.{u, max u v} p,
+        PartialMapClassifier truthRepresentation.{u, v} (sigmaTruth.{u, v} p) Y),
+      (∀ P : RTSearchable.{u, v} p,
+        Nonempty ((kleisliSplitting rosoliniDominance).obj
+            (onePlus rosoliniDominance bot_mem_sigma two_overt P) ≅
+          (Partial.algebraMonad rosoliniDominance L).obj
+            ((kleisliSplitting rosoliniDominance).obj P)))) ∧
+    (∀ [Nontrivial A] (L : ∀ Y : RealizabilityObject.{u, max u v} p,
+        PartialMapClassifier truthRepresentation.{u, v} (sigmaTruth.{u, v} p) Y),
+      (∀ Y : ApTrk.{u, v} p,
+        Nonempty ((kleisliSplitting (rosoliniDominance.{u, v} (p := p))).obj
+            (interpretAp p (liftedPresentation Y)) ≅
+          (Partial.algebraMonad rosoliniDominance L).obj
+            ((kleisliSplitting rosoliniDominance).obj (interpretAp p Y)))) ∧
+      Nonempty (liftTracked.{u, v} L ⋙ (trackedSplittingEquiv.{u, v} p).functor ≅
+        (trackedSplittingEquiv.{u, v} p).functor ⋙ liftSplit L)) :=
   ⟨⟨trackedCovEquiv p⟩, inferInstance, ⟨trackedApproxEquiv p⟩, ⟨trackedSemanticEquiv p⟩,
     ⟨trackedSplittingEquiv p⟩, ⟨trackedSquare p⟩, inferInstance, inferInstance, inferInstance,
-    fun h hX => exists_tracked_canonical p h hX⟩
+    fun h hX => exists_tracked_canonical p h hX, ⟨emptyCoverEquiv p⟩,
+    fun X Y _ _ s φ => trackedFamilyEquiv_subst X Y s φ,
+    fun P Q => ⟨⟨homObjectIso P Q⟩, fun s φ => familyEquiv_subst P Q s φ⟩,
+    fun _ _ => ⟨observationEquiv _⟩,
+    fun L P => ⟨onePlusSplittingIso _ bot_mem_sigma two_overt P L⟩,
+    fun L => ⟨fun Y => ⟨liftedSplittingIso L Y⟩, ⟨trackedLiftComparison L⟩⟩⟩
 
 end EffectiveDomainTheory.Relative

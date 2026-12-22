@@ -34,6 +34,7 @@ import EffectiveDomainTheory.SplitKaroubi
 import EffectiveDomainTheory.CompactAlgebras
 import EffectiveDomainTheory.AdmittedProducts
 import EffectiveDomainTheory.DoctrineProducts
+import EffectiveDomainTheory.AdmittedProductLaws
 import EffectiveDomainTheory.DoctrineFunctionObjects
 import EffectiveDomainTheory.DoctrineExponentials
 import EffectiveDomainTheory.AdmittedUniversal
@@ -92,11 +93,15 @@ import EffectiveDomainTheory.LiftedPresentation
 import EffectiveDomainTheory.PartialDistributive
 import EffectiveDomainTheory.LiftedAlgebras
 import EffectiveDomainTheory.LiftedCoordinates
+import EffectiveDomainTheory.RosoliniLattice
+import EffectiveDomainTheory.RosoliniLifting
 import EffectiveDomainTheory.RelativePrograms
 import EffectiveDomainTheory.RelativeStreams
 import EffectiveDomainTheory.RelativeFiniteHits
 import EffectiveDomainTheory.RelativeDominance
 import EffectiveDomainTheory.RelativeModest
+import EffectiveDomainTheory.RelativeFunctionPER
+import EffectiveDomainTheory.RelativeHitNaturality
 import EffectiveDomainTheory.RelativeSigma
 import EffectiveDomainTheory.RelativeModel
 import EffectiveDomainTheory.ProjectiveExtraction
@@ -149,6 +154,7 @@ import EffectiveDomainTheory.FunctionPoints
 import EffectiveDomainTheory.EnumerableSubsets
 import EffectiveDomainTheory.TotalityExample
 import EffectiveDomainTheory.CompositionMatrix
+import EffectiveDomainTheory.CompositionDecidable
 import EffectiveDomainTheory.SliceRegular
 import EffectiveDomainTheory.SliceSubobjects
 import EffectiveDomainTheory.SliceClassifier
@@ -294,6 +300,7 @@ import EffectiveDomainTheory.NumericalOperators
 import EffectiveDomainTheory.FiniteBounds
 import EffectiveDomainTheory.NumericalObservations
 import EffectiveDomainTheory.NumericalOperatorExamples
+import EffectiveDomainTheory.NumericalOperatorMatrix
 import EffectiveDomainTheory.RelativeRationals
 import EffectiveDomainTheory.RationalPoints
 import EffectiveDomainTheory.OracleRelativization

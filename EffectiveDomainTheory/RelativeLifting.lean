@@ -185,6 +185,31 @@ theorem IsModestObject.onePlus [Nontrivial A]
       exact degenerate_of_taggedPoint h
   exact IsModestObject.of_mono k ⟨tagged X, inferInstance, ⟨Iso.refl _⟩⟩
 
+/-! ## The one-element algebra -/
+
+/-- The terminal object of `RT(B, A)` is not degenerate. -/
+theorem not_degenerate_tensorUnit :
+    ¬ Truth.Degenerate truthRepresentation.{u, v} (𝟙_ (RealizabilityObject.{u, max u v} p)) :=
+  fun h => (degenerate_quotientObject_iff.mp (h.comp (toUnit (globalOne.{u, v} p)))).false
+    PUnit.unit
+
+/-- Over the one-element algebra, `1 + B` is not modest when `B` has a global point: the new
+point and the old one are distinct, while a modest object is subterminal (Lemma 5.7). -/
+theorem not_modest_onePlus [Subsingleton A] {P : OmegaCat (truthRepresentation.{u, v} (p := p))}
+    (b : 𝟙_ (RealizabilityObject.{u, max u v} p) ⟶ P.carrier) :
+    ¬ IsModestObject (OnePlus.obj P).carrier := fun h =>
+  not_degenerate_tensorUnit ((OnePlus.isDisjointUnion P).disjoint (𝟙 _) b
+    (IsModestObject.subterminal h _ _))
+
+/-- **The lifting clause of Corollary 5.18 and Theorem 5.22 needs a nondegenerate pca.** Over the
+one-element algebra the one-point basis is modest, but its lift `1 + 1` is not. So `A_Σ,sp` is not
+closed under `L̃Σ` there, and the hypothesis `[Nontrivial A]` below cannot be dropped. -/
+theorem not_modest_onePlus_unit [Subsingleton A] :
+    IsModestObject (OmegaCat.unitCategory (truthRepresentation.{u, v} (p := p))).carrier ∧
+      ¬ IsModestObject
+        (OnePlus.obj (OmegaCat.unitCategory (truthRepresentation.{u, v} (p := p)))).carrier :=
+  ⟨IsModestObject.tensorUnit p, not_modest_onePlus (𝟙 _)⟩
+
 /-! ## The lifting clause -/
 
 variable [Nontrivial A]
