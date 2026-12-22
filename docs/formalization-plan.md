@@ -627,3 +627,12 @@ Representation choices:
 - Update the README and the coverage summary of the index.
 
 **Exit:** Every row of the index is complete or listed under Extensions. The root build and the audits pass at a recorded commit.
+
+**Outcome.** The [verification audit](verification-audit.md) records every result against the commit tested.
+- The root build passes. The root imports each of the 62 modules added since `6c36b55` directly, and the 17 older modules it does not list are reached through imports. No library source has `sorry`, an axiom or an unchecked escape.
+- [`scripts/IndexAudit.lean`](../scripts/IndexAudit.lean) checks the index against the library. Every backticked name resolves or is notation. Every row is complete and names a declaration, every module attribution is right, and every row with model `Eff` names a declaration stated about `Eff`. It elaborates the `Eff` instances that the generic rows assume. `collectAxioms` over the whole library and over the declarations the index names finds only `propext`, `Classical.choice` and `Quot.sound`, as does an independent walk through the bodies.
+- [`scripts/ChoiceWalk.lean`](../scripts/ChoiceWalk.lean) reproduces the choice-free audit of S4.
+- A review checked every row clause by clause against the manuscript, one bundle at a time. Its findings were documentation errors, corrected in the index, and two clauses whose stated form needed a short proof:
+  - [`DecidableTwo`](../EffectiveDomainTheory/DecidableTwo.lean): the object `2` of decidable truth values is `1 + 1` in every `RT(B, A)` (`Relative.twoIsoBits`, `Relative.twoCoproduct`), for 16.3, 31.4, 32.2, 35.5, 36.1–36.2 and 42.1;
+  - [`CompilersEff`](../EffectiveDomainTheory/CompilersEff.lean): Remark 40.10 in `K₁`, where the looping machine gives an undefined application.
+- The README and the index's coverage section are updated. The 261 statement rows are 176 existing, 17 specializations, 11 comparisons and 57 new proofs.

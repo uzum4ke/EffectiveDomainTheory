@@ -4,7 +4,7 @@ A Lean 4 formalization of Conor Sheridan's *Synthetic Computability via Effectiv
 
 ## Status
 
-The completed ledger covers Part I of *Synthetic Algorithmic Information and Randomness*. The standalone *Synthetic Computability via Effective Domain Theory* reorganizes that development and adds results in the effective topos. The [index](docs/standalone-index.md) maps each of its numbered statements and displays to the Lean declarations that prove it, and names the milestone that closes each open row. Theorems A–C are stated in `Eff` sentence by sentence (`theoremA_eff`, `theoremB_eff`, `theoremC_eff`). Theorem C is formalized on projective covers and, through covered spans, on arbitrary covers. Its fixed-carrier lifts into modest targets are constructed without external choice; the [choice-free audit](docs/choice-free-audit.md) checks this by a dependency walk. The [formalization plan](docs/formalization-plan.md) tracks the remaining work. Module docstrings cite the standalone's numbering, except in the modules listed as Extensions in the index.
+The completed ledger covers Part I of *Synthetic Algorithmic Information and Randomness*. The standalone *Synthetic Computability via Effective Domain Theory* reorganizes that development and adds results in the effective topos. The [index](docs/standalone-index.md) maps each of its numbered statements and displays to the Lean declarations that prove it. Every row is complete. Theorems A–C are stated in `Eff` sentence by sentence (`theoremA_eff`, `theoremB_eff`, `theoremC_eff`). Theorem C is formalized on projective covers and, through covered spans, on arbitrary covers. Its fixed-carrier lifts into modest targets are constructed without external choice; the [choice-free audit](docs/choice-free-audit.md) checks this by a dependency walk. The [verification audit](docs/verification-audit.md) records the root build, the axiom audit, the index audit and a clause-by-clause review of every row, at the commit tested. The [formalization plan](docs/formalization-plan.md) records the milestones S0–S10. Module docstrings cite the standalone's numbering, except in the modules listed as Extensions in the index.
 
 ## Sources
 
@@ -25,3 +25,15 @@ lake build
 ```
 
 The root module [`EffectiveDomainTheory.lean`](EffectiveDomainTheory.lean) imports every module of the library.
+
+## Verification
+
+After `lake build`, two scripts check the library against the index and the manuscript's constraints:
+
+```sh
+lake build EffectiveTopos.Topos.GlobalAdjunction EffectiveTopos.Topos.Sheafification
+lake env lean scripts/IndexAudit.lean   # index names, rows, Eff statements, axioms, Eff instances
+lake env lean scripts/ChoiceWalk.lean   # the choice-free proof paths of S4
+```
+
+The [verification audit](docs/verification-audit.md) records their output and the commit it was run at. Every constant of the library depends only on `propext`, `Classical.choice` and `Quot.sound`.

@@ -364,3 +364,5 @@ import EffectiveDomainTheory.ExecutionCertificates
 import EffectiveDomainTheory.RawApplication
 import EffectiveDomainTheory.ParameterTraces
 import EffectiveDomainTheory.ComparisonsEff
+import EffectiveDomainTheory.DecidableTwo
+import EffectiveDomainTheory.CompilersEff
