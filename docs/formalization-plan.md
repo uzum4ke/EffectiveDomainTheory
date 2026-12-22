@@ -439,6 +439,63 @@ The root build passes. The axiom audit of all constants of the library finds onl
 
 **Exit:** Every clause of 34.16 and of 38.9–38.10 is a declaration in `Eff`.
 
+**Outcome.** Thirteen modules carry S7. Each result is proved for a Barr-exact category or a topos (the forms also use cartesian closure and the representation `ρ` of subobjects), and stated in `Eff = RT(K₁, K₁)`, where every epimorphism is regular (`Relative.isRegularEpi_eff`).
+- [`IndexedTheories`](../EffectiveDomainTheory/IndexedTheories.lean) gives the indexed terminology that 34.15 cites (Ramesh, Definitions 1.18, 1.19, 2.1 and 2.8):
+  - indexed categories are Mathlib pseudofunctors;
+  - the self-indexings `selfIndexing` and `selfIndexingAlong Φ`, and the indexed functor `pullbackTrans p` of `X ↦ p_X*`;
+  - `IsIndexedLex`, `IsLocallyRepresentable` and `PreIntrospectiveTheory`, with `IsLocallyIntrospective`, the global interpretation and the name map;
+  - a left adjoint `Φ ⊣ G` with slice exponentials represents the indexed homs of `selfIndexingAlong Φ` (`representableBy`).
+- [`PriorLater`](../EffectiveDomainTheory/PriorLater.lean): `Prior`, the restriction `p_A` (`InverseDiagram.priorP`), `Prior ⊣ ▷` by stage shift (`InverseDiagram.priorLaterAdj`), the transpose of `p_A` is `next_A`, and `Prior 1 = 1`.
+- [`SliceExponentials`](../EffectiveDomainTheory/SliceExponentials.lean): exponentials in every slice of `Seq(E)`, by compatible families of partial maps over each point (`InverseDiagram.Slice.expAdj`, `InverseDiagram.Slice.locallyCartesianClosed`).
+- [`TemporalTheory`](../EffectiveDomainTheory/TemporalTheory.lean) covers 34.15 and 34.16:
+  - the temporal theory `C(X) = T/Prior X`, `F_X = p_X*` (`InverseDiagram.temporalTheory`);
+  - `R_X(Bᴬ)` represents the displayed homs naturally in `Y → X` (`InverseDiagram.displayedHomRepresentableBy`);
+  - the global interpretation is the identity, `▷A` is the object of indexed global elements, and the name map is `next_A`;
+  - the guarded clauses already proved;
+  - `InverseDiagram.TemporalTheorem` collects the clauses.
+- [`TemporalEff`](../EffectiveDomainTheory/TemporalEff.lean): `Relative.temporalTheory_eff` and `Relative.temporalTheorem_eff`, over every object of `Eff`.
+- [`PresentationDescent`](../EffectiveDomainTheory/PresentationDescent.lean) covers 38.9 for a regular epimorphism `e : U ↠ X` of a Barr-exact category:
+  - descent data are Mathlib's `Pseudofunctor.DescentData` for the self-indexing. On generalized elements the descent isomorphism is a transport `θ_{u,v}` with the identity and cocycle equations;
+  - the object is recovered as the exact quotient of the induced equivalence relation (`Indexed.Descent.quot`, `Indexed.Descent.descendedIso`);
+  - pullback is an equivalence onto descent data, also in the literal form with one isomorphism between the two pullbacks to `U ×_X U` (`Indexed.Descent.equivalence`, `Indexed.Descent.equivalence'`);
+  - the same for presentations, and for diagrams of names and interpretation maps of any shape (`Indexed.Descent.presEquivalence`, `Indexed.Descent.diagramEquivalence`);
+  - domain monos descend (`Indexed.Descent.mono_descended_span`).
+- [`PresentationStack`](../EffectiveDomainTheory/PresentationStack.lean): the groupoids of presentations and invertible translations form a stack for the coverage by single epimorphisms (`Indexed.PresStack.presGroupoids_isStack`). `Indexed.PresStack.PresentationDescent` collects the clauses of 38.9.
+- [`DescentEff`](../EffectiveDomainTheory/DescentEff.lean): `Relative.presentationDescent_eff`, `Relative.presGroupoids_isStack_eff`.
+- [`FormsIsom`](../EffectiveDomainTheory/FormsIsom.lean):
+  - parametrized isomorphisms `PIso Z A B` over a stage `Z`;
+  - `Isom_X(A, B)` as the equalizer of `uv = id` and `vu = id` inside `Bᴬ ×_X Aᴮ`, which represents them (`Forms.isomEquiv`);
+  - `Aut_X(C)` as an internal group (`GrpObj`) by representability. Either projection to `Cᶜ` is monic, and the first identifies it with the invertible endomorphisms (`Forms.factors_autObj_iff`);
+  - the same for diagrams: `DIsom_X(D, D′)` inside the product of the sortwise `Isom` objects, and the group `DAut_X(D)` of the whole diagram.
+- [`FormsTwist`](../EffectiveDomainTheory/FormsTwist.lean):
+  - right torsors: an epimorphism `T ↠ X` whose shear map `(t, g) ↦ (t, tg)` is an isomorphism. Every map of torsors is invertible;
+  - left actions, and `T ×^G A` as the exact quotient of the orbit relation of `(t, a)g = (tg, g⁻¹a)` (`Forms.Twist.twistObj`, `Forms.Twist.π_smul`);
+  - the local identification `T ×_X A ≅ T ×_X (T ×^G A)` over `T` (`Forms.Twist.localIso`);
+  - isomorphisms and monos of twisted maps are checked after the cover `T`.
+- [`PresentationForms`](../EffectiveDomainTheory/PresentationForms.lean) covers 38.10 for one presentation:
+  - forms: presentations `C′ ↠ X` with `U ×_X C ≅ U ×_X C′` over `U` for some cover `U ↠ X` (`Forms.LocallyIso`, `Forms.IsForm`);
+  - the associated presentation `C_T` is a form (`Forms.isForm_twistForm`);
+  - `Isom_X(C, C′)` is a torsor with `φg = φ ∘ g` (`Forms.isomTorsor`);
+  - evaluation descends to an isomorphism `T ×^G C ≅ C′` over `X` (`Forms.isIso_evalDesc`, `Forms.evalIso_hom_w`);
+  - `t ↦ (c ↦ [t, c])` identifies a torsor with the isomorphism torsor of its form (`Forms.tautological`);
+  - the equivalence of groupoids `Core (RightTorsor (Aut_X C)) ≌ Core (Forms C)` (`Forms.formsEquivalence`).
+- [`SignatureForms`](../EffectiveDomainTheory/SignatureForms.lean) covers clause (iv), for a displayed finite implemented signature, a finite diagram `D : J ⥤ 𝒯/X` of sorts, partial domains, domain monos and interpretation maps:
+  - `DAut_X(D)` acts on every sort, and every displayed arrow is equivariant;
+  - `DAut_X(D)` embeds in the product of the sort-automorphism groups when every object maps by a displayed mono into a sort (`Forms.mono_sortRestrict`);
+  - twisting every sort by one torsor gives a form (`Forms.twistDiagram`), which keeps the domain monos;
+  - every form keeps the presented sorts and the partial domains (`Forms.isRegularEpi_of_dlocallyIso`, `Forms.mono_of_dlocallyIso`);
+  - evaluation is a natural isomorphism of diagrams, so the interpretation and domain equations hold (`Forms.devalIso`);
+  - the equivalence `Core (RightTorsor (DAut_X D)) ≌ Core (DForms D)` (`Forms.dformsEquivalence`);
+  - `Forms.FormsClassification` collects the clauses of 38.10, proved by `Forms.formsClassification`.
+- [`FormsEff`](../EffectiveDomainTheory/FormsEff.lean): `Relative.formsClassification_eff`, for every presentation `C ↠ X` of `Eff`.
+
+Representation choices:
+- **Elements.** Statements about `G`, torsors and actions use generalized elements over a stage `Z`. Equalities of maps out of `A ×_X Z` are checked on elements.
+- **The torsor carrier.** The isomorphism torsor of a diagram has carrier `Forms.DIsomT`, an opaque copy of `DIsom_X(D, D′)` with `Forms.disomTIso` between them. Without it the kernel computes the equalizer each time it compares the two names, and the checks exceed the heartbeat budget.
+- **Forms of a signature.** A form is a diagram locally isomorphic to `D`. Its presented sorts stay presentations and its domain arrows stay monos, so these conditions need not be imposed separately.
+
+The root build passes (4515 jobs). Every identifier of the index resolves. The axiom audit of all constants of the library finds only `propext`, `Classical.choice` and `Quot.sound`.
+
 ### S8 — Effective-topos statements in place of results in sets
 
 **Covers:** 16.3, 16.6, 19.4, 19.13, 20.4, 31.1, 31.4, the remark after 20.2, and every index row whose model is `Set`, `one-element` or `external`. **Depends on:** S1.

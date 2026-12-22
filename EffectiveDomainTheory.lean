@@ -333,3 +333,16 @@ import EffectiveDomainTheory.DescriptionsEff
 import EffectiveDomainTheory.TheoremAEff
 import EffectiveDomainTheory.TheoremBEff
 import EffectiveDomainTheory.TheoremCEff
+import EffectiveDomainTheory.IndexedTheories
+import EffectiveDomainTheory.PriorLater
+import EffectiveDomainTheory.SliceExponentials
+import EffectiveDomainTheory.TemporalTheory
+import EffectiveDomainTheory.TemporalEff
+import EffectiveDomainTheory.PresentationDescent
+import EffectiveDomainTheory.PresentationStack
+import EffectiveDomainTheory.DescentEff
+import EffectiveDomainTheory.FormsIsom
+import EffectiveDomainTheory.FormsTwist
+import EffectiveDomainTheory.PresentationForms
+import EffectiveDomainTheory.SignatureForms
+import EffectiveDomainTheory.FormsEff
