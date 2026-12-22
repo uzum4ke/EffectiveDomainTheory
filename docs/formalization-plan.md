@@ -229,7 +229,7 @@ Representation choices:
 - **Partitioned covers of witness objects (38.6(iv)).** These are partitioned covers of the image of `W` in `C × D`.
 - **The stream in 27.3.** Lifting the semantic domain classifier to a stream through a modest stream object is Lemma 4.2, so it belongs to S4. S3 proves that the displayed hit span represents the operation on arbitrary assembly names, with exactly the pulled-back domain.
 
-The tracked clauses use the upstream constructions `assemblyPullback` and `exists_assembly_subobject`. S4's dependency walk should include them.
+The tracked clauses use the upstream constructions `assemblyPullback` and `exists_assembly_subobject`. S4's dependency walk reaches both, and neither leads to a forbidden constant. The [choice-free audit](choice-free-audit.md) classifies `assemblyPullback` among the presentations fixed once for each object.
 
 The root build passes. The axiom audit of all 364 declarations in the five modules finds only `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -266,6 +266,40 @@ The root build passes. The axiom audit of all 364 declarations in the five modul
 - Check that every remaining use of choice picks a uniquely determined witness, as unique-value comprehension does.
 
 Record the remaining classical dependencies against the commit tested, separately from the mathematical argument.
+
+**Outcome.** Nine modules carry S4. Statements that use the modesty of streams, numerals or tagged sums assume `[Nontrivial A]`, and `K₁` satisfies it.
+
+- [`ModestLift`](../EffectiveDomainTheory/ModestLift.lean) covers 4.1 and 4.2:
+  - the converse of 4.1, `exists_section_of_partitioned_projectivity`, through the constant-name cover `constantNamedMap`;
+  - the lift by uniqueness `exists_modest_lift`, with unique-value comprehension `uniqueChoice`;
+  - modesty of PER covers and of `2ᴺ`, and streams for semidecidable subobjects (`ChoiceFree.exists_stream_of_semidecidable`, `ChoiceFree.semidecidable_denoteRaw_iff`).
+- [`ChoiceFreeFoundation`](../EffectiveDomainTheory/ChoiceFreeFoundation.lean) covers 4.7–4.8: `ChoiceFree.finiteHitClassification` with its specification and naturality, `ChoiceFree.rosoliniDominance` and `ChoiceFree.numerals_overt`.
+- [`ChoiceFreeTruth`](../EffectiveDomainTheory/ChoiceFreeTruth.lean) and [`ChoiceFreeCovers`](../EffectiveDomainTheory/ChoiceFreeCovers.lean) reprove general lemmas whose proofs lifted by projectivity: truth functions on partitioned assemblies, numeral recursion, bit cases and joins of images of sums. ChoiceFreeCovers covers an object by the partitioned assembly of cliques of its equality, and lifts into that cover without selection.
+- [`ModestProofCovers`](../EffectiveDomainTheory/ModestProofCovers.lean) covers 25.5:
+  - the PER support cover of a relation, `exists_modest_proofCover`;
+  - modesty of every formula proof object, `Formula.proofCover_isModest`;
+  - transport, sequent lifts and substitution comparisons from any partitioned source, hence uniform in tracked parameters.
+- [`ModestSearch`](../EffectiveDomainTheory/ModestSearch.lean) covers 25.6 with `ChoiceFree.overt_iff_splitSearchPresentation`.
+- [`ModestPresentation`](../EffectiveDomainTheory/ModestPresentation.lean) covers 26.2: operation lifts, carrier homomorphisms, proof covers and transformations, positive streams, search witnesses and axiom transformations, one lemma each.
+- [`ModestPartialMaps`](../EffectiveDomainTheory/ModestPartialMaps.lean) covers 27.1–27.3, 39.1(4) and the modest clause of 39.2:
+  - externalization by Lemma 4.2, and the equivalence `ChoiceFree.ExternalPartial.isEquivalence_realizeModest`;
+  - exact implementation `ChoiceFree.exists_adequate`, with first-hit search, and its parameter clause `ChoiceFree.Adequate.reindex_spans`;
+  - the finite-hit witness `ChoiceFree.exists_hitWitness` and the change of representatives `ChoiceFree.hitWitness_change`;
+  - the code squares `ChoiceFree.exists_iterCode` and `ChoiceFree.exists_feedbackCode`.
+- [`ModestIndexLift`](../EffectiveDomainTheory/ModestIndexLift.lean) gives the index lift of 44.2 by Lemma 4.2, `ChoiceFree.exists_index_lift`.
+
+The dependency walk is [`scripts/ChoiceWalk.lean`](../scripts/ChoiceWalk.lean), and [`docs/choice-free-audit.md`](choice-free-audit.md) records its result:
+- **Roots.** The walk starts from all 200 declarations of the nine modules. It leaves out the converse of 4.1, which uses projectivity on purpose.
+- **Result.** Neither `Assembly.realizer` nor either `exists_lift_of_partitioned` is reachable.
+- **Substitutions.** Eleven general lemmas have projective proofs. The walk follows their choice-free proofs instead, and checks each pair by `rfl`. Three of the choice-free proofs assume `[Nontrivial A]`. The walk checks that every root reaching them assumes it too.
+- **Frontier.** Upstream's exponentials choose functions by a projective lift. Section 2 takes this structure of `Eff` as background, so the walk records those two constants and does not enter them. They are reached by 23 roots.
+- **Remaining choice.** The other 94 constants that apply a choice operator pick either a uniquely determined value or one witness of one proposition. None is indexed by the elements of a carrier.
+
+Representation choices:
+- **Nondegenerate algebra.** Three roots need `[Nontrivial A]` only through a substituted lemma, and state it explicitly: `realizeModest_essSurj`, `exists_relProof` and `ExtArrow.exists_relProof_of_name`.
+- **Simultaneous selection (26.2).** Each lemma constructs one witness. Selecting one witness for every member of the external families of a theory remains in `Relative.extData` and `Relative.exists_arrow_of_names`, as the remark distinguishes.
+
+The root build passes. The axiom audit of all constants of the library finds only `propext`, `Classical.choice` and `Quot.sound`.
 
 ### S5 — Tracked assemblies, exposure and recursion
 
