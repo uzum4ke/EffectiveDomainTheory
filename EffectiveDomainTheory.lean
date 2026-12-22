@@ -330,3 +330,6 @@ import EffectiveDomainTheory.PartialInterpretation
 import EffectiveDomainTheory.ExactDescriptions
 import EffectiveDomainTheory.RefinementInvariance
 import EffectiveDomainTheory.DescriptionsEff
+import EffectiveDomainTheory.TheoremAEff
+import EffectiveDomainTheory.TheoremBEff
+import EffectiveDomainTheory.TheoremCEff

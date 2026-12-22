@@ -177,6 +177,30 @@ End the index with an **Extensions** section. It lists the Lean results that hav
 
 **Exit:** The three declarations typecheck in `Eff`, and every sentence of each main theorem maps to a clause of them.
 
+**Outcome.** Three modules carry S2. Each main theorem is a structure with one field for each sentence of the manuscript's statement (two for the two clauses of Theorem C, sentence 4), and a field `sigma_eq` identifying the `Σ` of `RT(K₁, K₁)` with upstream's semidecidable truth (`NativeComparison.sigmaTruth_native`). The category is upstream's `NativeExactCompletion`, which is `RT(K₁, K₁)` by definition. The dominance is `Relative.rosoliniDominance`, and `L` ranges over all classifiers of `Σ`-partial maps of `Eff`.
+- [`TheoremAEff`](../EffectiveDomainTheory/TheoremAEff.lean): `TheoremAEff` and `theoremA_eff`.
+  - Fields: `kz_monad`, which includes the characterization of admitted ideals by their pairings (`Admitted.factors_iff`), then `maximal`, `cartesian_closed`, `algebras`, `distributive` and `finite_returns`.
+  - Sentences 1–5 come from `theoremA`. Sentence 6 is `TheoremARecursion` in `Eff`, by `theoremA_recursion`; with the constructed classifier it is `Relative.theoremA_realizability`.
+- [`TheoremBEff`](../EffectiveDomainTheory/TheoremBEff.lean): `TheoremBEff` and `theoremB_eff`.
+  - `covers`: `covEquivEffective` with its order, and the tracked covers of Theorem 26.5 with their algebraic clause and parameter substitution.
+  - `completions`: the algebraic and continuous equivalences.
+  - `points`: `effectivePointAdj`, `pointMonadIso` and `canonicalEquiv`, and separately `Spl(AΣ) ≃ Kar Kl(JΣ)` from `theoremA`.
+  - `searchable`: `theoremB_searchable` on the modest bases, with Lemma 4.4 discharging closure under finite products, and the tracked clauses of `Relative.theoremB_realizability`.
+- [`TheoremCEff`](../EffectiveDomainTheory/TheoremCEff.lean): `TheoremCEff`, `theoremC_eff` and the `Eff` instance of 38.18(iv).
+  - `reindex`, `implement`, `quotient`: the projective route, from `Relative.theoremC_fibration`, `Relative.theoremC_operations`, `Relative.theoremC_quotient` and `Relative.theoremC_refinement` at `K₁`, with the uniform compilers of Proposition 40.2.
+  - `covered_spans`: Theorems 38.4 and 38.5 in `Eff`, and `theorem_38_18_iv_eff`: retained covered spans over every full subcategory of effective domains, the same semantic quotient as the projective route, and tracked representatives.
+  - `modest_lift`: Lemma 4.2 (`Relative.exists_modest_lift`).
+  - `detection`: Proposition 20.5 and Theorem 38.18(ii).
+  - `descriptions`: the raw-tree clauses of `Programs.theoremC_descriptions`, the uniform trackers of substitution, shifts and quotation on varying carrier families, and agreement in `Eff` (`Relative.isIso_presented`, `Relative.presented_bind`).
+  - `delayed_compiler`: `Compilers.delayed_recursion` at `K₁`.
+- The Extensions section of the index lists the forms that hold beyond `Eff`: any dominance, every `RT(B, A)` (so every oracle model), and every relative PCA.
+
+Representation choices:
+- **One `Σ`.** All clauses use the relative `Σ` of `RT(K₁, K₁)`, so that the generic and relative bundles apply without transport. `sigma_eq` states that it is the `Σ` of `Eff`.
+- **Carrier universes.** The carriers of finite descriptions in sentence 6 are types of the universe of the carriers of `Eff`. The computational signatures of sentence 2 keep their own universes, so `TheoremCEff` has two further universe parameters.
+
+The root build passes. The axiom audit of all constants of the library finds only `propext`, `Classical.choice` and `Quot.sound`.
+
 ### S3 — Theorem C: arbitrary covers and refinement spans
 
 **Covers:** 27.3, 38.3–38.6, 38.18(iv), 39.1(4), 39.2. **Depends on:** S1.
