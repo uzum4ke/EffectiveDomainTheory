@@ -578,6 +578,45 @@ The root build passes (5497 jobs). Every identifier of the index resolves, apart
 
 **Exit:** Each row's statement is a declaration in `Eff`, including its parameter clauses.
 
+**Outcome.** Ten modules carry S9. Each result is proved generically: in any category with pullbacks, in a topos with a dominance, with a Rosolini `Σ` or with the model principles, in every realizability topos, or for every register realization. [`ComparisonsEff`](../EffectiveDomainTheory/ComparisonsEff.lean) then states each one in `Eff = RT(K₁, K₁)`, with Σ the semidecidable truth values, its Rosolini structure `isRosolini`, the model principles at `NativeComparison.isNumerical_native`, the classifiers `PartialSingleton.classifier` and the registers `NativeComparison.registerRealization`.
+- [`AdmissibilityCoreflection`](../EffectiveDomainTheory/AdmissibilityCoreflection.lean) covers 2.3 and the maximal positive domains of 6.4:
+  - `Σ_m ⊣ m*` (`Coreflection.adj`), `Σ_m` fully faithful for a mono (`Coreflection.mapFullyFaithful`), the counit `T ×_H M ↪ T` (`Coreflection.counit_left`);
+  - its domain is the largest subobject on which `f` has an `M`-representative (`Coreflection.factors_domain_iff`, `Coreflection.le_domain_iff`), stable under substitution (`Coreflection.domain_substitute`);
+  - iterated admissibility is the one-step pullback by the pasting isomorphism (`Coreflection.iterated`), which is coherently associative and unital (`Coreflection.iterated_assoc`, `Coreflection.iterated_leftUnit`, `Coreflection.iterated_rightUnit`);
+  - the maximal positive domain of a quantifier is the pullback of `Σ ↪ Ω` (`Coreflection.positiveDomain`, `Coreflection.factors_positiveDomain_existsOn`, `Coreflection.factors_positiveDomain_forallOn`).
+- [`Compactness`](../EffectiveDomainTheory/Compactness.lean) covers 6.2, the compact half of 6.4, 6.5 and 6.6:
+  - the restricted universal quantifier and its Beck–Chevalley equation (`positiveForall`, `positiveForall_substitute`);
+  - relative compactness and its composition, pullback and cover laws, relatively over a base (`RelativelyCompact.comp`, `RelativelyCompact.of_isPullback`, `RelativelyCompact.of_cover`, `Compact.of_cover`);
+  - `∀ i < k` and `∃ i < k` are `Σ`-valued uniformly in `k` and the parameters (`NumeralObject.admissible_boundedForall`, `NumeralObject.admissible_boundedExists`). Displayed finite decidable families and `Fin(n)` are relatively compact and relatively overt (`NumeralObject.relativelyCompact_finite`, `NumeralObject.relativelyOvert_finite`, `NumeralObject.relativelyCompact_fin`);
+  - finite products and iterated dependent sums (`Overt.listProduct`, `Compact.listProduct`, `RelativelyOvert.tower`, `RelativelyCompact.tower`).
+- [`PartialityComparisons`](../EffectiveDomainTheory/PartialityComparisons.lean) covers 5.3 and 5.4. An extent-preserving option representation of `LΣ N` would decide definedness (`ModelPrinciples.degenerate_of_isDisjointUnion`, `ModelPrinciples.degenerate_of_optionIso`). `Par(E)` is the restriction category at σ = ⊤ (`PartialMapClassifier.parRestriction`), whose arrows are the spans with a mono domain (`PartialMapClassifier.parHomEquiv`).
+- [`InitialObservations`](../EffectiveDomainTheory/InitialObservations.lean) covers 15.4. It builds the initial observation structure along a finite family (`Initial.observed`, `Initial.homOfComponents`) and its cartesian square, including the empty family (`Initial.isPullback`).
+- [`GlobalEffectivePoints`](../EffectiveDomainTheory/GlobalEffectivePoints.lean) covers 19.12: `ED(1, D) ≅ C(1, Pt D)` for every observed dcpo (`ObservedDcpo.globalPointsEquiv`). In `Eff` it composes with `effGlobalPoints` for the rational-cut domain (`Relative.lowerRealGlobalPoints_eff`).
+- [`PartialObservations`](../EffectiveDomainTheory/PartialObservations.lean) covers 33.1:
+  - the output test `x ↦ ∃a:[p(x)] V(u_x(a))` (`PartialMapClassifier.outputTest_eq`) is positive (`PartialMapClassifier.admissible_outputTest`);
+  - its substitution law (`PartialMapClassifier.outputTest_comp`) gives exactly the composite extent (5.2) at `V = ⊤` (`PartialMapClassifier.outputTest_comp_top`);
+  - it agrees with the lifted test on lifted dcpos (`Partial.mem_diamondUp_iff_outputTest`).
+- [`CompositionRows`](../EffectiveDomainTheory/CompositionRows.lean) covers the remark at (41.4). The composite of finite graphs is a finite graph (`FunctionObject.relComp_finite`, `FunctionObject.compGraph`). The rows are the principal ideals `↓(a ∘ b)` (`FunctionObject.compMatrix_row_principal`), and the matrix is monotone in the inputs (`FunctionObject.compMatrix_mono`).
+- [`ExecutionCertificates`](../EffectiveDomainTheory/ExecutionCertificates.lean) covers 4.9:
+  - the run verifier `V` on coded configurations (`Registers.V`, `Registers.V_eq_one_iff`) is primitive recursive (`Registers.primrec_V`);
+  - the step bound and the runs translate both ways by primitive recursive maps (`Registers.T_stageOfRun`, `Registers.V_runOfStage`);
+  - its exact support is the graph of evaluation (`Registers.exists_V_iff`, `Relative.existsOn_certFamily`);
+  - the support over `(y, t)` is the `Σ`-classified evaluation domain (`Relative.existsOn_certFamily_pair`, `Relative.certDomain_eq_domFamily`).
+- [`RawApplication`](../EffectiveDomainTheory/RawApplication.lean) covers 40.11:
+  - bounded universal simulation is primitive recursive, and its hit support is defined application (`primrec_haltingBits`, `hit_haltingStreams`). It gives the `Σ`-classified domain of raw application in `Eff` (`rawApplication_domain`);
+  - an implementation of a presented operation has the pulled-back domain (`Relative.implemented_domain`). The specified domain is independent of the trackers (`domainOf_eq_of_adequate₂`).
+- [`ParameterTraces`](../EffectiveDomainTheory/ParameterTraces.lean) covers 43.4:
+  - one total recursive stream `θ(ε(x), e, s)` on the names of a partitioned parameter object (`Relative.exists_namedStages`). It is the bounded stage test of application at an index computed from the name (`Relative.exists_nameIndex`);
+  - extensionality at every name (`Relative.NamedStages.extensional`). Switching, freezing and extension are uniform in the name (`Relative.CodeData.switchWitness_name`, `Relative.CodeData.freezeWitness_name`, `Relative.CodeData.extendWitness_name`);
+  - the trace is implemented on names (`Relative.CodeData.factors_trace_enum`), and its extension recovers the predicate (`Relative.CodeData.factors_iff_trace`);
+  - the trace is compatible with reindexing (`Relative.CodeData.trace_pull`), agrees on the kernel pair of a parameter cover (`Relative.CodeData.trace_kernelPair`, `Relative.accepts_kernelPair`), and descends (`Relative.existsUnique_descent_param`, `Relative.CodeData.exists_parameterImplementation`).
+
+Representation choices:
+- **The run verifier.** Every number codes a finite list and a configuration, so `Run` is all of `N`, and the only malformed run is the empty list. The verifier is a sum of bounded tests, so it is `1` exactly on accepted runs.
+- **Raw application.** The finite-hit stream of raw application is the native stream of bounded simulation of upstream `universalPartial`. The run verifier of 4.9 gives the same support on register programs (`Relative.certDomain_eq_domFamily`).
+- **Hits in 43.4.** Hits of a staged semidecision are recorded as `θ = 0` (`StageHit`), the convention of the witness transformations of §43.1. The manuscript's `θ(ε(p), e, s) = 1` is the same bit.
+- **Global points.** `Eff(1, Pt D)` is read through the global element `globalOne` of the realizability topos. `Relative.globalSubobjectEquiv` identifies it with the monoidal unit.
+
 ### S10 — Verification and audit
 
 **Covers:** the whole library. **Depends on:** S1–S9.
