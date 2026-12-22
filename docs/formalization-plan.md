@@ -57,8 +57,9 @@ The committed source has a different hash, but every statement number the review
 
 ## Ground rules
 
-- **`Eff` is the target.** A statement counts as formalized when Lean proves it in `Eff`. A generic or relative theorem counts once its `Eff` instance is a named declaration. That instance comes through `RT(K₁, K₁)`, which is upstream's `NativeExactCompletion`. The comparisons are:
+- **`Eff` is the target.** A statement counts as formalized when Lean proves it in `Eff`. A generic or relative theorem counts once every hypothesis of its setting has a named `Eff` instance. Those instances come through `RT(K₁, K₁)`, which is upstream's `NativeExactCompletion`. The main ones are:
   - `NativeComparison.sigmaTruth_native`
+  - `EffectiveToposModel.nat_overt`
   - `NativeComparison.modelPrinciples`
   - `NativeComparison.partialMaps`
   - `NativeComparison.registerRealization`
@@ -188,6 +189,33 @@ The refinement lemma added in `6c36b55`, `PresOver.exists_refinement_implementat
 - It gives tracked representatives on canonical partitioned refinements of assembly names.
 - Its proof uses neither a splitting of a cover nor enough projectives.
 - On projective presentations it agrees with the existing semantic quotient in `PresentationEnhancement`, by sending an implementation `h` to the span `(1, h)`.
+
+**Outcome.** Five modules carry S3. Each generic result holds in any regular category, or any topos where iteration is involved. Its `Eff` instance is named where one exists.
+
+- [`CoveredSpans`](../EffectiveDomainTheory/CoveredSpans.lean) covers 38.3–38.4, 38.18(iv) and 39.1(4):
+  - `CovPres.den_isEquivalence` gives the total quotient on arbitrary regular-epimorphic presentations;
+  - `CovPres.reindexFunctor` gives parameter pullback in slices;
+  - `CovPres.isEquivalence_projComparison` compares it with the projective quotient, through `CoveredSpan.ofImplementation`, which sends `h` to `(1, h)`;
+  - `CovPresOver.proj_isEquivalence` keeps the semantic arrow.
+- [`PartialCoveredSpans`](../EffectiveDomainTheory/PartialCoveredSpans.lean) covers 38.5 with `PCovPres.den_isEquivalence` and `PCovPres.restriction`. The total part is `PCovPres.totalFunctor`.
+- [`CoveredSpanAssemblies`](../EffectiveDomainTheory/CoveredSpanAssemblies.lean) gives tracked representatives on partitioned refinements of assembly names, together with the `EffectiveToposModel.eff_*` instances.
+- [`CoveredReturns`](../EffectiveDomainTheory/CoveredReturns.lean) covers 38.6:
+  - witness lists and their exact strata;
+  - iteration and feedback of classes;
+  - parameter pullback.
+
+  It also gives the arbitrary-cover clause of 39.2, with `PCovPres.hom_denote_iterateHom` and `PCovPres.hom_denote_traceHom`.
+- [`CoveredWitnesses`](../EffectiveDomainTheory/CoveredWitnesses.lean) covers 27.3 with the finite-hit witness span `CovPres.represents_hits`. It also gives the tracked witness spans of 38.6.
+
+Representation choices:
+- **Parameter substitution for partial spans (38.5).** It is pullback of a representing span along the names of the substitution (`represents_restrict`), or, on classes, composition with a total class (`PCovPres.canonical_subst`). No slice partial-map classifier is built.
+- **Witness lists (38.6).** `W ⊆ N × (C_X × C_Y)` is the image of the manuscript's object of composable lists. It is defined by one recursion in the power object, and it has the same source images and interpreted outputs.
+- **Partitioned covers of witness objects (38.6(iv)).** These are partitioned covers of the image of `W` in `C × D`.
+- **The stream in 27.3.** Lifting the semantic domain classifier to a stream through a modest stream object is Lemma 4.2, so it belongs to S4. S3 proves that the displayed hit span represents the operation on arbitrary assembly names, with exactly the pulled-back domain.
+
+The tracked clauses use the upstream constructions `assemblyPullback` and `exists_assembly_subobject`. S4's dependency walk should include them.
+
+The root build passes. The axiom audit of all 364 declarations in the five modules finds only `propext`, `Classical.choice` and `Quot.sound`.
 
 ### S4 — Theorem C: fixed-carrier lifts without external choice
 
