@@ -94,7 +94,7 @@ For a later draft, replace the source, run `statement_map.py --compare` to see w
 **Done.**
 
 - The [index](standalone-index.md) follows the new text. It has a table for the statements, one for the 76 displays and one for the claims in the running text. A statement has several rows when its clauses differ in proof or status.
-- Every open row names the milestone that closes it. All 269 statements have a row, and 11 of them have an open one. The index counts the open rows by milestone.
+- Every open row names the milestone that closes it. All 269 statements have a row, and 7 of them have an open one. The index counts the open rows by milestone.
 - [`IndexAudit`](../scripts/IndexAudit.lean) now fails when a statement or display has no row, when a number differs from the manuscript, or when a row is open without a milestone.
 - The [README](../README.md) names the new source.
 
@@ -117,9 +117,9 @@ The reading corrected this plan in five places:
 | `Foundations/` | shared tools: the internal logic, the numerals, lists and finite subsets | 13 |
 | `Semidecidability/` | Part I, §§2–6 | 44 |
 | `OrderTheory/` | Part II, §§7–9 | 32 |
-| `DomainTheory/` | Part III, §§10–23 | 85 |
+| `DomainTheory/` | Part III, §§10–23 | 86 |
 | `Realizers/` | Part IV, §§24–29 | 35 |
-| `PartialFunctions/` | Part V, §§30–37, with `Slices/`, `Recursion/` and `Guarded/` | 135 |
+| `PartialFunctions/` | Part V, §§30–37, with `Slices/`, `Recursion/` and `Guarded/` | 164 |
 | `Programs/` | Part VI, §§38–45 | 71 |
 | `MainTheorems/` | Theorems A–C | 6 |
 | `Extensions/` | results that are not in the manuscript | 17 |
@@ -218,12 +218,22 @@ The other differences listed in the index are kept and stated there: the order o
 
 ### R6 — Guarded histories
 
-- **36.6, 36.7.** Compatible families, `Hist X`, `s_X`, causal maps and realization.
-- **36.8.** Finite prefixes `C_n K` as finite data, uniformly in `n`.
-- **36.9.** The greatest causal realization, and the condition on delaying input.
-- **Running text.** Recovering `F` from `A`, the first-entry decomposition, the guarded term for finite returns (from R5), the bound `A(x)_n ≤ F(x_n)`, and the internal unit on `Hist Σ` that cannot split (from R4).
+**Done.** The new modules are in [`Guarded`](../EffectiveDomainTheory/PartialFunctions/Guarded), except SubmonadFreeHoms, which is in [`DomainTheory`](../EffectiveDomainTheory/DomainTheory).
 
-The uniformity in 36.8 is the second risk. The general theorems take one fixed basis, but here the basis varies with `n`. First try to put all the prefix posets into one, by adding a least element to `Σ_n C_n K`, and use the theorems as they are. If that fails, prove the model principles in the slice `Eff/N`.
+| Statement | Added | Where |
+| --- | --- | --- |
+| 36.6 | `Φ` as an internal product with equations, and `Δ ⊣ Φ` | CompatibleFamilies |
+| 36.7 the diagram | `C_n X = Mon(T_n, X)`, `Hist X`, causal maps, complete histories, and the algebra structures on the stages | Prefixes, Histories, IdealImages, StagedSuprema, ConstantAlgebras, HistoryAlgebras |
+| 36.7 hom-objects | `[J B, X]_Σ ≅ Mon(B, X)`, `C_n X ≅ [J T_n, X]_Σ`, `ΦHist X ≅ [J T, X]_Σ`, and `s_X` as evaluation at `τ` | SubmonadFreeHoms, StageHoms, HistoryHoms |
+| 36.7 realization | the square, the recovery of `F` from `A`, the bound `A(x)_n ≤ F(x_n)`, monotonicity and sequential continuity of `F` | Realization |
+| the first entry | `B(a) ≅ Σ_{x ≥ a} ▷B(x)`, and its uniqueness | FirstEntry, FirstEntryUniqueness |
+| the guarded term for finite returns | `a_{n+1} = Φ_f(a_n)`, its domain and values read from the return tags, and `s_M(a) = f‡`, also for feedback | GuardedHistories, ReturnMaps, ReturnHistories |
+| 36.8 | the two isomorphisms, truncation, the decidable order and enumeration, compact parts, and the generation of the observations by the coordinates | PrefixOrders, PrefixEnumeration, PrefixIdeals, AdmittedPrefixes, PrefixAlgebras, IdealObservations, PrefixObservations, CoordinateGeneration, ComputationShapes |
+| 36.9 | the test calculation, the greatest realization, and the condition on delaying input | AmbientMaps, GreatestRealization |
+| the example after 36.9 | the map which repeats the first graph realizes nothing | RepeatExample |
+| the internal unit on `Hist Σ` | `▷ΔΣ` is an order retract of `Hist Σ`, so the unit cannot split in `Eff` | HistoryUnit, HistoryUnitEff |
+
+The uniformity in 36.8 needs no change of topos. All prefixes, of every length, form one object ordered within each length, so the general theorems apply to it as it stands.
 
 ### R7 — Timed theorems, feedback and clocks
 

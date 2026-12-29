@@ -10,7 +10,7 @@ import EffectiveDomainTheory.Realizers.RelativeLifting
 * On the constant history `ā` its eventual output is `a` (`InverseDiagram.repeatFirst_eventual`),
   and on `d_1(a)` it is bottom (`InverseDiagram.repeatFirst_delayed`).
 * **For finite graphs it fails the delay test of Proposition 36.9 on a singleton disclosed at stage
-  one** (`InverseDiagram.repeatFirst_fails_delay_test`): the test at `{(n, m)}` holds only over a
+  one** (`ModelPrinciples.repeatFirst_fails_delay_test`): the test at `{(n, m)}` holds only over a
   degenerate context.
 * **So it does not realize its eventual output**, nor any other map
   (`ModelPrinciples.not_realizes_repeatFirst`). In `Eff` this holds for `P ≅ JΣ(Γ_fin)`

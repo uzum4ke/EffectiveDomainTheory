@@ -7,9 +7,9 @@ import EffectiveDomainTheory.PartialFunctions.Guarded.PriorLater
 `Φ` is the right adjoint of the constant diagram functor `Δ : E → 𝒯`, with
 `ΦA = {a ∈ ∏ₙ Aₙ | r_{mn} aₙ = aₘ (m ≤ n)}`.
 
-* **The object** (`InverseDiagram.families`). The product and the equations are internal: `ΦA` is
-  the subobject of `A^N` of the sequences `a` with `aₙ` at the stage `n` and `aₙ|ₘ = aₘ`. We write
-  `familyAt φ n` for the member `aₙ`.
+* **The object** (`InverseDiagram.compatibleObject`). The product and the equations are internal:
+  `ΦA` is the subobject of `A^N` of the sequences `a` with `aₙ` at the stage `n` and `aₙ|ₘ = aₘ`.
+  We write `familyAt φ n` for the member `aₙ`.
 * **A map `ΔZ → A` is a compatible family in context `Z`** (`InverseDiagram.familyEquiv`,
   `InverseDiagram.familiesEquiv`), over any parameter object `X`.
 * **`Δ ⊣ Φ`** over `X` (`InverseDiagram.constantFamiliesAdj`), and for the topos of trees itself,
