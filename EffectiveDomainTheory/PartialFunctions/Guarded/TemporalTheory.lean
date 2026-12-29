@@ -3,6 +3,7 @@ import EffectiveDomainTheory.PartialFunctions.Guarded.PriorLater
 import EffectiveDomainTheory.PartialFunctions.Guarded.SliceExponentials
 import EffectiveDomainTheory.PartialFunctions.Guarded.LaterProducts
 import EffectiveDomainTheory.PartialFunctions.Guarded.InverseSlices
+import EffectiveDomainTheory.PartialFunctions.Guarded.SliceRecursion
 
 /-!
 # The temporal indexed theory (Construction 34.18, Theorem 34.19)
@@ -33,10 +34,14 @@ Ramesh (Definitions 2.1 and 2.8):
   (`InverseDiagram.nameMap_eq_next`);
 * **unique guarded solutions**: for `h : Z × ▷A → A` there is a unique `h♯ : Z → A` with
   `h ⟨id, next_A h♯⟩ = h♯` (`InverseDiagram.guarded_existsUnique`), natural in `Z`
-  (`InverseDiagram.comp_sharp`), in slices over constant diagrams
-  (`InverseDiagram.sliceEquivalence`, `InverseDiagram.baseChange_sharp`), with the guarded Conway
-  identities and the guarded cartesian trace (`InverseDiagram.guardedFixedPoints`,
-  `InverseDiagram.guardedTrace`).
+  (`InverseDiagram.comp_sharp`), with the guarded Conway identities and the guarded cartesian trace
+  (`InverseDiagram.guardedFixedPoints`, `InverseDiagram.guardedTrace`);
+* **every slice**: the slice of `T` over any `S` has the delay `▷_S = R_S F_S`
+  (`InverseDiagram.sliceLaterIso`) and the same rule (`InverseDiagram.sliceFixedPoints`), its
+  solutions are preserved by pullback (`InverseDiagram.slice_pullback`), and it has the guarded
+  Conway identities and the guarded cartesian trace (`InverseDiagram.sliceTrace`). Diagrams over
+  `X` are the slice over `ΔX` (`InverseDiagram.sliceEquivalence`), and there `▷_{ΔX}` is `▷_X`
+  (`InverseDiagram.laterSliceIso`).
 
 `InverseDiagram.temporalTheorem` collects the clauses (`InverseDiagram.TemporalTheorem`).
 -/
@@ -281,6 +286,8 @@ section Theorem
 
 variable [HasFiniteCoproducts C]
 
+attribute [local instance] Over.cartesianMonoidalCategory Over.braidedCategory
+
 variable (X 𝒩) in
 /-- **Theorem 34.19 (local introspection and constructed guarded solutions)**, one field for each
 clause of the statement. -/
@@ -307,19 +314,43 @@ structure TemporalTheorem : Prop where
   /-- "The construction is natural in `Z`." -/
   natural : ∀ {Z Z' A : InverseDiagram 𝒩 X} (h : Z ⊗ later ρ A ⟶ A) (k : Z' ⟶ Z),
     sharp ρ ((k ▷ later ρ A) ≫ h) = k ≫ sharp ρ h
-  /-- "… holds in slices over constant diagrams": diagrams over `X` are the slice over `ΔX`, and
-  `h♯` commutes with substitution in the base. -/
-  slices : Nonempty (InverseDiagram 𝒩 X ≌ Over (delta X 𝒩)) ∧
+  /-- The delay in the slice over `S` is `R_S F_S`, which is `S ×_{▷S} ▷A`. -/
+  sliceDelay : ∀ S : InverseDiagram 𝒩 X, Nonempty (priorPullback (priorPNat X 𝒩) S ⋙
+    priorRight (priorLaterAdj ρ X 𝒩) S ≅ sliceLater ρ X 𝒩 S)
+  /-- "The same rule holds in every slice of `T`": for `h : Z ×_S ▷_S A → A` there is a unique
+  `h♯ : Z → A` over `S` satisfying `h ⟨id, next_A h♯⟩ = h♯`. -/
+  sliceGuarded : ∀ (S : InverseDiagram 𝒩 X) {Z A : Over S}
+    (h : Z ⊗ (sliceLater ρ X 𝒩 S).obj A ⟶ A),
+    ∃! g : Z ⟶ A, lift (𝟙 Z) (g ≫ pointing (delayedNext (nextNat ρ X 𝒩) S) A) ≫ h = g
+  /-- "… coherently under pullback": along `f : Y → S` the solution is the solution of the pulled
+  back equation, for the comparison `f* ▷_S A ≅ ▷_Y (f* A)`. -/
+  slicePullback : ∀ {Y S : InverseDiagram 𝒩 X} (f : Y ⟶ S) {Z A : Over S}
+    (h : Z ⊗ (sliceLater ρ X 𝒩 S).obj A ⟶ A) (g : Z ⟶ A),
+    lift (𝟙 Z) (g ≫ pointing (delayedNext (nextNat ρ X 𝒩) S) A) ≫ h = g →
+      lift (𝟙 _) ((Over.pullback f).map g ≫ pointing (delayedNext (nextNat ρ X 𝒩) Y) _) ≫
+        GuardedFixedPoints.pullbackEquation f h = (Over.pullback f).map g
+  /-- Diagrams over `X` are the slice over `ΔX`, where the delay is `▷_X`, and `h♯` commutes with
+  substitution in `X`. -/
+  constantSlices : (Nonempty (InverseDiagram 𝒩 X ≌ Over (delta X 𝒩)) ∧
+      Nonempty (laterFunctor ρ X 𝒩 ⋙ toSlice X 𝒩 ≅
+        toSlice X 𝒩 ⋙ sliceLater ρ (𝟙_ C) 𝒩 (delta X 𝒩))) ∧
     ∀ {X' : C} (u : X' ⟶ X) {Z A : InverseDiagram 𝒩 X} (h : Z ⊗ later ρ A ⟶ A),
       baseChangeMap u (sharp ρ h) = sharp ρ (equationBaseChange ρ u h)
-  /-- "… and supplies guarded Conway identities": `h ↦ h♯` is a unique guarded fixed-point
-  operator, so the identities `GuardedFixedPoints.param`, `GuardedFixedPoints.composition`,
-  `GuardedFixedPoints.dinatural`, `GuardedFixedPoints.diagonal`, `GuardedFixedPoints.bekic` and
-  `GuardedFixedPoints.uniform` hold for it. -/
-  conway : ∀ {Z A : InverseDiagram 𝒩 X} (h : Z ⊗ later ρ A ⟶ A),
-    (guardedFixedPoints ρ X 𝒩).dagger h = sharp ρ h
-  /-- "… and guarded cartesian trace." -/
-  trace : Nonempty (GuardedTrace (laterFunctor ρ X 𝒩) (nextNat ρ X 𝒩))
+  /-- "… and gives the guarded Conway identities": `h ↦ h♯` is a unique guarded fixed-point
+  operator, in `T` and in every slice. So the identities `GuardedFixedPoints.param`,
+  `GuardedFixedPoints.composition`, `GuardedFixedPoints.dinatural`, `GuardedFixedPoints.diagonal`,
+  `GuardedFixedPoints.bekic` and `GuardedFixedPoints.uniform` hold for it. -/
+  conway : (∃ K : GuardedFixedPoints (laterFunctor ρ X 𝒩) (nextNat ρ X 𝒩),
+      ∀ {Z A : InverseDiagram 𝒩 X} (h : Z ⊗ later ρ A ⟶ A), K.dagger h = sharp ρ h) ∧
+    ∀ S : InverseDiagram 𝒩 X,
+      Nonempty (GuardedFixedPoints (sliceLater ρ X 𝒩 S) (delayedNext (nextNat ρ X 𝒩) S))
+  /-- "… and a guarded cartesian trace", `Tr(t) = π_B t ⟨id, next_A (π_A t)♯⟩`, in `T` and in every
+  slice. -/
+  trace : (∃ K : GuardedTrace (laterFunctor ρ X 𝒩) (nextNat ρ X 𝒩),
+      ∀ {Z B : InverseDiagram 𝒩 X} (A : InverseDiagram 𝒩 X) (t : Z ⊗ later ρ A ⟶ B ⊗ A),
+        K.trace A t = lift (𝟙 Z) (sharp ρ (t ≫ snd B A) ≫ next ρ A) ≫ t ≫ fst B A) ∧
+    ∀ S : InverseDiagram 𝒩 X,
+      Nonempty (GuardedTrace (sliceLater ρ X 𝒩 S) (delayedNext (nextNat ρ X 𝒩) S))
 
 variable (X 𝒩) in
 /-- **Theorem 34.19.** -/
@@ -330,9 +361,16 @@ theorem temporalTheorem : TemporalTheorem ρ X 𝒩 where
   globalElements A := ⟨globalElementsRepresentableBy ρ A, nameMap_eq_next ρ A⟩
   guarded h := guarded_existsUnique ρ h
   natural h k := comp_sharp ρ h k
-  slices := ⟨⟨sliceEquivalence X 𝒩⟩, fun u _ _ h => baseChange_sharp ρ u h⟩
-  conway _ := rfl
-  trace := ⟨guardedTrace ρ X 𝒩⟩
+  sliceDelay S := ⟨sliceLaterIso ρ S⟩
+  sliceGuarded S _ _ h := ⟨(sliceFixedPoints ρ S).dagger h, (sliceFixedPoints ρ S).fixed h,
+    fun g hg => (sliceFixedPoints ρ S).unique h g hg⟩
+  slicePullback {Y S} f _ _ h g hg := by
+    rw [(sliceFixedPoints ρ S).unique h g hg, slice_pullback]
+    exact (sliceFixedPoints ρ Y).fixed _
+  constantSlices := ⟨⟨⟨sliceEquivalence X 𝒩⟩, ⟨laterSliceIso ρ X 𝒩⟩⟩,
+    fun u _ _ h => baseChange_sharp ρ u h⟩
+  conway := ⟨⟨guardedFixedPoints ρ X 𝒩, fun _ => rfl⟩, fun S => ⟨sliceFixedPoints ρ S⟩⟩
+  trace := ⟨⟨guardedTrace ρ X 𝒩, fun _ _ => rfl⟩, fun S => ⟨sliceTrace ρ S⟩⟩
 
 end Theorem
 

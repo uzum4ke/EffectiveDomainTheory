@@ -39,8 +39,9 @@ abbrev temporalTheory_eff (X : RealizabilityObject.{0, v} K₁) :
 /-- **Theorem 34.19 in `Eff`**: over every object `X` of `Eff`, the temporal theory is locally
 introspective, its displayed homs are represented by `R_X(Bᴬ)`, its global interpretation is the
 identity, its indexed global-element object at `A` is `▷A` with name map `next_A`, and guarded
-equations have unique solutions, natural in the parameter, in slices over constant diagrams, with
-the guarded Conway identities and the guarded cartesian trace. -/
+equations have unique solutions, natural in the parameter. The same rule holds in every slice,
+coherently under pullback, and gives the guarded Conway identities and the guarded cartesian
+trace. -/
 theorem temporalTheorem_eff (X : RealizabilityObject.{0, v} K₁) :
     InverseDiagram.TemporalTheorem (truthRepresentation.{0, v} (p := K₁)) X
       (modelNumerals.{0, v} K₁) :=
