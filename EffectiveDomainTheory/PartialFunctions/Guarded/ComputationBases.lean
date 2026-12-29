@@ -243,6 +243,19 @@ theorem basicPrefix_fullyFaithful (g g' : T ⟶ 𝒩.Prefix β.gens) :
   ⟨mapPrefix_reflects β.basic fun _ x y => (β.basic_fullyFaithful x y).mp,
     mapPrefix_relates β.basic⟩
 
+include hM in
+/-- **The order of prefixes is determined by the basic prefixes below.** -/
+theorem prefix_le_iff (w w' : T ⟶ 𝒩.Prefix X) : (𝒩.prefixOrder X).relates w w' ↔
+    ∀ ⦃S : C⦄ (e : S ⟶ T) (g : S ⟶ 𝒩.Prefix β.gens),
+      (𝒩.prefixOrder X).relates (g ≫ 𝒩.mapPrefixArrow β.basic) (e ≫ w) →
+        (𝒩.prefixOrder X).relates (g ≫ 𝒩.mapPrefixArrow β.basic) (e ≫ w') := by
+  refine ⟨fun h S e g hg => (𝒩.prefixOrder X).trans hg ((𝒩.prefixOrder X).reindex e h),
+    fun h => ?_⟩
+  rw [OmegaCat.relates_iso (β.prefixIso hM).symm, Iso.symm_inv, IdealSubmonad.relates_iff]
+  intro S e g hg
+  rw [← Category.assoc] at hg ⊢
+  exact (β.basicPrefix_relates hM g _).mp (h e g ((β.basicPrefix_relates hM g _).mpr hg))
+
 variable (σ) in
 /-- The test `ĝ ≤ w`, in the variables `g ∈ C_n K_X` and `w ∈ C_n X`. -/
 def basicBelow : Subobject (𝒩.Prefix β.gens ⊗ 𝒩.Prefix X) :=
