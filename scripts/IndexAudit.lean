@@ -3,15 +3,22 @@ import EffectiveTopos.Topos.GlobalAdjunction
 import EffectiveTopos.Topos.Sheafification
 
 /-!
-# The index audit (milestone S10)
+# The index audit
 
 Run with `lake env lean scripts/IndexAudit.lean` from the root of the repository, after
-`lake build`. It reads the [index](../docs/standalone-index.md) and checks it against the library.
+`lake build`. It reads the [index](../docs/standalone-index.md) and checks it against the library
+and against [`statement-map.tsv`](../docs/statement-map.tsv), the list of every label of the
+manuscript with its number. `scripts/statement_map.py --check` checks that list against the source.
+The run fails if a check below fails.
+
+* **Labels.** Every numbered statement and display of the manuscript has a row, with its number.
+  Every label of the index is in the manuscript.
 
 * **Names.** Every backticked name of the index is a constant, matched as a suffix of its full
   name, or a module; the rest is notation, which the report lists. A constant followed by a module
   in parentheses must be declared in that module.
-* **Rows.** Every row is complete and its Lean column names a constant. A row whose model is
+* **Rows.** A complete row names a constant in its Lean column. An open row names the milestones
+  that close it, such as `R3` or `R5, R9`; the report counts them. A complete row whose model is
   `Eff` names a constant stated about `Eff`: its type mentions `K₁`
   (`TuringMachine.nativeAlgebra`), directly or through the definitions of the library it uses.
 * **Axioms.** Lean's `collectAxioms` runs on every constant of the library and on every constant
@@ -152,16 +159,45 @@ def statedInEff (env : Environment) (c : Name) : StateM (Std.HashMap Name Bool) 
   | some ci => ci.type.getUsedConstants.anyM (fixesEff env)
   | none => pure false
 
+/-- The tables of the index. -/
+inductive Table where
+  | statement
+  | display
+  | running
+  deriving BEq
+
 /-- One row of a table of the index. -/
 structure Row where
   line : Nat
-  label : String
+  labels : Array String
   number : String
   model : String
-  route : String
   remaining : String
   lean : String
-  isDisplay : Bool
+  table : Table
+
+/-- The milestones that an open row names, or `none` if the cell does not name milestones. -/
+def milestones (s : String) : Option (List String) :=
+  let ms := (s.splitOn ",").map fun m => String.ofList (trim m.toList)
+  let ok (m : String) : Bool :=
+    match m.toList with
+    | 'R' :: ds => !ds.isEmpty && ds.all Char.isDigit
+    | _ => false
+  if ms.all ok then some ms else none
+
+/-- One line of the statement map: labels, number and kind. -/
+structure Entry where
+  labels : Array String
+  number : String
+  kind : String
+
+/-- The lines of the statement map after its two header lines. -/
+def readMap (text : String) : Array Entry :=
+  ((text.splitOn "\n").drop 2).toArray.filterMap fun l =>
+    match l.splitOn "\t" with
+    | labels :: number :: kind :: _ =>
+      some { labels := (labels.splitOn ";").toArray, number, kind }
+    | _ => none
 
 end IndexAudit
 
@@ -171,6 +207,7 @@ run_cmd do
   let mods := env.header.moduleNames
   let text ← IO.FS.readFile "docs/standalone-index.md"
   let lines := (text.splitOn "\n").toArray
+  let mut failures : Array String := #[]
   -- The rows of the tables.
   let mut rows : Array Row := #[]
   let mut header : Array String := #[]
@@ -182,19 +219,56 @@ run_cmd do
     else if l.startsWith "| `" && !header.isEmpty then
       let cs := cells l
       if cs.size != header.size then
-        IO.println s!"MALFORMED ROW line {i + 1}: {cs.size} cells, header has {header.size}"
+        failures := failures.push
+          s!"line {i + 1}: {cs.size} cells, but the header has {header.size}"
       let col (name : String) : String :=
         match header.findIdx? (· == name) with
         | some j => cs.getD j ""
         | none => ""
       rows := rows.push
-        { line := i + 1, label := cs.getD 0 "", number := cs.getD 1 "", model := col "Model",
-          route := col "Route", remaining := col "Remaining", lean := col "Lean",
-          isDisplay := !header.contains "Route" }
+        { line := i + 1, number := cs.getD 1 "", model := col "Model",
+          labels := (items (cs.getD 0 "")).filterMap fun
+            | .code s => some s
+            | .paren _ => none
+          remaining := col "Remaining", lean := col "Lean",
+          table := if header.contains "Claim" then .running
+            else if header.contains "Model" then .statement else .display }
     else
       unless l.startsWith "|" do
         header := #[]
         prose := prose.push (i + 1, l)
+  -- The labels and numbers of the manuscript.
+  let map := readMap (← IO.FS.readFile "docs/statement-map.tsv")
+  let heading (e : Entry) : Bool := ["part", "section", "subsection"].contains e.kind
+  let mut byLabel : Std.HashMap String Entry := {}
+  for e in map do
+    for l in e.labels do byLabel := byLabel.insert l e
+  let mut covered : Std.HashSet String := {}
+  for r in rows do
+    if r.labels.isEmpty then failures := failures.push s!"line {r.line}: no label"
+    for l in r.labels do
+      match byLabel[l]? with
+      | none => failures := failures.push s!"line {r.line}: `{l}` is not a label of the manuscript"
+      | some e =>
+        let right := match r.table with
+          | .statement => !heading e && e.kind != "display"
+          | .display => e.kind == "display"
+          | .running => heading e
+        let number := if r.table == .running then "§" ++ e.number else e.number
+        if !right then
+          failures := failures.push s!"line {r.line}: `{l}` is a {e.kind}, in the wrong table"
+        else if r.number != number then
+          failures := failures.push
+            s!"line {r.line}: `{l}` is numbered {number}, but the row says {r.number}"
+        else covered := covered.insert l
+  let numbered := map.filter (!heading ·)
+  for e in numbered do
+    for l in e.labels do
+      unless covered.contains l do
+        failures := failures.push s!"{e.kind} {e.number} `{l}` has no row"
+  IO.println s!"numbered items of the manuscript {numbered.size}; labels with a row \
+    {(numbered.flatMap (·.labels)).toList.countP covered.contains} of \
+    {(numbered.flatMap (·.labels)).size}"
   -- Every backticked name of the index.
   let mut tokens : Std.HashSet Name := {}
   for r in rows do
@@ -225,18 +299,26 @@ run_cmd do
   let mut symbols : Std.HashSet Name := {}
   for t in tokens.toList do
     if (found.getD t #[]).isEmpty && !moduleSuffix t then symbols := symbols.insert t
-  IO.println s!"rows {rows.size} (statements {(rows.filter (!·.isDisplay)).size}, displays \
-    {(rows.filter (·.isDisplay)).size}); backticked names {tokens.size}; constants \
+  let size (t : Table) : Nat := (rows.filter (·.table == t)).size
+  IO.println s!"rows {rows.size} (statements {size .statement}, displays {size .display}, running \
+    text {size .running}); backticked names {tokens.size}; constants \
     {(tokens.toList.filter fun t => !(found.getD t #[]).isEmpty).length}; not constants or modules \
     {symbols.size}"
   IO.println s!"not constants or modules: {symbols.toList.map (·.toString)}"
-  -- Rows: complete, with a constant, with module attributions that match.
+  -- Rows: complete or with a milestone, with a constant, with module attributions that match.
   let mut incomplete := 0
+  let mut byMilestone : Std.HashMap String Nat := {}
   let mut empty : Array String := #[]
   let mut mismatched : Array String := #[]
   let mut indexed : Std.HashSet Name := {}
   for r in rows do
-    if r.remaining != "—" then incomplete := incomplete + 1
+    if r.remaining != "—" then
+      incomplete := incomplete + 1
+      match milestones r.remaining with
+      | some ms => for m in ms do byMilestone := byMilestone.insert m (byMilestone.getD m 0 + 1)
+      | none =>
+        failures := failures.push
+          s!"line {r.line} {r.number}: open, but names no milestone: {r.remaining}"
     let mut pending : Array Name := #[]
     let mut nConst := 0
     for it in items r.lean do
@@ -259,9 +341,11 @@ run_cmd do
               mismatched := mismatched.push s!"line {r.line} {r.number}: `{t}` is not in {m} \
                 but in {(best t).map (moduleOf env ·)}"
           pending := #[]
-    if nConst == 0 && !r.isDisplay then empty := empty.push s!"line {r.line} {r.number}"
-  IO.println s!"incomplete rows {incomplete}"
-  IO.println s!"statement rows without a constant {empty.size}: {empty}"
+    if nConst == 0 && r.remaining == "—" then empty := empty.push s!"line {r.line} {r.number}"
+  IO.println s!"open rows {incomplete}, by milestone: \
+    {(byMilestone.toArray.qsort (·.1 < ·.1)).toList}"
+  IO.println s!"complete rows without a constant {empty.size}"
+  failures := failures ++ empty.map (· ++ ": complete, but names no declaration") ++ mismatched
   IO.println s!"module attributions that do not match {mismatched.size}"
   for m in mismatched do IO.println s!"  {m}"
   -- Rows whose model is `Eff`.
@@ -278,13 +362,14 @@ run_cmd do
             let (b, cache') := (statedInEff env c).run cache
             cache := cache'
             if b then stated := true
-    if stated && !r.isDisplay then withEff := withEff + 1
-    if r.model.startsWith "Eff" then
+    if stated && r.table == .statement then withEff := withEff + 1
+    if r.model.startsWith "Eff" && r.remaining == "—" then
       effRows := effRows + 1
       unless stated do notEff := notEff.push s!"line {r.line} {r.number}"
   IO.println s!"statement rows naming a constant stated in Eff {withEff}"
-  IO.println s!"rows with model Eff {effRows}; without a constant stated in Eff {notEff.size}: \
-    {notEff}"
+  IO.println s!"complete rows with model Eff {effRows}; without a constant stated in Eff \
+    {notEff.size}"
+  failures := failures ++ notEff.map (· ++ ": model Eff, but no declaration stated in Eff")
   -- Axioms by Lean's `collectAxioms`.
   let standard : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let tally (cs : Array Name) : CommandElabM (Std.HashMap String Nat × Array Name) := do
@@ -326,6 +411,12 @@ run_cmd do
       | _ => pure ()
   IO.println s!"walk through the bodies: {seen.size} constants reachable; axioms \
     {axioms.toList.map (·.toString)}"
+  for c in oLib ++ oIdx do failures := failures.push s!"`{c}` uses an axiom outside the standard three"
+  for a in axioms.toList do
+    unless standard.contains a do failures := failures.push s!"axiom `{a}` is reachable"
+  unless failures.isEmpty do
+    throwError "the index audit fails:\n{"\n".intercalate failures.toList}"
+  IO.println "every check passes"
 
 /-! ## The structure the generic rows assume, in `Eff` -/
 

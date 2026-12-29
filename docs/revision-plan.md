@@ -23,13 +23,13 @@ The library, its docstrings and the [index](standalone-index.md) still describe 
 | Reworded, same mathematics as far as the comparison shows | 95 | a new number at most, and new words in the docstring |
 | Reworded, with a new claim | 14 | a Lean addition ([R3](#r3--short-additions), [R4](#r4--the-topos-of-trees), [R5](#r5--return-tags)) |
 | Theorems A–C, restated | 3 | new statements in Lean ([R9](#r9--theorems-ac)) |
-| New, a Lean counterpart was found | 27 | an index row, after comparing the two texts |
-| New, short proof from existing results | 8 | [R3](#r3--short-additions) |
+| New, already in Lean | 28 | an index row |
+| New, short proof from existing results | 7 | [R3](#r3--short-additions) |
 | New mathematics | 13 | [R4](#r4--the-topos-of-trees), [R6](#r6--guarded-histories), [R7](#r7--timed-theorems-feedback-and-clocks) |
 
 One statement is gone: the old Lemma 16.4 on interpolation. Its Lean proof stays, as a lemma without a row.
 
-The 27 new statements with a counterpart are definitions and constructions that the old draft left unnumbered: 4.3, 4.4, 4.7, 4.10, 4.13, 6.2, 7.2, 8.1, 8.7, 8.9, 10.1, 11.3, 15.2, 15.7, 19.2, 29.4, 30.1, 30.2, 30.5, 30.7, 34.1, 34.17, 34.26, 35.2, 35.6, 38.18 and 38.19. They were matched by name, so R1 must still read each one against the text.
+The 28 new statements already in Lean are definitions and constructions that the old draft left unnumbered: 4.3, 4.4, 4.7, 4.10, 4.13, 6.2, 7.2, 7.4, 8.1, 8.7, 8.9, 10.1, 11.3, 15.2, 15.7, 19.2, 29.4, 30.1, 30.2, 30.5, 30.7, 34.1, 34.17, 34.26, 35.2, 35.6, 38.18 and 38.19. R1 compared each with the text. For 30.1 one clause is left to R3, the sorted lists.
 
 Four statements look new but are already covered, because Lean proved more than the old text said:
 
@@ -50,6 +50,7 @@ Four statements look new but are already covered, because Lean proved more than 
 
 The rules of the [formalization plan](formalization-plan.md#ground-rules) still apply. For this revision:
 
+- **Stay in the effective topos.** The setting is category theory enriched over `Ω`, internal to `Eff`, as in the manuscript. Mathlib supplies only the language of categories, and only where neither repository has what is needed. No result is proved in the category of sets and carried over.
 - **Reuse first.** Search this library and EffectiveTopos before adding a declaration. Nothing is reproved because the manuscript's proof changed.
 - **Say what the text says.** Each clause has a Lean statement about `Eff`, valid in every parameter context. "Uniform in `n`" means a generic `n : N` in `Eff`.
 - **Close differences or show them.** If Lean states something in another form, either derive the manuscript's form or record the difference in the index.
@@ -90,11 +91,20 @@ For a later draft, replace the source, run `statement_map.py --compare` to see w
 
 ### R1 — Index against the new text
 
-- Rebuild the index with one row per clause, under the new part titles. Keep every pointer to Lean that still applies.
-- Read all 269 statements and 76 displays against their Lean statements. Correct this plan where that reading disagrees with it.
-- Add rows for claims in the running text ([R8](#r8--claims-in-the-running-text)), so that they are tracked like numbered ones.
-- Extend `IndexAudit` to fail when a label in the source has no row.
-- Update the source hash and the links in the [README](../README.md).
+**Done.**
+
+- The [index](standalone-index.md) follows the new text. It has a table for the statements, one for the 76 displays and one for the claims in the running text. A statement has several rows when its clauses differ in proof or status.
+- Every open row names the milestone that closes it. All 269 statements have a row, and 39 of them have an open one. The index counts the open rows by milestone.
+- [`IndexAudit`](../scripts/IndexAudit.lean) now fails when a statement or display has no row, when a number differs from the manuscript, or when a row is open without a milestone.
+- The [README](../README.md) names the new source.
+
+The reading corrected this plan in five places:
+
+- 7.4 is not open. `Ideal.IsFlat` is the definition, and `Ideal.flat_of_ideal` and `Ideal.ideal_of_flat` prove that flat means ideal.
+- 34.12 is half done. `FiniteReturns.solution_value` proves that every solution agrees with `v_k` on `R_k`.
+- 34.14 is partly done. `IdealDoctrine.discreteDesc` proves that every map out of a discrete algebra is an algebra morphism.
+- 34.15 can start from `traceMap_eq_iterate`, which writes the trace as an iteration.
+- 4.12 is proved inside `Relative.exists_restrict_eq`, whose statement only leaves out the name of the support.
 
 ### R2 — Reorganize the library
 
@@ -143,17 +153,16 @@ Modules named after the old words follow the same table. The index gets a short 
 | Statement | Already in Lean | To add |
 | --- | --- | --- |
 | 3.6, 4.1 `K₁` from the register interpreter | `NativeComparison.registerRealization`; upstream `ApplicationTranslation`, `Assembly.retargetEquivalence`, `RealizabilityObject.completionEquivalence` | the algebra with application `φ_e(n)` and the two index translations; upstream then gives the equivalence with `Eff` |
-| 3.5 overtness in a slice | `RelativelyOvert`, the slice dominance | the Rosolini dominance of a slice is the pullback of Σ |
+| 3.5 overtness in a slice | `RelativelyOvert`, `Slice.sigma`, `Slice.factors_sigma` | `Slice.sigma` is the Rosolini dominance of the slice |
 | 4.2 `Eff ≃ PAsm(K₁)_ex` | upstream partitioned covers and projectivity | the equivalence |
-| 4.12 hit support | `Relative.support_order`, `Relative.hitProj_image` | the classified subobject is the hit support with its inherited names |
-| 7.4 flat lower predicates | the pairing | the definition, and the proof in §8 that flat means ideal |
+| 4.12 hit support | `Relative.support_order`, `Relative.hitProj_image`, `Relative.exists_restrict_eq` | the statement that names the hit support |
 | 14.5 finite limits | the limits, and preservation by `Pt` | preservation by `U`, the "if and only if" for limiting cones, and creation by `U_obs` |
 | 15.4 | `DiscreteDcpo.twoToConstant` | `U` does not reflect finite limits |
 | 19.13 | the rational cuts; upstream `semidecidable_stable` | a semidecidable cut with no greatest element is rounded |
 | 25.7, display (25.2) | `Relative.exists_genDesc` | the converse |
-| 34.12 | `FiniteReturns.iterate_least`, `AlgebraIteration.continue_solution` | every solution agrees with `v_k` on `R_k`; every constant solves the equation of a total continuation |
-| 34.14 discrete algebras | `IdealDoctrine.discreteAlgebra`, coproducts and trace on algebras | the embedding is fully faithful and preserves coproducts and trace |
-| 34.15 | `FiniteReturns.traceMap`, `TraceHistory.valid_returnsIn` | `Tr([f, f]) = f‡`, and the count of passages |
+| 34.12 | `FiniteReturns.iterate_least`, `FiniteReturns.solution_value`, `AlgebraIteration.continue_solution` | every constant solves the equation of a total continuation |
+| 34.14 discrete algebras | `IdealDoctrine.discreteAlgebra`, `IdealDoctrine.discreteDesc`, coproducts and trace on algebras | the embedding is fully faithful and preserves coproducts and trace |
+| 34.15 | `FiniteReturns.traceMap`, `traceMap_eq_iterate`, `TraceHistory.valid_returnsIn` | `Tr([f, f]) = f‡`, and the count of passages |
 | 35.3 weak sequential openness | the argument inside `ModelPrinciples.sigma_inductive` | the lemma by itself |
 | 35.4 witnesses in a modest object | `Relative.exists_modest_lift` | the version for a relation |
 | 38.5 | `Relative.exists_trPartial`, `ChoiceFree.exists_hitWitness` | a partial map is implemented on a refinement of all of `C`, without external choice; `L` then preserves regular epimorphisms |
@@ -238,7 +247,7 @@ The manuscript also makes claims outside numbered statements. Those tied to R4�
 | §40 | substitution and the strict `let` differ | to add |
 | §44 | the finite trigger operator | `finiteTrigger` |
 
-"To add" means that a search of names and docstrings found nothing. R1 confirms this before any proof is written.
+"To add" means that neither the names nor the docstrings of the library contain the claim; R1 checked each one. The index has a row for every claim here and for those listed under R4–R7.
 
 ### R9 — Theorems A–C
 

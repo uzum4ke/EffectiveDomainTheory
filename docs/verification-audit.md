@@ -1,5 +1,7 @@
 # Verification audit
 
+> The numbers in this document follow the previous draft of the manuscript, LaTeX source `ad62fd3a`. [`statement-map.tsv`](statement-map.tsv) and [`statement-map-ad62fd3a.tsv`](statement-map-ad62fd3a.tsv) list each label with its number in the new and the old draft.
+
 This is milestone S10 of the [formalization plan](formalization-plan.md). It checks the library and the [index](standalone-index.md) of *Synthetic Computability via Effective Domain Theory* as a whole, and records the results.
 
 **Commit tested:** `7ad0c745651642990d00774d26b08b8532d9579c`, with Lean `v4.37.0-rc1`, Mathlib `v4.37.0-rc1` and EffectiveTopos at `b037068f0bdd7b4e9591458f12b909f8901ad632`. Every result below is for that commit.

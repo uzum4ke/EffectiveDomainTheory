@@ -1,5 +1,7 @@
 # Formalization plan for *Synthetic Computability via Effective Domain Theory*
 
+> The numbers in this document follow the previous draft of the manuscript, LaTeX source `ad62fd3a`. [`statement-map.tsv`](statement-map.tsv) and [`statement-map-ad62fd3a.tsv`](statement-map-ad62fd3a.tsv) list each label with its number in the new and the old draft.
+
 This plan maps the Lean development in this repository onto Conor Sheridan's *Synthetic Computability via Effective Domain Theory — Internal Ω-Enrichment in Hyland's Effective Topos*, dated 20 October 2026. It then closes the gaps that the mapping exposes. The manuscript is in [`manuscript/`](./manuscript) as a [PDF](./manuscript/Synthetic_Computability_via_Effective_Domain_Theory.pdf) and its [LaTeX source](./manuscript/Synthetic_Computability_via_Effective_Domain_Theory.tex), whose SHA-256 is `ad62fd3aa1fd7cec208146521e761fd6a016fe6d99c9da8b004d4513b011cf09`. Numbers below refer to this manuscript. Numbers marked "earlier" refer to Part I of the earlier manuscript described in the next section.
 
 The endpoint is an index of the whole manuscript, clause by clause. Each clause links to a Lean declaration that proves its full conclusion in Hyland's effective topos `Eff`. When the proof reaches `Eff` from a more general result, the index also links the comparison theorem.
