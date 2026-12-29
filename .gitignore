@@ -1,2 +1,6 @@
 /.lake
 .DS_Store
+# LaTeX build files
+/docs/manuscript/*
+!/docs/manuscript/*.tex
+!/docs/manuscript/*.pdf

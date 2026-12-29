@@ -5,16 +5,14 @@ import EffectiveDomainTheory.Semidecidability.OracleAlgebra
 
 §3.1: "We fix a finite register-program syntax with instructions for increment, zero test with
 decrement, jumps, and halt. Finite instruction lists have primitive recursive codes. Invalid codes
-are interpreted as a permanently looping program." The earlier manuscript, *Synthetic Algorithmic
-Information and Randomness*, adds in its §7.8 register programs with an oracle-query
-instruction; the manuscript has no counterpart. This file fixes both syntaxes and
-their semantics.
+are interpreted as a permanently looping program." This file fixes that syntax and its semantics,
+and also a syntax with an oracle-query instruction, so that later proofs cover both.
 
 * `Instr`: `inc r`, `dec r l` (if register `r` is zero jump to `l`, else decrement it), `jump l`,
   `halt`, and the oracle query `query r`, which replaces the contents `x` of register `r` by
   `χ_Z(x)`.
 * `Syntax`: `none` is the plain syntax of §3.1, where `query` is not an instruction; `some Z` is the
-  syntax with oracle `Z` of the earlier §7.8.
+  syntax with an oracle `Z`.
 * Codes: an instruction has a code `⟨tag, arguments⟩` (`Instr.code`), and a program is a list of
   instruction codes (`Program.code`). Every number is the code of a list of numbers (`decodeList`,
   a bijection). A number is a valid program code when each entry decodes to an instruction of the
@@ -57,7 +55,7 @@ inductive Instr where
 abbrev Program := List Instr
 
 /-- A syntax: `none` is the plain register syntax of §3.1, `some Z` the syntax with an oracle-query
-instruction for `Z` (the earlier §7.8). -/
+instruction for `Z`. -/
 abbrev Syntax := Option (Set ℕ)
 
 /-- The oracle consulted by a syntax. The plain syntax never consults it. -/

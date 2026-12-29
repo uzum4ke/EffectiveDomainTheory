@@ -19,7 +19,6 @@ The run fails if a check below fails.
   table must resolve. A constant followed by a module
   in parentheses must be declared in that module. The index gives the file name of a module; no two
   modules share one.
-* **Folders.** No module outside `Extensions` imports one of `Extensions`.
 * **Rows.** Every row names a constant in its Lean column. A row whose model is `Eff` names a
   constant stated about `Eff`: its type mentions `K₁` (`TuringMachine.nativeAlgebra`), directly or
   through the definitions of the library it uses.
@@ -306,17 +305,7 @@ run_cmd do
       failures := failures.push s!"two modules named {file}: {m'} and {m}"
     byFile := byFile.insert file m
   let libraryModule (p : String) : Name := byFile.getD p .anonymous
-  -- The library does not depend on its extensions.
-  let extensions := `EffectiveDomainTheory.Extensions
-  let mut inExtensions := 0
-  for i in [0:mods.size] do
-    let m := mods[i]!
-    if extensions.isPrefixOf m then inExtensions := inExtensions + 1
-    else if (`EffectiveDomainTheory).isPrefixOf m && m != `EffectiveDomainTheory then
-      for imp in env.header.moduleData[i]!.imports do
-        if extensions.isPrefixOf imp.module then
-          failures := failures.push s!"{m} imports the extension {imp.module}"
-  IO.println s!"library modules {library.size}, of which extensions {inExtensions}"
+  IO.println s!"library modules {library.size}"
   -- Rows: with a constant, and with module attributions that match.
   let mut empty : Array String := #[]
   let mut mismatched : Array String := #[]

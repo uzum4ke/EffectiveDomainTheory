@@ -4,11 +4,11 @@ A Lean 4 formalization of Conor Sheridan's *Synthetic Computability via Effectiv
 
 ## Overview
 
-The formalization is complete. The [index](docs/standalone-index.md) maps each of the manuscript's 269 numbered statements, its 76 displays and its main unnumbered claims to the Lean declarations that prove them.
+The formalization is complete. The [index](docs/standalone-index.md) maps each of the manuscript's 269 numbered statements, its 76 displays and the claims of its running text to the Lean declarations that prove them.
 
 Each of them is proved in `Eff`, or for a class of models that contains it. Theorems A–C are stated in `Eff`, part by part as in the introduction: `theoremA_eff`, `theoremB_eff` and `theoremC_eff`. In a few places the Lean form differs from the printed one, for example in how finite graphs are represented; the index [lists them](docs/standalone-index.md#where-the-lean-form-differs-from-the-statement).
 
-The modules are in one folder for each part of the manuscript, and their docstrings use its numbers. Shared tools are in [`Foundations`](EffectiveDomainTheory/Foundations) and Theorems A–C in [`MainTheorems`](EffectiveDomainTheory/MainTheorems). Results that the manuscript does not state, such as those about oracles, are in [`Extensions`](EffectiveDomainTheory/Extensions), which no other folder imports.
+The modules are in one folder for each part of the manuscript, and their docstrings use its numbers. Shared tools are in [`Foundations`](EffectiveDomainTheory/Foundations) and Theorems A–C in [`MainTheorems`](EffectiveDomainTheory/MainTheorems).
 
 ## Documentation
 
@@ -18,8 +18,6 @@ The modules are in one folder for each part of the manuscript, and their docstri
 | [Index](docs/standalone-index.md) | the Lean declarations for each statement of the manuscript |
 | [Verification audit](docs/verification-audit.md) | the checks of the library and the index, with their results |
 | [Choice-free audit](docs/choice-free-audit.md) | the claims of the manuscript that a construction uses no external choice |
-
-Some modules in [`Extensions`](EffectiveDomainTheory/Extensions) use the numbering of an earlier manuscript, *Synthetic Algorithmic Information and Randomness* ([PDF](https://github.com/uzum4ke/EffectiveDomainTheory/blob/6c36b558fadbc3654e580068719c29440028603d/docs/manuscript/Synthetic_Algorithmic_Probability_and_Randomness.pdf)), and their docstrings say so.
 
 ## Building
 

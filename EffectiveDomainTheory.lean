@@ -1,4 +1,3 @@
-import EffectiveDomainTheory.Foundations.Basic
 import EffectiveDomainTheory.Foundations.DecidableLogic
 import EffectiveDomainTheory.Foundations.FiniteOvertness
 import EffectiveDomainTheory.Foundations.FiniteQuantifiers
@@ -40,6 +39,7 @@ import EffectiveDomainTheory.Semidecidability.RegisterPrograms
 import EffectiveDomainTheory.Semidecidability.RegisterRealization
 import EffectiveDomainTheory.Semidecidability.RegisterRecursion
 import EffectiveDomainTheory.Semidecidability.RegisterSearch
+import EffectiveDomainTheory.Semidecidability.RelationOrder
 import EffectiveDomainTheory.Semidecidability.RelativeDominance
 import EffectiveDomainTheory.Semidecidability.RelativeFiniteHits
 import EffectiveDomainTheory.Semidecidability.RelativeFunctionPER
@@ -63,6 +63,7 @@ import EffectiveDomainTheory.OrderTheory.Characters
 import EffectiveDomainTheory.OrderTheory.ContinuousRetracts
 import EffectiveDomainTheory.OrderTheory.Dcpo
 import EffectiveDomainTheory.OrderTheory.DcpoProducts
+import EffectiveDomainTheory.OrderTheory.DirectedFamilies
 import EffectiveDomainTheory.OrderTheory.DistributorJoins
 import EffectiveDomainTheory.OrderTheory.Distributors
 import EffectiveDomainTheory.OrderTheory.FixedAlgebras
@@ -71,6 +72,7 @@ import EffectiveDomainTheory.OrderTheory.IdealCharacters
 import EffectiveDomainTheory.OrderTheory.IdealCompletion
 import EffectiveDomainTheory.OrderTheory.IdealPairing
 import EffectiveDomainTheory.OrderTheory.Ideals
+import EffectiveDomainTheory.OrderTheory.IndexedJoins
 import EffectiveDomainTheory.OrderTheory.InternalFrames
 import EffectiveDomainTheory.OrderTheory.Interpolation
 import EffectiveDomainTheory.OrderTheory.KaroubiCompletion
@@ -95,6 +97,7 @@ import EffectiveDomainTheory.DomainTheory.AdmittedUniversal
 import EffectiveDomainTheory.DomainTheory.AlgebraCoequalizers
 import EffectiveDomainTheory.DomainTheory.ApproximableMaps
 import EffectiveDomainTheory.DomainTheory.ApproximationComparison
+import EffectiveDomainTheory.DomainTheory.ChainDomain
 import EffectiveDomainTheory.DomainTheory.ChainSuprema
 import EffectiveDomainTheory.DomainTheory.CompactAlgebras
 import EffectiveDomainTheory.DomainTheory.ContinuousComparison
@@ -148,6 +151,7 @@ import EffectiveDomainTheory.DomainTheory.ObservedContinuous
 import EffectiveDomainTheory.DomainTheory.ObservedCovers
 import EffectiveDomainTheory.DomainTheory.OrderedSets
 import EffectiveDomainTheory.DomainTheory.OvertFamilies
+import EffectiveDomainTheory.DomainTheory.OvertIndexed
 import EffectiveDomainTheory.DomainTheory.PartialDistributive
 import EffectiveDomainTheory.DomainTheory.PointHomObjects
 import EffectiveDomainTheory.DomainTheory.PointMonad
@@ -166,6 +170,7 @@ import EffectiveDomainTheory.DomainTheory.RoundedPoints
 import EffectiveDomainTheory.DomainTheory.RoundedSeparation
 import EffectiveDomainTheory.DomainTheory.RoundedSplitting
 import EffectiveDomainTheory.DomainTheory.RoundedTraces
+import EffectiveDomainTheory.DomainTheory.RowCovers
 import EffectiveDomainTheory.DomainTheory.ScottBases
 import EffectiveDomainTheory.DomainTheory.ScottOpens
 import EffectiveDomainTheory.DomainTheory.SemidecidableBases
@@ -180,6 +185,7 @@ import EffectiveDomainTheory.DomainTheory.SubmonadExponentials
 import EffectiveDomainTheory.DomainTheory.SubmonadFreeHoms
 import EffectiveDomainTheory.DomainTheory.SubmonadFunctionObjects
 import EffectiveDomainTheory.DomainTheory.SubmonadProducts
+import EffectiveDomainTheory.DomainTheory.SupremumMaps
 import EffectiveDomainTheory.DomainTheory.TwoSpectra
 import EffectiveDomainTheory.DomainTheory.ZeroObservations
 import EffectiveDomainTheory.Realizers.ApproximationModels
@@ -227,12 +233,15 @@ import EffectiveDomainTheory.PartialFunctions.AbstractRice
 import EffectiveDomainTheory.PartialFunctions.AutomaticExtension
 import EffectiveDomainTheory.PartialFunctions.ChuRepresentation
 import EffectiveDomainTheory.PartialFunctions.CompositionMatrix
+import EffectiveDomainTheory.PartialFunctions.CompositionSupport
 import EffectiveDomainTheory.PartialFunctions.ComputationDomains
 import EffectiveDomainTheory.PartialFunctions.CountableIdeals
 import EffectiveDomainTheory.PartialFunctions.CountableObjects
+import EffectiveDomainTheory.PartialFunctions.CounterexamplesEff
 import EffectiveDomainTheory.PartialFunctions.DecidableTwo
 import EffectiveDomainTheory.PartialFunctions.DiscreteDecisions
 import EffectiveDomainTheory.PartialFunctions.EnumerableSubsets
+import EffectiveDomainTheory.PartialFunctions.ExtensionByFullness
 import EffectiveDomainTheory.PartialFunctions.FiniteEnumerations
 import EffectiveDomainTheory.PartialFunctions.FiniteGraphs
 import EffectiveDomainTheory.PartialFunctions.FiniteInformation
@@ -348,8 +357,10 @@ import EffectiveDomainTheory.PartialFunctions.IntrinsicHalting
 import EffectiveDomainTheory.PartialFunctions.IntrinsicInformation
 import EffectiveDomainTheory.PartialFunctions.IntrinsicModels
 import EffectiveDomainTheory.PartialFunctions.LawvereFixedPoints
+import EffectiveDomainTheory.PartialFunctions.LiftedDecisions
 import EffectiveDomainTheory.PartialFunctions.ModelPrinciples
 import EffectiveDomainTheory.PartialFunctions.NumericalExponential
+import EffectiveDomainTheory.PartialFunctions.NumericalTraces
 import EffectiveDomainTheory.PartialFunctions.OmegaCpos
 import EffectiveDomainTheory.PartialFunctions.PartialFunctionsEff
 import EffectiveDomainTheory.PartialFunctions.PartialObservations
@@ -377,6 +388,7 @@ import EffectiveDomainTheory.PartialFunctions.Recursion.InteractionComposition
 import EffectiveDomainTheory.PartialFunctions.Recursion.InteractionFeedback
 import EffectiveDomainTheory.PartialFunctions.Recursion.IterationFeedback
 import EffectiveDomainTheory.PartialFunctions.Recursion.LeastSolutions
+import EffectiveDomainTheory.PartialFunctions.Recursion.LoopPowers
 import EffectiveDomainTheory.PartialFunctions.Recursion.ObservedSums
 import EffectiveDomainTheory.PartialFunctions.Recursion.PointedRecursion
 import EffectiveDomainTheory.PartialFunctions.Recursion.PosetSums
@@ -505,23 +517,6 @@ import EffectiveDomainTheory.MainTheorems.TheoremB
 import EffectiveDomainTheory.MainTheorems.TheoremBEff
 import EffectiveDomainTheory.MainTheorems.TheoremC
 import EffectiveDomainTheory.MainTheorems.TheoremCEff
-import EffectiveDomainTheory.Extensions.FunctionAlgebra
-import EffectiveDomainTheory.Extensions.FunctionRealizability
-import EffectiveDomainTheory.Extensions.GraphModel
-import EffectiveDomainTheory.Extensions.OneElementAlgebra
-import EffectiveDomainTheory.Extensions.OracleModels
-import EffectiveDomainTheory.Extensions.OracleRationalPoints
-import EffectiveDomainTheory.Extensions.OracleRelativization
-import EffectiveDomainTheory.Extensions.RedundantBases
-import EffectiveDomainTheory.Extensions.ReferenceComparison
-import EffectiveDomainTheory.Extensions.RelativeModels
-import EffectiveDomainTheory.Extensions.RestrictionNotOnto
-import EffectiveDomainTheory.Extensions.SetDcpos
-import EffectiveDomainTheory.Extensions.SetModel
-import EffectiveDomainTheory.Extensions.SetObservationInformation
-import EffectiveDomainTheory.Extensions.SetRationals
-import EffectiveDomainTheory.Extensions.TransportFailure
-import EffectiveDomainTheory.Extensions.UnpresentedAlgebraic
 
 /-!
 # Effective domain theory in the effective topos
@@ -538,7 +533,6 @@ The folders follow the parts of the manuscript:
   (Part VI, §§38–45). `PartialFunctions` has the subfolders `Slices` (§33.3), `Recursion`
   (§§34.1–34.5 and 34.8) and `Guarded` (§§34.6 and 34.7).
 * `MainTheorems`: Theorems A–C.
-* `Extensions`: results that the manuscript does not state. No other folder imports them.
 
 Numbers in docstrings follow the manuscript source 569bcc22, whose statements are listed in
 `docs/statement-map.tsv`.
