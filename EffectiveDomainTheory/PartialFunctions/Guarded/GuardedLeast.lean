@@ -118,11 +118,13 @@ section Bounds
 variable (F : (X.product D).carrier ⊗ Z ⟶ D.carrier) (d₀ : Z ⟶ D.carrier)
 
 /-- `F_a(d)` at the parameter `z`. -/
-def applyAt (a : T ⟶ X.carrier) (d : T ⟶ D.carrier) (z : T ⟶ Z) : T ⟶ D.carrier :=
+def applyAt {E : C} (F : (X.product D).carrier ⊗ Z ⟶ E) (a : T ⟶ X.carrier) (d : T ⟶ D.carrier)
+    (z : T ⟶ Z) : T ⟶ E :=
   (lift (lift a d) z : T ⟶ (X.carrier ⊗ D.carrier) ⊗ Z) ≫ F
 
 omit [MonoidalClosed C] in
-theorem comp_applyAt (e : S ⟶ T) (a : T ⟶ X.carrier) (d : T ⟶ D.carrier) (z : T ⟶ Z) :
+theorem comp_applyAt {E : C} (F : (X.product D).carrier ⊗ Z ⟶ E) (e : S ⟶ T)
+    (a : T ⟶ X.carrier) (d : T ⟶ D.carrier) (z : T ⟶ Z) :
     e ≫ applyAt F a d z = applyAt F (e ≫ a) (e ≫ d) (e ≫ z) := by
   rw [applyAt, applyAt, ← Category.assoc, comp_lift, comp_lift]
 
@@ -181,6 +183,26 @@ theorem iterates_mono (n : T ⟶ 𝒩.N) {a a' : T ⟶ X.carrier} (h : X.relates
       rw [iterates_succ, iterates_succ]
       exact hF _ (X.reindex e h) k) n (𝟙 T)
   rwa [hv, hv, Category.id_comp, Category.id_comp, Category.id_comp] at k
+
+include hF in
+/-- **The iterates increase**, from a least element. -/
+theorem iterates_increasing (hd : ∀ ⦃T : C⦄ (z : T ⟶ Z) (d : T ⟶ D.carrier), D.relates (z ≫ d₀) d) :
+    𝒩.IsIncreasing D (iterates 𝒩 F d₀) := by
+  intro T n p
+  have hs : ∀ ⦃T : C⦄ (n : T ⟶ 𝒩.N) (p : T ⟶ X.carrier ⊗ Z),
+      lift n p ≫ 𝒩.succ ▷ (X.carrier ⊗ Z) ≫ iterates 𝒩 F d₀ =
+        lift (n ≫ 𝒩.succ) p ≫ iterates 𝒩 F d₀ := fun T n p => by
+    rw [← Category.assoc, lift_whiskerRight]
+  have he : ∀ ⦃T : C⦄ (p : T ⟶ X.carrier ⊗ Z), p = lift (p ≫ fst _ _) (p ≫ snd _ _) :=
+    fun T p => by rw [← comp_lift, lift_fst_snd, Category.comp_id]
+  rw [← hs]
+  refine NumeralObject.relates_induction D (fun T p => ?_) (fun T n p h => ?_) n p
+  · rw [he p, iterates_zero]
+    exact hd _ _
+  · rw [hs] at h ⊢
+    rw [he p] at h ⊢
+    rw [iterates_succ, iterates_succ]
+    exact hF _ (X.refl _) h
 
 include hF in
 /-- **Every pre-fixed point bounds every iterate.** -/
