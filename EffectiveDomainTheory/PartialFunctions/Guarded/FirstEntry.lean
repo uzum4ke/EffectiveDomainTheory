@@ -354,7 +354,8 @@ variable (𝒩 D) in
 theorem cons_isPullback :
     IsPullback (cons 𝒩 D) (startAbove 𝒩 D).stage (𝒩.len D) 𝒩.succ :=
   isPullback_of_elements
-    (by have k := cons_len (𝟙 (startAbove 𝒩 D).total); rwa [Category.id_comp, Category.id_comp] at k)
+    (by have k := cons_len (𝟙 (startAbove 𝒩 D).total)
+        rwa [Category.id_comp, Category.id_comp] at k)
     fun T w n h => by
       obtain ⟨b, h₁, h₂⟩ := exists_eq_cons h
       exact ⟨b, h₁, h₂, fun t ht _ => cons_injective (ht.trans h₁.symm)⟩
