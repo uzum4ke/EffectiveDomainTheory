@@ -9,7 +9,7 @@ The library follows the revised manuscript, LaTeX source `569bcc22`. The [index]
 - **Proved.** Everything carried over from the previous draft, with Theorems A–C stated in `Eff` (`theoremA_eff`, `theoremB_eff`, `theoremC_eff`), and the definitions that the new text numbers for the first time.
 - **Open.** 39 statements have at least one open clause. Most need a short addition. The new mathematics is in Sections 34 and 36: the topos of trees, return tags, guarded histories, and Rice–Shapiro and Myhill–Shepherdson for causal maps. Theorems A–C still have the form of the previous draft.
 
-Module docstrings cite the numbers of the previous draft until milestone R2 changes them, except in the modules listed as Extensions in the index.
+The modules are in one folder for each part of the manuscript, and their docstrings use its numbers. Shared tools are in [`Foundations`](EffectiveDomainTheory/Foundations) and Theorems A–C in [`MainTheorems`](EffectiveDomainTheory/MainTheorems). Results that the manuscript does not state, such as those about oracles, are in [`Extensions`](EffectiveDomainTheory/Extensions), which no other folder imports.
 
 ## Sources
 

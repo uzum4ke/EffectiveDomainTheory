@@ -400,7 +400,16 @@ The library formalizes *Synthetic Computability via Effective Domain Theory*
 (`docs/manuscript/`). The index `docs/standalone-index.md` lists the Lean declarations of each
 statement.
 
+The folders follow the parts of the manuscript:
+
+* `Foundations`: the internal logic, the numerals and the finite objects that every part uses.
+* `Semidecidability` (Part I, §§2–6), `OrderTheory` (Part II, §§7–9), `DomainTheory` (Part III,
+  §§10–23), `Realizers` (Part IV, §§24–29), `PartialFunctions` (Part V, §§30–37) and `Programs`
+  (Part VI, §§38–45). `PartialFunctions` has the subfolders `Slices` (§33.3), `Recursion`
+  (§§34.1–34.5 and 34.8) and `Guarded` (§§34.6 and 34.7).
+* `MainTheorems`: Theorems A–C.
+* `Extensions`: results that the manuscript does not state. No other folder imports them.
+
 Numbers in docstrings follow the manuscript source 569bcc22, whose statements are listed in
-`docs/statement-map-ad62fd3a.tsv`. The current source is listed in `docs/statement-map.tsv`, and
-`scripts/renumber.py` moves the numbers from one to the other.
+`docs/statement-map.tsv`. For a later draft, `scripts/renumber.py` moves them.
 -/
