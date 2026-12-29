@@ -17,6 +17,7 @@ import EffectiveDomainTheory.Semidecidability.ChoiceFreeFoundation
 import EffectiveDomainTheory.Semidecidability.ChoiceFreeNative
 import EffectiveDomainTheory.Semidecidability.ChoiceFreeTruth
 import EffectiveDomainTheory.Semidecidability.Compactness
+import EffectiveDomainTheory.Semidecidability.ConstantNames
 import EffectiveDomainTheory.Semidecidability.EffectiveToposModel
 import EffectiveDomainTheory.Semidecidability.ExactLexCompletion
 import EffectiveDomainTheory.Semidecidability.ExecutionCertificates
@@ -117,6 +118,7 @@ import EffectiveDomainTheory.DomainTheory.EndpointIdeals
 import EffectiveDomainTheory.DomainTheory.FiniteLimitCriterion
 import EffectiveDomainTheory.DomainTheory.FreeAlgebras
 import EffectiveDomainTheory.DomainTheory.FreeHomObjects
+import EffectiveDomainTheory.DomainTheory.GeneratingCovers
 import EffectiveDomainTheory.DomainTheory.GlobalEffectivePoints
 import EffectiveDomainTheory.DomainTheory.HomPairing
 import EffectiveDomainTheory.DomainTheory.IdealSubmonad
@@ -134,6 +136,8 @@ import EffectiveDomainTheory.DomainTheory.LiftedPresentation
 import EffectiveDomainTheory.DomainTheory.LiftedStrength
 import EffectiveDomainTheory.DomainTheory.LiftedStrengthLaws
 import EffectiveDomainTheory.DomainTheory.LowerRealGlobals
+import EffectiveDomainTheory.DomainTheory.NablaCovers
+import EffectiveDomainTheory.DomainTheory.NablaCoversEff
 import EffectiveDomainTheory.DomainTheory.NablaDcpos
 import EffectiveDomainTheory.DomainTheory.ObservationComparison
 import EffectiveDomainTheory.DomainTheory.ObservationExamplesEff
@@ -148,6 +152,7 @@ import EffectiveDomainTheory.DomainTheory.PartialDistributive
 import EffectiveDomainTheory.DomainTheory.PointHomObjects
 import EffectiveDomainTheory.DomainTheory.PointMonad
 import EffectiveDomainTheory.DomainTheory.PreorderPresentations
+import EffectiveDomainTheory.DomainTheory.ProfileBases
 import EffectiveDomainTheory.DomainTheory.RationalCuts
 import EffectiveDomainTheory.DomainTheory.RationalPoints
 import EffectiveDomainTheory.DomainTheory.RedundantTwo
@@ -163,6 +168,7 @@ import EffectiveDomainTheory.DomainTheory.ScottBases
 import EffectiveDomainTheory.DomainTheory.ScottOpens
 import EffectiveDomainTheory.DomainTheory.SemidecidableBases
 import EffectiveDomainTheory.DomainTheory.SemidecidableCuts
+import EffectiveDomainTheory.DomainTheory.SeparatedObservations
 import EffectiveDomainTheory.DomainTheory.SierpinskiDomain
 import EffectiveDomainTheory.DomainTheory.SigmaConstants
 import EffectiveDomainTheory.DomainTheory.SplitAlgebras
@@ -173,6 +179,7 @@ import EffectiveDomainTheory.DomainTheory.SubmonadFreeHoms
 import EffectiveDomainTheory.DomainTheory.SubmonadFunctionObjects
 import EffectiveDomainTheory.DomainTheory.SubmonadProducts
 import EffectiveDomainTheory.DomainTheory.TwoSpectra
+import EffectiveDomainTheory.DomainTheory.ZeroObservations
 import EffectiveDomainTheory.Realizers.ApproximationModels
 import EffectiveDomainTheory.Realizers.CoveredWitnesses
 import EffectiveDomainTheory.Realizers.EffectiveBasisHomObjects
@@ -180,9 +187,12 @@ import EffectiveDomainTheory.Realizers.EffectiveBasisRecognition
 import EffectiveDomainTheory.Realizers.EffectiveBasisSquare
 import EffectiveDomainTheory.Realizers.EffectiveBasisSquareCompat
 import EffectiveDomainTheory.Realizers.EndpointRetraction
+import EffectiveDomainTheory.Realizers.ExternalPairs
+import EffectiveDomainTheory.Realizers.ModestPartialElements
 import EffectiveDomainTheory.Realizers.ModestPartialMaps
 import EffectiveDomainTheory.Realizers.ModestPresentation
 import EffectiveDomainTheory.Realizers.ModestProofCovers
+import EffectiveDomainTheory.Realizers.ModestReplacement
 import EffectiveDomainTheory.Realizers.ModestSearch
 import EffectiveDomainTheory.Realizers.ObservedCoverModels
 import EffectiveDomainTheory.Realizers.OperationDescent
@@ -235,7 +245,9 @@ import EffectiveDomainTheory.PartialFunctions.Guarded.ComputationShapes
 import EffectiveDomainTheory.PartialFunctions.Guarded.ConstantAlgebras
 import EffectiveDomainTheory.PartialFunctions.Guarded.ConstantInputs
 import EffectiveDomainTheory.PartialFunctions.Guarded.CoordinateGeneration
+import EffectiveDomainTheory.PartialFunctions.Guarded.CountedAlgebras
 import EffectiveDomainTheory.PartialFunctions.Guarded.CountedReturns
+import EffectiveDomainTheory.PartialFunctions.Guarded.CountedTransitions
 import EffectiveDomainTheory.PartialFunctions.Guarded.DropFirst
 import EffectiveDomainTheory.PartialFunctions.Guarded.EvaluationClocks
 import EffectiveDomainTheory.PartialFunctions.Guarded.EventualResult
@@ -397,9 +409,11 @@ import EffectiveDomainTheory.PartialFunctions.TypedComposition
 import EffectiveDomainTheory.PartialFunctions.WeakOpenness
 import EffectiveDomainTheory.Programs.ChainQuotients
 import EffectiveDomainTheory.Programs.CompilersEff
+import EffectiveDomainTheory.Programs.ComponentwiseTracking
 import EffectiveDomainTheory.Programs.CompositionDecidable
 import EffectiveDomainTheory.Programs.CompositionRows
 import EffectiveDomainTheory.Programs.ComputationalOperations
+import EffectiveDomainTheory.Programs.CountedCodes
 import EffectiveDomainTheory.Programs.CoveredReturns
 import EffectiveDomainTheory.Programs.CoveredSpanAssemblies
 import EffectiveDomainTheory.Programs.CoveredSpans
@@ -456,6 +470,8 @@ import EffectiveDomainTheory.Programs.RelativeEnhancement
 import EffectiveDomainTheory.Programs.RelativeIdealNames
 import EffectiveDomainTheory.Programs.SignatureForms
 import EffectiveDomainTheory.Programs.SourceRefinements
+import EffectiveDomainTheory.Programs.StrictLet
+import EffectiveDomainTheory.Programs.StrictLetEff
 import EffectiveDomainTheory.Programs.SubstitutionMonad
 import EffectiveDomainTheory.Programs.SyntaxEff
 import EffectiveDomainTheory.Programs.SyntaxFolds

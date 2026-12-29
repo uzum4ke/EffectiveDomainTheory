@@ -11,7 +11,8 @@ and the numerical successor. The construction is uniform in `h` by evaluation an
 * `AlgebraTrace.countHom`: the algebra morphism `h_count`. Its underlying partial map is the
   transition `h_count` of `CountedTransitions` (`AlgebraTrace.carrierMap_countHom`).
 * `AlgebraTrace.countMorphism`: **the algebra morphism `h ↦ h_count`** on the function objects
-  `[X + U, LΣ(Y + U)]Σ → [X + (N × U), LΣ((N × Y) + (N × U))]Σ` (`AlgebraTrace.name_countMorphism`).
+  `[X + U, LΣ(Y + U)]Σ → [X + (N × U), LΣ((N × Y) + (N × U))]Σ`. It sends every generalized
+  element `h` to `h_count` (`AlgebraTrace.countMorphism_entryFamily`).
 * `AlgebraTrace.value_countMorphism`: at every generalized element `h` the trace of `h_count` is the
   counted trace `x ↦ (ℓ_h(x), y)`. `AlgebraTrace.traceHom_countHom` is the case of a morphism.
 * `AlgebraTrace.countMorphism_forget`: **`LΣ(π₂) Tr(h_count) = Tr(h)`, uniformly in `h`**, and
@@ -278,6 +279,7 @@ theorem lift_copair_loopSolution (f : T ⟶ (entries L hD (X ⨿ U) Y U).A.carri
     exact value_loopSolution hD hb hN (e ≫ f) u
 
 omit [HasFiniteCoproducts C] [HasFiniteCoproducts (submonad ρ σ).Algebra] in
+omit [CartesianMonoidalCategory C] [MonoidalClosed C] in
 private theorem comp_bind_value {P Q S T : C} (e : S ⟶ T) (w : T ⟶ (L P).obj)
     (g : P ⟶ (L Q).obj) (y : S ⟶ Q) : e ≫ w ≫ bind hD L g = y ≫ (L Q).defined ↔
       ∃ p : S ⟶ P, e ≫ w = p ≫ (L P).defined ∧ p ≫ g = y ≫ (L Q).defined := by

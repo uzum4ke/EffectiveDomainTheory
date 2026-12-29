@@ -115,12 +115,12 @@ The reading corrected this plan in five places:
 | Folder | Manuscript | Modules |
 | --- | --- | --- |
 | `Foundations/` | shared tools: the internal logic, the numerals, lists and finite subsets | 13 |
-| `Semidecidability/` | Part I, §§2–6 | 44 |
+| `Semidecidability/` | Part I, §§2–6 | 45 |
 | `OrderTheory/` | Part II, §§7–9 | 32 |
-| `DomainTheory/` | Part III, §§10–23 | 86 |
-| `Realizers/` | Part IV, §§24–29 | 35 |
-| `PartialFunctions/` | Part V, §§30–37, with `Slices/`, `Recursion/` and `Guarded/` | 187 |
-| `Programs/` | Part VI, §§38–45 | 71 |
+| `DomainTheory/` | Part III, §§10–23 | 92 |
+| `Realizers/` | Part IV, §§24–29 | 38 |
+| `PartialFunctions/` | Part V, §§30–37, with `Slices/`, `Recursion/` and `Guarded/` | 189 |
+| `Programs/` | Part VI, §§38–45 | 75 |
 | `MainTheorems/` | Theorems A–C | 6 |
 | `Extensions/` | results that are not in the manuscript | 17 |
 
@@ -254,31 +254,31 @@ The uniformity in 36.8 needs no change of topos. All prefixes, of every length, 
 
 ### R8 — Claims in the running text
 
-The manuscript also makes claims outside numbered statements. Those tied to R4–R7 are listed there. The rest:
+**Done.** The manuscript also makes claims outside numbered statements. Those tied to R4–R7 are listed there. The rest:
 
 | Section | Claim | Lean |
 | --- | --- | --- |
-| §6 | the assembly `T`: an overt subobject that is not semidecidable | to add |
+| §6 | the assembly `T`: an overt subobject that is not semidecidable | ConstantNames |
 | §7 | the graph and cograph of a monotone map are adjoint | `companion_unit` and `companion_counit` in Distributors |
-| §16 | the two-chain dcpo is presented by its chain covers and the ideals `I_{x,r}`; the chain covers alone are not enough | `Nabla.nablaTwoChain` gives the dcpo; the presentation and counterexample are to add |
+| §16 | the two-chain dcpo is presented by its chain covers and the ideals `I_{x,r}`; the chain covers alone are not enough | GeneratingCovers, NablaCovers, NablaCoversEff |
 | §18 | `O_D ≅ Alg(J)(Pt D, Σ)` | `observationOrderIso` |
-| §18 | for a preorder `B`, `F B` is `F` of its separated quotient, with the same observations | the ideals and admission are in PreorderPresentations; the observations are to add |
-| §20 | on `{0 < 1}` the commuting square does not give roundedness | to add |
-| §22 | the extent of a lifted ideal can be any `p : Ω` | to add |
+| §18 | for a preorder `B`, `F B` is `F` of its separated quotient, with the same observations | PreorderPresentations, SeparatedObservations |
+| §20 | on `{0 < 1}` the commuting square does not give roundedness | RedundantTwo |
+| §22 | the extent of a lifted ideal can be any `p : Ω` | `AbstractBasis.exists_extent` in LiftedCoordinates |
 | §23 | the ideal of an increasing chain is admitted | `NumeralObject.chainIdeal_admitted` |
-| §25 | agreement on global elements is not enough for descent | to add |
+| §25 | agreement on global elements is not enough for descent | ExternalPairs |
 | §27 | flattening of nested partial elements | `Relative.NestedPresentation.toPartial_flatten` |
-| §27 | `L X_τ` is modest | to add |
-| §29 | `M^Z` is modest; an effective basis can be replaced by a modest one | `Relative.IsModestObject.exponential` gives the first; the replacement is to add |
+| §27 | `L X_τ` is modest | ModestPartialElements |
+| §29 | `M^Z` is modest; an effective basis can be replaced by a modest one | ProfileBases, ModestReplacement |
 | §30 | the observation of a composite | CompositionMatrix |
 | §34 | the higher-order `fix` rule | `InverseDiagram.fix_rule` |
-| §38 | the first-hit section; an effective dcpo on `2` with `O_D = {U \| U(0) ∈ Σ}` | `Relative.HitPartial.leastHit` gives the first; the second is to add |
-| §39 | the transition `h_count`, which keeps the count | to add |
-| §40 | uniformly tracked families against maps tracked one component at a time | to add |
-| §40 | substitution and the strict `let` differ | to add |
+| §38 | the first-hit section; an effective dcpo on `2` with `O_D = {U \| U(0) ∈ Σ}` | `Relative.HitPartial.leastHit`, ZeroObservations |
+| §39 | the transition `h_count`, which keeps the count, with its codes | CountedTransitions, CountedAlgebras, CountedCodes |
+| §40 | uniformly tracked families against maps tracked one component at a time | ComponentwiseTracking |
+| §40 | substitution and the strict `let` differ | StrictLet, StrictLetEff |
 | §44 | the finite trigger operator | `finiteTrigger` |
 
-"To add" means that neither the names nor the docstrings of the library contain the claim; R1 checked each one. The index has a row for every claim here and for those listed under R4–R7.
+The index has a row for every claim here and for those listed under R4–R7.
 
 ### R9 — Theorems A–C
 
