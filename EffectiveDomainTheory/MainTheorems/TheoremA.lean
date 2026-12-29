@@ -4,6 +4,7 @@ import EffectiveDomainTheory.DomainTheory.FreeAlgebras
 import EffectiveDomainTheory.DomainTheory.LiftedAlgebras
 import EffectiveDomainTheory.PartialFunctions.Recursion.SemanticIteration
 import EffectiveDomainTheory.PartialFunctions.Guarded.GuardedExecution
+import EffectiveDomainTheory.PartialFunctions.Guarded.MarkedExecution
 import EffectiveDomainTheory.PartialFunctions.Recursion.RecursionWitnesses
 import EffectiveDomainTheory.PartialFunctions.IntrinsicModels
 
@@ -38,7 +39,8 @@ here.
   * The Kleisli category `KΣ` carries the coproduct execution trace (34.9) (Theorem 34.13).
   * The finite returns are the completed strata of `Run(f)`, and the guarded entering process
     has its normal form (Proposition 34.22). Finite completion gives `f‡` and the trace
-    (Theorem 34.24). For algebra morphisms the completions are the operations of `AΣ`.
+    (Theorem 34.24), also when the returned values are read from the return tags
+    (Definition 34.23). For algebra morphisms the completions are the operations of `AΣ`.
 * `Relative.theoremA_realizability`. The clauses of `TheoremARecursion` hold in every relative
   realizability model `RT(B, A)`. There `Σ` is a dominance containing `⊥` and `N` is overt
   (Theorem 4.15). `L` is the constructed partial-map classifier, and the finite coproducts of `E`
@@ -149,7 +151,10 @@ and partial-map classifiers `L`.
   process `GExec_U(h)` has its normal form, and its eventual result is `Tr^U(h)`
   (Proposition 34.22, Theorem 34.24, (34.12)).
 * For algebra morphisms these eventual results are the underlying arrows of `f‡` and of the
-  trace of `KΣ` (Theorem 34.24). -/
+  trace of `KΣ` (Theorem 34.24).
+* The finite returns with their outputs are the pullbacks of the return tags along the observations
+  of `Run(f)` and of `GExec_U(h)`. The eventual results read from these tags are `f‡` and `Tr^U(h)`
+  (Definition 34.23, Theorem 34.24). -/
 def TheoremARecursion (hD : IsDominance ρ σ) (hb : σ.Factors (Truth.bot ρ))
     {𝒩 : NumeralObject C} (hN : Overt ρ σ 𝒩.N) (L : ∀ A : C, PartialMapClassifier ρ σ A) :
     Prop :=
@@ -199,7 +204,15 @@ def TheoremARecursion (hD : IsDominance ρ σ) (hb : σ.Factors (Truth.bot ρ))
     (runFamily 𝒩 hD hb (equationArrow hD hb f)).eventualResult L hN =
       (iterateHom hD hb hN f).f.arrow) ∧
   (∀ {X Y U : (Admitted.submonad ρ σ).Algebra} (h : X ⨿ U ⟶ (algebraMonad hD L).obj (Y ⨿ U)),
-    (execFamily 𝒩 hD hb (carrierMap hD hb h)).eventualResult L hN = (traceHom hD hb hN h).f.arrow)
+    (execFamily 𝒩 hD hb (carrierMap hD hb h)).eventualResult L hN = (traceHom hD hb hN h).f.arrow) ∧
+  (∀ {X Y : C} (f : X ⟶ (L (Y ⨿ X)).obj),
+    (runFamily 𝒩 hD hb f).Marks (Run L 𝒩 f) (returnObservation L 𝒩 f) ∧
+      ∀ h : InverseDiagram.IsMarked σ (Run L 𝒩 f) (returnObservation L 𝒩 f),
+        InverseDiagram.res L hN h = iterate hD hb hN f) ∧
+  (∀ {X Y U : C} (h : X ⨿ U ⟶ (L (Y ⨿ U)).obj),
+    (execFamily 𝒩 hD hb h).Marks (guardedExec 𝒩 hD hb h) (execObservation 𝒩 hD hb h) ∧
+      ∀ m : InverseDiagram.IsMarked σ (guardedExec 𝒩 hD hb h) (execObservation 𝒩 hD hb h),
+        InverseDiagram.res L hN m = traceMap hD hb hN h)
 
 /-- **Theorem A, the recursion clauses** hold in the recursion setting of §34 (Theorems 34.11,
 34.13 and 34.24, Proposition 34.22). -/
@@ -219,7 +232,9 @@ theorem theoremA_recursion (hD : IsDominance ρ σ) (hb : σ.Factors (Truth.bot 
     fun f => ⟨⟨runFixed L 𝒩 f⟩, fun e => existsUnique_fixed_iso e⟩,
     fun h => ⟨guardedExec_isNormalForm 𝒩 hD hb h, eventualResult_exec 𝒩 hD hb hN h⟩,
     fun f => AlgebraTrace.eventualResult_iterateHom 𝒩 hD hb hN f,
-    fun h => AlgebraTrace.eventualResult_traceHom 𝒩 hD hb hN h⟩
+    fun h => AlgebraTrace.eventualResult_traceHom 𝒩 hD hb hN h,
+    fun f => ⟨runFamily_marks 𝒩 hD hb f, fun _ => res_run 𝒩 hD hb hN f⟩,
+    fun h => ⟨execFamily_marks 𝒩 hD hb h, fun _ => res_exec hD hb hN h⟩⟩
 
 end Recursion
 
