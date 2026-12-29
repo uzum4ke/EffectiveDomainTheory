@@ -263,11 +263,13 @@ private def toIdealArrow : (Character.obj (upperFrame P)).carrier ⟶ (obj P).ca
       (𝟙 (Character.obj (upperFrame P)).carrier)))
 
 private theorem toCharacterArrow_family :
-    Family.changeParam (Character.family (upperFrame P)) (toCharacterArrow P) = pairFamily P (family P) := by
+    Family.changeParam (Character.family (upperFrame P)) (toCharacterArrow P) =
+      pairFamily P (family P) := by
   rw [toCharacterArrow, Character.encode, Family.restrict_encode]
 
 private theorem toIdealArrow_family :
-    Family.changeParam (family P) (toIdealArrow P) = characterWeight P (Character.family (upperFrame P)) := by
+    Family.changeParam (family P) (toIdealArrow P) =
+      characterWeight P (Character.family (upperFrame P)) := by
   rw [toIdealArrow, encode, Family.restrict_encode]
 
 private theorem toCharacter_family (I : Γ ⟶ (obj P).carrier) :
@@ -327,24 +329,29 @@ def idealCharacterIso : obj P ≅ Character.obj (upperFrame P) where
   inv_hom_id := by
     apply OmegaFunctor.ext
     apply Family.restrict_ext (S := Character.locus (upperFrame P))
-    change Family.changeParam (Character.family (upperFrame P)) (toIdealArrow P ≫ toCharacterArrow P) = _
+    change Family.changeParam (Character.family (upperFrame P))
+      (toIdealArrow P ≫ toCharacterArrow P) = _
     rw [toCharacter_family, toIdealArrow_family, OmegaFunctor.arrow_id, parameter_id, pair_weight]
     simpa only [parameter_id] using Character.isCharacter (upperFrame P) (𝟙 _)
 
 open InternalFrame
 
 theorem toCharacter_natural {P Q : OmegaCat ρ} (f : P ⟶ Q) :
-    completionFunctor.map f ≫ toCharacter Q = toCharacter P ≫ characterPullback (upperPullback f) := by
+    completionFunctor.map f ≫ toCharacter Q =
+      toCharacter P ≫ characterPullback (upperPullback f) := by
   apply OmegaFunctor.ext
   apply Family.restrict_ext (S := Character.locus (upperFrame Q))
   apply Matrix.eq_of_pairs
   intro T U I
   simp only [Family.holds_changeParam, OmegaFunctor.arrow_comp, ← Category.assoc]
-  change Character.Holds (upperFrame Q) U ((I ≫ (completionFunctor.map f).arrow) ≫ toCharacterArrow Q) ↔
-    Character.Holds (upperFrame Q) U ((I ≫ toCharacterArrow P) ≫ (characterPullback (upperPullback f)).arrow)
+  change Character.Holds (upperFrame Q) U
+    ((I ≫ (completionFunctor.map f).arrow) ≫ toCharacterArrow Q) ↔
+    Character.Holds (upperFrame Q) U
+      ((I ≫ toCharacterArrow P) ≫ (characterPullback (upperPullback f)).arrow)
   rw [toCharacter_holds, holds_characterPullback, toCharacter_holds]
   have hi {V : C} (e : V ⟶ T) (p : V ⟶ P.carrier) :
-      Upper.Mem P p (e ≫ (U ≫ (upperPullback f).arrow.arrow)) ↔ Upper.Mem Q (p ≫ f.arrow) (e ≫ U) := by
+      Upper.Mem P p (e ≫ (U ≫ (upperPullback f).arrow.arrow)) ↔
+        Upper.Mem Q (p ≫ f.arrow) (e ≫ U) := by
     rw [← Category.assoc e, mem_upperPullback]
   simp only [hi]
   constructor
@@ -363,7 +370,8 @@ are naturally isomorphic by the pairing. -/
 def idealCharacterNatIso : (completionFunctor (ρ := ρ)) ≅ upperFunctor ρ ⋙ characterFunctor ρ :=
   NatIso.ofComponents idealCharacterIso (fun f => toCharacter_natural f)
 
-theorem yoneda_toCharacter : yoneda P ≫ toCharacter P = transposeToCharacters (𝟙 (upperFrame P)) := by
+theorem yoneda_toCharacter :
+    yoneda P ≫ toCharacter P = transposeToCharacters (𝟙 (upperFrame P)) := by
   apply OmegaFunctor.ext
   apply Family.restrict_ext (S := Character.locus (upperFrame P))
   apply Matrix.eq_of_pairs
@@ -371,7 +379,8 @@ theorem yoneda_toCharacter : yoneda P ≫ toCharacter P = transposeToCharacters 
   simp only [Family.holds_changeParam, OmegaFunctor.arrow_comp, ← Category.assoc]
   change Character.Holds (upperFrame P) U ((p ≫ (yoneda P).arrow) ≫ toCharacterArrow P) ↔
     Character.Holds (upperFrame P) U (p ≫ (transposeToCharacters (𝟙 (upperFrame P))).arrow)
-  rw [toCharacter_holds, holds_transposeToCharacters, Hom.arrow_id, OmegaFunctor.arrow_id, Category.comp_id]
+  rw [toCharacter_holds, holds_transposeToCharacters, Hom.arrow_id, OmegaFunctor.arrow_id,
+    Category.comp_id]
   constructor
   · rintro ⟨V, e, he, q, hq, hU⟩
     rw [← Category.assoc e, mem_yoneda] at hq
@@ -385,10 +394,12 @@ private abbrev evaluationFrame : upperFrame P ⟶ up (Character.obj (upperFrame 
   transposeToUpper (𝟙 (Character.obj (upperFrame P)))
 
 private theorem evaluation_pull (I : Γ ⟶ (obj P).carrier) (U : Γ ⟶ (Upper.obj P).carrier) :
-    Upper.Mem (obj P) I ((U ≫ (evaluationFrame P).arrow.arrow) ≫ (upperPullback (toCharacter P)).arrow.arrow) ↔
+    Upper.Mem (obj P) I ((U ≫ (evaluationFrame P).arrow.arrow) ≫
+      (upperPullback (toCharacter P)).arrow.arrow) ↔
       Character.Holds (upperFrame P) U (I ≫ toCharacterArrow P) := by
   rw [mem_upperPullback]
-  refine (mem_transposeToUpper (𝟙 (Character.obj (upperFrame P))) (I ≫ toCharacterArrow P) U).trans ?_
+  refine (mem_transposeToUpper (𝟙 (Character.obj (upperFrame P))) (I ≫ toCharacterArrow P) U).trans
+    ?_
   rw [OmegaFunctor.arrow_id, Category.comp_id]
 
 theorem union_toCharacter : (completionMonad.μ.app P) ≫ toCharacter P =
@@ -399,9 +410,11 @@ theorem union_toCharacter : (completionMonad.μ.app P) ≫ toCharacter P =
   apply Matrix.eq_of_pairs
   intro T U J
   simp only [Family.holds_changeParam, OmegaFunctor.arrow_comp, ← Category.assoc]
-  change Character.Holds (upperFrame P) U ((J ≫ (completionMonad.μ.app P).arrow) ≫ toCharacterArrow P) ↔
+  change Character.Holds (upperFrame P) U
+    ((J ≫ (completionMonad.μ.app P).arrow) ≫ toCharacterArrow P) ↔
     Character.Holds (upperFrame P) U (((J ≫ toCharacterArrow (obj P)) ≫
-      (characterPullback (upperPullback (toCharacter P))).arrow) ≫ (characterPullback (evaluationFrame P)).arrow)
+      (characterPullback (upperPullback (toCharacter P))).arrow) ≫
+        (characterPullback (evaluationFrame P)).arrow)
   rw [toCharacter_holds, holds_characterPullback, holds_characterPullback, toCharacter_holds]
   have he {V : C} (e : V ⟶ T) (I : V ⟶ (obj P).carrier) :
       Upper.Mem (obj P) I (e ≫ (U ≫ (evaluationFrame P).arrow.arrow) ≫

@@ -538,11 +538,13 @@ theorem admitted_truthToIdeal (hD : IsDominance ρ σ) (hover : Overt ρ σ (obj
   let W₂ := Family.changeParam (SemidecidableUpper.observation σ (obj ρ)) u
   have h₂ : Admissible ρ σ W₂ := admissible_pullback ρ σ _ ⟨_, rfl⟩
   have hex := hover T _ (admissible_inf hD (admissible_belowMem hD e) h₂)
-  have heq : ρ.homEquiv (lift u (e ≫ σ.arrow ≫ truthToIdeal ρ) ≫ SemidecidableUpper.pairing σ (obj ρ)) =
+  have heq : ρ.homEquiv
+    (lift u (e ≫ σ.arrow ≫ truthToIdeal ρ) ≫ SemidecidableUpper.pairing σ (obj ρ)) =
       existsOn (obj ρ).carrier (W₁ ⊓ W₂) := by
     apply eq_of_holds
     intro S x
-    rw [← Truth.holds_comp, holds_existsOn, SemidecidableUpper.comp_lift_pairing, SemidecidableUpper.holds_pairing]
+    rw [← Truth.holds_comp, holds_existsOn, SemidecidableUpper.comp_lift_pairing,
+      SemidecidableUpper.holds_pairing]
     constructor
     · intro h
       refine h.map fun V d ⟨p, hp, hu⟩ => ⟨p, ?_⟩
@@ -564,7 +566,8 @@ theorem admitted_truthToIdeal (hD : IsDominance ρ σ) (hover : Overt ρ σ (obj
       rw [Family.holds_changeParam, SemidecidableUpper.observation_holds] at hp₂
       exact ⟨by simpa only [Category.assoc] using hp₁, by simpa only [Category.assoc] using hp₂⟩
   have hex' : Admissible ρ σ
-      (ρ.homEquiv (lift u (e ≫ σ.arrow ≫ truthToIdeal ρ) ≫ SemidecidableUpper.pairing σ (obj ρ))) := by
+      (ρ.homEquiv (lift u (e ≫ σ.arrow ≫ truthToIdeal ρ) ≫
+        SemidecidableUpper.pairing σ (obj ρ))) := by
     rw [heq]
     exact hex
   obtain ⟨f, hf⟩ := (admissible_iff_factor ..).mp hex'

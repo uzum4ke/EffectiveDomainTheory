@@ -74,7 +74,8 @@ theorem value_dagger_toUpper {P : OmegaCat ρ} (u : Γ ⟶ (SemidecidableUpper.o
 
 /-- **Theorem 18.1:** the effective-point pullback for `FΣ P` is exactly Definition 10.2. -/
 theorem points_semanticFree (hD : IsDominance ρ σ) (P : OmegaCat ρ) :
-    Points.points σ (Ideal.obj P) (Upper.daggerObs P (generated σ P (SemidecidableUpper.uppers σ P))) =
+    Points.points σ (Ideal.obj P)
+      (Upper.daggerObs P (generated σ P (SemidecidableUpper.uppers σ P))) =
       Admitted.locus σ P :=
   eq_of_holds fun T I => by
     rw [factors_points_iff, Admitted.factors_iff]
@@ -90,7 +91,8 @@ theorem points_semanticFree (hD : IsDominance ρ σ) (P : OmegaCat ρ) :
       obtain ⟨U, hU, rfl⟩ := (Upper.factors_daggerObs _).mp hW
       have hO := (sigmaLocus_isObservation hD (e ≫ I)).dagger
       have hU' : Family.Holds
-          (closure σ P (Family.changeParam (globalFamily (SemidecidableUpper.uppers σ P)) (toUnit T')))
+          (closure σ P (Family.changeParam (globalFamily (SemidecidableUpper.uppers σ P))
+            (toUnit T')))
           U (𝟙 T') := by
         rw [← closure_substitute, Family.holds_changeParam, ← globalFamily_generated,
           holds_globalFamily]

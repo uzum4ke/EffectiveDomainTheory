@@ -38,8 +38,8 @@ import EffectiveDomainTheory.Programs.RelativeEnhancement
   refinements. The partial domains are handled by `Relative.exists_adequate`, whose section is
   found by first-hit search on a partitioned presentation. The lift is an exact implementation
   over `q̄`, and its two projections are the original implementations.
-* `Relative.invariance_under_refinement`: the statement assembled. On the lifted implementation `𝒜`, the
-  implementation evaluations on `C` and `C'` are the images of one evaluation on `P`.
+* `Relative.invariance_under_refinement`: the statement assembled. On the lifted implementation `𝒜`,
+  the implementation evaluations on `C` and `C'` are the images of one evaluation on `P`.
 -/
 
 noncomputable section

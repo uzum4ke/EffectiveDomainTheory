@@ -9,8 +9,8 @@ Let `E = [X, L_Σ(Y + X)]Σ`, `P = [X, L_Σ Y]Σ` and `F = [X + U, L_Σ(Y + U)]�
 * `AlgebraIteration.exists_iterCode`, `exists_feedbackCode`: **the two squares of Theorem 39.2**,
   with total maps of names over `(−)‡ : E → P` and `Tr^U_+ : F → P`.
 * `iterCode_evaluation`, `feedbackCode_evaluation`: evaluation of either square is an equality of
-  partial maps, with their classified extents. `iterCode_returns`, `feedbackCode_returns` identify
-  the semidecidable witnesses.
+  partial maps, with their classified extents. `iterCode_returns`, `value_of_entry`, `value_cases`
+  identify the semidecidable witnesses.
 * `denotes_iterateWith`, `denotes_traceWith`: parameters and their substitution.
   `code_agree_on_refinement`, `exists_refined_code`: common refinements of the covers.
 * `FiniteReturns.iterateFamily_adequate`, `pathMap_adequate`, `traceMap_adequate`: **the finite

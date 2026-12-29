@@ -26,8 +26,9 @@ posets (`OmegaCat.IsDisjointSum.isColimit`).
 * **Coproducts of algebras.** The sum of two algebras is the sum of the underlying posets with
   structure map `[ι a, ι b]` on `JΣ A + JΣ B` (`Admitted.sumAlgebra`). It is a coproduct in `AΣ`
   (`Admitted.sumAlgebraIsColimit`), the empty poset carries the initial algebra
-  (`Admitted.emptyAlgebraIsInitial`), and the forgetful functor to internal posets creates both
-  (`Admitted.createsBinaryCoproducts`, `Admitted.createsInitial`).
+  (`Admitted.emptyAlgebraIsInitial`), and the forgetful functor to internal preorders creates both
+  (`Admitted.createsBinaryCoproducts`, `Admitted.createsInitial`). PosetSums restricts the lemma to
+  internal posets.
 -/
 
 noncomputable section
@@ -819,15 +820,17 @@ theorem preservesInitial :
         (isInitialOfDegenerate (obj_degenerate (empty_degenerate ρ))))
   exact preservesColimitsOfShape_pempty_of_preservesInitial _
 
-/-- **The forgetful functor `AΣ → Pos(E)` creates binary coproducts.** -/
+/-- **The forgetful functor from `AΣ` to internal preorders creates binary coproducts.** For the
+functor to internal posets see `Admitted.posCreatesBinaryCoproducts`. -/
 @[instance_reducible] def createsBinaryCoproducts :
     CreatesColimitsOfShape (Discrete WalkingPair) (monad ρ σ).forget :=
   have := preservesBinaryCoproducts (ρ := ρ) hb
   Monad.forgetCreatesColimitsOfShape
 
 variable (ρ σ) in
-/-- **The forgetful functor `AΣ → Pos(E)` creates the initial object.** -/
-@[instance_reducible] def createsInitial : CreatesColimitsOfShape (Discrete PEmpty.{1}) (monad ρ σ).forget :=
+/-- **The forgetful functor from `AΣ` to internal preorders creates the initial object.** -/
+@[instance_reducible] def createsInitial :
+    CreatesColimitsOfShape (Discrete PEmpty.{1}) (monad ρ σ).forget :=
   have := preservesInitial (ρ := ρ) (σ := σ)
   Monad.forgetCreatesColimitsOfShape
 

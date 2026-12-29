@@ -88,7 +88,8 @@ theorem adjoint_section (D : Algebra ρ) {f : D.A ⟶ obj D.A} (h : IsAdjoint f 
     (by rw [split]; exact D.A.refl x)
   have ha := D.a.map_rel hf
   rw [split] at ha
-  simpa only [OmegaFunctor.comp, ofArrow, OmegaFunctor.id, Category.comp_id, Category.assoc] using ha
+  simpa only [OmegaFunctor.comp, ofArrow, OmegaFunctor.id, Category.comp_id, Category.assoc]
+    using ha
 
 theorem adjoint_matrix (D : Algebra ρ) {f : D.A ⟶ obj D.A}
     (h : IsAdjoint f D.a) : kleisliMatrix f = wayBelow D := by

@@ -374,7 +374,8 @@ def semidecidableOfHom {P : OmegaCat ρ} (v : P ⟶ SemidecidableUpper.sigma ρ 
     have h' := (OmegaCat.induced_relates _ _ _ _).mp (v.map_rel h)
     simpa only [lift_fst_assoc, Category.assoc] using h')
 
-theorem holds_semidecidableOfHom {P : OmegaCat ρ} (v : P ⟶ SemidecidableUpper.sigma ρ σ) (p : Γ ⟶ P.carrier) :
+theorem holds_semidecidableOfHom {P : OmegaCat ρ} (v : P ⟶ SemidecidableUpper.sigma ρ σ)
+    (p : Γ ⟶ P.carrier) :
     Truth.Holds ρ (SemidecidableUpper.value σ (toUnit Γ ≫ semidecidableOfHom v) p) ↔
       Truth.Holds ρ (p ≫ v.arrow ≫ σ.arrow) := by
   rw [semidecidableOfHom, SemidecidableUpper.value_encode, Category.assoc, lift_fst_assoc]
@@ -384,7 +385,8 @@ restriction along `η`. -/
 theorem observationRestrict_free_surjective (hD : IsDominance ρ σ) (P : OmegaCat ρ) :
     Function.Surjective (observationRestrict hD ((semanticFree ρ σ).obj P)) := by
   intro ψ
-  obtain ⟨v, hv⟩ : ∃ v : P ⟶ SemidecidableUpper.sigma ρ σ, v = (effectivePointAdj hD).unit.app P ≫ ψ.f :=
+  obtain ⟨v, hv⟩ : ∃ v : P ⟶ SemidecidableUpper.sigma ρ σ, v =
+    (effectivePointAdj hD).unit.app P ≫ ψ.f :=
     ⟨_, rfl⟩
   have hW : ((semanticFree ρ σ).obj P).A.obs.Factors
       (semidecidableOfHom v ≫ SemidecidableUpper.toUpper σ P ≫ Upper.dagger P) := by

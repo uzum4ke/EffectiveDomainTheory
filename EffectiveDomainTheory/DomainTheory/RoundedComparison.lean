@@ -100,7 +100,8 @@ def roundedKleisliEquiv (hD : IsDominance ρ σ) (hR : R.IsEffective σ) (hS : S
   toFun m := ⟨m.1 ≫ (Admitted.submonad ρ σ).incl S.B, (isRoundedJ_iff hD hR hS m.1).mp m.2,
     (admitted_iff_classified hD hS ((isRoundedJ_iff hD hR hS m.1).mp m.2)).mp
       (Subobject.factors_comp_arrow m.1.arrow)⟩
-  invFun m := ⟨(Admitted.submonad ρ σ).corestrict m.1 ((admitted_iff_classified hD hS m.2.1).mpr m.2.2),
+  invFun m := ⟨(Admitted.submonad ρ σ).corestrict m.1
+    ((admitted_iff_classified hD hS m.2.1).mpr m.2.2),
     (isRoundedJ_iff hD hR hS _).mpr (by rw [IdealSubmonad.corestrict_incl]; exact m.2.1)⟩
   left_inv m := Subtype.ext ((Admitted.submonad ρ σ).hom_ext (IdealSubmonad.corestrict_incl _ _ _))
   right_inv m := Subtype.ext (IdealSubmonad.corestrict_incl _ _ _)

@@ -34,7 +34,8 @@ abbrev Pairs (F : Subobject (P.carrier ⊗ J))
   Family.Holds (pairMatrix P F) j U
 
 private abbrev upperMatrix : Subobject ((Upper.obj P).carrier ⊗ P.carrier) :=
-  pull (lift (snd (Upper.obj P).carrier P.carrier) (fst (Upper.obj P).carrier P.carrier)) (Upper.family P)
+  pull (lift (snd (Upper.obj P).carrier P.carrier) (fst (Upper.obj P).carrier P.carrier))
+    (Upper.family P)
 
 private theorem upperMatrix_holds (U : Γ ⟶ (Upper.obj P).carrier) (p : Γ ⟶ P.carrier) :
     (upperMatrix P).Factors (lift U p) ↔ Upper.Mem P p U := by

@@ -6,7 +6,7 @@ import EffectiveDomainTheory.PartialFunctions.Guarded.StagedIdeals
 * **Lifting a monad along a faithful functor** (`MonadLift`). The laws of the lifted monad are those
   of the given one.
 * The monad structure of `J` over `N × X` commutes with the restrictions `J(r_{mn})`
-  (`InverseDiagram.idealRes_map`, `InverseDiagram.idealRes_unit`, `InverseDiagram.idealRes_mult`):
+  (`InverseDiagram.idealRes_map`, `InverseDiagram.idealRes_unit`, `InverseDiagram.idealRes_multOf`):
   this is naturality of the unit and the multiplication.
 * **`J^st` is a monad** on diagrams of internal posets (`InverseDiagram.stagedMonad`), formed
   stagewise from `J`.

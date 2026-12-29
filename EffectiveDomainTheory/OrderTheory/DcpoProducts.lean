@@ -195,7 +195,8 @@ theorem projected_pair (D E : Algebra ρ)
 
 private abbrev productParameters (P Q : OmegaCat ρ) := (obj P).carrier ⊗ (obj Q).carrier
 
-private def productWeight (P Q : OmegaCat ρ) : Subobject ((P.product Q).carrier ⊗ productParameters P Q) :=
+private def productWeight (P Q : OmegaCat ρ) :
+    Subobject ((P.product Q).carrier ⊗ productParameters P Q) :=
   let x := fst (P.product Q).carrier (productParameters P Q)
   let j := snd (P.product Q).carrier (productParameters P Q)
   pull (lift (x ≫ fst P.carrier Q.carrier) (j ≫ fst (obj P).carrier (obj Q).carrier)) (family P) ⊓
@@ -205,9 +206,11 @@ private theorem productWeight_holds (P Q : OmegaCat ρ)
     (p : Γ ⟶ (P.product Q).carrier) (j : Γ ⟶ productParameters P Q) :
     Family.Holds (productWeight P Q) p j ↔
       Mem P (p ≫ fst _ _) (j ≫ fst _ _) ∧ Mem Q (p ≫ snd _ _) (j ≫ snd _ _) := by
-  simp only [Family.Holds, productWeight, holds_inf, holds_pull, comp_lift, lift_fst_assoc, lift_snd_assoc]
+  simp only [Family.Holds, productWeight, holds_inf, holds_pull, comp_lift, lift_fst_assoc,
+    lift_snd_assoc]
 
-private theorem productWeight_ideal (P Q : OmegaCat ρ) : IsIdeal (P.product Q) (productWeight P Q) where
+private theorem productWeight_ideal (P Q : OmegaCat ρ) :
+    IsIdeal (P.product Q) (productWeight P Q) where
   lower := by
     intro T j a b hab hb
     have h := (OmegaCat.product_relates ..).mp hab

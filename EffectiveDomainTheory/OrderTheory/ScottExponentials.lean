@@ -67,7 +67,8 @@ def eval (D E : Algebra ρ) : productDcpo (functionDcpo D E) D ⟶ E where
     · intro h U e x hx
       apply (pointwiseValue_le ..).mpr
       intro V d g hg
-      have hJ : Mem D.A (d ≫ x) (((d ≫ e) ≫ I) ≫ (completionFunctor.map (F.A.second D.A)).arrow) := by
+      have hJ : Mem D.A (d ≫ x)
+        (((d ≫ e) ≫ I) ≫ (completionFunctor.map (F.A.second D.A)).arrow) := by
         simpa only [J, Category.assoc] using mem_reindex D.A hx d
       have hK : Mem F.A g (((d ≫ e) ≫ I) ≫ (completionFunctor.map (F.A.first D.A)).arrow) := by
         change Mem (functionObject D E) g _
@@ -106,7 +107,8 @@ private theorem productMap_le {B D E : Algebra ρ} (h : productDcpo B D ⟶ E)
 private theorem principal_sup (D : Algebra ρ) (x : Γ ⟶ D.A.carrier) :
     (x ≫ (yoneda D.A).arrow) ≫ D.a.arrow = x := by
   have hu := congrArg (fun f : D.A ⟶ D.A => x ≫ f.arrow) D.unit
-  simpa only [OmegaFunctor.arrow_comp, OmegaFunctor.arrow_id, Category.comp_id, Category.assoc] using hu
+  simpa only [OmegaFunctor.arrow_comp, OmegaFunctor.arrow_id, Category.comp_id, Category.assoc]
+    using hu
 
 private theorem productMap_right_le {B D E : Algebra ρ} (h : productDcpo B D ⟶ E)
     (b : Γ ⟶ B.A.carrier) (J : Γ ⟶ (obj D.A).carrier) (z : Γ ⟶ E.A.carrier) :
@@ -178,7 +180,8 @@ private theorem curryMonotone_scott {B D E : Algebra ρ} (h : productDcpo B D �
     (locus D E).Factors (curryMonotone h) := by
   apply (locus_holds ..).mpr
   intro T b J
-  have hl : lift J (b ≫ curryMonotone h) ≫ evaluateSup D E = lift b (J ≫ D.a.arrow) ≫ h.f.arrow := by
+  have hl : lift J (b ≫ curryMonotone h) ≫ evaluateSup D E =
+    lift b (J ≫ D.a.arrow) ≫ h.f.arrow := by
     simp only [evaluateSup, OmegaCat.comp_evalAt, Category.assoc, lift_fst_assoc, lift_snd_assoc]
     exact eval_curryMonotone ..
   have hle (z : T ⟶ E.A.carrier) :
@@ -275,14 +278,17 @@ private theorem function_hom_ext {B D E : Algebra ρ} {f g : B ⟶ functionDcpo 
     rw [h]
     exact E.A.refl _
 
-@[simp] theorem uncurry_curry {B D E : Algebra ρ} (h : productDcpo B D ⟶ E) : uncurry (curry h) = h := by
+@[simp] theorem uncurry_curry {B D E : Algebra ρ} (h : productDcpo B D ⟶ E) :
+    uncurry (curry h) = h := by
   apply Monad.Algebra.Hom.ext
   apply OmegaFunctor.ext
-  have hh := (value_uncurry (curry h) (fst B.A.carrier D.A.carrier) (snd B.A.carrier D.A.carrier)).trans
+  have hh := (value_uncurry (curry h) (fst B.A.carrier D.A.carrier)
+    (snd B.A.carrier D.A.carrier)).trans
     (value_curry h (fst _ _) (snd _ _))
   simpa only [lift_fst_snd, Category.id_comp] using hh
 
-@[simp] theorem curry_uncurry {B D E : Algebra ρ} (g : B ⟶ functionDcpo D E) : curry (uncurry g) = g := by
+@[simp] theorem curry_uncurry {B D E : Algebra ρ} (g : B ⟶ functionDcpo D E) :
+    curry (uncurry g) = g := by
   apply function_hom_ext
   intro T b x
   rw [value_curry, value_uncurry]

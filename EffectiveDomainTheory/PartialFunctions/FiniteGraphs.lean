@@ -21,7 +21,7 @@ order is `Σ`-classified. Here the same object is described directly:
   its inclusion order is decidable (`FinitePower.isDecidable_matrix`).
 * Graphs are built from codes (`FiniteGraph.ofCode`): the empty graph
   (`FiniteGraph.empty`), singleton graphs (`FiniteGraph.single`), and the union of two
-  graphs below a common functional relation (`FiniteGraph.union`). The union of finite
+  graphs below a common functional relation (`FiniteGraph.unionBelow`). The union of finite
   subsets is finite (`FinitePower.union_finite`).
 -/
 

@@ -1,5 +1,6 @@
 import EffectiveDomainTheory.MainTheorems.TheoremA
 import EffectiveDomainTheory.DomainTheory.PosetCompletion
+import EffectiveDomainTheory.DomainTheory.PosetLifting
 import EffectiveDomainTheory.Semidecidability.RelativeNative
 
 /-!
@@ -139,6 +140,11 @@ structure Partiality : Prop where
     ∀ X : AΣ, ((algebraMonad hDₑ L).obj X).a = l.app.app X.A ≫ (Partial.monad hDₑ L).map X.a ∧
       ((algebraMonad hDₑ L).η.app X).f = (Partial.monad hDₑ L).η.app X.A ∧
       ((algebraMonad hDₑ L).μ.app X).f = (Partial.monad hDₑ L).μ.app X.A
+  /-- The law is between the monads `J` and `L` on the category `Pos(Eff)` of internal posets: it
+  has the components of the law above. -/
+  distributive_posets :
+    ∃ l : MonadDistributiveLaw (Admitted.submonad ρₑ σₑ).posMonad (Partial.posMonad hDₑ L),
+      ∀ P : IdealSubmonad.Pos ρₑ, (l.app.app P).hom = (Partial.distributiveLaw hDₑ L).app.app P.obj
 
 /-- **Theorem A(4), iteration and finite return, in `Eff`.** For a loop `f : X → L(Y + X)` of
 algebras, `equationArrow f` is its underlying partial map, and `ReturnsIn L 𝒩 f n x y` says that
@@ -237,6 +243,7 @@ theorem partiality_eff : Partiality L where
   classifies {_ Y} := ⟨fun m _ v h => (L Y).universal m v h,
     fun f => admissible_pullback ρₑ σₑ f (L Y).admissible⟩
   distributive := ⟨Partial.distributiveLaw hDₑ L, rfl, rfl, fun _ => ⟨rfl, rfl, rfl⟩⟩
+  distributive_posets := ⟨Partial.posDistributiveLaw hDₑ L, fun _ => rfl⟩
 
 theorem iteration_eff [HasFiniteCoproducts AΣ] : Iteration L where
   elgot := ⟨AlgebraIteration.completeElgot L hDₑ hbₑ hNₑ, fun _ => rfl⟩

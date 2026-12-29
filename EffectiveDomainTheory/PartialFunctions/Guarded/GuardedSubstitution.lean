@@ -297,7 +297,8 @@ theorem traceMap_uniform (e : coprod.map r s ≫ h =
 /-- **Substitution in `Res(GExec_U(h))`.** -/
 theorem eventualResult_exec_uniform (e : coprod.map r s ≫ h =
       h' ≫ (liftingFunctor hD L).map (coprod.map (𝟙 Y) s)) :
-    r ≫ (execFamily 𝒩 hD hb h).eventualResult L hN = (execFamily 𝒩 hD hb h').eventualResult L hN := by
+    r ≫ (execFamily 𝒩 hD hb h).eventualResult L hN =
+      (execFamily 𝒩 hD hb h').eventualResult L hN := by
   rw [eventualResult_exec, eventualResult_exec, traceMap_uniform 𝒩 hD hb hN e]
 
 end Feedback
@@ -393,7 +394,8 @@ theorem eventualResult_exec_parameter :
 def traceFamily : Γ ⊗ X ⟶ (L Y).obj := traceMap hD hb hN (feedbackParametrized hD g)
 
 /-- (34.12) for families. -/
-theorem eventualResult_traceFamily : (execFamily 𝒩 hD hb (feedbackParametrized hD g)).eventualResult L hN =
+theorem eventualResult_traceFamily :
+    (execFamily 𝒩 hD hb (feedbackParametrized hD g)).eventualResult L hN =
     traceFamily 𝒩 hD hb g hN := eventualResult_exec 𝒩 hD hb hN _
 
 /-- **Feedback commutes with parameter substitution.** -/

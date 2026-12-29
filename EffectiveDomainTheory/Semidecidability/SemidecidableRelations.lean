@@ -24,9 +24,11 @@ variable {P Q T U X Y Z W : C}
 The square identifies the two projections of the common witness context. -/
 theorem semidecidableExists_interchange (D : IsDominance ρ σ)
     {a : U ⟶ X} {b : U ⟶ Y} {p : X ⟶ Z} {q : Y ⟶ Z}
-    (sq : IsPullback a b p q) (ha : PreservesSemidecidable ρ σ a) (hb : PreservesSemidecidable ρ σ b)
+    (sq : IsPullback a b p q) (ha : PreservesSemidecidable ρ σ a)
+    (hb : PreservesSemidecidable ρ σ b)
     (hp : PreservesSemidecidable ρ σ p) (hq : PreservesSemidecidable ρ σ q)
-    (R : SemidecidablePredicate ρ σ X) (S : SemidecidablePredicate ρ σ U) (T : SemidecidablePredicate ρ σ Y) :
+    (R : SemidecidablePredicate ρ σ X) (S : SemidecidablePredicate ρ σ U)
+    (T : SemidecidablePredicate ρ σ Y) :
     semidecidableExists p hp (semidecidableInf D R
       (semidecidableExists a ha (semidecidableInf D S (semidecidablePullback b T)))) =
     semidecidableExists q hq (semidecidableInf D
@@ -130,7 +132,8 @@ theorem semidecidableCompose_assoc (D : IsDominance ρ σ)
   have ha := (hZ.projection (Y ⊗ W)) sqY
   have hl : semidecidableCompose D hY R (semidecidableCompose D hZ S T) =
       semidecidableExists p (hY E)
-        (semidecidableInf D r (semidecidableExists a ha (semidecidableInf D s (semidecidablePullback b t)))) := by
+        (semidecidableInf D r
+          (semidecidableExists a ha (semidecidableInf D s (semidecidablePullback b t)))) := by
     apply Subtype.ext
     change (Subobject.«exists» p).obj (r.val ⊓ (Subobject.pullback gY).obj
       ((Subobject.«exists» _).obj ((Subobject.pullback _).obj S.val ⊓
@@ -141,7 +144,8 @@ theorem semidecidableCompose_assoc (D : IsDominance ρ σ)
     rfl
   have hr : semidecidableCompose D hZ (semidecidableCompose D hY R S) T =
       semidecidableExists q (hZ E)
-        (semidecidableInf D (semidecidableExists b (hY B) (semidecidableInf D (semidecidablePullback a r) s)) t) := by
+        (semidecidableInf D (semidecidableExists b (hY B)
+          (semidecidableInf D (semidecidablePullback a r) s)) t) := by
     apply Subtype.ext
     change (Subobject.«exists» q).obj ((Subobject.pullback gZ).obj
       ((Subobject.«exists» _).obj ((Subobject.pullback _).obj R.val ⊓

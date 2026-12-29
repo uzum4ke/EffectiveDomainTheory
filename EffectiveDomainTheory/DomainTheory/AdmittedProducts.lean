@@ -358,7 +358,8 @@ private theorem comp_productIdeal {P Q : OmegaCat ρ} (e : Δ ⟶ Γ) (I : Γ �
     e ≫ lift I J ≫ Ideal.productIdeal P Q = lift (e ≫ I) (e ≫ J) ≫ Ideal.productIdeal P Q := by
   rw [← Category.assoc, comp_lift]
 
-private theorem partial_factors {P Q : OmegaCat ρ} (w : Γ ⟶ (SemidecidableUpper.obj σ (P.product Q)).carrier)
+private theorem partial_factors {P Q : OmegaCat ρ}
+    (w : Γ ⟶ (SemidecidableUpper.obj σ (P.product Q)).carrier)
     {J : Γ ⟶ (Ideal.obj Q).carrier} (hJ : (locus σ Q).Factors J) :
     σ.Factors (lift (sliceFst σ (snd P.carrier Γ ≫ w) (fst P.carrier Γ)) (snd P.carrier Γ ≫ J) ≫
       pairing σ Q) :=
@@ -389,7 +390,8 @@ theorem value_partialPairing {P Q : OmegaCat ρ}
     lift_fst]
 
 /-- Lemma 12.1: `χ_{I×J}(w) = χ_I(p ↦ χ_J(w(p, −)))`. -/
-theorem pairing_product {P Q : OmegaCat ρ} (w : Γ ⟶ (SemidecidableUpper.obj σ (P.product Q)).carrier)
+theorem pairing_product {P Q : OmegaCat ρ}
+    (w : Γ ⟶ (SemidecidableUpper.obj σ (P.product Q)).carrier)
     (I : Γ ⟶ (Ideal.obj P).carrier) {J : Γ ⟶ (Ideal.obj Q).carrier}
     (hJ : (locus σ Q).Factors J) :
     lift w (lift I J ≫ Ideal.productIdeal P Q) ≫ pairing σ (P.product Q) =
@@ -403,7 +405,8 @@ theorem pairing_product {P Q : OmegaCat ρ} (w : Γ ⟶ (SemidecidableUpper.obj 
     have hx' := hx
     refine ⟨S, k, hk, x ≫ fst _ _, by simpa only [Category.assoc] using hx'.1, ?_⟩
     rw [← Category.assoc, value_partialPairing, holds_pairing]
-    refine Locally.here ⟨x ≫ snd _ _, by simpa only [Category.id_comp, Category.assoc] using hx'.2, ?_⟩
+    refine Locally.here ⟨x ≫ snd _ _, by simpa only [Category.id_comp, Category.assoc]
+      using hx'.2, ?_⟩
     rw [value_sliceFst]
     simpa only [Category.id_comp, lift_comp_fst_snd, Category.assoc] using hw
   · rintro ⟨S, k, hk, p, hp, hv⟩

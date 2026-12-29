@@ -25,7 +25,7 @@ neither dominance nor overtness of `N` is assumed.
 * `IsRosolini.overt_initial`, `IsRosolini.overt_sum`, `IsRosolini.overt_fin`: the clauses of
   **Lemma 6.1** that need `⊥` and binary joins in `Σ`: `∅` and binary sums of overt objects
   are overt, and so is every finite discrete object `1 + ⋯ + 1`.
-* `Relative.semidecidable_inf`, `Relative.semidecidable_sup`, `Relative.semidecidable_bot`,
+* `Relative.semidecidable_inf`, `Relative.semidecidable_sup`, `Relative.semidecidable_falsum`,
   `Relative.rosolini_lattice`: the case `E = RT(B, A)`, for its realizability `Σ`.
 -/
 

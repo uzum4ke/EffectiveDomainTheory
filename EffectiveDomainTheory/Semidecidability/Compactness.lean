@@ -142,7 +142,8 @@ def semidecidableForall (f : X ⟶ Y) (h : PreservesSemidecidableForall ρ σ f)
 theorem semidecidableForall_substitute {a : U ⟶ X} {b : U ⟶ V} {f : X ⟶ Y} {g : V ⟶ Y}
     (sq : IsPullback a b f g) (hf : PreservesSemidecidableForall ρ σ f)
     (hb : PreservesSemidecidableForall ρ σ b) (P : SemidecidablePredicate ρ σ X) :
-    semidecidablePullback g (semidecidableForall f hf P) = semidecidableForall b hb (semidecidablePullback a P) :=
+    semidecidablePullback g (semidecidableForall f hf P) =
+      semidecidableForall b hb (semidecidablePullback a P) :=
   Subtype.ext (forallAlong_substitute ρ sq P.val)
 
 theorem PreservesSemidecidableForall.comp {f : X ⟶ Y} {g : Y ⟶ Z}
@@ -155,10 +156,12 @@ theorem PreservesSemidecidableForall.comp {f : X ⟶ Y} {g : Y ⟶ Z}
 /-- Fubini for the restricted universal quantifier. -/
 theorem semidecidableForall_fubini (f : X ⟶ Y) (g : Y ⟶ Z) (hf : PreservesSemidecidableForall ρ σ f)
     (hg : PreservesSemidecidableForall ρ σ g) (P : SemidecidablePredicate ρ σ X) :
-    semidecidableForall (f ≫ g) (hf.comp hg) P = semidecidableForall g hg (semidecidableForall f hf P) :=
+    semidecidableForall (f ≫ g) (hf.comp hg) P =
+      semidecidableForall g hg (semidecidableForall f hf P) :=
   Subtype.ext (forallAlong_comp f g P.val)
 
-theorem preservesSemidecidableForall_iso (f : X ⟶ Y) [IsIso f] : PreservesSemidecidableForall ρ σ f :=
+theorem preservesSemidecidableForall_iso (f : X ⟶ Y) [IsIso f] :
+    PreservesSemidecidableForall ρ σ f :=
   fun P hP => by
     rw [forallAlong_iso]
     exact admissible_pullback ρ σ (inv f) hP

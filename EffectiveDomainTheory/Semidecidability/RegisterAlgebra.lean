@@ -14,17 +14,18 @@ universal register interpreter.
   applies the first result to the second (`Registers.eval_apply`). The writer `w` is primitive
   recursive (`Registers.primrec_apply`). `Registers.applyTo o a` is the code for `b ↦ w(a, b)`: it
   inserts `a` in the program of `w`. These are produced by the specialization compiler
-  `Registers.spec`, which prefixes instructions loading the literal parameters. No simulation is run.
+  `Registers.spec`, which prefixes instructions loading the literal parameters. No simulation is
+  run.
 * **The algebra** (Definition 4.1). `Registers.algebra o` has application `φ_e` (`algebra_app`), so
-  Kleene equality includes definedness. `k` and `s` are indices of the two writers (`app_k`, `app_s`).
-  With no oracle it is `K₁` (`Registers.kleene`).
+  Kleene equality includes definedness. `k` and `s` are indices of the two writers (`app_k`,
+  `app_s`). With no oracle it is `K₁` (`Registers.kleene`).
 * **Its programs.** `Registers.presents`: every partial recursive function has an index, and
   application is partial recursive. Hence the algebra is numerical (`Registers.isNumerical`) and it
   realizes its own register syntax (`Registers.registerRealization_self`).
 * **The effective topos.** `Registers.fromNative` and `Registers.toNative` translate indices between
-  this numbering and the one of the Turing-machine algebra on which `Eff` is built. They preserve the
-  complete partial function, including divergence. So the assemblies are the same, with the same names
-  and the same tracked maps (`Registers.assemblyEquivalence`), and
+  this numbering and the one of the Turing-machine algebra on which `Eff` is built. They preserve
+  the complete partial function, including divergence. So the assemblies are the same, with the same
+  names and the same tracked maps (`Registers.assemblyEquivalence`), and
   `Registers.effEquivalence : Eff ≌ RT(K₁, K₁)` for the register numbering extends that equivalence
   (`Registers.effEquivalence_embedding`).
 -/
@@ -186,7 +187,8 @@ theorem registerRealization_self : Relative.RegisterRealization (algebra o).abso
 
 /-! ## Comparison with the algebra on which `Eff` is built -/
 
-/-- A register index for each index of the Turing-machine algebra, with the same partial function. -/
+/-- A register index for each index of the Turing-machine algebra, with the same partial
+function. -/
 def fromNative : ApplicationTranslation TuringMachine.nativeAlgebra kleene where
   index e := spec none NativeComparison.registerRealization.simulate.choose e
   app_spec e n := by
@@ -227,7 +229,8 @@ theorem exists_toNative : ∃ b : ℕ, ∀ e n : ℕ,
       rw [hu']
       exact Part.mem_some m⟩
 
-/-- An index of the Turing-machine algebra for each register code, with the same partial function. -/
+/-- An index of the Turing-machine algebra for each register code, with the same partial
+function. -/
 def toNative : ApplicationTranslation kleene TuringMachine.nativeAlgebra where
   index e := TuringMachine.nativeAlgebra.curryPairAt exists_toNative.choose e
   app_spec e n := by

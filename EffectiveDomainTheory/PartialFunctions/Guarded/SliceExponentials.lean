@@ -22,7 +22,7 @@ in `E` construct these families uniformly.
   restricts the parameter to each earlier stage (`InverseDiagram.Slice.curry`); they are inverse
   (`InverseDiagram.Slice.curry_ev`, `InverseDiagram.Slice.eq_curry`);
 * **local cartesian closure**: in every slice, `A ×_D −` is left adjoint to the exponential
-  (`InverseDiagram.Slice.expAdj`, `InverseDiagram.Slice.isLeftAdjoint`).
+  (`InverseDiagram.Slice.expAdj`, `InverseDiagram.Slice.locallyCartesianClosed`).
 -/
 
 noncomputable section

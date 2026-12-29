@@ -185,7 +185,8 @@ variable {Ω : C} (σ : Subobject Ω)
 pullback of `i : Σ ↪ Ω` along `q`. -/
 abbrev semidecidableDomain (q : F ⟶ Ω) : Subobject F := domain σ.arrow q
 
-theorem semidecidableDomain_eq (q : F ⟶ Ω) : semidecidableDomain σ q = (Subobject.pullback q).obj σ := by
+theorem semidecidableDomain_eq (q : F ⟶ Ω) :
+    semidecidableDomain σ q = (Subobject.pullback q).obj σ := by
   change (Subobject.pullback q).obj (Subobject.mk σ.arrow) = _
   rw [Subobject.mk_arrow]
 

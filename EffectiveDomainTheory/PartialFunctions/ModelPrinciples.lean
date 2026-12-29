@@ -24,7 +24,8 @@ numerals object `N` and a class `Σ ⊆ Ω`.
 * `ModelPrinciples.stable`: the members of `Σ` are `¬¬`-stable.
 * `ModelPrinciples.exists_decidable_family`: a `Σ`-family indexed by `N` is locally
   `∃k. D(k, n)` for one decidable family `D`.
-* `ModelPrinciples.exists_index`: every `Σ`-subset of `N` in a context is locally enumerated.
+* `ModelPrinciples.exists_universal`: there is a `Σ`-family `U` on `N × N` such that every
+  `Σ`-subset of `N` in a context is locally `{n | U(n, e)}` for some index `e`.
 * `ModelPrinciples.degenerate_of_complements`: **not every member of `Σ` has a complement in
   `Σ`**, by the diagonal `{n | n ∈ Wₙ}`.
 -/

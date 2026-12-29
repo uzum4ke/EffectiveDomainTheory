@@ -16,9 +16,10 @@ All constructions are in a nondegenerate algebra, where the stream object is mod
   through the modest stream object and its value to the modest support assembly `P_τ`, both by
   Lemma 4.6. `ChoiceFree.ExtPartialMap.toPartial_surjective`: every internal partial map
   `X_ρ ⇀ X_τ` is represented by an external partial map whose tracker searches for a first hit.
-  Hence internalization is full (`ChoiceFree.realize_full`). With the PER presentation of a
-  modest assembly by unique-value comprehension (`ChoiceFree.modest_iso_perAssembly`), it is an
-  equivalence onto the modest objects (`ChoiceFree.isEquivalence_realizeModest`).
+  Hence internalization is full (`ChoiceFree.ExternalPartial.realize_full`). With the PER
+  presentation of a modest assembly by unique-value comprehension
+  (`ChoiceFree.modest_iso_perAssembly`), it is an equivalence onto the modest objects
+  (`ChoiceFree.ExternalPartial.isEquivalence_realizeModest`).
 * **Proposition 27.2** (Exact implementation with modest target names). For partitioned names `C`,
   a semidecidable `S ≤ C` and a modest cover `r : D ↠ Y`, `ChoiceFree.exists_exactImplementation`
   gives a stream `θ` with `streamClassifier θ = S` and a map `w` on `Hit θ` tracked by

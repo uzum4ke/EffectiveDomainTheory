@@ -15,8 +15,8 @@ results for those trees in `RT(B, A)`, with the Rosolini dominance and its lifti
 * `eval_bind_eff`: **(40.3)** as an equality of partial results: equal extents, and equal values
   on them.
 * `interp_square_eff`: **(40.4)**, `L q ∘ α_C = α_X ∘ Syn(L q)` for an exact implementation.
-* `invariance_under_refinement_eff`: **Theorem 40.7**. Two exact implementations over projective presentations
-  have a common refinement whose composite covers. On it, (40.5) holds for every
+* `invariance_under_refinement_eff`: **Theorem 40.7**. Two exact implementations over projective
+  presentations have a common refinement whose composite covers. On it, (40.5) holds for every
   partial-value environment.
 -/
 
@@ -85,7 +85,8 @@ theorem interp_square_eff {𝒞 𝒳 : PartialSemantics L G (fun i => Names.{u, 
 presentations of the same signature and literal symbols have a common refinement whose composite
 `q̄` covers. For every partial-value environment `v : V → L P` the three evaluations agree,
 domains included: `L q eval^C_{L p v} = eval^X_{L q̄ v} = L q' eval^{C'}_{L p' v}` (40.5). -/
-theorem invariance_under_refinement_eff (𝒳 𝒞 𝒞' : PartialSemantics L G (fun i => Names.{u, v} p (P i)))
+theorem invariance_under_refinement_eff
+    (𝒳 𝒞 𝒞' : PartialSemantics L G (fun i => Names.{u, v} p (P i)))
     (q : ∀ s, 𝒞.X s ⟶ 𝒳.X s) (q' : ∀ s, 𝒞'.X s ⟶ 𝒳.X s) [∀ s, IsRegularEpi (q s)]
     [∀ s, IsRegularEpi (q' s)] (hq : Implements rosoliniDominance 𝒞 𝒳 q)
     (hq' : Implements rosoliniDominance 𝒞' 𝒳 q') :

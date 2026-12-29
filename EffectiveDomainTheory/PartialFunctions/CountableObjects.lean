@@ -16,7 +16,7 @@ non-dummy values have image exactly `I`. This is a property of `I`, not a select
   `NumeralObject.IsCountable`: the object `B` is countable. All are stable under substitution.
 * `NumeralObject.isCountable_of_cover`: an object enumerated by `N ↠ B` is countable; a countable
   object with a point is enumerated without dummy values, in a context which covers the terminal
-  object (`NumeralObject.exists_enumeration`).
+  object (`NumeralObject.IsCountable.exists_enumeration`).
 * `NumeralObject.Enumerates.admissible`: a countable family in an object with decidable equality is
   `Σ`-classified, by overtness of `N`.
 -/

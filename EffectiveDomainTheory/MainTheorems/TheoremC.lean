@@ -132,7 +132,8 @@ theorem theoremC_fibration :
         EffectiveDcpo (truthRepresentation.{u, v} (p := p)) (sigmaTruth.{u, v} p) ⥤
           RealizabilityObject.{u, max u v} p)},
       RegularProjective P.names → ∀ f : P.base ⟶ Q.base, ∃ φ : P ⟶ Q, φ.base = f) ∧
-    (∀ {X Y : TrackedApprox.{u, v} p} (f : TrackedApproximableRel X Y) (g : TrackedApproximableRel Y X),
+    (∀ {X Y : TrackedApprox.{u, v} p} (f : TrackedApproximableRel X Y)
+      (g : TrackedApproximableRel Y X),
       f.interpret ≫ g.interpret = @CategoryStruct.id (ApTrk.{u, v} p) _ X →
       g.interpret ≫ f.interpret = @CategoryStruct.id (ApTrk.{u, v} p) _ Y →
       Nonempty (Functor.Fiber (PresOver.proj (adPoints.{u, v} p)) (canonicalCover X).base ≌

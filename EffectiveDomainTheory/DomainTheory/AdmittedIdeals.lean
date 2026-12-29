@@ -247,7 +247,8 @@ open SemidecidableUpper
 variable (σ : Subobject Ω)
 
 /-- `χ_P : Idl P → Ω^{UΣ P}`, the curried pairing. -/
-def chi (P : OmegaCat ρ) : (Ideal.obj P).carrier ⟶ (ihom (SemidecidableUpper.obj σ P).carrier).obj Ω :=
+def chi (P : OmegaCat ρ) :
+    (Ideal.obj P).carrier ⟶ (ihom (SemidecidableUpper.obj σ P).carrier).obj Ω :=
   MonoidalClosed.curry (pairing σ P)
 
 /-- Definition 10.2: the Σ-admissible ideals, the pullback of `i^{UΣ P}` along `χ_P`. -/
@@ -259,7 +260,8 @@ in every context. -/
 theorem factors_iff (P : OmegaCat ρ) (I : Γ ⟶ (Ideal.obj P).carrier) :
     (locus σ P).Factors I ↔ ∀ ⦃T : C⦄ (e : T ⟶ Γ) (u : T ⟶ (SemidecidableUpper.obj σ P).carrier),
       σ.Factors (lift u (e ≫ I) ≫ pairing σ P) := by
-  have hw : lift (fst (SemidecidableUpper.obj σ P).carrier Γ) (snd (SemidecidableUpper.obj σ P).carrier Γ ≫ I) =
+  have hw : lift (fst (SemidecidableUpper.obj σ P).carrier Γ)
+    (snd (SemidecidableUpper.obj σ P).carrier Γ ≫ I) =
       (SemidecidableUpper.obj σ P).carrier ◁ I := by
     apply CartesianMonoidalCategory.hom_ext <;> simp
   rw [locus, holds_pull, Subobject.mk_factors_iff]
@@ -278,7 +280,8 @@ theorem factors_iff (P : OmegaCat ρ) (I : Γ ⟶ (Ideal.obj P).carrier) :
     rw [h']
     exact Subobject.factors_comp_arrow _
   · intro h
-    have h₀ := h (snd (SemidecidableUpper.obj σ P).carrier Γ) (fst (SemidecidableUpper.obj σ P).carrier Γ)
+    have h₀ := h (snd (SemidecidableUpper.obj σ P).carrier Γ)
+      (fst (SemidecidableUpper.obj σ P).carrier Γ)
     rw [hw] at h₀
     refine ⟨(MonoidalClosed.curry (σ.factorThru _ h₀) :
       Γ ⟶ (ihom (SemidecidableUpper.obj σ P).carrier).obj (σ : C)), ?_⟩
@@ -310,7 +313,8 @@ theorem pairing_principal (P : OmegaCat ρ) (u : Γ ⟶ (SemidecidableUpper.obj 
       (Ideal.mem_yoneda P (d ≫ p) (d ≫ p)).mpr (P.refl _)
 
 /-- `χ_{(J f) I}(v) = χ_I(v f)`. -/
-theorem pairing_lowerImage {P Q : OmegaCat ρ} (f : P ⟶ Q) (v : Γ ⟶ (SemidecidableUpper.obj σ Q).carrier)
+theorem pairing_lowerImage {P Q : OmegaCat ρ} (f : P ⟶ Q)
+    (v : Γ ⟶ (SemidecidableUpper.obj σ Q).carrier)
     (I : Γ ⟶ (Ideal.obj P).carrier) :
     lift v (I ≫ (Ideal.completionFunctor.map f).arrow) ≫ pairing σ Q =
       lift (comap σ f v) I ≫ pairing σ P := by
@@ -362,7 +366,8 @@ theorem pairing_slice (P : OmegaCat ρ) {A : C}
       simpa only [Category.assoc] using hw
 
 /-- The generic admitted ideal pairs into `Σ`. -/
-private theorem generic_factors (P : OmegaCat ρ) (A : C) (u : A ⟶ (SemidecidableUpper.obj σ P).carrier) :
+private theorem generic_factors (P : OmegaCat ρ) (A : C)
+    (u : A ⟶ (SemidecidableUpper.obj σ P).carrier) :
     σ.Factors (lift (snd ((locus σ P) : C) A ≫ u) (fst ((locus σ P) : C) A ≫ (locus σ P).arrow) ≫
       pairing σ P) := by
   have h := (factors_iff σ P _).mp

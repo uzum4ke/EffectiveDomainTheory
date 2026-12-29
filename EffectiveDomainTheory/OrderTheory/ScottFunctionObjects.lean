@@ -112,7 +112,8 @@ abbrev codes (D E : Ideal.Algebra ρ) := (OmegaCat.functorLocus D.A E.A : C)
 def evaluation (D E : Ideal.Algebra ρ) :
     sliceTarget D.A (codes D E) ⟶ E.A :=
   OmegaFunctor.ofArrow
-    (OmegaCat.evalAt (fst D.A.carrier (codes D E)) (snd _ _ ≫ (OmegaCat.functorLocus D.A E.A).arrow))
+    (OmegaCat.evalAt (fst D.A.carrier (codes D E))
+      (snd _ _ ≫ (OmegaCat.functorLocus D.A E.A).arrow))
     (by
       intro T p q h
       have h' := (OmegaCat.product_relates ..).mp h
@@ -218,7 +219,8 @@ theorem supEvaluate_le (D E : Ideal.Algebra ρ)
     (I : Γ ⟶ (Ideal.obj D.A).carrier) (s : Γ ⟶ codes D E) (z : Γ ⟶ E.A.carrier) :
     E.A.relates (lift I s ≫ supEvaluate D E) z ↔
       ∀ ⦃T : C⦄ (e : T ⟶ Γ) (p : T ⟶ D.A.carrier), Ideal.Mem D.A p (e ≫ I) →
-        E.A.relates (OmegaCat.evalAt p (e ≫ s ≫ (OmegaCat.functorLocus D.A E.A).arrow)) (e ≫ z) := by
+        E.A.relates (OmegaCat.evalAt p (e ≫ s ≫ (OmegaCat.functorLocus D.A E.A).arrow))
+          (e ≫ z) := by
   rw [supEvaluate, ← Category.assoc (lift I s), Ideal.push_sup_le]
   constructor
   · intro h T e p hp
@@ -310,7 +312,8 @@ private theorem supCode_monotone (D E : Ideal.Algebra ρ) :
     (D.A.reindex e h)
   have hb := (pointwiseValue_le D E I y (lift I y ≫ pointwiseValue D E)).mp
     (E.A.refl _) e f hf
-  exact E.A.trans (by simpa only [Category.id_comp, valueAt, functionCode, Category.assoc] using hxy) hb
+  exact E.A.trans (by simpa only [Category.id_comp, valueAt, functionCode, Category.assoc]
+    using hxy) hb
 
 private def supMonotone (D E : Ideal.Algebra ρ) :
     (Ideal.obj (functionObject D E)).carrier ⟶ codes D E :=

@@ -285,7 +285,8 @@ theorem isOpen_basic {G : Subobject (R.rounded.carrier ⊗ Γ)}
       (Ideal.completionFunctor.map R.basic).arrow) := by
     simpa only [K, Category.assoc, completion_A] using hJ
   rw [Ideal.mem_lowerImage] at hJ'
-  exact hJ'.map fun W d ⟨b, hb, hJb⟩ => ⟨b, by simpa only [Mem, Category.assoc, incl_arrow] using hb,
+  exact hJ'.map fun W d ⟨b, hb, hJb⟩ =>
+    ⟨b, by simpa only [Mem, Category.assoc, incl_arrow] using hb,
     by simpa only [Category.assoc] using hG.upper _ _ _ hJb (Family.reindex d hGJ)⟩
 
 /-- Proposition 19.6: the trace of a Scott open is rounded. -/
@@ -553,7 +554,8 @@ def obsTraceIso :
     R.traceMap R.extensionMap ?_ ?_ ?_ ?_
   · have h := (R.factors_obs_iff _).mp (Subobject.factors_self (R.obs σ))
     exact (holds_inf ..).mpr ⟨R.roundedLocus_traceMap ((Upper.factors_scottLocus _).mpr h.1), h.2⟩
-  · have h := (holds_inf ..).mp (Subobject.factors_self (R.roundedLocus ⊓ SemidecidableUpper.uppers σ R.B))
+  · have h := (holds_inf ..).mp
+      (Subobject.factors_self (R.roundedLocus ⊓ SemidecidableUpper.uppers σ R.B))
     refine (R.factors_obs_iff _).mpr ⟨(Upper.factors_scottLocus _).mp
       (R.scottLocus_extensionMap _), ?_⟩
     rw [Category.assoc, R.extensionMap_traceMap_apply h.1]
@@ -561,7 +563,8 @@ def obsTraceIso :
   · have h := (R.factors_obs_iff _).mp (Subobject.factors_self (R.obs σ))
     exact R.traceMap_extensionMap ((Upper.factors_scottLocus _).mpr h.1)
   · exact R.extensionMap_traceMap_apply
-      ((holds_inf ..).mp (Subobject.factors_self (R.roundedLocus ⊓ SemidecidableUpper.uppers σ R.B))).1
+      ((holds_inf ..).mp (Subobject.factors_self
+        (R.roundedLocus ⊓ SemidecidableUpper.uppers σ R.B))).1
 
 /-- The proof of Lemma 19.8: `O_r` is an observation structure. Trace preserves constants,
 finite meets, and unions of overt families, and `Σ`-valued predicates are closed under them. -/

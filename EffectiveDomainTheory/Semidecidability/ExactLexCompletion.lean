@@ -396,7 +396,10 @@ def ofCover {P R : 𝒜} {Z : E} (q : y.obj P ⟶ Z) (r : y.obj R ⟶ pullback q
     fst := y.preimage (r ≫ pullback.fst q q)
     snd := y.preimage (r ≫ pullback.snd q q)
     refl := lifts _ _ rfl
-    symm := lifts _ _ (by have h := eq (𝟙 R); rw [Category.id_comp, Category.id_comp] at h; exact h.symm)
+    symm := lifts _ _ (by
+      have h := eq (𝟙 R)
+      rw [Category.id_comp, Category.id_comp] at h
+      exact h.symm)
     trans := fun T a b h => lifts _ _ ((eq a).trans ((congrArg (y.map · ≫ q) h).trans (eq b))) }
 
 theorem realize_essSurj : (realize y hproj hcov).EssSurj where
@@ -422,8 +425,10 @@ theorem realize_essSurj : (realize y hproj hcov).EssSurj where
         apply (cancel_epi e).mp
         rw [← Category.assoc, ← hc, ← Category.assoc, ← hc', h₁, h₂]
         simp only [Category.assoc, pullback.condition]
-    obtain ⟨g, hg⟩ := Relative.exists_desc_of_regularEpi q (cover y hcov X) fun a b h => (key a b).mp h
-    obtain ⟨g', hg'⟩ := Relative.exists_desc_of_regularEpi (cover y hcov X) q fun a b h => (key a b).mpr h
+    obtain ⟨g, hg⟩ := Relative.exists_desc_of_regularEpi q (cover y hcov X) fun a b h =>
+      (key a b).mp h
+    obtain ⟨g', hg'⟩ := Relative.exists_desc_of_regularEpi (cover y hcov X) q fun a b h =>
+      (key a b).mpr h
     exact ⟨X, ⟨{
       hom := g'
       inv := g

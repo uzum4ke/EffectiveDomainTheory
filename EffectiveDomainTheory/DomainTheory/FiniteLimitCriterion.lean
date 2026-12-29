@@ -49,7 +49,8 @@ namespace Ideal
 instance : HasTerminal (Algebra ρ) := terminalDcpoIsTerminal.hasTerminal
 
 instance : HasBinaryProducts (Algebra ρ) :=
-  @hasBinaryProducts_of_hasLimit_pair _ _ fun {D E} => HasLimit.mk ⟨_, Scott.productDcpoIsProduct D E⟩
+  @hasBinaryProducts_of_hasLimit_pair _ _ fun {D E} =>
+    HasLimit.mk ⟨_, Scott.productDcpoIsProduct D E⟩
 
 instance : HasEqualizers (Algebra ρ) :=
   @hasEqualizers_of_hasLimit_parallelPair _ _ fun {_ _ f g} =>

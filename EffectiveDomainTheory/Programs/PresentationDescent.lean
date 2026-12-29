@@ -315,7 +315,8 @@ theorem ofObj_hom_descends {M N : Over X} (Φ : ofObj e M ⟶ ofObj e N) {T : �
     _ = (transport (ofObj e M) _ _ huv k₁ rfl ≫ (Φ.hom ()).left) ≫ pullback.fst N.hom e :=
         congrArg (· ≫ pullback.fst N.hom e) k₃
     _ = k₂ ≫ (Φ.hom ()).left ≫ pullback.fst N.hom e :=
-        (Category.assoc _ _ _).trans (congrArg (· ≫ (Φ.hom ()).left ≫ pullback.fst N.hom e) hk₂.symm)
+        (Category.assoc _ _ _).trans
+          (congrArg (· ≫ (Φ.hom ()).left ≫ pullback.fst N.hom e) hk₂.symm)
 
 variable [IsRegularEpi e]
 

@@ -1102,7 +1102,8 @@ end Effective
 
 variable {hD : IsDominance ρ σ}
 
-theorem isIso_chuHom_of_hasEffectiveBasis (hDs : HasEffectiveBasis hD D) (hEs : HasEffectiveBasis hD E) :
+theorem isIso_chuHom_of_hasEffectiveBasis (hDs : HasEffectiveBasis hD D)
+    (hEs : HasEffectiveBasis hD E) :
     IsIso (chuHom D E) := by
   obtain ⟨R, hR, ⟨iD⟩⟩ := hDs
   obtain ⟨S, hS, ⟨iE⟩⟩ := hEs

@@ -9,7 +9,7 @@ enumeration `N ↠ B` and decidable order. Then `JΣ B`, which is `ω Idl(B)` by
 in the sense of §35.2 (`ModelPrinciples.isDomain_admitted`, after Bauer's Proposition 3.1):
 
 * suprema of increasing sequences are the suprema in the free algebra `JΣ B`, and membership in the
-  supremum is membership in some term (`IdealSubmonad.mem_chainSup`);
+  supremum is membership in some term (`Admitted.mem_chainSup`);
 * the ideal `↓⊥` is least;
 * the principal ideals form a countable base with decidable order. The increasing sequence of basic
   elements with supremum `I` is the cofinal chain of Lemma 35.8;

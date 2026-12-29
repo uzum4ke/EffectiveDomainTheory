@@ -62,7 +62,8 @@ def characterPullback (f : L ⟶ M) : Character.obj M ⟶ Character.obj L :=
     (a : Γ ⟶ L.obj.carrier) (χ : Γ ⟶ (Character.obj M).carrier) :
     Character.Holds L a (χ ≫ (characterPullback f).arrow) ↔
       Character.Holds M (a ≫ f.arrow.arrow) χ := by
-  simp only [characterPullback, holds_transposeToCharacters, Hom.arrow_comp, OmegaFunctor.arrow_comp,
+  simp only [characterPullback, holds_transposeToCharacters, Hom.arrow_comp,
+    OmegaFunctor.arrow_comp,
     ← Category.assoc a, mem_transposeToUpper, OmegaFunctor.arrow_id, Category.comp_id]
 
 def upperFunctor (ρ : SubobjectRepresentableBy Ω) : OmegaCat ρ ⥤ (InternalFrame ρ)ᵒᵖ where
@@ -99,7 +100,8 @@ def characterFunctor (ρ : SubobjectRepresentableBy Ω) : (InternalFrame ρ)ᵒ�
 /-- Restriction on upper predicates is left adjoint, contravariantly,
 to restriction on frame characters. Both naturalities are evaluated
 in arbitrary contexts. -/
-def upperCharacterAdjunction (ρ : SubobjectRepresentableBy Ω) : upperFunctor ρ ⊣ characterFunctor ρ :=
+def upperCharacterAdjunction (ρ : SubobjectRepresentableBy Ω) :
+    upperFunctor ρ ⊣ characterFunctor ρ :=
   Adjunction.mkOfHomEquiv
     { homEquiv := fun P L =>
         { toFun := fun f => transposeToCharacters f.unop

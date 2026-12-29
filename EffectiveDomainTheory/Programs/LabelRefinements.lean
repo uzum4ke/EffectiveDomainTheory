@@ -24,9 +24,9 @@ semantics have their own presentations `Λ_C`, `Λ_{C′}`, `Λ_X` of the litera
 * **`LabelRefinement`**: a common refinement of the sorts, with a common presentation `Λ_*` of the
   literals and its projections. `LabelRefinement.eval_eq` is **(40.5)**.
   `LabelRefinement.domainOf_eval`, `LabelRefinement.eval_value` are its domains and values,
-  `LabelRefinement.bind_eq` substitution, `LabelRefinement.further` a further refinement of sorts and
-  labels, `LabelRefinement.peval_eq`, `LabelRefinement.peval_reindex` the equation in a context and
-  its change of parameter.
+  `LabelRefinement.bind_eq` substitution, `LabelRefinement.further` a further refinement of sorts
+  and labels, `LabelRefinement.peval_eq`, `LabelRefinement.peval_reindex` the equation in a context
+  and its change of parameter.
 * **In `RT(B, A)`**, `Relative.exists_labelRefinement`: covers of the sorts and of the literals have
   a common refinement by partitioned projective covers `P_s ↠ C_s ×_{X_s} C′_s` and
   `Λ_i ↠ Λ_C ×_{Λ_X} Λ_{C′}`, and paired primitives lift to it. For the trees of `Eff` over named

@@ -4,8 +4,8 @@ import EffectiveDomainTheory.Semidecidability.RegisterAlgebra
 /-!
 # Products named by a bijective pairing of numbers (Construction 38.13)
 
-"Choose a computable bijective pairing of natural numbers with computable projections." The pairing is
-`Nat.pair`, with inverse `Nat.unpair` (`Nat.pairEquiv`). This module makes the presentations of
+"Choose a computable bijective pairing of natural numbers with computable projections." The pairing
+is `Nat.pair`, with inverse `Nat.unpair` (`Nat.pairEquiv`). This module makes the presentations of
 Construction 38.13 with it, over every numerical algebra on `ℕ` (`Relative.IsNumerical`), in
 particular over both presentations of `K₁`.
 
@@ -13,15 +13,15 @@ particular over both presentations of `K₁`.
   `IsNumerical.pairCode`, `IsNumerical.fstCode` and `IsNumerical.sndCode` are the programs of the
   pairing and of its projections.
 * `natTerminal`: one point, with the unique realizer `0`.
-* `natProduct X Y`: `⟨a, b⟩ ⊩ (x, y)` iff `a ⊩ x` and `b ⊩ y` (`natProduct_realizes`). The projections
-  are tracked by the numerical projections (`IsNumerical.natFst`, `IsNumerical.natSnd`), and pairing
-  by `[c] ⟨r c, s c⟩` (`IsNumerical.natPair`). The universal property holds up to `∼`
+* `natProduct X Y`: `⟨a, b⟩ ⊩ (x, y)` iff `a ⊩ x` and `b ⊩ y` (`natProduct_realizes`). The
+  projections are tracked by the numerical projections (`IsNumerical.natFst`, `IsNumerical.natSnd`),
+  and pairing by `[c] ⟨r c, s c⟩` (`IsNumerical.natPair`). The universal property holds up to `∼`
   (`natPair_fst`, `natPair_snd`, `natPair_unique`, `toNatTerminal_unique`). Product maps, the
   associator, the symmetry and the unitors are `natProd`, `natAssoc`, `natBraid`, `natLeftUnitor`,
   `natRightUnitor`.
 * `IsNumerical.natProductIso`: the comparison with the product named by the pairing of the algebra
-  (`Assembly.product`). It is the identity on carriers, tracked in both directions, and commutes with
-  the projections and with product maps.
+  (`Assembly.product`). It is the identity on carriers, tracked in both directions, and commutes
+  with the projections and with product maps.
 * `natComparison`: `m_{X,Y} : Q X × Q Y ≅ Q (X × Y)` for these products (Theorem 38.15). Both
   directions are tracked by the identity, because the pairing is bijective.
 -/
@@ -239,8 +239,8 @@ end IsNumerical
 /-! ## The realizer exposure preserves these products -/
 
 variable (X Y) in
-/-- **Theorem 38.15** for the bijective pairing: `m_{X,Y} ((x, a), (y, b)) = ((x, y), ⟨a, b⟩)`, tracked
-by the identity. -/
+/-- **Theorem 38.15** for the bijective pairing: `m_{X,Y} ((x, a), (y, b)) = ((x, y), ⟨a, b⟩)`,
+tracked by the identity. -/
 def natComparison : TrArrow (natProduct (exposed X) (exposed Y)) (exposed (natProduct X Y)) where
   toFun z := ⟨(Nat.pair z.1.val.1 z.2.val.1, (z.1.val.2, z.2.val.2)),
     (natProduct_realizes ..).mpr ⟨z.1.property, z.2.property⟩⟩

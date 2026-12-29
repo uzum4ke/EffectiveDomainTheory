@@ -209,7 +209,8 @@ def homOfRelation {F : Subobject (Q.pres.B.carrier ⊗ P.pres.B.carrier)}
   kleisliMatrix_ofRelation h
 
 /-- The relation of an arrow is rounded. -/
-theorem isApproximableRelation_relation (m : P ⟶ Q) : P.pres.IsApproximableRelation Q.pres (relation m) :=
+theorem isApproximableRelation_relation (m : P ⟶ Q) :
+    P.pres.IsApproximableRelation Q.pres (relation m) :=
   isApproximableRelation_of_rounded m.2.1
 
 /-- Every arrow is the arrow of its relation. -/
@@ -258,7 +259,8 @@ variable (hle : ∀ ⦃T : C⦄ (a b : T ⟶ P.pres.B.carrier),
     P.pres.Approx a b ↔ Q.pres.Approx (a ≫ φ.hom) (b ≫ φ.hom))
 
 include hle hap in
-theorem isApproximableRelation_isoRelation : P.pres.IsApproximableRelation Q.pres (isoRelation φ) where
+theorem isApproximableRelation_isoRelation :
+    P.pres.IsApproximableRelation Q.pres (isoRelation φ) where
   inhabited T b := (Q.pres.row_inhabited (b ≫ φ.hom)).map fun _ x ⟨c, hc⟩ =>
     ⟨c, (holds_isoRelation φ _ _).mpr (by simpa only [Category.assoc] using hc)⟩
   lower T b c c' hc hcc := (holds_isoRelation φ _ _).mpr

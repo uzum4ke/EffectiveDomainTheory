@@ -4,13 +4,14 @@ import EffectiveDomainTheory.Semidecidability.RelativeNative
 /-!
 # Choice-free proofs for the numerals, the bits and `Σ` of `Eff` (§2, §4)
 
-Upstream builds the numerals, the bits and `Σ` of `Eff` with its own names, which are raw numbers. It
-proves their universal properties and the closure laws of `Σ` by lifting through a partitioned
+Upstream builds the numerals, the bits and `Σ` of `Eff` with its own names, which are raw numbers.
+It proves their universal properties and the closure laws of `Σ` by lifting through a partitioned
 presentation, which selects a name for each element. This file proves the same propositions without
 that selection:
 
 * `ChoiceFree.natural_recursion_exists`: recursion on the numerals of `Eff`. The start and the step
-  lift through the clique cover, which is modest, and `Assembly.naturalRec` iterates the lifted step.
+  lift through the clique cover, which is modest, and `Assembly.naturalRec` iterates the lifted
+  step.
 * `ChoiceFree.native_exists_bitCases`: definition by cases on the bits of `Eff`.
 * `ChoiceFree.native_rosoliniDominance`: `Σ` is a dominance in `Eff`. The closure laws are those of
   relative realizability, transported along `NativeComparison.sigmaTruth_native`.

@@ -58,7 +58,8 @@ abbrev RTEffectiveBasis := EffectiveBasis (rosoliniDominance.{u, v} (p := p))
 /-- **`Ap_Σ,mod`**: effective bases with a modest basis, and their
 semidecidable approximable matrices. -/
 abbrev ApMod :=
-  ObjectProperty.FullSubcategory fun P : RTEffectiveBasis.{u, v} p => IsModestObject P.pres.B.carrier
+  ObjectProperty.FullSubcategory fun P : RTEffectiveBasis.{u, v} p =>
+    IsModestObject P.pres.B.carrier
 
 /-- **tracked modest effective bases**: split external models of the
 approximation signature (Theorem 26.1). -/
@@ -266,8 +267,10 @@ theorem edgeLaws_iff_isApproximableRelation :
 they have tracked proof-name transformations. -/
 theorem edgeLaws_iff_proofs :
     ApStructure.EdgeLaws (pairData X Y θ hθ).toStructure ↔ ∀ a : EdgeAxiom,
-      ∃ t : ((pairData X Y θ hθ).translate (approximableMapTheory.premise (.edge a ()))).proofCover.obj ⟶
-          ((pairData X Y θ hθ).translate (approximableMapTheory.conclusion (.edge a ()))).proofCover.obj,
+      ∃ t : ((pairData X Y θ hθ).translate
+            (approximableMapTheory.premise (.edge a ()))).proofCover.obj ⟶
+          ((pairData X Y θ hθ).translate
+            (approximableMapTheory.conclusion (.edge a ()))).proofCover.obj,
         t ≫ ((pairData X Y θ hθ).translate
             (approximableMapTheory.conclusion (.edge a ()))).proofCover.endpoint =
           ((pairData X Y θ hθ).translate
@@ -366,7 +369,8 @@ theorem TrackedApproximableRel.exists_interpret (f : ApTrkHom p X Y) :
       (interpretAp p X).pres.IsApproximableRelation (interpretAp p Y).pres (pairRelation θ hθ) := by
     rw [hrel]
     exact EffectiveBasis.isApproximableRelation_relation f.hom
-  choose pf hpf using (edgeLaws_iff_proofs θ hθ).mp ((edgeLaws_iff_isApproximableRelation θ hθ).mpr hR)
+  choose pf hpf using (edgeLaws_iff_proofs θ hθ).mp
+    ((edgeLaws_iff_isApproximableRelation θ hθ).mpr hR)
   refine ⟨⟨θ, hθ, pf, hpf⟩, InducedCategory.hom_ext ?_⟩
   apply EffectiveBasis.hom_ext_relation
   rw [TrackedApproximableRel.relation_interpret]

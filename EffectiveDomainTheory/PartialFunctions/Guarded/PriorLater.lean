@@ -110,10 +110,12 @@ def priorMk (a : T ⟶ A.total) (k : T ⟶ 𝒩.N) (h : a ≫ A.stage = k ≫ �
     T ⟶ (prior A).total :=
   pullback.lift a k h
 
-@[reassoc (attr := simp)] theorem priorMk_fst (a : T ⟶ A.total) (k : T ⟶ 𝒩.N) (h : a ≫ A.stage = k ≫ 𝒩.succ) :
+@[reassoc (attr := simp)] theorem priorMk_fst (a : T ⟶ A.total) (k : T ⟶ 𝒩.N)
+    (h : a ≫ A.stage = k ≫ 𝒩.succ) :
     priorMk a k h ≫ priorFst A = a := pullback.lift_fst _ _ _
 
-@[reassoc (attr := simp)] theorem priorMk_stage (a : T ⟶ A.total) (k : T ⟶ 𝒩.N) (h : a ≫ A.stage = k ≫ 𝒩.succ) :
+@[reassoc (attr := simp)] theorem priorMk_stage (a : T ⟶ A.total) (k : T ⟶ 𝒩.N)
+    (h : a ≫ A.stage = k ≫ 𝒩.succ) :
     priorMk a k h ≫ (prior A).stage = k := pullback.lift_snd _ _ _
 
 theorem comp_priorMk (e : S ⟶ T) (a : T ⟶ A.total) (k : T ⟶ 𝒩.N)
@@ -427,7 +429,8 @@ theorem priorLaterAdj_homEquiv_succ (u : prior A ⟶ B) {e : S ⟶ A.total} {k :
 
 variable (A) in
 /-- **The transpose of `p_A` is `▷p_A ι_A = next_A`.** -/
-theorem priorLaterAdj_homEquiv_priorP : (priorLaterAdj ρ X 𝒩).homEquiv A A (priorP A) = next ρ A := by
+theorem priorLaterAdj_homEquiv_priorP :
+    (priorLaterAdj ρ X 𝒩).homEquiv A A (priorP A) = next ρ A := by
   apply hom_ext
   refine 𝒩.hom_ext_on ρ A.stage (fun S e he => ?_) (fun S e k hk => ?_)
   · rw [priorLaterAdj_homEquiv_zero ρ _ he, next_zero ρ he]

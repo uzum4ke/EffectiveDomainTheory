@@ -16,12 +16,12 @@ empty product is the one-point basis.
   (`unit_rounded_ext`), since the only ideal of `1` is principal.
 * `EffectiveBasis.unitIsTerminal`: the one-point presentation is terminal. The unique
   arrow is the full relation, since every approximable relation into `1` relates everything.
-* `EffectiveBasis.prodIsLimit`: the product presentation with the two projection
+* `AbstractBasis.prodIsLimit`: the product presentation with the two projection
   matrices is a binary product. Proposition 20.3 gives the product of completions in
   `EDcpoΣ`, and completion is fully faithful (Theorem 20.1), so it reflects the product.
-* `D_(-)` preserves both: `effectiveProdIsLimit'`, and `unitEffectiveIsTerminal` identifies
-  `D_1` with the terminal effective dcpo. A map into `D_1` is unique because the carrier is
-  subterminal, and the constant map is effective because each observation of `D_1` takes a
+* `D_(-)` preserves both: `AbstractBasis.effectiveProdIsLimit`, and `unitEffectiveIsTerminal`
+  identifies `D_1` with the terminal effective dcpo. A map into `D_1` is unique because the carrier
+  is subterminal, and the constant map is effective because each observation of `D_1` takes a
   `Σ`-value at the point.
 * `PtΣ` preserves all limits: it is a right adjoint up to the monadic forgetful functor, which
   reflects limits (`pointComparison_preservesLimits`). Hence Kleisli splitting, which is
@@ -98,7 +98,8 @@ variable (hD : IsDominance ρ σ)
 theorem unit_obs_admissible {T : C} {V : T ⟶ (Upper.obj (unit ρ).rounded).carrier}
     (hV : ((unit ρ).obs σ).Factors V) :
     Admissible ρ σ (Points.value _ (toUnit T ≫ unitPoint) V) := by
-  have h := (SemidecidableUpper.factors_uppers_iff _).mp ((factors_obs_iff _ V).mp hV).2 (𝟙 T) (toUnit T)
+  have h := (SemidecidableUpper.factors_uppers_iff _).mp ((factors_obs_iff _ V).mp hV).2 (𝟙 T)
+    (toUnit T)
   have e : Points.value _ (toUnit T) (𝟙 T ≫ V ≫ (unit ρ).traceMap.arrow) =
       Points.value _ (toUnit T ≫ unitPoint) V :=
     eq_of_holds fun _ k => by

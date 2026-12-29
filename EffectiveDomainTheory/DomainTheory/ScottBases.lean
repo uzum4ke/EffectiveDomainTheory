@@ -423,7 +423,8 @@ variable (D : Ideal.Algebra ρ) {B : C} (κ : B ⟶ D.A.carrier)
 
 /-- The Scott opens of `D` whose traces `b ↦ U(κb)` along `κ` are `Σ`-valued. -/
 def obs (σ : Subobject Ω) : Subobject (Upper.obj D.A).carrier :=
-  Upper.scottLocus D ⊓ pull (Upper.comap (D.A.inductionMap κ)) (SemidecidableUpper.uppers σ (basis D κ))
+  Upper.scottLocus D ⊓ pull (Upper.comap (D.A.inductionMap κ))
+    (SemidecidableUpper.uppers σ (basis D κ))
 
 theorem factors_obs_iff (U : Γ ⟶ (Upper.obj D.A).carrier) :
     (obs D κ σ).Factors U ↔ Upper.IsScott D U ∧

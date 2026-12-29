@@ -225,7 +225,8 @@ theorem meetClause_iff (g : J ⟶ Power (Ω := Ω) (Upper.obj P).carrier) :
   rw [meetClause, holds_includesOn]
   have unfold {T : C} (e : T ⟶ J) (a : T ⟶ (Upper.obj P).carrier ⊗ (Upper.obj P).carrier) :
       ((pull (lift (fst _ _ ≫ fst _ _) (snd _ _)) (Family.universal ρ (Upper.obj P).carrier) ⊓
-        pull (lift (fst _ _ ≫ snd _ _) (snd _ _)) (Family.universal ρ (Upper.obj P).carrier)).Factors
+        pull (lift (fst _ _ ≫ snd _ _) (snd _ _))
+          (Family.universal ρ (Upper.obj P).carrier)).Factors
           (lift a (e ≫ g)) ↔
         Family.Holds (family ρ g) (a ≫ fst _ _) e ∧ Family.Holds (family ρ g) (a ≫ snd _ _) e) ∧
       ((pull (lift (fst _ _ ≫ Upper.meet P) (snd _ _))

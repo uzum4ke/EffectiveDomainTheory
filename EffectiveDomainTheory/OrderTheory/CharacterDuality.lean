@@ -64,7 +64,8 @@ private theorem forward_isCharacter (f : L ⟶ up P) :
       exact Upper.union_eq_join ..
     rw [holds_forwardMatrix, hs]
     have hh := Upper.mem_union_image P f.arrow.arrow S p (𝟙 T)
-    simpa only [Category.id_comp, Category.comp_id, S, Family.holds_changeParam, holds_forwardMatrix]
+    simpa only [Category.id_comp, Category.comp_id, S, Family.holds_changeParam,
+      holds_forwardMatrix]
       using hh
 
 def transposeToCharacters (f : L ⟶ up P) : P ⟶ Character.obj L :=

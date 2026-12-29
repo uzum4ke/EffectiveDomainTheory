@@ -166,7 +166,8 @@ theorem comp_chainIdeal (h : 𝒩.IsIncreasing P a) (e : Δ ⟶ Γ) :
 /-! ## Admissibility -/
 
 /-- **The pairing of the ideal of a sequence with a semidecidable predicate** is `∃n. u(aₙ)`. -/
-theorem holds_pairing_chainIdeal (h : 𝒩.IsIncreasing P a) (u : T ⟶ (SemidecidableUpper.obj σ P).carrier)
+theorem holds_pairing_chainIdeal (h : 𝒩.IsIncreasing P a)
+    (u : T ⟶ (SemidecidableUpper.obj σ P).carrier)
     (γ : T ⟶ Γ) :
     Truth.Holds ρ (lift u (γ ≫ chainIdeal h) ≫ SemidecidableUpper.pairing σ P) ↔
       Locally T (fun S e => ∃ n : S ⟶ 𝒩.N,
@@ -200,7 +201,8 @@ theorem chainIdeal_admitted (hN : Overt ρ σ 𝒩.N) (h : 𝒩.IsIncreasing P a
       rw [SemidecidableUpper.comp_value, lift_snd_assoc, ← Category.assoc, lift_whiskerLeft,
         Category.assoc, Category.assoc]
     rw [← Truth.holds_comp, hv']
-  rw [SemidecidableUpper.comp_lift_pairing, ← Category.assoc, holds_pairing_chainIdeal, holds_existsOn]
+  rw [SemidecidableUpper.comp_lift_pairing, ← Category.assoc, holds_pairing_chainIdeal,
+    holds_existsOn]
   simp only [key]
 
 /-! ## Suprema of sequences -/

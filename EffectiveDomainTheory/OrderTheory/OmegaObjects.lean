@@ -27,7 +27,8 @@ variable {P Q R : OmegaCat ρ}
 /-- The Ω-category with hom arrow transported along an object map. -/
 abbrev induced (P : OmegaCat ρ) (j : A ⟶ P.carrier) : OmegaCat ρ :=
   ofMatrix (pull (lift (fst A A ≫ j) (snd A A ≫ j)) P.matrix)
-    (by intro T x; simpa only [holds_pull, comp_lift, lift_fst_assoc, lift_snd_assoc] using P.refl _)
+    (by intro T x; simpa only [holds_pull, comp_lift, lift_fst_assoc, lift_snd_assoc]
+      using P.refl _)
     (by
       intro T x y z hxy hyz
       simp only [holds_pull, comp_lift, lift_fst_assoc, lift_snd_assoc] at hxy hyz ⊢

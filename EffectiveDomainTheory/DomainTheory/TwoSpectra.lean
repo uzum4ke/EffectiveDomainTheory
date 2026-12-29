@@ -633,7 +633,8 @@ variable (R : AbstractBasis ρ)
 variable (σ) in
 /-- `Γ_r = {u : B → Σ | u(b) = ∃a [u(a) ∧ ρ(a, b)]}`: the rounded `Σ`-valued upper
 predicates on the basis. -/
-def traceLocus : Subobject (Upper.obj R.B).carrier := R.roundedLocus ⊓ SemidecidableUpper.uppers σ R.B
+def traceLocus : Subobject (Upper.obj R.B).carrier :=
+  R.roundedLocus ⊓ SemidecidableUpper.uppers σ R.B
 
 variable (σ) in
 /-- `Γ_r` as an Ω-category, ordered as upper predicates. -/
@@ -1536,7 +1537,8 @@ theorem semidecidableDuality_comp {T : AbstractBasis ρ} (hT : T.IsEffective σ)
     (hOT : IsObservationStructure σ T.B (T.traceLocus σ))
     (f : R.effective hD ⟶ S.effective hD) (g : S.effective hD ⟶ T.effective hD) :
     (semidecidableDuality hD hR hO hT hOT (f ≫ g)).val =
-      (semidecidableDuality hD hS hOS hT hOT g).val ≫ (semidecidableDuality hD hR hO hS hOS f).val :=
+      (semidecidableDuality hD hS hOS hT hOT g).val ≫
+        (semidecidableDuality hD hR hO hS hOS f).val :=
   inverseImage_comp hD f g
 
 variable {hO hOS} in

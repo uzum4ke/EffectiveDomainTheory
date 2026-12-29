@@ -66,7 +66,8 @@ private theorem compatible {D E : Algebra ρ} {r : D ⟶ D} {q : E ⟶ E}
   calc
     _ = (s.project ≫ s.inclusion) ≫ (s.project ≫ g ≫ t.inclusion) ≫
         (t.project ≫ t.inclusion) :=
-      congrArg₂ (fun a b => a ≫ (s.project ≫ g ≫ t.inclusion) ≫ b) s.idempotent.symm t.idempotent.symm
+      congrArg₂ (fun a b => a ≫ (s.project ≫ g ≫ t.inclusion) ≫ b) s.idempotent.symm
+        t.idempotent.symm
     _ = _ := by simp only [Category.assoc, s.split_assoc, t.split_assoc]
 
 private theorem transport_back {D E : Algebra ρ} {r : D ⟶ D} {q : E ⟶ E}
@@ -90,7 +91,8 @@ abbrev karoubiToContinuous : K (ρ := ρ) ⥤ ContinuousCategory ρ where
         (splitKar _).inclusion ≫ kleisliToFree.map g.f ≫ (splitKar _).project
     simp only [CategoryTheory.Functor.map_comp, Category.assoc, absorb_left_assoc g]
 
-private def unsplitMap {A B : K (ρ := ρ)} (g : karoubiToContinuous.obj A ⟶ karoubiToContinuous.obj B) :
+private def unsplitMap {A B : K (ρ := ρ)}
+    (g : karoubiToContinuous.obj A ⟶ karoubiToContinuous.obj B) :
     A ⟶ B where
   f := kleisliToFree_fullyFaithful.preimage
     ((splitKar A).project ≫ g.hom ≫ (splitKar B).inclusion)
@@ -104,7 +106,8 @@ def karoubiToContinuous_fullyFaithful : (karoubiToContinuous (ρ := ρ)).FullyFa
   preimage := unsplitMap
   map_preimage g := by
     apply ObjectProperty.hom_ext
-    change (splitKar _).inclusion ≫ kleisliToFree.map (unsplitMap g).f ≫ (splitKar _).project = g.hom
+    change (splitKar _).inclusion ≫ kleisliToFree.map (unsplitMap g).f ≫ (splitKar _).project =
+      g.hom
     rw [unsplitMap, kleisliToFree_fullyFaithful.map_preimage]
     exact transport_back _ _ g.hom
   preimage_map f := by
@@ -154,7 +157,8 @@ instance : (karoubiToContinuous (ρ := ρ)).EssSurj where
 Kleisli category, with the actual arrows transported between splittings. -/
 def continuousCompletionEquiv : K (ρ := ρ) ≌ ContinuousCategory ρ := by
   letI : (karoubiToContinuous (ρ := ρ)).IsEquivalence :=
-    ⟨karoubiToContinuous_fullyFaithful.faithful, karoubiToContinuous_fullyFaithful.full, inferInstance⟩
+    ⟨karoubiToContinuous_fullyFaithful.faithful, karoubiToContinuous_fullyFaithful.full,
+      inferInstance⟩
   exact karoubiToContinuous.asEquivalence
 
 instance {A B : K (ρ := ρ)} : Preorder (A ⟶ B) where

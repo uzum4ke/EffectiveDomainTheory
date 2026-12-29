@@ -18,11 +18,11 @@ with first zero at `k`. Every `V : S → Σ` satisfies `V(∞) ⇒ ∃k. V(k̄)`
   the statement for a map `V : S × Γ → Σ`.
 
 As in the manuscript, one puts the diagonal halting predicates into the streams. For a semidecidable
-`s = ∃j. D(j)` with `D` decidable let `α(n)` be `0` if there is a hit of `D` at a stage `≤ n` and `1`
-otherwise. Then `α = ∞` if there is no hit, and `α = k̄` for the first hit `k`. If `V(k̄)` failed for
-all `k`, then `V(α)` would hold exactly when `s` does not, so `Σ` would be closed under complements.
-This is impossible by the diagonal (`ModelPrinciples.degenerate_of_complements`), and `∃k. V(k̄)`
-follows since the members of `Σ` are `¬¬`-stable.
+`s = ∃j. D(j)` with `D` decidable let `α(n)` be `0` if there is a hit of `D` at a stage `≤ n` and
+`1` otherwise. Then `α = ∞` if there is no hit, and `α = k̄` for the first hit `k`. If `V(k̄)`
+failed for all `k`, then `V(α)` would hold exactly when `s` does not, so `Σ` would be closed under
+complements. This is impossible by the diagonal (`ModelPrinciples.degenerate_of_complements`), and
+`∃k. V(k̄)` follows since the members of `Σ` are `¬¬`-stable.
 -/
 
 noncomputable section

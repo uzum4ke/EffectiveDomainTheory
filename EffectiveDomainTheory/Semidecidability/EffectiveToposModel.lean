@@ -52,7 +52,8 @@ def genericLiftIso (Y : E.{u}) :
   (PartialSingleton.classifier rosoliniDominance Y).comparisonIso (nativeClassifier Y)
 
 theorem native_bind {X Y : E.{u}} (f : X ⟶ RosoliniLift Y) :
-    PartialMapClassifier.bind rosoliniDominance nativeClassifier f = liftBind rosoliniDominance f := by
+    PartialMapClassifier.bind rosoliniDominance nativeClassifier f =
+      liftBind rosoliniDominance f := by
   apply (nativeClassifier Y).hom_ext
   intro T x y
   exact (PartialMapClassifier.bind_value rosoliniDominance nativeClassifier f x y).trans

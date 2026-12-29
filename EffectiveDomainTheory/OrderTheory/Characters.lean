@@ -135,7 +135,8 @@ theorem relates_iff (χ ψ : Γ ⟶ (obj L).carrier) :
       Holds L a (e ≫ χ) → Holds L a (e ≫ ψ) :=
   Family.inclusion_relates _ χ ψ
 
-theorem isCharacter (χ : Γ ⟶ (obj L).carrier) : IsCharacter L (Family.changeParam (family L) χ) := by
+theorem isCharacter (χ : Γ ⟶ (obj L).carrier) :
+    IsCharacter L (Family.changeParam (family L) χ) := by
   rw [family, Family.restrict, Family.changeParam_comp]
   exact (condition_holds ..).mp (Subobject.factors_comp_arrow χ)
 

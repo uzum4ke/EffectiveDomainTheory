@@ -11,11 +11,11 @@ hit assembly." Let `P` be the product of the input names, `θ : P → 2ᴺ` its 
 support and `v : H_θ → C_t` its value.
 
 * `Relative.HitPartial P W` is this data: a tracked stream and a tracked value on `H_θ`.
-* **The section `s_θ`.** `HitPartial.leastHit : A → H_θ`, `a ↦ (a, min {n | θ_a(n) = 1})`. It is tracked
-  by first-hit search, it is a section of the projection (`HitPartial.leastHit_section`), and it is
-  determined by minimality (`HitPartial.leastHit_le`, `HitPartial.eq_leastHit`).
-* **The map `ô : P → LC_t`.** `HitPartial.toPartial` classifies `P ↩ A → C_t` with value `v s_θ`. Its
-  domain is exactly the hit support (`HitPartial.domainOf_toPartial`).
+* **The section `s_θ`.** `HitPartial.leastHit : A → H_θ`, `a ↦ (a, min {n | θ_a(n) = 1})`. It is
+  tracked by first-hit search, it is a section of the projection (`HitPartial.leastHit_section`),
+  and it is determined by minimality (`HitPartial.leastHit_le`, `HitPartial.eq_leastHit`).
+* **The map `ô : P → LC_t`.** `HitPartial.toPartial` classifies `P ↩ A → C_t` with value `v s_θ`.
+  Its domain is exactly the hit support (`HitPartial.domainOf_toPartial`).
 * **Interpretation.** `HitPartial.Implements q r o` says that the stream classifies the pulled-back
   domain of `o` and the value interprets its result. Then `q_t v` is constant on the fibres of
   `H_θ ↠ A` (`HitPartial.Implements.value_constant`), so each hit gives the same result as the least
@@ -64,7 +64,8 @@ abbrev support : Assembly.{u, max u v} p :=
 
 /-! ## The section of least hits -/
 
-/-- **The section `s_θ : A → H_θ`**, `a ↦ (a, min {n | θ_a(n) = 1})`, tracked by first-hit search. -/
+/-- **The section `s_θ : A → H_θ`**, `a ↦ (a, min {n | θ_a(n) = 1})`, tracked by first-hit
+search. -/
 def leastHit : TrArrow s.support (hitAssembly s.stream.toHom) where
   toFun a := ⟨(a.val, ULift.up (Nat.find a.property)), Nat.find_spec a.property⟩
   tracker := firstHitCode p s.stream.tracker p.identity
@@ -311,7 +312,8 @@ structure HitImplementation {S : ComputationalSignature} (M : SemanticModel L S)
   partial_comm : ∀ ω, (partialOp ω).Implements L (asmCover cover _) (cover _) (M.partialOp ω)
 
 variable {L} in
-/-- Evaluation at the least hit gives a tracked implementation on exactly the pulled-back domains. -/
+/-- Evaluation at the least hit gives a tracked implementation on exactly the pulled-back
+domains. -/
 def HitImplementation.toTrackedImplementation {S : ComputationalSignature} {M : SemanticModel L S}
     (T : HitImplementation L M) : TrackedImplementation L M where
   names := T.names

@@ -2,6 +2,7 @@ import EffectiveDomainTheory.MainTheorems.TheoremA
 import EffectiveDomainTheory.MainTheorems.TheoremB
 import EffectiveDomainTheory.DomainTheory.PosetCompletion
 import EffectiveDomainTheory.Realizers.ModestBasedDcpos
+import EffectiveDomainTheory.Realizers.SemanticLifting
 import EffectiveDomainTheory.Semidecidability.RelativeNative
 
 /-!
@@ -321,8 +322,8 @@ structure Preserved : Prop where
           (Partial.algebraMonad hDₑ L).map (Partial.comparisonIso hDₑ L X).hom ≫
             (Partial.algebraMonad hDₑ L).μ.app ((Partial.pointAlgebra hDₑ).obj X)
   /-- Partiality on names: the lift of a tracked presentation is tracked, naturally in tracked
-  approximable relations, and tracked partial maps are the `Σ`-partial maps of modest objects
-  (Theorem 27.1). -/
+  approximable relations, for the algebras and for the completions. Tracked partial maps are the
+  `Σ`-partial maps of modest objects (Theorem 27.1). -/
   tracked_partiality :
     (∀ L : ∀ A : Effₑ, PartialMapClassifier ρₑ σₑ A,
       (∀ Y : Relative.ApTrk.{0, v} K₁,
@@ -331,7 +332,9 @@ structure Preserved : Prop where
           (Partial.algebraMonad hDₑ L).obj
             ((kleisliSplitting hDₑ).obj (Relative.interpretAp K₁ Y)))) ∧
       Nonempty (Relative.liftTracked.{0, v} L ⋙ (Relative.trackedSplittingEquiv.{0, v} K₁).functor ≅
-        (Relative.trackedSplittingEquiv.{0, v} K₁).functor ⋙ Relative.liftSplit L)) ∧
+        (Relative.trackedSplittingEquiv.{0, v} K₁).functor ⋙ Relative.liftSplit L) ∧
+      Nonempty (Relative.liftTracked.{0, v} L ⋙ (Relative.trackedSemanticEquiv.{0, v} K₁).functor ≅
+        (Relative.trackedSemanticEquiv.{0, v} K₁).functor ⋙ Relative.liftSearch.{0, v} K₁)) ∧
     (Relative.ExternalPartial.realizeModest.{0, v} (p := K₁)).IsEquivalence
   /-- "[…] and is stable under change of parameter": families of maps over `Γ` are families of
   approximable relations over `Γ`, and the correspondence commutes with substitution along every
@@ -443,7 +446,7 @@ theorem preserved_eff : Preserved.{v} := by
       lifting := ⟨fun P => ⟨onePlusEffectiveIso hDₑ Relative.bot_mem_sigma Relative.two_overt P⟩,
         fun L P => q₁₃ Relative.bot_mem_sigma Relative.two_overt L P⟩
       partiality := q₁₄
-      tracked_partiality := ⟨fun L => r₁₆ L, r₂⟩
+      tracked_partiality := ⟨fun L => ⟨(r₁₆ L).1, (r₁₆ L).2, ⟨Relative.trackedSemanticLift L⟩⟩, r₂⟩
       parameters := q₁₅ }
 
 /-- **Theorem B(3) in `Eff`**: Theorems 19.10, 19.12 and 20.1. -/

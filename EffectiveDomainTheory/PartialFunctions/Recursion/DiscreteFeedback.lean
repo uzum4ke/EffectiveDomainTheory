@@ -225,7 +225,8 @@ theorem carrierMap_discStep (f : X ⨿ U ⟶ (L (Y ⨿ U)).obj) :
     AlgebraTrace.carrierMap hD hb (discStep L hD hb f) = f := by
   have h : (discStep L hD hb f).f.arrow = (splitIso hb (disc ρ σ X) (disc ρ σ U)).hom ≫ f ≫
       (liftingFunctor hD L).map (splitIso hb (disc ρ σ Y) (disc ρ σ U)).inv := by
-    rw [discStep, comp_f_arrow, comp_f_arrow, map_f_arrow, discSumIso_hom_arrow, discSumIso_inv_arrow]
+    rw [discStep, comp_f_arrow, comp_f_arrow, map_f_arrow, discSumIso_hom_arrow,
+      discSumIso_inv_arrow]
     rfl
   rw [AlgebraTrace.carrierMap, h, Category.assoc, Category.assoc, Iso.inv_hom_id_assoc]
   refine (congrArg (f ≫ ·) ((Functor.map_comp _ _ _).symm.trans
@@ -286,7 +287,8 @@ theorem embedding_trace {X Y U : Kleisli (liftingMonad hD L)}
     rw [Category.assoc, unit_kleisliExt, ← map_eq_kleisliExt]
     rfl
   rw [e]
-  refine Kleisli.hom_ext ((AlgebraTrace.executionTrace_of hD hb hN (discStep L hD hb f.of)).trans ?_)
+  refine Kleisli.hom_ext
+    ((AlgebraTrace.executionTrace_of hD hb hN (discStep L hD hb f.of)).trans ?_)
   rw [traceHom_discrete]
   exact (congrArg (lifted L hD) (ambientTrace_of hD hb hN f.of)).symm
 

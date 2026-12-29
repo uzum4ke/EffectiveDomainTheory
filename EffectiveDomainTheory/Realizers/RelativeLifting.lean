@@ -15,8 +15,8 @@ modest objects are subterminal, and `1 + 1` is not.
 
 * `Relative.liftedPresentation Y` is a tracked presentation of the lifted domain of a tracked
   presentation `Y`. Its completion is `(D_r)⊥` (`liftedSemanticIso`) and its Kleisli splitting is
-  the lifted algebra `L̃Σ A_r` (`liftedSplittingIso`), compatibly with the units
-  (`liftedSplittingIso_eta`).
+  the lifted algebra `L̃Σ A_r` (`liftedSplittingIso`). For `1 + B` itself the splitting is
+  compatible with the units (`EffectiveBasis.onePlusSplittingIso_eta`).
 * `Relative.liftSplit` is `L̃Σ` on `A_Σ,sp`, and `Relative.liftTracked` the corresponding functor on
   `Ap_trk`. Kleisli splitting intertwines them, naturally in tracked approximable relations
   (`trackedLiftComparison`).

@@ -47,7 +47,8 @@ def semidecidableInf (D : IsDominance ρ σ) (P Q : SemidecidablePredicate ρ σ
 
 /-- Beck–Chevalley for the restricted existential, in any slice. -/
 theorem semidecidableExists_substitute {a : U ⟶ X} {b : U ⟶ V} {f : X ⟶ Y} {g : V ⟶ Y}
-    (sq : IsPullback a b f g) (hf : PreservesSemidecidable ρ σ f) (hb : PreservesSemidecidable ρ σ b)
+    (sq : IsPullback a b f g) (hf : PreservesSemidecidable ρ σ f)
+    (hb : PreservesSemidecidable ρ σ b)
     (P : SemidecidablePredicate ρ σ X) :
     semidecidablePullback g (semidecidableExists f hf P) =
       semidecidableExists b hb (semidecidablePullback a P) :=

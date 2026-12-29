@@ -28,7 +28,8 @@ private abbrev pullWeight (f : P ⟶ Q) (F : Subobject (Q.carrier ⊗ Γ)) : Sub
   pull (f.arrow ▷ Γ) F
 
 @[simp] private theorem holds_pullWeight (f : P ⟶ Q) (F : Subobject (Q.carrier ⊗ Γ))
-    (p : Δ ⟶ P.carrier) (j : Δ ⟶ Γ) : Family.Holds (pullWeight f F) p j ↔ Family.Holds F (p ≫ f.arrow) j := by
+    (p : Δ ⟶ P.carrier) (j : Δ ⟶ Γ) :
+    Family.Holds (pullWeight f F) p j ↔ Family.Holds F (p ≫ f.arrow) j := by
   simp only [Family.Holds, pullWeight, holds_pull, lift_whiskerRight]
 
 private theorem pull_lower (f : P ⟶ Q) {F : Subobject (Q.carrier ⊗ Γ)} (hF : IsLower Q F) :
@@ -55,7 +56,8 @@ private theorem image_lower (f : P ⟶ Q) [IsRegularEpi f.arrow] (hf : Reflects 
   exact Family.reflect e (Family.reflect s.cover hm)
 
 private theorem pull_image_lower (f : P ⟶ Q) (hf : Reflects f)
-    {F : Subobject (P.carrier ⊗ Γ)} (hF : IsLower P F) : pullWeight f (Family.image f.arrow F) = F := by
+    {F : Subobject (P.carrier ⊗ Γ)} (hF : IsLower P F) :
+    pullWeight f (Family.image f.arrow F) = F := by
   apply Matrix.eq_of_pairs
   intro T p j
   change Family.Holds (pullWeight f (Family.image f.arrow F)) p j ↔ Family.Holds F p j
@@ -104,7 +106,8 @@ private theorem image_le_image_iff (f : P ⟶ Q) (hf : Reflects f)
   simpa only [pull_image_lower f hf hF, pull_image_lower f hf hG] using hp
 
 private def lowerDescent (f : P ⟶ Q) [IsRegularEpi f.arrow] (hf : Reflects f) :
-    {F : Subobject (P.carrier ⊗ Γ) // IsLower P F} ≃o {F : Subobject (Q.carrier ⊗ Γ) // IsLower Q F} where
+    {F : Subobject (P.carrier ⊗ Γ) // IsLower P F} ≃o
+    {F : Subobject (Q.carrier ⊗ Γ) // IsLower Q F} where
   toFun F := ⟨Family.image f.arrow F.val, image_lower f hf F.property⟩
   invFun F := ⟨pullWeight f F.val, pull_lower f F.property⟩
   left_inv F := Subtype.ext (pull_image_lower f hf F.property)
@@ -113,16 +116,19 @@ private def lowerDescent (f : P ⟶ Q) [IsRegularEpi f.arrow] (hf : Reflects f) 
     intro F G
     exact image_le_image_iff f hf F.property G.property
 
-private theorem ideal_lower {F : Subobject (P.carrier ⊗ Γ)} (hF : Ideal.IsIdeal P F) : IsLower P F := by
+private theorem ideal_lower {F : Subobject (P.carrier ⊗ Γ)} (hF : Ideal.IsIdeal P F) :
+    IsLower P F := by
   intro T j p q
   exact hF.lower j
 
 private theorem image_ideal (f : P ⟶ Q) [IsRegularEpi f.arrow] (hf : Reflects f)
-    {F : Subobject (P.carrier ⊗ Γ)} (hF : Ideal.IsIdeal P F) : Ideal.IsIdeal Q (Family.image f.arrow F) where
+    {F : Subobject (P.carrier ⊗ Γ)} (hF : Ideal.IsIdeal P F) :
+    Ideal.IsIdeal Q (Family.image f.arrow F) where
   lower := by
     intro T j a b h hab
     exact image_lower f hf (ideal_lower hF) j a b h hab
-  inhabited j := (hF.inhabited j).map fun _ _ ⟨p, hp⟩ => ⟨p ≫ f.arrow, Family.image_intro f.arrow hp⟩
+  inhabited j := (hF.inhabited j).map fun _ _ ⟨p, hp⟩ =>
+    ⟨p ≫ f.arrow, Family.image_intro f.arrow hp⟩
   directed := by
     intro T j x y hx hy
     refine ((Family.holds_image ..).mp hx).bind fun U e ⟨p, hp, hF₁⟩ => ?_
@@ -137,7 +143,8 @@ private theorem image_ideal (f : P ⟶ Q) [IsRegularEpi f.arrow] (hf : Reflects 
       simpa only [Category.assoc, hq] using h
 
 private theorem pull_ideal (f : P ⟶ Q) [IsRegularEpi f.arrow] (hf : Reflects f)
-    {F : Subobject (Q.carrier ⊗ Γ)} (hF : Ideal.IsIdeal Q F) : Ideal.IsIdeal P (pullWeight f F) where
+    {F : Subobject (Q.carrier ⊗ Γ)} (hF : Ideal.IsIdeal Q F) :
+    Ideal.IsIdeal P (pullWeight f F) where
   lower := by
     intro T j a b h hab
     exact pull_lower f (ideal_lower hF) j a b h hab
@@ -182,7 +189,8 @@ private def oppositeSeparation (P : OmegaCat ρ) : P.opposite ⟶ (separation P)
 def separatedUpper (P : OmegaCat ρ) :
     {F : Subobject (P.carrier ⊗ Γ) // IsLower P.opposite F} ≃o
       {F : Subobject ((separation P).carrier ⊗ Γ) // IsLower (separation P).opposite F} := by
-  letI : IsRegularEpi (oppositeSeparation P).arrow := inferInstanceAs (IsRegularEpi (separationArrow P))
+  letI : IsRegularEpi (oppositeSeparation P).arrow :=
+    inferInstanceAs (IsRegularEpi (separationArrow P))
   exact lowerDescent (oppositeSeparation P) (fun _ _ _ h => (OmegaCat.opposite_relates ..).mpr
     ((separation_relates ..).mp ((OmegaCat.opposite_relates ..).mp h)))
 
@@ -198,6 +206,7 @@ def separatedIdeals (P : OmegaCat ρ) :
     invFun := fun F => ⟨pullWeight f F.val, pull_ideal f hf F.property⟩
     left_inv := fun F => Subtype.ext (pull_image_lower f hf (ideal_lower F.property))
     right_inv := fun F => Subtype.ext (image_pull f F.val)
-    map_rel_iff' := fun {F G} => image_le_image_iff f hf (ideal_lower F.property) (ideal_lower G.property) }
+    map_rel_iff' := fun {F G} =>
+      image_le_image_iff f hf (ideal_lower F.property) (ideal_lower G.property) }
 
 end EffectiveDomainTheory.Presheaf

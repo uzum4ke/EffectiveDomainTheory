@@ -11,9 +11,10 @@ value `p` put `I^p(x) ⇔ (x = ⊥) ∨ p`.
 * **`I^p` is an ideal** (`Endpoint.ideal`): it is lower and contains `⊥`. To bound a pair, use `⊥`
   if both witnesses give equality with `⊥`, and `⊤` if either gives `p`.
 * **At `p = ⊥, ⊤` it is principal** at `⊥` and `⊤` (`Endpoint.ideal_bot`, `Endpoint.ideal_top`).
-* **On `Σ`, `χ_{I^p}(id_Σ) = p`** (`Endpoint.omegaSup_ideal`): `p` admits `⊤`, and a true member
-  cannot equal `⊥`. So if `I^p` is admitted, then `p` lies in `Σ` (`Endpoint.factors_of_admitted`),
-  and if the generic one is, then `Σ = Ω` (`Endpoint.eq_top_of_admitted`).
+* **On `Σ`, `χ_{I^p}(id_Σ) = p`** (`Endpoint.omegaSup_sigmaIdeal`): `p` admits `⊤`, and a true
+  member cannot equal `⊥`. So if `I^p` is admitted, then `p` lies in `Σ`
+  (`Endpoint.factors_of_admitted`), and if the generic one is, then `Σ = Ω`
+  (`Endpoint.eq_top_of_admitted`).
 
 The disjunction is `∀ r. (x = ⊥ ⇒ r) ⇒ (p ⇒ r) ⇒ r`.
 -/

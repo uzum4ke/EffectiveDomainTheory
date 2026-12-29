@@ -6,8 +6,8 @@ import EffectiveDomainTheory.PartialFunctions.RelativeEnumeration
 
 `Oracle.Presents a Z` says that the algebra `a` on `ℕ` presents the partial functions recursive in
 `Z`: each of them has an index, and application is one of them. Nothing is said about the numbering.
-Such an algebra is numerical (`Oracle.Presents.isNumerical`): a numeral can be computed from a number
-and read back, and a stream of bits can be searched. The cases are `Oracle.algebra Z`
+Such an algebra is numerical (`Oracle.Presents.isNumerical`): a numeral can be computed from a
+number and read back, and a stream of bits can be searched. The cases are `Oracle.algebra Z`
 (`Oracle.isNumerical`) and `K₁` with the numbering `φ_e` of the universal register interpreter
 (Construction 3.6, `Registers.isNumerical` in `RegisterAlgebra`).
 
@@ -123,8 +123,8 @@ theorem app_dom_iff (e x : ℕ) : (app Z e x).Dom ↔ ∃ j, fstN (watch Z (go (
 
 /-! ## Algebras which present the functions recursive in `Z` -/
 
-/-- An algebra on `ℕ` **presents the partial functions recursive in `Z`**: each of them has an index,
-and application is one of them. The numbering is left open. -/
+/-- An algebra on `ℕ` **presents the partial functions recursive in `Z`**: each of them has an
+index, and application is one of them. The numbering is left open. -/
 structure Presents (a : PartialCombinatoryAlgebra ℕ) (Z : Set ℕ) : Prop where
   /-- Every partial function recursive in `Z` has an index. -/
   index : ∀ {F : ℕ → ℕ → Prop}, PartrecIn Z F → ∃ e, ∀ n m, F n m ↔ m ∈ a.app e n

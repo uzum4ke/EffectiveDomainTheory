@@ -613,7 +613,8 @@ instance mono_toGraph : Mono (toGraph ρ 𝒩) := by
 instance isRegularEpi_toGraph : IsRegularEpi (toGraph ρ 𝒩) :=
   (isRegularEpi_iff_locally _).mpr fun T g => by
     refine (exists_sorted (FiniteGraph.code_finite 𝒩 g) (FiniteGraph.code_functional 𝒩 g)).map
-      fun S e ⟨m, hm, h⟩ => ⟨(sorted ρ 𝒩).factorThru m hm, (cancel_mono (FiniteGraph.code ρ 𝒩)).mp ?_⟩
+      fun S e ⟨m, hm, h⟩ =>
+        ⟨(sorted ρ 𝒩).factorThru m hm, (cancel_mono (FiniteGraph.code ρ 𝒩)).mp ?_⟩
     rw [Category.assoc, toGraph_code, ← Category.assoc, Subobject.factorThru_arrow, h,
       Category.assoc]
 

@@ -372,7 +372,8 @@ end Parameters
 
 section Change
 
-variable {X Y : TrackedApprox.{u, v} p} (f : TrackedApproximableRel X Y) (g : TrackedApproximableRel Y X)
+variable {X Y : TrackedApprox.{u, v} p} (f : TrackedApproximableRel X Y)
+    (g : TrackedApproximableRel Y X)
   (h₁ : f.interpret ≫ g.interpret = @CategoryStruct.id (ApTrk.{u, v} p) _ X)
   (h₂ : g.interpret ≫ f.interpret = @CategoryStruct.id (ApTrk.{u, v} p) _ Y)
 

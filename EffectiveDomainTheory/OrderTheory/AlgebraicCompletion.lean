@@ -110,7 +110,8 @@ def compactCompletionIso (D : Algebra ρ) (h : IsAlgebraic D) : obj (compacts D)
     apply OmegaFunctor.ext
     apply ext (compacts D)
     intro T I k
-    have hh := (mem_encode (compacts D) (compactBelow D) h.ideal k (I ≫ (compactJoin D).arrow)).trans
+    have hh := (mem_encode (compacts D) (compactBelow D) h.ideal k
+      (I ≫ (compactJoin D).arrow)).trans
       ((holds_compactBelow ..).trans (mem_iff_compact_below ..).symm)
     change Mem (compacts D) k (I ≫ (compactJoin D ≫ compactBasis D h.ideal).arrow) ↔
       Mem (compacts D) k (I ≫ OmegaFunctor.arrow (𝟙 (obj (compacts D))))

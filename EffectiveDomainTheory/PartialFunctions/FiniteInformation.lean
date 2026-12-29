@@ -278,7 +278,8 @@ theorem finiteInfoIso_hom_arrow (hR : R.IsEffective σ) :
 /-- Theorem 32.1: the isomorphism is restriction to the basic-point family,
 `Σ^{β_D} ∘ R_D`. -/
 theorem finiteInfoIso_hom_locus (hR : R.IsEffective σ) :
-    (finiteInfoIso hD hR).hom.arrow ≫ (R.roundedObs σ).arrow ≫ (SemidecidableUpper.locus σ R.B).arrow =
+    (finiteInfoIso hD hR).hom.arrow ≫ (R.roundedObs σ).arrow ≫
+      (SemidecidableUpper.locus σ R.B).arrow =
       restrictObs (underlying (R.observedCompletion hD)) ≫
         Code.pre (basicPointArrow hR) := by
   rw [← Category.assoc, finiteInfoIso_hom_arrow, basicRestrict_locus]
@@ -571,7 +572,8 @@ theorem finiteInfoIsoOf_inv_arrow (hR : R.IsEffective σ) (iD : D ≅ R.observed
 /-- Theorem 32.1: the isomorphism is restriction to the basic-point family,
 `Σ^{β_D} ∘ R_D : O_D → Σ^{P_D} → Σ^B`. -/
 theorem finiteInfoIsoOf_hom_locus (hR : R.IsEffective σ) (iD : D ≅ R.observedCompletion hD) :
-    (finiteInfoIsoOf hR iD).hom.arrow ≫ (R.roundedObs σ).arrow ≫ (SemidecidableUpper.locus σ R.B).arrow =
+    (finiteInfoIsoOf hR iD).hom.arrow ≫ (R.roundedObs σ).arrow ≫
+      (SemidecidableUpper.locus σ R.B).arrow =
       restrictObs (underlying D) ≫ Code.pre (basicPointOf hR iD) := by
   rw [finiteInfoIsoOf_hom_arrow, Category.assoc, finiteInfoIso_hom_locus, ← Category.assoc,
     restrictObs_naturality (toObservedPreorder.map iD.inv), Category.assoc, Code.pre_comp]

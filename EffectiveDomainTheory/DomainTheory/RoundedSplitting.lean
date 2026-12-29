@@ -97,7 +97,8 @@ theorem mem_proj (I : Γ ⟶ (Ideal.obj R.B).carrier) (b : Γ ⟶ R.B.carrier) :
 
 /-- `⟨S⟩ ∘ r♯ = (ρ↑ S)†` on `Idl B`, for every upper predicate `S`. -/
 theorem extensionMap_comap_proj (S : Γ ⟶ (Upper.obj R.B).carrier) :
-    (S ≫ R.extensionMap.arrow) ≫ Upper.comap R.proj = (S ≫ R.roundUpMap.arrow) ≫ Upper.dagger R.B := by
+    (S ≫ R.extensionMap.arrow) ≫ Upper.comap R.proj =
+      (S ≫ R.roundUpMap.arrow) ≫ Upper.dagger R.B := by
   apply Upper.ext (Ideal.obj R.B)
   intro T e I
   have l1 : Upper.Mem (Ideal.obj R.B) I (e ≫ (S ≫ R.extensionMap.arrow) ≫ Upper.comap R.proj) ↔

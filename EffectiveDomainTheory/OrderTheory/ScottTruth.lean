@@ -23,8 +23,10 @@ variable [MonoidalClosed C] {Ω Γ : C} {ρ : SubobjectRepresentableBy Ω}
 private theorem holds_truth_sup {D : Algebra ρ} (f : D.A ⟶ Truth.obj ρ)
     (I : Γ ⟶ (obj D.A).carrier) :
     Truth.Holds ρ (I ≫ (completionFunctor.map f).arrow ≫ (Truth.dcpo ρ).a.arrow) ↔
-      Locally Γ (fun T e => ∃ x : T ⟶ D.A.carrier, Mem D.A x (e ≫ I) ∧ Truth.Holds ρ (x ≫ f.arrow)) := by
-  change Truth.Holds ρ (I ≫ (completionFunctor.map f).arrow ≫ Truth.indexedJoin ρ (family (Truth.obj ρ))) ↔ _
+      Locally Γ (fun T e => ∃ x : T ⟶ D.A.carrier, Mem D.A x (e ≫ I) ∧
+        Truth.Holds ρ (x ≫ f.arrow)) := by
+  change Truth.Holds ρ (I ≫ (completionFunctor.map f).arrow ≫
+    Truth.indexedJoin ρ (family (Truth.obj ρ))) ↔ _
   rw [← Category.assoc I, Truth.holds_indexedJoin]
   constructor
   · intro h
@@ -33,7 +35,8 @@ private theorem holds_truth_sup {D : Algebra ρ} (f : D.A ⟶ Truth.obj ρ)
     rw [← Category.assoc e, mem_lowerImage] at hp
     refine hp.map fun U d ⟨x, hx, hpx⟩ => ⟨x, by simpa only [Category.assoc] using hx, ?_⟩
     have h := (Truth.relates_iff ..).mp hpx (𝟙 U)
-    simpa only [Category.id_comp] using h (by simpa only [Category.id_comp] using holds_precomp hpT d)
+    simpa only [Category.id_comp]
+      using h (by simpa only [Category.id_comp] using holds_precomp hpT d)
   · intro h
     refine h.map fun T e ⟨x, hx, hxT⟩ => ⟨x ≫ f.arrow, ?_, hxT⟩
     rw [← Category.assoc e]
@@ -58,7 +61,8 @@ theorem open_truth_iff {D : Algebra ρ} (f : D.A ⟶ Truth.obj ρ) :
     let l := (completionFunctor.map f).arrow ≫ (Truth.dcpo ρ).a.arrow
     let r := D.a.arrow ≫ f.arrow
     change l = r
-    have he {T : C} (I : T ⟶ (obj D.A).carrier) : Truth.Holds ρ (I ≫ l) ↔ Truth.Holds ρ (I ≫ r) := by
+    have he {T : C} (I : T ⟶ (obj D.A).carrier) : Truth.Holds ρ (I ≫ l) ↔
+      Truth.Holds ρ (I ≫ r) := by
       dsimp only [l, r]
       rw [holds_truth_sup]
       constructor
@@ -90,7 +94,8 @@ theorem open_truth_iff {D : Algebra ρ} (f : D.A ⟶ Truth.obj ρ) :
 /-- For each ideal, evaluating a Scott extension preserves terminal and
 binary meets and every internally indexed join of upper predicates. -/
 theorem extension_character (P : OmegaCat ρ) :
-    Character.IsCharacter (InternalFrame.up P) (Family.transpose (extension P (Upper.family P))) := by
+    Character.IsCharacter (InternalFrame.up P)
+      (Family.transpose (extension P (Upper.family P))) := by
   have he : Family.transpose (extension P (Upper.family P)) = pairFamily P (family P) := by
     apply Matrix.eq_of_pairs
     intro T U I

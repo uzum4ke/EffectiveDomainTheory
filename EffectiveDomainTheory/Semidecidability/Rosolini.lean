@@ -214,7 +214,8 @@ theorem finiteHit_inf [CartesianMonoidalCategory C] [MonoidalClosed C]
   let evalPair := lift (e ≫ p ≫ MonoidalClosed.uncurry a)
     (e ≫ q ≫ MonoidalClosed.uncurry b)
   have test : (Subobject.pullback (evalPair ≫ andGate)).obj trueBit =
-      (Subobject.pullback e).obj ((Subobject.pullback p).obj Pa ⊓ (Subobject.pullback q).obj Qb) := by
+      (Subobject.pullback e).obj
+        ((Subobject.pullback p).obj Pa ⊓ (Subobject.pullback q).obj Qb) := by
     rw [Subobject.pullback_comp, gate, pbInf, ← Subobject.pullback_comp,
       ← Subobject.pullback_comp, lift_fst, lift_snd]
     simp only [Pa, Qb, Subobject.pullback_comp, pbInf]

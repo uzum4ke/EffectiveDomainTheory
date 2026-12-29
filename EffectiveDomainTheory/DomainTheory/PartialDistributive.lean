@@ -98,10 +98,12 @@ theorem admissible_whiskerRight_defined (Y Γ : C) :
 variable {P : OmegaCat ρ}
 
 /-- `{(x, γ) | u(γ)(x)}` on `P × Γ`. -/
-private abbrev valueSub (u : Γ ⟶ (SemidecidableUpper.obj σ P).carrier) : Subobject (P.carrier ⊗ Γ) :=
+private abbrev valueSub (u : Γ ⟶ (SemidecidableUpper.obj σ P).carrier) :
+    Subobject (P.carrier ⊗ Γ) :=
   ρ.homEquiv (SemidecidableUpper.value σ (snd P.carrier Γ ≫ u) (fst P.carrier Γ))
 
-private theorem factors_valueSub (u : Γ ⟶ (SemidecidableUpper.obj σ P).carrier) (t : T ⟶ P.carrier ⊗ Γ) :
+private theorem factors_valueSub (u : Γ ⟶ (SemidecidableUpper.obj σ P).carrier)
+    (t : T ⟶ P.carrier ⊗ Γ) :
     (valueSub u).Factors t ↔
       Truth.Holds ρ (SemidecidableUpper.value σ ((t ≫ snd _ _) ≫ u) (t ≫ fst _ _)) := by
   rw [valueSub, ← Truth.holds_comp, SemidecidableUpper.comp_value, Category.assoc]
@@ -112,7 +114,8 @@ definedness and `u` at the value. -/
 def plusExtSub (u : Γ ⟶ (SemidecidableUpper.obj σ P).carrier) : Subobject ((L P.carrier).obj ⊗ Γ) :=
   Subobject.mk ((valueSub u).arrow ≫ ((L P.carrier).defined ▷ Γ))
 
-theorem factors_plusExtSub (u : Γ ⟶ (SemidecidableUpper.obj σ P).carrier) (z : T ⟶ (L P.carrier).obj)
+theorem factors_plusExtSub (u : Γ ⟶ (SemidecidableUpper.obj σ P).carrier)
+    (z : T ⟶ (L P.carrier).obj)
     (γ : T ⟶ Γ) : (plusExtSub L u).Factors (lift z γ) ↔
       ∃ x : T ⟶ P.carrier, z = x ≫ (L P.carrier).defined ∧
         Truth.Holds ρ (SemidecidableUpper.value σ (γ ≫ u) x) := by
@@ -221,7 +224,8 @@ def defSemidecidable (P : OmegaCat ρ) : 𝟙_ C ⟶ (SemidecidableUpper.obj σ 
 theorem holds_defSemidecidable {P : OmegaCat ρ} (e : T ⟶ 𝟙_ C) (z : T ⟶ (L P.carrier).obj) :
     Truth.Holds ρ (SemidecidableUpper.value σ (e ≫ defSemidecidable L P) z) ↔
       ∃ x : T ⟶ P.carrier, z = x ≫ (L P.carrier).defined := by
-  rw [defSemidecidable, SemidecidableUpper.value_encode, Category.assoc, lift_fst_assoc, defSigma_spec,
+  rw [defSemidecidable, SemidecidableUpper.value_encode, Category.assoc, lift_fst_assoc,
+    defSigma_spec,
     holds_defMap]
 
 end Extent
@@ -256,7 +260,8 @@ theorem factors_extentSub (I : Γ ⟶ ((Admitted.submonad ρ σ).obj (obj L P)).
       using hz⟩
   · refine fun h => h.map fun S e ⟨x, hx⟩ => ⟨x ≫ (L P.carrier).defined, ?_, ?_⟩
     · simpa only [IdealSubmonad.Mem, Category.assoc] using hx
-    · have k := (holds_defSemidecidable (L := L) (P := P) (toUnit S) (x ≫ (L P.carrier).defined)).mpr
+    · have k := (holds_defSemidecidable (L := L) (P := P) (toUnit S)
+        (x ≫ (L P.carrier).defined)).mpr
         ⟨x, rfl⟩
       simpa only [Category.assoc, comp_toUnit_assoc] using k
 
@@ -302,7 +307,8 @@ theorem valueFamily_isIdeal : Ideal.IsIdeal P (valueFamily (L := L) (P := P)) wh
     obtain ⟨y', hy', hby⟩ := hbw
     obtain rfl : y = y' := value_unique (L := L) rfl hy'
     exact ⟨y, (holds_valueFamily ..).mpr
-      (by simpa only [IdealSubmonad.Mem, SemidecidableUpper.value, Category.assoc] using hw), hay, hby⟩
+      (by simpa only [IdealSubmonad.Mem, SemidecidableUpper.value, Category.assoc] using hw), hay,
+        hby⟩
 
 /-- The value `η*(I)`, as an ideal of `P`, under the extent. -/
 def valueIdeal₀ : (extentSub L P : C) ⟶ (Ideal.obj P).carrier :=
@@ -315,13 +321,16 @@ theorem mem_valueIdeal₀ (a : Γ ⟶ P.carrier) (j : Γ ⟶ (extentSub L P : C)
   (Ideal.mem_encode _ _ _ a j).trans (holds_valueFamily a j)
 
 /-- `χ_{η*(I)}(u) = χ_I(ũ)`. -/
-theorem pairing_valueIdeal (u : Γ ⟶ (SemidecidableUpper.obj σ P).carrier) (j : Γ ⟶ (extentSub L P : C)) :
+theorem pairing_valueIdeal (u : Γ ⟶ (SemidecidableUpper.obj σ P).carrier)
+    (j : Γ ⟶ (extentSub L P : C)) :
     lift u (j ≫ valueIdeal₀) ≫ SemidecidableUpper.pairing σ P =
       lift (plusExt hD L u) ((j ≫ (extentSub L P).arrow) ≫
-        ((Admitted.submonad ρ σ).locus (obj L P)).arrow) ≫ SemidecidableUpper.pairing σ (obj L P) := by
+        ((Admitted.submonad ρ σ).locus (obj L P)).arrow) ≫
+          SemidecidableUpper.pairing σ (obj L P) := by
   apply Truth.ext (ρ := ρ)
   intro T e
-  rw [SemidecidableUpper.comp_lift_pairing, SemidecidableUpper.comp_lift_pairing, SemidecidableUpper.holds_pairing,
+  rw [SemidecidableUpper.comp_lift_pairing, SemidecidableUpper.comp_lift_pairing,
+    SemidecidableUpper.holds_pairing,
     SemidecidableUpper.holds_pairing]
   constructor
   · refine fun h => h.map fun S d ⟨a, ha, hu⟩ => ⟨a ≫ (L P.carrier).defined, ?_, ?_⟩
@@ -329,12 +338,14 @@ theorem pairing_valueIdeal (u : Γ ⟶ (SemidecidableUpper.obj σ P).carrier) (j
         (by simpa only [IdealSubmonad.Mem, SemidecidableUpper.value, Category.assoc] using ha)
       simpa only [IdealSubmonad.Mem, Category.assoc] using k
     · have k := (holds_plusExt hD u (d ≫ e) (a ≫ (L P.carrier).defined)).mpr
-        ⟨a, rfl, by simpa only [IdealSubmonad.Mem, SemidecidableUpper.value, Category.assoc] using hu⟩
+        ⟨a, rfl, by simpa only [IdealSubmonad.Mem, SemidecidableUpper.value, Category.assoc]
+          using hu⟩
       simpa only [IdealSubmonad.Mem, SemidecidableUpper.value, Category.assoc] using k
   · refine fun h => h.map fun S d ⟨z, hz, hu⟩ => ?_
     obtain ⟨a, rfl, hau⟩ := (holds_plusExt hD u (d ≫ e) z).mp
       (by simpa only [IdealSubmonad.Mem, SemidecidableUpper.value, Category.assoc] using hu)
-    refine ⟨a, ?_, by simpa only [IdealSubmonad.Mem, SemidecidableUpper.value, Category.assoc] using hau⟩
+    refine ⟨a, ?_, by simpa only [IdealSubmonad.Mem, SemidecidableUpper.value, Category.assoc]
+      using hau⟩
     have k := (mem_valueIdeal₀ (L := L) a (d ≫ e ≫ j)).mpr
       (by simpa only [IdealSubmonad.Mem, Category.assoc] using hz)
     simpa only [IdealSubmonad.Mem, SemidecidableUpper.value, Category.assoc] using k

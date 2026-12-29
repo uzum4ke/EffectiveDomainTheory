@@ -68,7 +68,8 @@ theorem hasSemidecidableBasisIn_iff (hM : ∀ {Y Z : C}, (Y ≅ Z) → M Y → M
     have hφ := canonicalPresentation h ⟨B, sep, hB, ⟨φ⟩⟩
     exact ⟨_, (submonad ρ σ).compacts_separated X t, hK, hMK, ⟨hφ⟩⟩
 
-theorem HasSemidecidableBasisIn.hasSemidecidableBasis (hX : HasSemidecidableBasisIn M X) : HasSemidecidableBasis X :=
+theorem HasSemidecidableBasisIn.hasSemidecidableBasis (hX : HasSemidecidableBasisIn M X) :
+    HasSemidecidableBasis X :=
   let ⟨B, sep, hB, _, hφ⟩ := hX
   ⟨B, sep, hB, hφ⟩
 

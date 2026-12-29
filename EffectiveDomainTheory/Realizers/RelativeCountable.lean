@@ -26,7 +26,7 @@ Upstream supplies c.e. sets (`Partiality.Recognizes`) and the non-c.e. co-haltin
   `Relative.exists_hit_of_overt`: then `S` is the hit support of a tracked stream family on `N`,
   i.e. c.e. relative to `p`.
 * `NativeComparison.rawSubset S`: the manuscript's object in `Eff`, with naming `s ↦ s`.
-  `NativeComparison.rawSubsetIso`: it is isomorphic to the relative `X_S` at `K₁`.
+  `NativeComparison.exists_rawSubsetIso`: it is isomorphic to the relative `X_S` at `K₁`.
 * `NativeComparison.recognizes_of_overt` and `ce_of_overt`: if `rawSubset S` is overt in `Eff`,
   then `S` is c.e. in upstream's sense.
 * `NativeComparison.coHalting_not_overt`: **Example 28.1.** The modest countable object

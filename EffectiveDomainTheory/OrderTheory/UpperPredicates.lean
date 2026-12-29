@@ -37,7 +37,8 @@ theorem relates_iff (U V : Γ ⟶ (obj P).carrier) :
       Mem P x (e ≫ U) → Mem P x (e ≫ V) :=
   Family.inclusion_relates _ U V
 
-theorem separated : (obj P).IsSeparated := Family.restrict_separated (Presheaf.lowerLocus P.opposite)
+theorem separated : (obj P).IsSeparated :=
+  Family.restrict_separated (Presheaf.lowerLocus P.opposite)
 
 abbrev IsUpper (F : Subobject (P.carrier ⊗ Γ)) : Prop :=
   ∀ ⦃T : C⦄ (j : T ⟶ Γ) (p q : T ⟶ P.carrier),

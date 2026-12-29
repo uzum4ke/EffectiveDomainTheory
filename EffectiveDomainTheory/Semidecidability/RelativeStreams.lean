@@ -9,7 +9,7 @@ import EffectiveTopos.Topos.Projective
 Here `R = RT(B, A) = PAsm(B, A)_ex`, and `Programs` supplies the representations in `B`.
 
 * `Relative.numerals`: the numeral assembly, named by Curry numerals.
-* `Relative.numeralsIsNNO`: its quotient object is a natural numbers object of `RT(B, A)`.
+* `Relative.numeralObject_isNNO`: its quotient object is a natural numbers object of `RT(B, A)`.
   Recursion is the permitted iteration program `Programs.iterAt`, started at a permitted name
   of the base point.
 * `Relative.bitObject`: the Boolean object, with `bitCoproduct : 2 ≅ 1 + 1`. The proof also

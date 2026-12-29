@@ -14,8 +14,8 @@ The definitions are properties of the internal order; no program numbering is pa
   (`NumeralObject.IsCountablyGenerated`); a **domain** is one with a base of compact elements
   (`NumeralObject.IsDomain`).
 
-The object of increasing sequences is `NumeralObject.increasing`, and the supremum is an arrow on
-it (`NumeralObject.IsOmegaCpo.sup`).
+The object of increasing sequences is `NumeralObject.increasing`. Its elements in a context are the
+increasing sequences there (`NumeralObject.terms`, `NumeralObject.ofIncreasing`).
 
 **Upward runs.** Let `u₀, u₁, …` be proposals and let `act` be a decidable set of active stages.
 The run starts at `⊥` and moves to the proposal `uₙ` when the stage `n` is active and `uₙ` is

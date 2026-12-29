@@ -179,7 +179,8 @@ theorem obs_insert (hY : Y.obs ≤ SemidecidableUpper.uppers σ Y.dcpo.A)
         lift (d ≫ e ≫ V) ((d ≫ e ≫ j) ≫ insertCode X Y) ≫ Upper.comapCode _ _ := by
       simp only [comp_lift_assoc, Category.assoc]
     have e₂ : d ≫ e ≫ V = (d ≫ a) ≫ rectangle X Y := by rw [Category.assoc, ha]
-    have e₃ : (d ≫ a) ≫ snd _ _ ≫ Y.obs.arrow = (d ≫ u) ≫ SemidecidableUpper.toUpper σ Y.dcpo.A := by
+    have e₃ : (d ≫ a) ≫ snd _ _ ≫ Y.obs.arrow =
+      (d ≫ u) ≫ SemidecidableUpper.toUpper σ Y.dcpo.A := by
       rw [Category.assoc, ← Category.assoc a, ← hu, Category.assoc]
     rw [e₁, mem_insertCode, e₂, mem_rectangle, comp_lift_assoc, Upper.mem_meet, lift_fst,
       lift_snd, e₃, SemidecidableUpper.mem_toUpper, ← SemidecidableUpper.comp_value, ← hs,
@@ -656,7 +657,8 @@ def ev (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ)) (hN : Overt �
     obtain ⟨u, rfl⟩ := (SemidecidableUpper.factors_uppers U).mp hU
     have e := comap_evalDcpo_plus 𝒩 hD hbot (u ≫ SemidecidableUpper.toUpper σ _)
     refine e ▸ ObservedDcpo.obs_union_imageOver _ hD (hN.product hN) ?_ (evalRect_mem 𝒩 hD hbot T)
-    have k := SemidecidableUpper.admissible_value_toUpper (snd (𝒩.N ⊗ 𝒩.N) T ≫ u) (fst _ _ ≫ snd _ _)
+    have k := SemidecidableUpper.admissible_value_toUpper (snd (𝒩.N ⊗ 𝒩.N) T ≫ u)
+      (fst _ _ ≫ snd _ _)
     simpa only [Category.assoc] using k
 
 theorem ev_map (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ)) (hN : Overt ρ σ 𝒩.N) :

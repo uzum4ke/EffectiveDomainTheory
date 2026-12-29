@@ -152,6 +152,7 @@ import EffectiveDomainTheory.DomainTheory.PartialDistributive
 import EffectiveDomainTheory.DomainTheory.PointHomObjects
 import EffectiveDomainTheory.DomainTheory.PointMonad
 import EffectiveDomainTheory.DomainTheory.PosetCompletion
+import EffectiveDomainTheory.DomainTheory.PosetLifting
 import EffectiveDomainTheory.DomainTheory.PreorderPresentations
 import EffectiveDomainTheory.DomainTheory.ProfileBases
 import EffectiveDomainTheory.DomainTheory.RationalCuts
@@ -220,6 +221,7 @@ import EffectiveDomainTheory.Realizers.RelativePresentations
 import EffectiveDomainTheory.Realizers.RelativeRoundedPoints
 import EffectiveDomainTheory.Realizers.RelativeSearch
 import EffectiveDomainTheory.Realizers.RelativeSigma
+import EffectiveDomainTheory.Realizers.SemanticLifting
 import EffectiveDomainTheory.Realizers.Signatures
 import EffectiveDomainTheory.PartialFunctions.AbstractRice
 import EffectiveDomainTheory.PartialFunctions.AutomaticExtension
@@ -377,6 +379,7 @@ import EffectiveDomainTheory.PartialFunctions.Recursion.IterationFeedback
 import EffectiveDomainTheory.PartialFunctions.Recursion.LeastSolutions
 import EffectiveDomainTheory.PartialFunctions.Recursion.ObservedSums
 import EffectiveDomainTheory.PartialFunctions.Recursion.PointedRecursion
+import EffectiveDomainTheory.PartialFunctions.Recursion.PosetSums
 import EffectiveDomainTheory.PartialFunctions.Recursion.RecursionWitnesses
 import EffectiveDomainTheory.PartialFunctions.Recursion.SemanticIteration
 import EffectiveDomainTheory.PartialFunctions.Recursion.SliceRecursion

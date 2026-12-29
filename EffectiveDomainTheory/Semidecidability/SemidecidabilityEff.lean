@@ -165,7 +165,8 @@ theorem semidecidableDomain_substitute_eff {F F' : Effₑ} (g : F' ⟶ F)
 theorem semidecidableForall_substitute_eff {U V X Y : Effₑ} {a : U ⟶ X} {b : U ⟶ V} {f : X ⟶ Y}
     {g : V ⟶ Y} (sq : IsPullback a b f g) (hf : PreservesSemidecidableForall ρₑ σₑ f)
     (hb : PreservesSemidecidableForall ρₑ σₑ b) (P : SemidecidablePredicate ρₑ σₑ X) :
-    semidecidablePullback g (semidecidableForall f hf P) = semidecidableForall b hb (semidecidablePullback a P) :=
+    semidecidablePullback g (semidecidableForall f hf P) =
+      semidecidableForall b hb (semidecidablePullback a P) :=
   EffectiveDomainTheory.semidecidableForall_substitute sq hf hb P
 
 /-- **Proposition 6.5 in `Eff`**: relatively compact maps are closed under composition. -/

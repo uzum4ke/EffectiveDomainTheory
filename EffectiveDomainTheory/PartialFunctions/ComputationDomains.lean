@@ -55,7 +55,8 @@ private theorem algebraic_proj_incl (B : OmegaCat ρ) :
   congrArg OmegaFunctor.arrow ((algebraic ρ B).proj_incl.trans (algebraic_ext B))
 
 /-- An element of `Idl(B)` is an effective point exactly when it is an admitted ideal. -/
-theorem factors_algebraic_points (hD : IsDominance ρ σ) {B : OmegaCat ρ} (hB : IsSemidecidableBasis σ B)
+theorem factors_algebraic_points (hD : IsDominance ρ σ) {B : OmegaCat ρ}
+    (hB : IsSemidecidableBasis σ B)
     (I : T ⟶ (algebraic ρ B).rounded.carrier) :
     (Points.points σ (algebraic ρ B).rounded ((algebraic ρ B).obs σ)).Factors I ↔
       (Admitted.locus σ B).Factors (I ≫ (algebraic ρ B).incl.arrow) := by

@@ -9,11 +9,11 @@ The groupoids `Core (Pres(𝒯)_X)` of presentations `C ↠ X` and invertible tr
 pullback of presentations, form a pseudofunctor `presGroupoids 𝒯` on `𝒯`. In a Barr-exact
 category it has effective descent along every regular epimorphism (`isStackFor_presGroupoids`),
 hence is a stack for the epimorphism coverage `epiCoverage`, whose covering families are the single
-regular epimorphisms (`presGroupoids_isStackFor`). In a topos every epimorphism is regular.
+regular epimorphisms (`presGroupoids_isStack`). In a topos every epimorphism is regular.
 
 The proof restricts the equivalence of `PresentationDescent` to invertible arrows, as in the
 manuscript: a descent datum of presentation groupoids is a descent datum of the self-indexing
-whose object is a presentation (`Descent.forgetData`).
+whose object is a presentation (`PresStack.forgetData`).
 -/
 
 noncomputable section

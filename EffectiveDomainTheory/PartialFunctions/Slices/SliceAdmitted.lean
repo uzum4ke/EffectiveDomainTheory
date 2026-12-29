@@ -108,7 +108,8 @@ variable (u) in
 def posT {W : Over T} (v : (push u).obj W ⟶ (SemidecidableUpper.obj (sigma σ S) P).carrier) :
     W ⟶ (SemidecidableUpper.obj (sigma σ T) (omegaObj u P)).carrier :=
   SemidecidableUpper.encode (sigma σ T) (omegaObj u P)
-    ((sigma σ T).factorThru (truthT u (SemidecidableUpper.value (sigma σ S) (snd _ _ ≫ v) (fst _ _)))
+    ((sigma σ T).factorThru
+      (truthT u (SemidecidableUpper.value (sigma σ S) (snd _ _ ≫ v) (fst _ _)))
       (factors_sigma_truthT (Subobject.factors_comp_arrow _)))
     (by
       intro V e p q hpq
@@ -119,7 +120,8 @@ def posT {W : Over T} (v : (push u).obj W ⟶ (SemidecidableUpper.obj (sigma σ 
       exact SemidecidableUpper.upper (sigma σ S) _ ((relates_omegaObj P _ _).mp
         ((omegaObj u P).reindex d hpq)) hp)
 
-theorem value_posT {W V : Over T} (v : (push u).obj W ⟶ (SemidecidableUpper.obj (sigma σ S) P).carrier)
+theorem value_posT {W V : Over T}
+    (v : (push u).obj W ⟶ (SemidecidableUpper.obj (sigma σ S) P).carrier)
     (k : V ⟶ W) (p : V ⟶ (reindex u).obj P.carrier) :
     truthS u (SemidecidableUpper.value (sigma σ T) (k ≫ posT u v) p) =
       SemidecidableUpper.value (sigma σ S) ((push u).map k ≫ v) (toS p) := by
@@ -140,7 +142,8 @@ variable (u) in
 def posS {W : Over T} (v : W ⟶ (SemidecidableUpper.obj (sigma σ T) (omegaObj u P)).carrier) :
     (push u).obj W ⟶ (SemidecidableUpper.obj (sigma σ S) P).carrier :=
   SemidecidableUpper.encode (sigma σ S) P
-    ((sigma σ S).factorThru (truthU u (SemidecidableUpper.value (sigma σ T) (snd _ _ ≫ v) (fst _ _)))
+    ((sigma σ S).factorThru
+      (truthU u (SemidecidableUpper.value (sigma σ T) (snd _ _ ≫ v) (fst _ _)))
       (factors_sigma_truthU (Subobject.factors_comp_arrow _)))
     (by
       have key := (forall_push (Φ := fun _ e => ∀ p q : _ ⟶ P.carrier, P.relates p q →
@@ -159,7 +162,8 @@ def posS {W : Over T} (v : W ⟶ (SemidecidableUpper.obj (sigma σ T) (omegaObj 
       rw [← Category.assoc, comp_lift] at hp ⊢
       exact key _ _ _ (P.reindex d hpq) hp)
 
-theorem value_posS {W V : Over T} (v : W ⟶ (SemidecidableUpper.obj (sigma σ T) (omegaObj u P)).carrier)
+theorem value_posS {W V : Over T}
+    (v : W ⟶ (SemidecidableUpper.obj (sigma σ T) (omegaObj u P)).carrier)
     (k : V ⟶ W) (p : V ⟶ (reindex u).obj P.carrier) :
     SemidecidableUpper.value (sigma σ S) ((push u).map k ≫ posS u v) (toS p) =
       truthS u (SemidecidableUpper.value (sigma σ T) (k ≫ v) p) := by
@@ -203,7 +207,8 @@ theorem truthS_pairing {W : Over T}
       lift vS (idlS u I) ≫ SemidecidableUpper.pairing (sigma σ S) P := by
   apply truth_ext_push (ρ := ρ)
   intro V k
-  rw [truthS_comp, holds_truthS, SemidecidableUpper.comp_lift_pairing, SemidecidableUpper.comp_lift_pairing,
+  rw [truthS_comp, holds_truthS, SemidecidableUpper.comp_lift_pairing,
+    SemidecidableUpper.comp_lift_pairing,
     SemidecidableUpper.holds_pairing, SemidecidableUpper.holds_pairing, idlS_comp]
   apply locally_push_iff
   intro V' e
@@ -222,7 +227,8 @@ theorem factors_locus_iff {W : Over T} (I : W ⟶ (Ideal.obj (omegaObj u P)).car
   constructor
   · intro h
     refine (forall_push (Φ := fun _ e => ∀ v : _ ⟶ (SemidecidableUpper.obj (sigma σ S) P).carrier,
-      (sigma σ S).Factors (lift v (e ≫ idlS u I) ≫ SemidecidableUpper.pairing (sigma σ S) P))).mpr ?_
+      (sigma σ S).Factors (lift v (e ≫ idlS u I) ≫ SemidecidableUpper.pairing (sigma σ S) P))).mpr
+        ?_
     intro W' k v
     have hp := truthS_pairing (posT u v) v (fun _ k' p => value_posT v k' p) (k ≫ I)
     rw [idlS_comp, ← hp, factors_sigma_truthS]

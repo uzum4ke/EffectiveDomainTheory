@@ -267,7 +267,8 @@ theorem basic_mem_points (hD : IsDominance ρ σ) (hR : R.IsEffective σ) :
 
 /-- Theorem 19.10: the basic family `κ : B → PtΣ(D_r)`, an effective parametrization of the
 basic points by `B`. -/
-def basicPoint (hD : IsDominance ρ σ) (hR : R.IsEffective σ) : R.B ⟶ ObservedPreorder.ptCat (R.effective hD).A :=
+def basicPoint (hD : IsDominance ρ σ) (hR : R.IsEffective σ) :
+    R.B ⟶ ObservedPreorder.ptCat (R.effective hD).A :=
   OmegaCat.inducedLift R.rounded _ R.basic (basic_mem_points hD hR)
 
 @[reassoc (attr := simp)] theorem basicPoint_ptIncl (hD : IsDominance ρ σ) (hR : R.IsEffective σ) :

@@ -229,7 +229,8 @@ theorem mem_union (P : OmegaCat ρ) (J : Γ ⟶ (obj (obj P)).carrier) (p : Γ �
   rw [mem_extend]
   simp only [OmegaFunctor.arrow_id, Category.comp_id]
 
-theorem map_monotone {f g : P ⟶ Q} (h : f ≤ g) : completionFunctor.map f ≤ completionFunctor.map g :=
+theorem map_monotone {f g : P ⟶ Q} (h : f ≤ g) :
+    completionFunctor.map f ≤ completionFunctor.map g :=
   extend_mono (OmegaFunctor.comp_mono h le_rfl)
 
 theorem kockZoeberlein (P : OmegaCat ρ) :

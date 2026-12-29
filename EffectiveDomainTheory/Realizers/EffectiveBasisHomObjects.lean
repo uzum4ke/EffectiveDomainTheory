@@ -196,7 +196,8 @@ private theorem eq_of_upper {x y : Γ ⟶ (ptCat (underlying D)).carrier}
 
 /-- **Theorem 20.1 (20.1), internally.** A family `m` of monotone maps `B → PtΣ D` is rounded
 exactly when `m(b) = ⊔ {m(a) | ρ(a, b)}` in every context. -/
-theorem factors_approximableMapLocus_iff (G : Γ ⟶ (functorObject R.B (ptCat (underlying D))).carrier) :
+theorem factors_approximableMapLocus_iff
+    (G : Γ ⟶ (functorObject R.B (ptCat (underlying D))).carrier) :
     (R.approximableMapLocus hD hR D).Factors G ↔
       ∀ ⦃T : C⦄ (e : T ⟶ Γ) (b : T ⟶ R.B.carrier) (z : T ⟶ D.dcpo.A.carrier),
         D.dcpo.A.relates (functorValue (e ≫ G) b ≫ (underlying D).points.arrow) z ↔
@@ -231,7 +232,8 @@ def toApproximableMaps :
       exact (R.matrixOf hD D).map_rel h
 
 @[simp] theorem toApproximableMaps_arrow :
-    (R.toApproximableMaps hD hR D).arrow ≫ (R.approximableMapLocus hD hR D).arrow = (R.matrixOf hD D).arrow :=
+    (R.toApproximableMaps hD hR D).arrow ≫ (R.approximableMapLocus hD hR D).arrow =
+      (R.matrixOf hD D).arrow :=
   Subobject.factorThru_arrow _ _ (R.matrixOf_factors hD hR D)
 
 private theorem section_toApproximableMaps :
@@ -256,7 +258,8 @@ def roundedHomIso :
         matrixOf_mapOfMatrix, OmegaFunctor.arrow_id, Category.comp_id] at h'
       exact h'
 
-@[simp] theorem roundedHomIso_hom : (R.roundedHomIso hD hR D).hom = R.toApproximableMaps hD hR D := rfl
+@[simp] theorem roundedHomIso_hom :
+    (R.roundedHomIso hD hR D).hom = R.toApproximableMaps hD hR D := rfl
 
 variable {hD R hR D}
 

@@ -120,7 +120,8 @@ theorem isApproximable_iff (m : R.B ⟶ Ideal.obj S.B) :
 `r♯ ; m♯ ; s♯ = m♯`. -/
 theorem isApproximable_iff_extend (m : R.B ⟶ Ideal.obj S.B) :
     R.IsApproximable S m ↔ R.ext ≫ Ideal.extend m ≫ S.ext = Ideal.extend m := by
-  have e : R.ext ≫ Ideal.extend m ≫ S.ext = Ideal.extend (R.r ≫ Ideal.extend m ≫ Ideal.extend S.r) := by
+  have e : R.ext ≫ Ideal.extend m ≫ S.ext =
+    Ideal.extend (R.r ≫ Ideal.extend m ≫ Ideal.extend S.r) := by
     simp only [ext, Ideal.extend_assoc]
   rw [e]
   constructor
@@ -345,7 +346,8 @@ theorem isEffectiveMap_of_classified (hD : IsDominance ρ σ) (hS : S.IsEffectiv
   intro X V hV
   have hV' := (S.factors_obs_iff V).mp hV
   have hscott : S.scottLocus.Factors V := (Upper.factors_scottLocus (D := S.completion) V).mpr hV'.1
-  have key : (SemidecidableUpper.uppers σ R.B).Factors (V ≫ Upper.comap F.f ≫ R.traceMap.arrow) := by
+  have key : (SemidecidableUpper.uppers σ R.B).Factors
+    (V ≫ Upper.comap F.f ≫ R.traceMap.arrow) := by
     rw [← SemidecidableUpper.admissible_changeParam_iff]
     show Admissible ρ σ (R.familyOf (V ≫ Upper.comap F.f ≫ R.traceMap.arrow))
     rw [trace_comap (R := R) (S := S) F.f hscott]
