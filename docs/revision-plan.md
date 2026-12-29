@@ -94,7 +94,7 @@ For a later draft, replace the source, run `statement_map.py --compare` to see w
 **Done.**
 
 - The [index](standalone-index.md) follows the new text. It has a table for the statements, one for the 76 displays and one for the claims in the running text. A statement has several rows when its clauses differ in proof or status.
-- Every open row names the milestone that closes it. All 269 statements have a row, and 14 of them have an open one. The index counts the open rows by milestone.
+- Every open row names the milestone that closes it. All 269 statements have a row, and 11 of them have an open one. The index counts the open rows by milestone.
 - [`IndexAudit`](../scripts/IndexAudit.lean) now fails when a statement or display has no row, when a number differs from the manuscript, or when a row is open without a milestone.
 - The [README](../README.md) names the new source.
 
@@ -119,7 +119,7 @@ The reading corrected this plan in five places:
 | `OrderTheory/` | Part II, §§7–9 | 32 |
 | `DomainTheory/` | Part III, §§10–23 | 85 |
 | `Realizers/` | Part IV, §§24–29 | 35 |
-| `PartialFunctions/` | Part V, §§30–37, with `Slices/`, `Recursion/` and `Guarded/` | 129 |
+| `PartialFunctions/` | Part V, §§30–37, with `Slices/`, `Recursion/` and `Guarded/` | 135 |
 | `Programs/` | Part VI, §§38–45 | 71 |
 | `MainTheorems/` | Theorems A–C | 6 |
 | `Extensions/` | results that are not in the manuscript | 17 |
@@ -204,12 +204,17 @@ The other differences listed in the index are kept and stated there: the order o
 
 ### R5 — Return tags
 
-**Already in Lean.** `FiniteReturns.Run` with its uniqueness and normal form, `GExec`, the eventual result, and the comparison with iteration and trace.
+**Done.** The new modules are in [`Guarded`](../EffectiveDomainTheory/PartialFunctions/Guarded).
 
-- The diagram `Q(Y)`, the isomorphism `θ`, and the return observation `o_f` with its values on each stratum.
-- **34.23, 34.24.** The tags recover each `R_k(f)` with its output. The eventual result is read from them, for `Run` and for `GExec`.
-- **34.25.** Two processes with the same underlying diagram and different tags; the countdown with tag `k`.
-- **Running text.** The guarded classifier, with `G ↪ ΔX` classified by `ΔΣ` exactly when the step is total. The number of passages `ℓ_h`, and the failure of yanking when it is kept.
+| Statement | Added | Where |
+| --- | --- | --- |
+| the diagram `Q(Y)` | its stages and restrictions, and `θ : ▷(ΔY + Q) ≅ Q` | ReturnTags |
+| the return observation `o_f` | the guarded definition in `Q^G`, its unfolding, and uniqueness | ReturnObservation |
+| 34.23 | the values of `o_f` on each stratum, the pullback squares that recover `(R_k(f), v_k)`, and `Res` of a marked diagram | MarkedRuns, MarkedExecution |
+| 34.24 | `Res(Run(f)) = f‡` and `Res(GExec_U(h)) = Tr_U(h)` with the marking read from the tags, also under substitution | MarkedExecution |
+| 34.25 | the loop and the immediate return, with equal diagrams and different tags; the countdown with tag `k` | PassageCount |
+| the number of passages | `ℓ_h`, the trace that keeps it, and the failure of yanking for that trace | PassageCount |
+| the guarded classifier | `(δ_X ∘ ▷φ_f)♯` classifies `Run(f)`; the stages are semidecidable; `ΔΣ` classifies `G ↪ ΔX` exactly when the step is total | RunningClassifier |
 
 ### R6 — Guarded histories
 
