@@ -16,7 +16,9 @@ The run fails if a check below fails.
 
 * **Names.** Every backticked name of the index is a constant, matched as a suffix of its full
   name, or a module; the rest is notation, which the report lists. A constant followed by a module
-  in parentheses must be declared in that module.
+  in parentheses must be declared in that module. The index gives the file name of a module; no two
+  modules share one.
+* **Folders.** No module outside `Extensions` imports one of `Extensions`.
 * **Rows.** A complete row names a constant in its Lean column. An open row names the milestones
   that close it, such as `R3` or `R5, R9`; the report counts them. A complete row whose model is
   `Eff` names a constant stated about `Eff`: its type mentions `K₁`
@@ -305,6 +307,26 @@ run_cmd do
     {(tokens.toList.filter fun t => !(found.getD t #[]).isEmpty).length}; not constants or modules \
     {symbols.size}"
   IO.println s!"not constants or modules: {symbols.toList.map (·.toString)}"
+  -- The index names a library module by its file name, which is unique across the folders.
+  let library : Array Name := mods.filter fun m => (`EffectiveDomainTheory).isPrefixOf m
+  let mut byFile : Std.HashMap String Name := {}
+  for m in library do
+    let file := m.getString!
+    if let some m' := byFile[file]? then
+      failures := failures.push s!"two modules named {file}: {m'} and {m}"
+    byFile := byFile.insert file m
+  let libraryModule (p : String) : Name := byFile.getD p .anonymous
+  -- The library does not depend on its extensions.
+  let extensions := `EffectiveDomainTheory.Extensions
+  let mut inExtensions := 0
+  for i in [0:mods.size] do
+    let m := mods[i]!
+    if extensions.isPrefixOf m then inExtensions := inExtensions + 1
+    else if (`EffectiveDomainTheory).isPrefixOf m && m != `EffectiveDomainTheory then
+      for imp in env.header.moduleData[i]!.imports do
+        if extensions.isPrefixOf imp.module then
+          failures := failures.push s!"{m} imports the extension {imp.module}"
+  IO.println s!"library modules {library.size}, of which extensions {inExtensions}"
   -- Rows: complete or with a milestone, with a constant, with module attributions that match.
   let mut incomplete := 0
   let mut byMilestone : Std.HashMap String Nat := {}
@@ -334,7 +356,7 @@ run_cmd do
         let m : Name :=
           if p.startsWith "upstream " then
             toName ("EffectiveTopos." ++ String.ofList (p.toList.drop 9))
-          else toName ("EffectiveDomainTheory." ++ p)
+          else libraryModule p
         if mods.contains m then
           for t in pending do
             unless (found.getD t #[]).any (moduleOf env · == m) do
@@ -381,12 +403,12 @@ run_cmd do
       dist := dist.insert key (dist.getD key 0 + 1)
       if axs.any (!standard.contains ·) then odd := odd.push c
     return (dist, odd)
-  let mut library : Array Name := #[]
+  let mut constants : Array Name := #[]
   for i in [0:mods.size] do
     if (`EffectiveDomainTheory).isPrefixOf mods[i]! then
-      library := library ++ env.header.moduleData[i]!.constNames
-  let (dLib, oLib) ← tally library
-  IO.println s!"collectAxioms on the {library.size} constants of the library: \
+      constants := constants ++ env.header.moduleData[i]!.constNames
+  let (dLib, oLib) ← tally constants
+  IO.println s!"collectAxioms on the {constants.size} constants of the library: \
     {dLib.toList}; outside the standard three: {oLib}"
   let (dIdx, oIdx) ← tally indexed.toList.toArray
   IO.println s!"collectAxioms on the {indexed.size} constants the index names: \
@@ -394,7 +416,7 @@ run_cmd do
   -- An independent walk through the bodies of the whole library.
   let mut seen : Std.HashSet Name := {}
   let mut axioms : Std.HashSet Name := {}
-  let mut stack : Array Name := library
+  let mut stack : Array Name := constants
   while !stack.isEmpty do
     let c := stack.back!
     stack := stack.pop

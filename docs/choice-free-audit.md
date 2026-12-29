@@ -1,6 +1,6 @@
 # The choice-free audit (milestone S4)
 
-> The numbers in this document follow the previous draft of the manuscript, LaTeX source `ad62fd3a`. [`statement-map.tsv`](statement-map.tsv) and [`statement-map-ad62fd3a.tsv`](statement-map-ad62fd3a.tsv) list each label with its number in the new and the old draft.
+> The numbers in this document follow the previous draft of the manuscript, LaTeX source `ad62fd3a`. [`statement-map.tsv`](statement-map.tsv) and the [map of that draft](https://github.com/uzum4ke/EffectiveDomainTheory/blob/dcd9be6/docs/statement-map-ad62fd3a.tsv) list each label with its number in the new and the old draft. Lean names and links are the current ones: milestone R2 of the [revision plan](revision-plan.md) moved the modules into folders and renamed some declarations.
 
 This audit checks the claims of the standalone that certain constructions use no external choice. It covers Remark 4.1, Lemma 4.2, Theorems 4.7–4.8, Lemma 25.5, Proposition 25.6, Remark 26.2, Theorem 27.1, Proposition 27.2, Corollary 27.3, Theorem 39.1(4) and Theorem 39.2. The rows of these statements in the [index](standalone-index.md) name the Lean declarations.
 
@@ -27,15 +27,15 @@ The script [`scripts/ChoiceWalk.lean`](../scripts/ChoiceWalk.lean) uses Lean `v4
 
 **Roots.** The roots are all 200 declarations of the nine S4 modules:
 
-- [`ModestLift`](../EffectiveDomainTheory/ModestLift.lean)
-- [`ChoiceFreeTruth`](../EffectiveDomainTheory/ChoiceFreeTruth.lean)
-- [`ChoiceFreeCovers`](../EffectiveDomainTheory/ChoiceFreeCovers.lean)
-- [`ChoiceFreeFoundation`](../EffectiveDomainTheory/ChoiceFreeFoundation.lean)
-- [`ModestProofCovers`](../EffectiveDomainTheory/ModestProofCovers.lean)
-- [`ModestSearch`](../EffectiveDomainTheory/ModestSearch.lean)
-- [`ModestPartialMaps`](../EffectiveDomainTheory/ModestPartialMaps.lean)
-- [`ModestPresentation`](../EffectiveDomainTheory/ModestPresentation.lean)
-- [`ModestIndexLift`](../EffectiveDomainTheory/ModestIndexLift.lean)
+- [`ModestLift`](../EffectiveDomainTheory/Semidecidability/ModestLift.lean)
+- [`ChoiceFreeTruth`](../EffectiveDomainTheory/Semidecidability/ChoiceFreeTruth.lean)
+- [`ChoiceFreeCovers`](../EffectiveDomainTheory/Semidecidability/ChoiceFreeCovers.lean)
+- [`ChoiceFreeFoundation`](../EffectiveDomainTheory/Semidecidability/ChoiceFreeFoundation.lean)
+- [`ModestProofCovers`](../EffectiveDomainTheory/Realizers/ModestProofCovers.lean)
+- [`ModestSearch`](../EffectiveDomainTheory/Realizers/ModestSearch.lean)
+- [`ModestPartialMaps`](../EffectiveDomainTheory/Realizers/ModestPartialMaps.lean)
+- [`ModestPresentation`](../EffectiveDomainTheory/Realizers/ModestPresentation.lean)
+- [`ModestIndexLift`](../EffectiveDomainTheory/Programs/ModestIndexLift.lean)
 
 One declaration is excluded: `Relative.exists_section_of_partitioned_projectivity`. It is the converse in Remark 4.1, which derives a splitting from projectivity on purpose.
 

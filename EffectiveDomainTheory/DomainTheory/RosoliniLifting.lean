@@ -1,0 +1,127 @@
+import EffectiveDomainTheory.Semidecidability.RosoliniLattice
+import EffectiveDomainTheory.DomainTheory.LiftedCoordinates
+import EffectiveDomainTheory.Realizers.EffectiveBasisSquareCompat
+
+/-!
+# Domain lifting over the Rosolini object (Theorem 22.2, §22.1, Theorem 29.1)
+
+The `1 + B` clause of Theorem 22.2, the coordinate lemmas of §22.1 and the domain-lifting
+clause of Theorem 29.1 use two facts about `Σ`: `⊥ ∈ Σ`, and the chain `2` is overt. For an
+arbitrary dominance these are hypotheses (`hbot`, `hover`). For the Rosolini object they are
+Lemma 3.3 and Lemma 6.1 (`IsRosolini.bot_mem`, `IsRosolini.overt_two`). This file states the
+results for the Rosolini object with no further hypothesis:
+
+* `IsRosolini.isEffective_onePlus`, `IsRosolini.liftObservedIso`: **Theorem 22.2**, `1 + B`
+  clause.
+* `IsRosolini.toLift_mem_points`, `IsRosolini.admissible_extent_toLift`,
+  `IsRosolini.admissible_value_toLift`, `IsRosolini.admissible_memberFamily_ofLift`: §22.1.
+* `IsRosolini.onePlusSplittingIso`: **Theorem 29.1**, domain lifting.
+* `Relative.isEffective_onePlus`, `Relative.liftObservedIso`: Theorem 22.2 in `RT(B, A)`, for
+  its realizability `Σ`. Theorem 29.1's lifting clause in `RT(B, A)` is
+  `Relative.liftedSplittingIso` (`RelativeLifting`), which discharges the same two facts with
+  `Relative.bot_mem_sigma` and `Relative.two_overt`.
+-/
+
+noncomputable section
+
+set_option backward.isDefEq.respectTransparency false
+
+universe u v
+
+namespace EffectiveDomainTheory
+
+open CategoryTheory CategoryTheory.Limits
+open CategoryTheory.MonoidalCategory CategoryTheory.CartesianMonoidalCategory
+open EffectiveTopos.Partiality IndexedLogic InternalLogic
+open ObservedDcpo (pts)
+
+variable {C : Type u} [Category.{v} C] [Regular C] [CartesianMonoidalCategory C]
+variable [MonoidalClosed C] {Ω Γ : C} {ρ : SubobjectRepresentableBy Ω} {σ : Subobject Ω}
+
+namespace IsRosolini
+
+variable {𝒩 : NumeralObject C}
+
+/-- **Theorem 22.2** for the Rosolini object: `(1 + B, ρ̃)` is an effective basis. -/
+theorem isEffective_onePlus (h : IsRosolini ρ σ 𝒩) (hD : IsDominance ρ σ)
+    {R : AbstractBasis ρ} (hR : R.IsEffective σ) : R.onePlus.IsEffective σ :=
+  hR.onePlus hD h.bot_mem h.overt_two
+
+/-- **Theorem 22.2**, last assertion, for the Rosolini object: the rounded completion of `1 + B`
+with its observations is the observed lift `((D_r)⊥, ⟨O_r⁺⟩)`. -/
+def liftObservedIso (h : IsRosolini ρ σ 𝒩) (hD : IsDominance ρ σ)
+    (R : AbstractBasis ρ) (hR : R.IsEffective σ) :
+    R.onePlus.observed hD ≅ Partial.observed (R.observed hD) :=
+  R.observedIso hD h.bot_mem h.overt_two hR
+
+/-- §22.1 for the Rosolini object: a rounded ideal of `1 + B` with semidecidable membership is
+an effective point of the lift. -/
+theorem toLift_mem_points (h : IsRosolini ρ σ 𝒩) (hD : IsDominance ρ σ)
+    {R : AbstractBasis ρ} (hR : R.IsEffective σ)
+    {J : Γ ⟶ R.onePlus.rounded.carrier} (hJ : Admissible ρ σ (R.onePlus.memberFamily J)) :
+    (pts (Partial.observed (R.observed hD))).Factors (J ≫ R.toLift) :=
+  AbstractBasis.toLift_mem_points hD h.bot_mem h.overt_two hR hJ
+
+/-- §22.1 for the Rosolini object: semidecidable membership gives a semidecision of
+definedness. -/
+theorem admissible_extent_toLift (h : IsRosolini ρ σ 𝒩) (hD : IsDominance ρ σ)
+    {R : AbstractBasis ρ} (hR : R.IsEffective σ)
+    {J : Γ ⟶ R.onePlus.rounded.carrier} (hJ : Admissible ρ σ (R.onePlus.memberFamily J)) :
+    Admissible ρ σ (Partial.extent (L := omegaLift ρ) (J ≫ R.toLift)) :=
+  AbstractBasis.admissible_extent_toLift hD h.bot_mem h.overt_two hR hJ
+
+/-- §22.1 for the Rosolini object: semidecidable membership gives a semidecision of every
+observation made after definition. -/
+theorem admissible_value_toLift (h : IsRosolini ρ σ 𝒩) (hD : IsDominance ρ σ)
+    {R : AbstractBasis ρ} (hR : R.IsEffective σ)
+    {J : Γ ⟶ R.onePlus.rounded.carrier} (hJ : Admissible ρ σ (R.onePlus.memberFamily J))
+    {U : Γ ⟶ (Upper.obj R.rounded).carrier} (hU : (R.obs σ).Factors U) :
+    Admissible ρ σ (Points.value (Partial.obj (omegaLift ρ) R.rounded) (J ≫ R.toLift)
+      (U ≫ Partial.plus R.rounded)) :=
+  AbstractBasis.admissible_value_toLift hD h.bot_mem h.overt_two hR hJ hU
+
+/-- §22.1 for the Rosolini object, conversely: a semidecision of an extent and of the value
+under it supply all the lifted coordinates. -/
+theorem admissible_memberFamily_ofLift (h : IsRosolini ρ σ 𝒩) (hD : IsDominance ρ σ)
+    {R : AbstractBasis ρ} (hR : R.IsEffective σ)
+    {s : Γ ⟶ (omegaLift ρ R.rounded.carrier).obj}
+    (hs : Admissible ρ σ (Partial.extent (L := omegaLift ρ) s))
+    (hx : ∀ ⦃T : C⦄ (k : T ⟶ Γ) (x : T ⟶ R.rounded.carrier),
+      k ≫ s = x ≫ (omegaLift ρ R.rounded.carrier).defined → Admissible ρ σ (R.memberFamily x)) :
+    Admissible ρ σ (R.onePlus.memberFamily (s ≫ R.ofLift)) :=
+  AbstractBasis.admissible_memberFamily_ofLift hD h.bot_mem h.overt_two hR hs hx
+
+/-- **Theorem 29.1**, domain lifting, for the Rosolini object: the Kleisli splitting of `1 + B` is
+the lifted algebra `L̃Σ A_r`. -/
+def onePlusSplittingIso (h : IsRosolini ρ σ 𝒩) (hD : IsDominance ρ σ)
+    (L : ∀ A : C, PartialMapClassifier ρ σ A) (P : EffectiveBasis hD) :
+    (EffectiveBasis.kleisliSplitting hD).obj
+        (EffectiveBasis.onePlus hD h.bot_mem h.overt_two P) ≅
+      (Partial.algebraMonad hD L).obj ((EffectiveBasis.kleisliSplitting hD).obj P) :=
+  EffectiveBasis.onePlusSplittingIso hD h.bot_mem h.overt_two P L
+
+end IsRosolini
+
+/-! ## The case `RT(B, A)` -/
+
+namespace Relative
+
+open EffectiveTopos EffectiveTopos.Computability EffectiveTopos.Realizability
+open EffectiveTopos.RealizabilityObject
+
+variable {A : Type u} {p : RelativePCA A}
+
+/-- **Theorem 22.2 in `RT(B, A)`**: `(1 + B, ρ̃)` is an effective basis. -/
+theorem isEffective_onePlus {R : AbstractBasis (truthRepresentation.{u, v} (p := p))}
+    (hR : R.IsEffective (sigmaTruth.{u, v} p)) : R.onePlus.IsEffective (sigmaTruth.{u, v} p) :=
+  hR.onePlus rosoliniDominance bot_mem_sigma two_overt
+
+/-- **Theorem 22.2**, last assertion, in `RT(B, A)`. -/
+def liftObservedIso (R : AbstractBasis (truthRepresentation.{u, v} (p := p)))
+    (hR : R.IsEffective (sigmaTruth.{u, v} p)) :
+    R.onePlus.observed rosoliniDominance ≅ Partial.observed (R.observed rosoliniDominance) :=
+  R.observedIso rosoliniDominance bot_mem_sigma two_overt hR
+
+end Relative
+
+end EffectiveDomainTheory

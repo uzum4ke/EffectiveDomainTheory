@@ -2,7 +2,7 @@
 
 The manuscript has been reorganized and extended. This plan reorganizes the Lean library to follow it, and adds what is missing, so that the repository says exactly what the manuscript says. It replaces the earlier revision plan.
 
-**In short.** Most of the mathematics is already in Lean. The names, numbers and file layout belong to the old draft, so the first half of the work is reorganization. Thirteen new statements, on the topos of trees and on guarded histories, have no Lean counterpart and are the main new mathematics.
+**In short.** Most of the mathematics was already in Lean when this plan was written. The names, numbers and file layout belonged to the old draft, so the first half of the work is reorganization. Thirteen new statements, on the topos of trees and on guarded histories, had no Lean counterpart and are the main new mathematics.
 
 | | Old draft | Revised manuscript |
 | --- | --- | --- |
@@ -11,9 +11,9 @@ The manuscript has been reorganized and extended. This plan reorganizes the Lean
 | Numbered statements | 222 | 269 |
 | Numbered displays | 71 | 76 |
 
-The library, its docstrings and the [index](standalone-index.md) still describe the old draft. The counts below come from compiling both sources and matching statements by LaTeX label. The Lean side comes from the index and from searching declarations; no Lean was built for this plan.
+The library, its docstrings and the [index](standalone-index.md) now follow the revised manuscript ([R1](#r1--index-against-the-new-text), [R2](#r2--reorganize-the-library)). This section records where they stood at the start. The counts come from compiling both sources and matching statements by LaTeX label. The Lean side comes from the index and from searching declarations; no Lean was built for this plan.
 
-## Where the library stands
+## Where the library stood
 
 ### Statements
 
@@ -35,16 +35,16 @@ Four statements look new but are already covered, because Lean proved more than 
 
 | Statement | Lean |
 | --- | --- |
-| 20.1, either rounded equation is enough | `ApproximationPresentation.isRoundedArrow_iff`, `isRoundedArrow_iff_extend` |
+| 20.1, either rounded equation is enough | `AbstractBasis.isApproximable_iff`, `isApproximable_iff_extend` |
 | 26.4, operations and maps act on equality witnesses | the fields `op_ext` and `name_ext` in RelativeGeneralPresentation |
 | 36.3, the formula at effective points | `ModelPrinciples.factors_iff_principal` |
 | 43.4, descent along every parameter cover | `Relative.CodeData.trace_descend`, `Relative.existsUnique_descent_param` |
 
 ### Layout and vocabulary
 
-- **Files.** All 385 modules sit in one directory, so nothing shows which part of the manuscript a file belongs to.
-- **Numbers.** Section 10 became Section 17, and Sections 11–17 became 10–16. In the docstrings, 1,318 of 2,675 statement citations now point to the wrong number, as do 46 of 407 display citations and 37 of 503 section citations, in 204 files. The [appendix](#appendix-renumbering) lists every change.
-- **Words.** The manuscript dropped much of its old vocabulary. "Searchable" went from 81 uses to 2 and "positive" from 192 to 8, while "semidecidable" went from 44 to 244. Lean still uses the old words.
+- **Files.** All 385 modules sat in one directory, so nothing showed which part of the manuscript a file belonged to.
+- **Numbers.** Section 10 became Section 17, and Sections 11–17 became 10–16. In the docstrings, 1,318 of 2,675 statement citations pointed to the wrong number, as did 46 of 407 display citations and 37 of 503 section citations, in 204 files. The [appendix](#appendix-renumbering) lists every change.
+- **Words.** The manuscript dropped much of its old vocabulary. "Searchable" went from 81 uses to 2 and "positive" from 192 to 8, while "semidecidable" went from 44 to 244. Lean still used the old words.
 
 ## Ground rules
 
@@ -84,7 +84,7 @@ R3, R4 and R5 are independent of one another.
 **Done.**
 
 - The LaTeX source and the PDF in [`manuscript/`](manuscript/) are the revised version.
-- [`statement_map.py`](../scripts/statement_map.py) lists every section, statement and display with its label, number, title and a fingerprint of its text. Its output is [`statement-map.tsv`](statement-map.tsv) for the revised manuscript and [`statement-map-ad62fd3a.tsv`](statement-map-ad62fd3a.tsv) for the old draft. All numbers in both agree with LaTeX's own.
+- [`statement_map.py`](../scripts/statement_map.py) lists every section, statement and display with its label, number, title and a fingerprint of its text. Its output is [`statement-map.tsv`](statement-map.tsv) for the revised manuscript and [`statement-map-ad62fd3a.tsv`](https://github.com/uzum4ke/EffectiveDomainTheory/blob/dcd9be6/docs/statement-map-ad62fd3a.tsv) for the old draft. All numbers in both agree with LaTeX's own.
 - [`renumber.py`](../scripts/renumber.py) moves the numbers in docstrings from one map to another. It changes comments only, and leaves alone the numbers of other papers and of the earlier manuscript. A comment in the root module records which draft the numbers follow, so it cannot run twice by mistake. It lists 21 numbers to read by hand.
 
 For a later draft, replace the source, run `statement_map.py --compare` to see what changed, then run `renumber.py`.
@@ -102,49 +102,50 @@ The reading corrected this plan in five places:
 
 - 7.4 is not open. `Ideal.IsFlat` is the definition, and `Ideal.flat_of_ideal` and `Ideal.ideal_of_flat` prove that flat means ideal.
 - 34.12 is half done. `FiniteReturns.solution_value` proves that every solution agrees with `v_k` on `R_k`.
-- 34.14 is partly done. `IdealDoctrine.discreteDesc` proves that every map out of a discrete algebra is an algebra morphism.
+- 34.14 is partly done. `IdealSubmonad.discreteDesc` proves that every map out of a discrete algebra is an algebra morphism.
 - 34.15 can start from `traceMap_eq_iterate`, which writes the trace as an iteration.
 - 4.12 is proved inside `Relative.exists_restrict_eq`, whose statement only leaves out the name of the support.
 
 ### R2 — Reorganize the library
 
-One branch, in three steps, with no change to any proof idea. Every module path changes, so everything rebuilds. Doing the three steps together means that happens once.
+**Done.** No proof idea changed.
 
-**1. Move the files into one folder per part.** Lean namespaces stay as they are, so only `import` lines change.
+**Folders.** The library is in one folder per part. Lean namespaces stayed as they were, and file names stay unique.
 
-| Folder | Manuscript | Modules (first placement) |
+| Folder | Manuscript | Modules |
 | --- | --- | --- |
-| `Semidecidability/` | Part I, §§2–6 | 43 |
-| `OrderTheory/` | Part II, §§7–9 | 29 |
-| `DomainTheory/` | Part III, §§10–23 | 76 |
-| `Realizers/` | Part IV, §§24–29 | 34 |
-| `PartialFunctions/` | Part V, §§30–37 | 120 |
-| `Programs/` | Part VI, §§38–45 | 73 |
-| `Foundations/` | shared tools with no statement of their own | from the rows above, and most of the 10 unplaced modules |
-| `MainTheorems/` | Theorems A–C | from the rows above |
-| `Extensions/` | results that are not in the manuscript | from the rows above |
+| `Foundations/` | shared tools: the internal logic, the numerals, lists and finite subsets | 13 |
+| `Semidecidability/` | Part I, §§2–6 | 38 |
+| `OrderTheory/` | Part II, §§7–9 | 32 |
+| `DomainTheory/` | Part III, §§10–23 | 79 |
+| `Realizers/` | Part IV, §§24–29 | 33 |
+| `PartialFunctions/` | Part V, §§30–37, with `Slices/`, `Recursion/` and `Guarded/` | 109 |
+| `Programs/` | Part VI, §§38–45 | 67 |
+| `MainTheorems/` | Theorems A–C | 6 |
+| `Extensions/` | results that are not in the manuscript | 17 |
 
-- The counts come from each module's title and index rows. Borderline modules are placed by hand.
-- Section 34 alone has 61 modules, so `PartialFunctions/` gets subfolders: `Recursion/`, `Guarded/` and, later, `Histories/`.
-- 71 of the 762 imports run from an earlier part to a later one, mostly in modules that state examples or comparisons in `Eff`. Lean allows this as long as there is no cycle. Each module goes where its statement is.
-- `Extensions/` holds the oracle, graph-model, function-realizability, sets and one-element results. A reader can then see at once what the manuscript does not claim.
-- File names stay unique, because `IndexAudit` finds modules by their short name.
+- `Extensions/` holds the oracle, graph-model, function-realizability, sets and one-element results. No other folder imports it, which [`IndexAudit`](../scripts/IndexAudit.lean) checks. For this, eight modules that mixed both kinds of result were split. The oracle algebra and its numerals stayed in `Semidecidability/`, because `K₁` is built from them.
+- The module of small comparisons in `Eff` was split by part.
+- Some modules import from a later part, mostly those that state examples or comparisons in `Eff`. A module is where its statement is.
 
-**2. Renumber the docstrings** with `renumber.py`, then settle the 21 numbers that it lists for reading by hand. After this, `statement-map-ad62fd3a.tsv` can go.
+**Numbers.** `renumber.py` moved the docstrings to the numbers of the revised manuscript, and the 21 numbers it left were settled by hand. The map of the old draft is no longer needed; it is at commit [`dcd9be6`](https://github.com/uzum4ke/EffectiveDomainTheory/blob/dcd9be6/docs/statement-map-ad62fd3a.tsv). Passages quoted from the old text are now paraphrases, except in the modules of Theorems A–C, which R9 rewrites.
 
-**3. Rename what the manuscript renamed.** Only names that would mislead a reader change:
+**Names.** Declarations, modules and docstrings use the manuscript's words:
 
-| Manuscript | Lean now | Lean after |
+| Manuscript | Old name | New name |
 | --- | --- | --- |
-| effective basis | `SearchablePresentation` | `EffectiveBasis` |
+| effective basis | `SearchablePresentation`, `IsSearchable` | `EffectiveBasis`, `IsEffective`; `ObservedDcpo.HasEffectiveBasis` for domains |
 | abstract basis | `ApproximationPresentation` | `AbstractBasis` |
-| approximable relation | `IsRoundedArrow` | `IsApproximable` |
-| semidecidable (was "positive") | `PreservesPositive`, `IsPositiveBasis` | `PreservesSemidecidable`, `IsSemidecidableBasis` |
-| submonad of ideal completion | `IdealDoctrine` | `IdealSubmonad` |
+| approximable relation | `IsRoundedArrow`, `IsRoundedRelation` | `IsApproximable`, `IsApproximableRelation` |
+| semidecidable (was "positive") | `PreservesPositive`, `IsPositiveBasis`, `Positive`, … | `PreservesSemidecidable`, `IsSemidecidableBasis`, `SemidecidableUpper`, … |
+| the extension `U⁺` | `Partial.positive` | `Partial.plus` |
+| submonad of ideal completion | `IdealDoctrine`, `Admitted.doctrine` | `IdealSubmonad`, `Admitted.submonad` |
+| coherent signature, overt sort | `PositiveGeometric`, `searchable` | `CoherentSignature`, `overtSort` |
 | eventual result | `finComp` | `eventualResult` |
 | terms | modules ExactDescriptions, DescriptionsEff | TermInterpretation, TermsEff |
+| names with statement numbers | `theorem_38_18_iv_eff`, `theorem_40_8`, `ratCuts_example_4_45` | `retained_covered_spans_eff`, `invariance_under_refinement`, `ratCuts_example` |
 
-Modules named after the old words follow the same table. The index gets a short glossary for the names that stay.
+Modules named after the old words changed with them. The index has a [short glossary](standalone-index.md#names) for the names that stay.
 
 ### R3 — Short additions
 
@@ -161,7 +162,7 @@ Modules named after the old words follow the same table. The index gets a short 
 | 19.13 | the rational cuts; upstream `semidecidable_stable` | a semidecidable cut with no greatest element is rounded |
 | 25.7, display (25.2) | `Relative.exists_genDesc` | the converse |
 | 34.12 | `FiniteReturns.iterate_least`, `FiniteReturns.solution_value`, `AlgebraIteration.continue_solution` | every constant solves the equation of a total continuation |
-| 34.14 discrete algebras | `IdealDoctrine.discreteAlgebra`, `IdealDoctrine.discreteDesc`, coproducts and trace on algebras | the embedding is fully faithful and preserves coproducts and trace |
+| 34.14 discrete algebras | `IdealSubmonad.discreteAlgebra`, `IdealSubmonad.discreteDesc`, coproducts and trace on algebras | the embedding is fully faithful and preserves coproducts and trace |
 | 34.15 | `FiniteReturns.traceMap`, `traceMap_eq_iterate`, `TraceHistory.valid_returnsIn` | `Tr([f, f]) = f‡`, and the count of passages |
 | 35.3 weak sequential openness | the argument inside `ModelPrinciples.sigma_inductive` | the lemma by itself |
 | 35.4 witnesses in a modest object | `Relative.exists_modest_lift` | the version for a relation |

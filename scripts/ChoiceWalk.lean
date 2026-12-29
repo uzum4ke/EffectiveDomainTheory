@@ -1,11 +1,11 @@
-import EffectiveDomainTheory.ChoiceFreeTruth
-import EffectiveDomainTheory.ChoiceFreeCovers
-import EffectiveDomainTheory.ChoiceFreeFoundation
-import EffectiveDomainTheory.ModestProofCovers
-import EffectiveDomainTheory.ModestSearch
-import EffectiveDomainTheory.ModestPartialMaps
-import EffectiveDomainTheory.ModestPresentation
-import EffectiveDomainTheory.ModestIndexLift
+import EffectiveDomainTheory.Semidecidability.ChoiceFreeTruth
+import EffectiveDomainTheory.Semidecidability.ChoiceFreeCovers
+import EffectiveDomainTheory.Semidecidability.ChoiceFreeFoundation
+import EffectiveDomainTheory.Realizers.ModestProofCovers
+import EffectiveDomainTheory.Realizers.ModestSearch
+import EffectiveDomainTheory.Realizers.ModestPartialMaps
+import EffectiveDomainTheory.Realizers.ModestPresentation
+import EffectiveDomainTheory.Programs.ModestIndexLift
 
 /-!
 # The choice-free dependency walk (milestone S4)
@@ -13,7 +13,7 @@ import EffectiveDomainTheory.ModestIndexLift
 Run with `lake env lean scripts/ChoiceWalk.lean`. The axiom audit cannot separate external choice
 from the `Classical.choice` that Mathlib uses everywhere. This walk does. Its **roots** are the
 declarations of the S4 modules, except `exists_section_of_partitioned_projectivity`, which
-derives a section from upstream projectivity on purpose (the converse in Remark 4.1). It
+derives a section from upstream projectivity on purpose (the converse in Remark 4.5). It
 follows every constant used in a root's type or value, transitively.
 
 * **Substitutions.** Some general lemmas have proofs through `exists_lift_of_partitioned`. The
@@ -55,7 +55,7 @@ example : @Relative.PartialPresentation.test_transfer.{u, v} =
     @ChoiceFree.PartialPresentation.test_transfer.{u, v} := rfl
 set_option linter.auxLemma false in
 example {A : Type u} (p : EffectiveTopos.Computability.RelativePCA A)
-    (T : PositiveGeometric.Theory) (M : ExtModel.{u, v} p T) (a : T.Axiom) :
+    (T : CoherentSignature.Theory) (M : ExtModel.{u, v} p T) (a : T.Axiom) :
     Relative.ExtModel.toModel._proof_3 p T M a = ChoiceFree.ExtModel.toModel_valid M a := rfl
 example {A : Type u} (p : EffectiveTopos.Computability.RelativePCA A) [Nontrivial A] :
     @Relative.semidecidable_denoteRaw_iff.{u, v} A p =
@@ -123,11 +123,15 @@ def frontier : List Name :=
    `EffectiveTopos.Assembly.InternalEquivalence.exists_functionFamily]
 
 def s4Modules : List Name :=
-  [`EffectiveDomainTheory.ModestLift, `EffectiveDomainTheory.ChoiceFreeTruth,
-   `EffectiveDomainTheory.ChoiceFreeCovers, `EffectiveDomainTheory.ChoiceFreeFoundation,
-   `EffectiveDomainTheory.ModestProofCovers, `EffectiveDomainTheory.ModestSearch,
-   `EffectiveDomainTheory.ModestPartialMaps, `EffectiveDomainTheory.ModestPresentation,
-   `EffectiveDomainTheory.ModestIndexLift]
+  [`EffectiveDomainTheory.Semidecidability.ModestLift,
+   `EffectiveDomainTheory.Semidecidability.ChoiceFreeTruth,
+   `EffectiveDomainTheory.Semidecidability.ChoiceFreeCovers,
+   `EffectiveDomainTheory.Semidecidability.ChoiceFreeFoundation,
+   `EffectiveDomainTheory.Realizers.ModestProofCovers,
+   `EffectiveDomainTheory.Realizers.ModestSearch,
+   `EffectiveDomainTheory.Realizers.ModestPartialMaps,
+   `EffectiveDomainTheory.Realizers.ModestPresentation,
+   `EffectiveDomainTheory.Programs.ModestIndexLift]
 
 /-- Declarations of the S4 modules that are not roots. -/
 def excluded : List Name :=

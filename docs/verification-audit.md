@@ -1,6 +1,6 @@
 # Verification audit
 
-> The numbers in this document follow the previous draft of the manuscript, LaTeX source `ad62fd3a`. [`statement-map.tsv`](statement-map.tsv) and [`statement-map-ad62fd3a.tsv`](statement-map-ad62fd3a.tsv) list each label with its number in the new and the old draft.
+> The numbers in this document follow the previous draft of the manuscript, LaTeX source `ad62fd3a`. [`statement-map.tsv`](statement-map.tsv) and the [map of that draft](https://github.com/uzum4ke/EffectiveDomainTheory/blob/dcd9be6/docs/statement-map-ad62fd3a.tsv) list each label with its number in the new and the old draft. Lean names and links are the current ones: milestone R2 of the [revision plan](revision-plan.md) moved the modules into folders and renamed some declarations.
 
 This is milestone S10 of the [formalization plan](formalization-plan.md). It checks the library and the [index](standalone-index.md) of *Synthetic Computability via Effective Domain Theory* as a whole, and records the results.
 
@@ -87,8 +87,8 @@ Each row was checked clause by clause against the manuscript. A script bundled, 
 
 Two clauses had no proof in the form the manuscript states. S10 adds a short proof of each:
 
-- **`2` is `1 + 1`.** The generic setting has no coproducts, so the library takes `2` to be the object of decidable truth values. [`DecidableTwo`](../EffectiveDomainTheory/DecidableTwo.lean) proves that in every `RT(B, A)`, hence in `Eff`, this object is the coproduct `1 + 1`: `Relative.twoIsoBits` identifies it with the bits, and `Relative.twoCoproduct` gives the coproduct. Rows 16.3, 31.4, 32.2, 35.5, 36.1, 36.2 and 42.1 cite it.
-- **Remark 40.10 in `K₁`.** The first clause needs an undefined application. [`CompilersEff`](../EffectiveDomainTheory/CompilersEff.lean) shows that the looping machine gives one in `K₁` (`Compilers.nativeAlgebra_app_loop`), and states both clauses there.
+- **`2` is `1 + 1`.** The generic setting has no coproducts, so the library takes `2` to be the object of decidable truth values. [`DecidableTwo`](../EffectiveDomainTheory/PartialFunctions/DecidableTwo.lean) proves that in every `RT(B, A)`, hence in `Eff`, this object is the coproduct `1 + 1`: `Relative.twoIsoBits` identifies it with the bits, and `Relative.twoCoproduct` gives the coproduct. Rows 16.3, 31.4, 32.2, 35.5, 36.1, 36.2 and 42.1 cite it.
+- **Remark 40.10 in `K₁`.** The first clause needs an undefined application. [`CompilersEff`](../EffectiveDomainTheory/Programs/CompilersEff.lean) shows that the looping machine gives one in `K₁` (`Compilers.nativeAlgebra_app_loop`), and states both clauses there.
 
 Every other finding was a documentation error: the proof was in the library, and the index named it incompletely, or misstated the model, route or Claimed value. Each is corrected. The route counts after the review are in the index's [coverage section](standalone-index.md#coverage).
 

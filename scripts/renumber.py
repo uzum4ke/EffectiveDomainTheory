@@ -20,7 +20,7 @@ from any other draft, and updates the comment when it writes.
 Numbers that need a reader are listed and left alone: numbers of a statement or subsection that was
 removed, and numbers in a comment that mentions the earlier manuscript, *Synthetic Algorithmic
 Information and Randomness*. A file whose header says that its numbers refer to that manuscript is
-skipped, except that its citations of "the standalone" are listed.
+skipped, except that its citations of "the manuscript's" statements are listed.
 """
 
 import argparse
@@ -41,7 +41,7 @@ STAMP = re.compile(r"(Numbers in docstrings follow the manuscript source )([0-9a
 FOREIGN_FILE = re.compile(r"numbers\s+refer\s+to\s+the\s+earlier\s+manuscript")
 # A comment with one of these may cite both manuscripts.
 MIXED = re.compile(r"Synthetic\s+Algorithmic|earlier\s+manuscript")
-STANDALONE = re.compile(r"standalone['’]s?\s+(?:\w+\s+)?$")
+CURRENT = re.compile(r"[Tt]he manuscript['’]s\s+(?:\w+\s+)?$")
 
 NUMBER = r"(?:A\.\d+\.\d+|[1-9]\d?\.\d{1,2})"
 CITATION = re.compile(
@@ -208,7 +208,7 @@ def main():
             body = text[start:end]
             if skip or MIXED.search(body):
                 for m in CITATION.finditer(body):
-                    if not skip or STANDALONE.search(body[:m.start()]):
+                    if not skip or CURRENT.search(body[:m.start()]):
                         line = text.count("\n", 0, start + m.start()) + 1
                         hand.append(f"{name}:{line}: cites either manuscript: {m[0]}")
                 continue
