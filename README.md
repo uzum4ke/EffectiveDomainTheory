@@ -4,10 +4,9 @@ A Lean 4 formalization of Conor Sheridan's *Synthetic Computability via Effectiv
 
 ## Status
 
-The library follows the revised manuscript, LaTeX source `569bcc22`. The [index](docs/standalone-index.md) maps each of its 269 numbered statements, its 76 displays and its main unnumbered claims to the Lean declarations that prove them. For each open row it names the milestone of the [revision plan](docs/revision-plan.md) that closes it.
+The library follows the revised manuscript, LaTeX source `569bcc22`. The [index](docs/standalone-index.md) maps each of its 269 numbered statements, its 76 displays and its main unnumbered claims to the Lean declarations that prove them. The [revision plan](docs/revision-plan.md) records how the library was brought into this form.
 
-- **Proved.** Every numbered statement, every display and the claims in the running text, in `Eff` or for every model in the scope of the library. Theorems A–C are stated in `Eff` (`theoremA_eff`, `theoremB_eff`, `theoremC_eff`), still in the form of the previous draft.
-- **Open.** Theorems A–C have to be restated in the form of the revised introduction.
+Every numbered statement, every display and the claims in the running text are proved, in `Eff` or for every model in the scope of the library. Theorems A–C are stated in `Eff`, part by part as in the introduction: `theoremA_eff`, `theoremB_eff` and `theoremC_eff`. No row of the index is open.
 
 The modules are in one folder for each part of the manuscript, and their docstrings use its numbers. Shared tools are in [`Foundations`](EffectiveDomainTheory/Foundations) and Theorems A–C in [`MainTheorems`](EffectiveDomainTheory/MainTheorems). Results that the manuscript does not state, such as those about oracles, are in [`Extensions`](EffectiveDomainTheory/Extensions), which no other folder imports.
 
@@ -40,7 +39,7 @@ After `lake build`, these scripts check the index against the manuscript, and th
 lake build EffectiveTopos.Topos.GlobalAdjunction EffectiveTopos.Topos.Sheafification
 python3 scripts/statement_map.py --check # the list of labels and numbers matches the LaTeX source
 lake env lean scripts/IndexAudit.lean   # labels and numbers, index names, rows, Eff statements, axioms, Eff instances
-lake env lean scripts/ChoiceWalk.lean   # the choice-free proof paths of S4
+lake env lean scripts/ChoiceWalk.lean   # the claims of "without external choice"
 ```
 
 `IndexAudit` fails when a statement or display of the manuscript has no row, or when a row is open without a milestone. The [verification audit](docs/verification-audit.md) records the output for the previous draft and the commit it was run at. Every constant of the library depends only on `propext`, `Classical.choice` and `Quot.sound`.

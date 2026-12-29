@@ -117,10 +117,10 @@ The reading corrected this plan in five places:
 | `Foundations/` | shared tools: the internal logic, the numerals, lists and finite subsets | 13 |
 | `Semidecidability/` | Part I, §§2–6 | 45 |
 | `OrderTheory/` | Part II, §§7–9 | 32 |
-| `DomainTheory/` | Part III, §§10–23 | 92 |
-| `Realizers/` | Part IV, §§24–29 | 38 |
+| `DomainTheory/` | Part III, §§10–23 | 93 |
+| `Realizers/` | Part IV, §§24–29 | 40 |
 | `PartialFunctions/` | Part V, §§30–37, with `Slices/`, `Recursion/` and `Guarded/` | 189 |
-| `Programs/` | Part VI, §§38–45 | 75 |
+| `Programs/` | Part VI, §§38–45 | 77 |
 | `MainTheorems/` | Theorems A–C | 6 |
 | `Extensions/` | results that are not in the manuscript | 17 |
 
@@ -128,7 +128,7 @@ The reading corrected this plan in five places:
 - The module of small comparisons in `Eff` was split by part.
 - Some modules import from a later part, mostly those that state examples or comparisons in `Eff`. A module is where its statement is.
 
-**Numbers.** `renumber.py` moved the docstrings to the numbers of the revised manuscript, and the 21 numbers it left were settled by hand. The map of the old draft is no longer needed; it is at commit [`dcd9be6`](https://github.com/uzum4ke/EffectiveDomainTheory/blob/dcd9be6/docs/statement-map-ad62fd3a.tsv). Passages quoted from the old text are now paraphrases, except in the modules of Theorems A–C, which R9 rewrites.
+**Numbers.** `renumber.py` moved the docstrings to the numbers of the revised manuscript, and the 21 numbers it left were settled by hand. The map of the old draft is no longer needed; it is at commit [`dcd9be6`](https://github.com/uzum4ke/EffectiveDomainTheory/blob/dcd9be6/docs/statement-map-ad62fd3a.tsv). Passages quoted from the old text are now paraphrases. R9 rewrote the modules of Theorems A–C, which quote the revised introduction.
 
 **Names.** Declarations, modules and docstrings use the manuscript's words:
 
@@ -282,11 +282,22 @@ The index has a row for every claim here and for those listed under R4–R7.
 
 ### R9 — Theorems A–C
 
-Restate `TheoremAEff`, `TheoremBEff` and `TheoremCEff` with one field per numbered part, quoting the new introduction.
+**Done.** [`TheoremAEff`](../EffectiveDomainTheory/MainTheorems/TheoremAEff.lean), [`TheoremBEff`](../EffectiveDomainTheory/MainTheorems/TheoremBEff.lean) and [`TheoremCEff`](../EffectiveDomainTheory/MainTheorems/TheoremCEff.lean) have one field for each numbered part of the new introduction, and a field `sigma_eq` which says that their `Σ` is the `Σ` of `Eff`. Each part is a structure with one field for each clause, and the docstring of the field quotes the clause.
 
-- **A** has four parts. Part 4 needs the return tags from R5.
-- **B** has three parts, which the existing results should cover.
-- **C** has five parts. Part 2 needs the refinement of partial maps from R3.
+Most clauses restate earlier results. These needed new Lean:
+
+| Clause | Added | Where |
+| --- | --- | --- |
+| A(1), B(1) are about internal *posets* | the monad, its maximality, the adjunction and the retracts on `Pos(Eff)`; before, they were stated for preorders | PosetCompletion |
+| B(2) the presentations without covers | they give exactly the algebraic effective dcpos, and their retracts are the continuous ones | ObservedCoverModels |
+| B(3) a continuous dcpo with a basis | the structure `BasedDcpo`, its effective points as semidecidable rounded ideals, and its maps as approximable relations, with composition | BasedDcpos |
+| B(3) modest bases | a basis has a numerical presentation exactly when it is modest; the order, the approximation and the matrices on names | ModestBasedDcpos |
+| C(2) refinement of partial maps | every implementation on a refinement represents the partial map | SourceRefinements |
+| C(3) modest bases | every sort of the operations is modest, so the operations are implemented on the given names | ModestSorts |
+| C(3) effective points | two maps of dcpos with bases are equal when they agree on effective points | BasedDcpos |
+| C(4) terms built from the operations | the terms of a computational signature, their value on defined arguments, and their interpretation on names and on elements | OperationTerms |
+
+C(2) says that the quotients need no external choice. [`ChoiceWalk.lean`](../scripts/ChoiceWalk.lean) now covers them, together with 38.4 and 39.1(2).
 
 ### R10 — Final audit
 

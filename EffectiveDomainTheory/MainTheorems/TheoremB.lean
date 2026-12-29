@@ -18,7 +18,8 @@ comparison of Theorem B on effective bases explicit in Theorems 19.3, 19.10 and 
 arbitrary carriers and the recognition by compact elements in Theorems 26.5 and 29.1 and Corollary
 29.2. This file collects the results behind Theorem B into three statements: Theorems 15.3, 15.8,
 16.4, 18.1, 18.2, 21.2, 26.5, 27.1 and 29.1, Corollary 29.2 and Propositions 11.4 and 29.3. Each
-conjunct restates a declaration proved earlier. Nothing new is constructed here.
+conjunct restates a declaration proved earlier. Nothing new is constructed here. The theorem itself,
+stated in `Eff` part by part, is `TheoremBEff`.
 
 * `theoremB_semantic`. The locally ordered equivalences `Kl(T̂) ≃ AlgED_Σ`,
   `Kar Kl(T̂) ≃ Cont_Σ` and `Cov_Σ ≃ EDcpo_Σ` (Theorems 15.3, 15.8, 16.4). The

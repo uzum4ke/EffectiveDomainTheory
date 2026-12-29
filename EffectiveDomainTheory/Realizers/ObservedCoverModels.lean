@@ -1,5 +1,5 @@
 import EffectiveDomainTheory.DomainTheory.ObservedCovers
-import EffectiveDomainTheory.DomainTheory.ObservedAlgebraic
+import EffectiveDomainTheory.DomainTheory.ObservedContinuous
 import EffectiveDomainTheory.Realizers.Signatures
 
 /-!
@@ -31,7 +31,10 @@ Every observed presentation arises this way up to isomorphism in `Cov_Σ`
 *Empty covers.* A presentation without cover indices (`ObservedPresentation.IsEmptyCover`)
 completes to the free algebra `T̂(P, O_P)` (`emptyCoverIso`), so its completion is algebraic
 (Theorem 15.1, `isAlgebraic_of_isEmptyCover`). Conversely every algebraic effective dcpo is
-the completion of an empty-cover presentation (`exists_emptyCover`, Theorem 15.3).
+the completion of an empty-cover presentation (`exists_emptyCover`, Theorem 15.3). So the
+presentations without covers give exactly the algebraic effective dcpos
+(`isAlgebraic_iff_emptyCover`), and the retracts of these are the continuous ones
+(`isContinuous_iff_emptyCover`).
 -/
 
 noncomputable section
@@ -324,6 +327,35 @@ theorem exists_emptyCover {I : C} (hI : IsInitial I) (D : EffectiveDcpo ρ σ)
   obtain ⟨K, ⟨φ⟩⟩ := (EffectiveDcpo.isAlgebraic_iff_free D).mp hD
   exact ⟨emptyCoverOf K hI, emptyCoverOf_isEmptyCover K hI,
     ⟨emptyCoverIso (emptyCoverOf_isEmptyCover K hI) ≪≫ φ⟩⟩
+
+/-- **Theorem B(2)**: the presentations without covers give exactly the effective dcpos whose
+underlying dcpo is algebraic. -/
+theorem isAlgebraic_iff_emptyCover {I : C} (hI : IsInitial I) (D : EffectiveDcpo ρ σ) :
+    Ideal.IsAlgebraic (EffectiveDcpo.dcpo D) ↔
+      ∃ X : ObservedPresentation ρ σ, X.IsEmptyCover ∧
+        Nonempty (covEquivEffective.functor.obj X ≅ D) :=
+  ⟨exists_emptyCover hI D, fun ⟨_, h, ⟨φ⟩⟩ =>
+    Ideal.IsAlgebraic.of_iso (EffectiveDcpo.toDcpo.mapIso φ) (isAlgebraic_of_isEmptyCover h)⟩
+
+/-- **Theorem B(2)**: the retracts of the effective dcpos presented without covers are the
+effective dcpos whose underlying dcpo is continuous. -/
+theorem isContinuous_iff_emptyCover {I : C} (hI : IsInitial I) (D : EffectiveDcpo ρ σ) :
+    Ideal.IsContinuous (EffectiveDcpo.dcpo D) ↔
+      ∃ X : ObservedPresentation ρ σ, X.IsEmptyCover ∧
+        ∃ (s : D ⟶ covEquivEffective.functor.obj X) (q : covEquivEffective.functor.obj X ⟶ D),
+          s ≫ q = 𝟙 D := by
+  constructor
+  · intro h
+    obtain ⟨K, s, q, hsq, -⟩ := ((EffectiveDcpo.continuous_tfae D).out 1 3).mp h
+    let e : covEquivEffective.functor.obj (emptyCoverOf K hI) ≅
+        ObservedPreorder.completionMonad.free.obj K :=
+      emptyCoverIso (emptyCoverOf_isEmptyCover K hI)
+    refine ⟨emptyCoverOf K hI, emptyCoverOf_isEmptyCover K hI, s ≫ e.inv, e.hom ≫ q, ?_⟩
+    rw [Category.assoc, Iso.inv_hom_id_assoc, hsq]
+  · rintro ⟨X, h, s, q, hsq⟩
+    refine EffectiveDcpo.continuous_of_retract D (s := s ≫ (emptyCoverIso h).hom)
+      (q := (emptyCoverIso h).inv ≫ q) ?_
+    rw [Category.assoc, Iso.hom_inv_id_assoc, hsq]
 
 end EmptyCovers
 

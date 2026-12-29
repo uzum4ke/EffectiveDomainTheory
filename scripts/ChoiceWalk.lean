@@ -9,25 +9,29 @@ import EffectiveDomainTheory.Programs.ModestIndexLift
 import EffectiveDomainTheory.Programs.SourceRefinements
 import EffectiveDomainTheory.Semidecidability.ModestWitness
 import EffectiveDomainTheory.Semidecidability.ChoiceFreeNative
+import EffectiveDomainTheory.MainTheorems.TheoremCEff
 
 /-!
-# The choice-free dependency walk (milestones S4 and R3)
+# The choice-free dependency walk
 
 Run with `lake env lean scripts/ChoiceWalk.lean`. The axiom audit cannot separate external choice
-from the `Classical.choice` that Mathlib uses everywhere. This walk does. Its **roots** are the
-declarations of the S4 modules and of the three modules that R3 added: two for Lemma 35.4 and
-Theorem 38.5, and one with choice-free proofs of the upstream facts about `Eff` that these use. The only exception is `exists_section_of_partitioned_projectivity`, which
-derives a section from upstream projectivity on purpose (the converse in Remark 4.5). The walk
-follows every constant used in a root's type or value, transitively.
+from the `Classical.choice` that Mathlib uses everywhere. This walk does. It follows every constant
+used in a root's type or value, transitively.
+
+* **Roots.** They are the declarations of the modules in `rootModules`, and the single
+  declarations in `rootDeclarations`: the quotients of Theorems 38.4 and 38.5, the names and
+  implementations over modest bases (Theorem 39.1), and the clauses of Theorem C(2) in `Eff`. The
+  only exception is `exists_section_of_partitioned_projectivity`, which derives a section from
+  upstream projectivity on purpose (the converse in Remark 4.5).
 
 * **Substitutions.** Some general lemmas have proofs through `exists_lift_of_partitioned`. The
   walk follows the choice-free proof of the same proposition instead. Each pair is checked
-  below by `rfl`, which is proof irrelevance. The last three pairs hold at a nontrivial algebra.
+  below by `rfl`, which is proof irrelevance. The last four pairs hold at a nontrivial algebra.
 * **Frontier.** Upstream's exponentials have carriers of set functions, so their universal
   property (`uncurry_surjective`, `exists_functionFamily`) selects functions by a projective
   lift. The manuscript uses the cartesian closed structure of `Eff` as background (§2). The walk
   records these two constants and does not enter them.
-* **Conditional substitutions.** For each of the last three pairs the walk lists the roots that
+* **Conditional substitutions.** For each of the last four pairs the walk lists the roots that
   reach the substitute and reports those whose statement neither assumes `Nontrivial` nor is about
   `Eff`, whose algebra is nontrivial.
 * **Failure.** The run fails if a forbidden constant is reached or a conditional substitution is
@@ -82,6 +86,15 @@ example {A : Type u} (p : EffectiveTopos.Computability.RelativePCA A) [Nontrivia
     @Relative.overt_iff_splitSearchPresentation.{u, v} A p ρ =
       ChoiceFree.overt_iff_splitSearchPresentation.{u, v} (p := p) ρ := rfl
 
+example {A : Type u} (p : EffectiveTopos.Computability.RelativePCA A) [Nontrivial A] (τ : PER A)
+    (P : EffectiveTopos.Assembly.{u, max u v} p)
+    (L : PartialMapClassifier
+      EffectiveTopos.RealizabilityObject.truthRepresentation (sigmaTruth.{u, v} p)
+      (EffectiveTopos.Assembly.quotientObject (perAssembly.{u, v} (p := p) τ)))
+    [EffectiveTopos.Assembly.IsPartitioned P] :
+    @Relative.PartialPresentation.toPartial_surjective.{u, v} A p τ P L _ =
+      ChoiceFree.PartialPresentation.toPartial_surjective.{u, v} L := rfl
+
 end ChoiceWalk
 
 /-! ### The walk -/
@@ -127,14 +140,17 @@ def substTable : List (Name × Name) := [
   (`EffectiveDomainTheory.Relative.instIsRegularEpiRealizabilityObjectEvaluator,
    `EffectiveDomainTheory.Relative.ChoiceFree.isRegularEpi_evaluator),
   (`EffectiveDomainTheory.Relative.overt_iff_splitSearchPresentation,
-   `EffectiveDomainTheory.Relative.ChoiceFree.overt_iff_splitSearchPresentation)]
+   `EffectiveDomainTheory.Relative.ChoiceFree.overt_iff_splitSearchPresentation),
+  (`EffectiveDomainTheory.Relative.PartialPresentation.toPartial_surjective,
+   `EffectiveDomainTheory.Relative.ChoiceFree.PartialPresentation.toPartial_surjective)]
 
 /-- Substitutes whose statements assume `[Nontrivial A]`. Every root reaching one of them must
 assume it too, or be about `Eff`, whose algebra `K₁` on `ℕ` is nontrivial. The walk checks this. -/
 def conditional : List Name :=
   [`EffectiveDomainTheory.Relative.ChoiceFree.semidecidable_denoteRaw_iff,
    `EffectiveDomainTheory.Relative.ChoiceFree.isRegularEpi_evaluator,
-   `EffectiveDomainTheory.Relative.ChoiceFree.overt_iff_splitSearchPresentation]
+   `EffectiveDomainTheory.Relative.ChoiceFree.overt_iff_splitSearchPresentation,
+   `EffectiveDomainTheory.Relative.ChoiceFree.PartialPresentation.toPartial_surjective]
 
 /-- The category `Eff`, in the statements about it. -/
 def effNames : List Name :=
@@ -162,6 +178,23 @@ def rootModules : List Name :=
    `EffectiveDomainTheory.Semidecidability.ModestWitness,
    `EffectiveDomainTheory.Programs.SourceRefinements,
    `EffectiveDomainTheory.Semidecidability.ChoiceFreeNative]
+
+/-- Single declarations of other modules which are roots: the quotients of Theorems 38.4 and 38.5,
+the names and implementations of the operations over modest bases (Theorem 39.1(2), (4)), and the
+clauses of Theorem C(2) in `Eff`. -/
+def rootDeclarations : List Name :=
+  [``EffectiveDomainTheory.CovPres.den_isEquivalence,
+   ``EffectiveDomainTheory.PCovPres.den_isEquivalence,
+   ``EffectiveDomainTheory.EffectiveToposModel.eff_den_isEquivalence,
+   ``EffectiveDomainTheory.EffectiveToposModel.eff_partial_den_isEquivalence,
+   ``EffectiveDomainTheory.Relative.modest_points,
+   ``EffectiveDomainTheory.Relative.modest_carrier,
+   ``EffectiveDomainTheory.Relative.exists_modest_names,
+   ``EffectiveDomainTheory.Relative.exists_total_code,
+   ``EffectiveDomainTheory.Relative.exists_partial_code,
+   ``EffectiveDomainTheory.retained_covered_spans_eff,
+   ``EffectiveDomainTheory.TheoremC.implemented,
+   ``EffectiveDomainTheory.TheoremC.partiallyImplemented]
 
 /-- Declarations of the root modules that are not roots. -/
 def excluded : List Name :=
@@ -219,7 +252,7 @@ elab "#choiceWalk" : command => do
   let env ← getEnv
   let subst : Std.HashMap Name Name := Std.HashMap.ofList substTable
   let idxs := rootModules.filterMap env.getModuleIdx?
-  let mut roots : List Name := []
+  let mut roots : List Name := rootDeclarations
   for (n, _) in env.constants.toList do
     if let some i := env.getModuleIdxFor? n then
       if idxs.contains i && !excluded.contains n then roots := n :: roots

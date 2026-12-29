@@ -3,7 +3,7 @@ import EffectiveDomainTheory.Programs.RelativeCompilers
 import EffectiveDomainTheory.Programs.TypedTrees
 
 /-!
-# Theorem C (names and terms)
+# Theorem C (names, implementations and terms)
 
 The manuscript, *Synthetic Computability via Effective Domain Theory*, proves the
 presentation and compilation clauses of Theorem C in Theorems 38.4, 38.5, 38.21, 39.1 and 39.2,
@@ -12,7 +12,8 @@ Proposition 40.3 and Theorem 40.8. This file collects the clauses on projective 
 Theorem 40.8, and the fibration of Proposition 38.2. The quotients on arbitrary covers, Theorems
 38.4 and 38.5, are in `CoveredSpans` and `PartialCoveredSpans`. Each conjunct restates a
 declaration proved earlier. Nothing new is constructed here. The statement is split into five
-theorems, one for each group of clauses.
+theorems, one for each group of clauses. The theorem itself, stated in `Eff` part by part, is
+`TheoremCEff`.
 
 * `Relative.theoremC_fibration`, in `RT(B, A)`.
   * Name presentations form a fibration over effective domains, and over `C_ad`. The canonical name

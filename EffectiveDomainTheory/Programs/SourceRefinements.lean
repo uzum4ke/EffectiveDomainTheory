@@ -24,6 +24,10 @@ and let `f̄ : X → LY` classify a partial map. The refinement is the pullback
 * **`L` preserves regular epimorphisms** (`Relative.isRegularEpi_lifting_map`; in `Eff`,
   `EffectiveToposModel.eff_isRegularEpi_lifting_map`). It is the case `C = X = LY`, `q = 1`,
   `f̄ = 1`. The general projection `π` is its pullback (`isRegularEpi_refinedLeg`).
+* **Implementations on a refinement.** Let `h : C' ⇀ D` implement `f̄` on names `π : C' → C`. Its
+  domain is the inverse image of the domain of `f̄` (`domainOf_implementation`). When `π` is a
+  cover, the restriction of `h` to its domain is a span which represents `f̄`
+  (`represents_implementation`).
 * **The refined implementation.** `refinedOut` interprets `f̄` (`refinedOut_map`), and its domain is
   exactly the inverse image of the domain of `f̄` (`domainOf_refinedOut`). Restricted to that domain
   it is a span that represents `f̄` (`represents_refined`), so its class is the class of the
@@ -261,6 +265,64 @@ variable {ρ : SubobjectRepresentableBy Ω} {σ : Subobject Ω} (hD : IsDominanc
 variable (L : ∀ A : C, PartialMapClassifier ρ σ A) {P Q : Pres C}
 variable (F : P.base ⟶ (L Q.base).obj)
 
+/-! ### Implementations on a refinement of the source names -/
+
+section Implementation
+
+variable {F} {C' : C} {π : C' ⟶ P.names} {h : C' ⟶ (L Q.names).obj}
+
+include hD in
+/-- An implementation `h : C' ⇀ D` of `F` on a refinement `π : C' → C` is defined exactly on the
+inverse image of the domain. -/
+theorem domainOf_implementation (e : h ≫ (liftingFunctor hD L).map Q.cover = π ≫ P.cover ≫ F) :
+    domainOf L h = pull (π ≫ P.cover) (domainOf L F) := by
+  refine eq_of_holds fun T x => ?_
+  rw [holds_pull, factors_domainOf, factors_domainOf, Category.assoc, Category.assoc, ← e]
+  constructor
+  · rintro ⟨d, hd⟩
+    exact ⟨d ≫ Q.cover, by
+      rw [← Category.assoc]
+      exact (lifting_map_value (hD := hD) L Q.cover _ _).mpr ⟨d, hd, rfl⟩⟩
+  · rintro ⟨y, hy⟩
+    rw [← Category.assoc] at hy
+    obtain ⟨d, hd, -⟩ := (lifting_map_value (hD := hD) L Q.cover _ _).mp hy
+    exact ⟨d, hd⟩
+
+variable (h) in
+/-- The value of a partial map on its domain. -/
+def domainValue : (domainOf L h : C) ⟶ Q.names :=
+  Subobject.pullbackπ h (Subobject.mk (L Q.names).defined) ≫
+    (Subobject.underlyingIso (L Q.names).defined).hom
+
+variable (h) in
+theorem domainValue_defined : (domainOf L h).arrow ≫ h =
+    domainValue L h ≫ (L Q.names).defined := by
+  rw [domainValue, Category.assoc, Subobject.underlyingIso_hom_comp_eq_mk]
+  exact (Subobject.isPullback h (Subobject.mk (L Q.names).defined)).w.symm
+
+/-- Restricted to its domain, an implementation of `F` on a refinement of the source names is a span
+which represents `F`. -/
+theorem represents_implementation [IsRegularEpi π]
+    (e : h ≫ (liftingFunctor hD L).map Q.cover = π ≫ P.cover ≫ F) :
+    PartialSpan.Represents ((domainOf L h).arrow ≫ π) (domainValue L h) F where
+  value := by
+    rw [Category.assoc, ← e, reassoc_of% (domainValue_defined L h), ← Category.assoc]
+    exact ((lifting_map_value (hD := hD) L Q.cover (domainValue L h ≫ (L Q.names).defined)
+      (domainValue L h ≫ Q.cover)).mpr ⟨_, rfl, rfl⟩).trans (Category.assoc _ _ _)
+  cover T c y hc := by
+    let l := localRepresentative π c
+    have h' : (domainOf L h).Factors l.representative := by
+      rw [domainOf_implementation hD L e, holds_pull, factors_domainOf]
+      refine ⟨l.cover ≫ y, ?_⟩
+      rw [Category.assoc, Category.assoc π, reassoc_of% l.comm, ← Category.assoc c, hc,
+        Category.assoc]
+    exact ⟨l.context, l.cover, l.isRegularEpi, (domainOf L _).factorThru _ h', by
+      rw [Subobject.factorThru_arrow_assoc, l.comm]⟩
+
+end Implementation
+
+/-! ### The canonical refinement -/
+
 /-- **Theorem 38.5**: the refinement `C′ = C ×_{LY} LD` of the source names. -/
 def refinedNames : C := pullback (P.cover ≫ F) ((liftingFunctor hD L).map Q.cover)
 
@@ -289,50 +351,24 @@ theorem isRegularEpi_refinedLeg [IsRegularEpi ((liftingFunctor hD L).map Q.cover
 
 /-- **Theorem 38.5**: the implementation is defined exactly on the inverse image of the domain. -/
 theorem domainOf_refinedOut : domainOf L (refinedOut hD L F) =
-    pull (refinedLeg hD L F ≫ P.cover) (domainOf L F) := by
-  refine eq_of_holds fun T x => ?_
-  rw [holds_pull, factors_domainOf, factors_domainOf, Category.assoc, Category.assoc,
-    ← refinedOut_map]
-  constructor
-  · rintro ⟨d, hd⟩
-    exact ⟨d ≫ Q.cover, by
-      rw [← Category.assoc]
-      exact (lifting_map_value (hD := hD) L Q.cover _ _).mpr ⟨d, hd, rfl⟩⟩
-  · rintro ⟨y, hy⟩
-    rw [← Category.assoc] at hy
-    obtain ⟨d, hd, -⟩ := (lifting_map_value (hD := hD) L Q.cover _ _).mp hy
-    exact ⟨d, hd⟩
+    pull (refinedLeg hD L F ≫ P.cover) (domainOf L F) :=
+  domainOf_implementation hD L (refinedOut_map hD L F)
 
 /-- The value of the implementation on its domain. -/
-def refinedValue : (domainOf L (refinedOut hD L F) : C) ⟶ Q.names :=
-  Subobject.pullbackπ (refinedOut hD L F) (Subobject.mk (L Q.names).defined) ≫
-    (Subobject.underlyingIso (L Q.names).defined).hom
+abbrev refinedValue : (domainOf L (refinedOut hD L F) : C) ⟶ Q.names :=
+  domainValue L (refinedOut hD L F)
 
 theorem refinedValue_defined : (domainOf L (refinedOut hD L F)).arrow ≫ refinedOut hD L F =
-    refinedValue hD L F ≫ (L Q.names).defined := by
-  rw [refinedValue, Category.assoc, Subobject.underlyingIso_hom_comp_eq_mk]
-  exact (Subobject.isPullback (refinedOut hD L F) (Subobject.mk (L Q.names).defined)).w.symm
+    refinedValue hD L F ≫ (L Q.names).defined :=
+  domainValue_defined L (refinedOut hD L F)
 
 /-- **Theorem 38.5**: restricted to its domain, the refined implementation represents the partial
 map. -/
 theorem represents_refined [IsRegularEpi ((liftingFunctor hD L).map Q.cover)] :
     PartialSpan.Represents ((domainOf L (refinedOut hD L F)).arrow ≫ refinedLeg hD L F)
-      (refinedValue hD L F) F where
-  value := by
-    rw [Category.assoc, ← refinedOut_map, reassoc_of% (refinedValue_defined hD L F),
-      ← Category.assoc]
-    exact ((lifting_map_value (hD := hD) L Q.cover (refinedValue hD L F ≫ (L Q.names).defined)
-      (refinedValue hD L F ≫ Q.cover)).mpr ⟨_, rfl, rfl⟩).trans (Category.assoc _ _ _)
-  cover T c y hc := by
-    have := isRegularEpi_refinedLeg hD L F
-    let l := localRepresentative (refinedLeg hD L F) c
-    have h : (domainOf L (refinedOut hD L F)).Factors l.representative := by
-      rw [domainOf_refinedOut, holds_pull, factors_domainOf]
-      refine ⟨l.cover ≫ y, ?_⟩
-      rw [Category.assoc, Category.assoc (refinedLeg hD L F), reassoc_of% l.comm, ← Category.assoc c, hc,
-        Category.assoc]
-    exact ⟨l.context, l.cover, l.isRegularEpi, (domainOf L _).factorThru _ h, by
-      rw [Subobject.factorThru_arrow_assoc, l.comm]⟩
+      (refinedValue hD L F) F :=
+  have := isRegularEpi_refinedLeg hD L F
+  represents_implementation hD L (refinedOut_map hD L F)
 
 variable {hD L} in
 /-- **Theorem 38.5**: the refined implementation, restricted to its domain, has the span class of
@@ -371,8 +407,8 @@ theorem refinedSubst_leg (hc : P'.cover ≫ x = c ≫ P.cover) :
       refinedLeg hD L (P := P') (Q := Q) (x ≫ F) ≫ c :=
   pullback.lift_fst _ _ _
 
-/-- **Theorem 38.5**, substitution: the refinement for `x ≫ f̄` is the pullback of the refinement for
-`f̄` along the change of names. -/
+/-- **Theorem 38.5**, substitution: the refinement for `x ≫ f̄` is the pullback of the refinement
+for `f̄` along the change of names. -/
 theorem isPullback_refinedSubst (hc : P'.cover ≫ x = c ≫ P.cover) :
     IsPullback (refinedSubst hD L F c x hc) (refinedLeg hD L (P := P') (Q := Q) (x ≫ F))
       (refinedLeg hD L F) c := by
@@ -417,7 +453,8 @@ theorem eff_isRegularEpi_lifting_map {D Y : E.{v}} (r : D ⟶ Y) [IsRegularEpi r
 presentations `q : C ↠ X` and `r : D ↠ Y` is implemented on the refinement
 `π : C ×_{LY} LD ↠ C` of all of `C`. The implementation interprets `f̄`, its domain is the inverse
 image of the domain of `f̄`, and its restriction to that domain is a representative of `f̄`. -/
-theorem eff_refined_implementation {P Q : Pres E.{v}} (F : P.base ⟶ (nativeClassifier Q.base).obj) :
+theorem eff_refined_implementation {P Q : Pres E.{v}}
+    (F : P.base ⟶ (nativeClassifier Q.base).obj) :
     IsRegularEpi (refinedLeg rosoliniDominance.{v} nativeClassifier F) ∧
       refinedOut rosoliniDominance nativeClassifier F ≫
           (liftingFunctor rosoliniDominance nativeClassifier).map Q.cover =

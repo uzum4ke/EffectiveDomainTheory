@@ -15,7 +15,7 @@ The manuscript, *Synthetic Computability via Effective Domain Theory*, construct
 completion of Theorem A in Theorem 10.3 and proves its algebra and execution clauses in
 Propositions 10.5 and 11.2 and Theorems 12.2, 23.1, 34.11, 34.13 and 34.24. This file collects
 those results. Each conjunct restates a declaration proved earlier. Nothing new is constructed
-here.
+here. The theorem itself, stated in `Eff` part by part, is `TheoremAEff`.
 
 * `theoremA`. This holds for any dominance `Σ`.
   * The admitted ideals define a locally monotone KZ monad `JΣ` whose values are posets, with a
