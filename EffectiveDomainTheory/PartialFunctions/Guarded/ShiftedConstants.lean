@@ -227,6 +227,9 @@ variable (X 𝒩 ρ) in
 def valueRel (R : Subobject (D₁ ⊗ D₂)) : Subobject (shiftConst ρ X 𝒩 D₁ ⊗ shiftConst ρ X 𝒩 D₂) :=
   ofStages _ (isClosed_valueSub R)
 
+theorem at_valueRel (w : T ⟶ (shiftConst ρ X 𝒩 D₁ ⊗ shiftConst ρ X 𝒩 D₂).total) :
+    At (valueRel ρ X 𝒩 R) w ↔ (valueSub R).Factors w := at_ofStages _ _ _
+
 theorem related_valueRel {a : T ⟶ (shiftConst ρ X 𝒩 D₁).total}
     {b : T ⟶ (shiftConst ρ X 𝒩 D₂).total} : Related (valueRel ρ X 𝒩 R) a b ↔
       a ≫ (shiftConst ρ X 𝒩 D₁).stage = b ≫ (shiftConst ρ X 𝒩 D₂).stage ∧
@@ -237,10 +240,10 @@ theorem related_valueRel {a : T ⟶ (shiftConst ρ X 𝒩 D₁).total}
   · intro h
     refine ⟨h.stage, h.base, ?_⟩
     have k := (related_iff_pair h.stage h.base).mp h
-    rw [valueRel, at_ofStages, factors_valueSub, pair_fst, pair_snd] at k
+    rw [at_valueRel, factors_valueSub, pair_fst, pair_snd] at k
     exact k
   · rintro ⟨hs, hb, h⟩
-    rw [related_iff_pair hs hb, valueRel, at_ofStages, factors_valueSub, pair_fst, pair_snd]
+    rw [related_iff_pair hs hb, at_valueRel, factors_valueSub, pair_fst, pair_snd]
     exact h
 
 /-- At a positive stage the relation is `R` on the values. -/
@@ -298,8 +301,9 @@ def laterConst : OmegaCat (truthRepresentation X 𝒩 ρ) :=
 @[simp] theorem laterConst_carrier :
     (laterConst X 𝒩 P).carrier = shiftConst ρ X 𝒩 P.carrier := rfl
 
-theorem laterConst_matrix : (laterConst X 𝒩 P).matrix = valueRel ρ X 𝒩 P.matrix :=
-  OmegaCat.matrix_ofMatrix _ _ _
+theorem laterConst_matrix : (laterConst X 𝒩 P).matrix = valueRel ρ X 𝒩 P.matrix := by
+  unfold laterConst
+  exact OmegaCat.matrix_ofMatrix _ _ _
 
 variable {P}
 
@@ -325,8 +329,10 @@ end Order
 
 section Cases
 
+variable [∀ S : C, MonoidalClosed (Over S)]
 variable {Q : OmegaCat (truthRepresentation X 𝒩 ρ)} {A Γ : InverseDiagram 𝒩 X}
 
+include ρ in
 /-- An element which exists locally at stage zero and at positive stages exists locally. -/
 theorem locally_of_cases (R : Subobject (A ⊗ Γ)) (γ : T ⟶ Γ.total)
     (h₀ : ∀ ⦃S : C⦄ (e : S ⟶ T), (e ≫ γ) ≫ Γ.stage = 𝒩.zeroAt S →
@@ -334,7 +340,7 @@ theorem locally_of_cases (R : Subobject (A ⊗ Γ)) (γ : T ⟶ Γ.total)
     (h₁ : ∀ ⦃S : C⦄ (e : S ⟶ T) (k : S ⟶ 𝒩.N), (e ≫ γ) ≫ Γ.stage = k ≫ 𝒩.succ →
       Locally S (fun U d => ∃ a : U ⟶ A.total, Related R a (d ≫ e ≫ γ))) :
     Locally T (fun S e => ∃ a : S ⟶ A.total, Related R a (e ≫ γ)) := by
-  refine (at_existsOn R γ).mp (cases_on ρ (γ ≫ Γ.stage) (fun S e he => ?_) fun S e k he => ?_)
+  refine (at_existsOn R γ).mp (𝒩.cases_on ρ (γ ≫ Γ.stage) (fun S e he => ?_) fun S e k he => ?_)
   · exact (at_existsOn R (e ≫ γ)).mpr (h₀ e (by rwa [Category.assoc]))
   · exact (at_existsOn R (e ≫ γ)).mpr (h₁ e k (by rwa [Category.assoc]))
 
@@ -355,7 +361,7 @@ theorem isIdeal_of_cases (F : Subobject (Q.carrier ⊗ Γ))
         Related F c (e ≫ γ) ∧ Below Q (e ≫ a) c ∧ Below Q (e ≫ b) c)) :
     Ideal.IsIdeal Q F := by
   refine (isIdeal_iff F).mpr ⟨lower, fun T γ => ?_, fun T a b γ ha hb => ?_⟩
-  · exact locally_of_cases F γ (fun S e => i₀ (e ≫ γ)) (fun S e => i₁ (e ≫ γ))
+  · exact locally_of_cases (ρ := ρ) F γ (fun S e => i₀ (e ≫ γ)) (fun S e => i₁ (e ≫ γ))
   · let w : T ⟶ 𝒩.N ⊗ X := a ≫ lift Q.carrier.stage Q.carrier.base
     let a' := asFamily (A := Q.carrier) a w rfl
     let b' := asFamily (A := Q.carrier) b w
@@ -372,7 +378,7 @@ theorem isIdeal_of_cases (F : Subobject (Q.carrier ⊗ Γ))
       rw [related_boundRel, Category.assoc, Category.assoc, Category.assoc, extension_unit,
         extension_unit, extension_unit]
       exact Iff.rfl
-    refine (locally_of_cases (boundRel Q F (extension a') (extension b') (extension γ'))
+    refine (locally_of_cases (ρ := ρ) (boundRel Q F (extension a') (extension b') (extension γ'))
       (freeUnit (Over.mk w)) (fun S e he => ?_) (fun S e k he => ?_)).map
         fun S e ⟨z, hz⟩ => ⟨z, (key e z).mp hz⟩
     · rw [Category.assoc, hs, ← Category.assoc] at he
@@ -392,7 +398,7 @@ end Cases
 
 section Ideals
 
-variable (P : OmegaCat ρ)
+variable [∀ S : C, MonoidalClosed (Over S)] (P : OmegaCat ρ)
 
 /-- Membership of the value in an ideal of `P` is an ideal of `▷ΔP`. -/
 theorem isIdeal_valueRel : Ideal.IsIdeal (laterConst X 𝒩 P)
@@ -427,9 +433,9 @@ theorem isIdeal_valueRel : Ideal.IsIdeal (laterConst X 𝒩 P)
     refine Locally.here ⟨a, ?_, ?_, ?_⟩
     · rwa [Category.id_comp]
     · rw [Category.id_comp]
-      exact below_refl a
+      exact below_refl _ a
     · rw [Category.id_comp, e]
-      exact below_refl a
+      exact below_refl _ a
   · intro T a b γ k h ha hb
     obtain ⟨I, hI⟩ := exists_hasVal h
     obtain ⟨q, hq⟩ := exists_hasVal (a := a) (ha.stage.trans h)
@@ -454,6 +460,8 @@ theorem isIdeal_valueRel : Ideal.IsIdeal (laterConst X 𝒩 P)
       · rw [succElement_base, Category.assoc]
         exact congrArg (e ≫ ·) hb.base
 
+variable [MonoidalClosed (InverseDiagram 𝒩 X)]
+
 variable (X 𝒩) in
 /-- **The ideals of `▷ΔP` given by the ideals of `P`**: everything at stage zero, and the given
 ideal at every positive stage. -/
@@ -465,7 +473,7 @@ variable {P}
 theorem memAt_shiftIdeals (a : T ⟶ (shiftConst ρ X 𝒩 P.carrier).total)
     (γ : T ⟶ (shiftConst ρ X 𝒩 (Ideal.obj P).carrier).total) :
     MemAt (shiftIdeals X 𝒩 P) a γ ↔ Related (valueRel ρ X 𝒩 (Ideal.family P)) a γ :=
-  iff_of_eq (congrArg (fun F => Related F a γ) (Family.restrict_encode _ _ _))
+  iff_of_eq (congrArg (fun F => Related F a γ) (changeParam_encode _ (isIdeal_valueRel P)))
 
 /-- **Principal ideals go to principal ideals.** -/
 theorem yoneda_shiftIdeals : laterMap ρ (constMap X 𝒩 (Ideal.yoneda P).arrow) ≫
@@ -493,6 +501,7 @@ end Ideals
 
 section StageOne
 
+variable [∀ S : C, MonoidalClosed (Over S)] [MonoidalClosed (InverseDiagram 𝒩 X)]
 variable {Q : OmegaCat (truthRepresentation X 𝒩 ρ)}
 
 /-- Elements of the diagram of ideals agree when their restrictions have the same members. -/
@@ -567,7 +576,8 @@ theorem memAt_zero (I : T ⟶ (Ideal.obj (laterConst X 𝒩 P)).carrier.total)
     (hb : a ≫ (shiftConst ρ X 𝒩 P.carrier).base =
       I ≫ (Ideal.obj (laterConst X 𝒩 P)).carrier.base) :
     MemAt (𝟙 (Ideal.obj (laterConst X 𝒩 P)).carrier) a I := by
-  obtain ⟨S, e, he, b, hbI⟩ := (memAt_isStageIdeal (𝟙 (Ideal.obj (laterConst X 𝒩 P)).carrier)).inhabited I
+  obtain ⟨S, e, he, b, hbI⟩ :=
+    (memAt_isStageIdeal (𝟙 (Ideal.obj (laterConst X 𝒩 P)).carrier)).inhabited I
   refine related_of_cover e ?_
   have hz : (e ≫ I) ≫ (Ideal.obj (laterConst X 𝒩 P)).carrier.stage = 𝒩.zeroAt S := by
     rw [Category.assoc, h₀, 𝒩.comp_zeroAt]
@@ -617,7 +627,7 @@ theorem stageOne_ext {I K : T ⟶ (Ideal.obj (laterConst X 𝒩 P)).carrier.tota
         K' ≫ (Ideal.obj (laterConst X 𝒩 P)).carrier.base := by
       refine ha.base.trans (hI'.base.trans (Eq.trans ?_ hK'.base.symm))
       rw [Category.assoc, Category.assoc, hb]
-    refine (related_iff_pair hs hx).mpr (cases_on ρ m (fun U d hd => ?_) fun U d k hd => ?_)
+    refine (related_iff_pair hs hx).mpr (𝒩.cases_on ρ m (fun U d hd => ?_) fun U d k hd => ?_)
     · refine (related_iff_at _).mp ?_
       rw [Category.assoc, Category.assoc, pair_fst, pair_snd]
       have hK₀ : (d ≫ K') ≫ (Ideal.obj (laterConst X 𝒩 P)).carrier.stage = 𝒩.zeroAt U := by
@@ -662,7 +672,9 @@ theorem existsUnique_stageOne (I : T ⟶ (Ideal.obj (laterConst X 𝒩 P)).carri
   let I₀ : P.carrier ⊗ T ⟶ B.total := snd P.carrier T ≫ I
   have hs : q₀ ≫ (laterConst X 𝒩 P).carrier.stage = I₀ ≫ B.stage := by
     refine (succElement_stage _ _ _).trans ?_
-    rw [Category.assoc, hI, comp_oneAt, oneAt]
+    have k : I₀ ≫ B.stage = oneAt 𝒩 _ := (Category.assoc _ _ _).trans
+      ((congrArg (snd P.carrier T ≫ ·) hI).trans (comp_oneAt 𝒩 _))
+    exact k.symm
   have hx : q₀ ≫ (laterConst X 𝒩 P).carrier.base = I₀ ≫ B.base := by
     refine (succElement_base _ _ _).trans ?_
     rw [Category.assoc]

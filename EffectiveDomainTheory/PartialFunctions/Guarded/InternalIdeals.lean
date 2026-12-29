@@ -9,12 +9,12 @@ The ideals of a diagram of posets `P` in the topos of trees are described by the
 * **Lower closure, inhabitedness and directedness are checked stagewise**
   (`InverseDiagram.isIdeal_iff`, `InverseDiagram.isIdeal_iff_fibres`), since finite limits and
   images are componentwise.
-* **Through a stage `n` an ideal consists of ordinary ideals** `Iᵢ` of `Pᵢ` whose members restrict to
-  members, `Idl(rⱼᵢ)(Iᵢ) ⊆ Iⱼ` (`InverseDiagram.idealsEquiv`).
-* **Upper tests into `ΔΣ`** on the prefix have the components `u r₀ᵢ` for a unique semidecidable upper
-  predicate `u` of `P₀` (`InverseDiagram.testsEquiv`).
-* **`J^int`** is admission with `ΔΣ` (`InverseDiagram.internalSubmonad`). An ideal is admitted exactly
-  when `I₀ ∈ J(P₀)` and `χ_{Iᵢ}(u r₀ᵢ) = χ_{I₀}(u)` (`InverseDiagram.admitted_iff`).
+* **Through a stage `n` an ideal consists of ordinary ideals** `Iᵢ` of `Pᵢ` whose members restrict
+  to members, `Idl(rⱼᵢ)(Iᵢ) ⊆ Iⱼ` (`InverseDiagram.idealsEquiv`).
+* **Upper tests into `ΔΣ`** on the prefix have the components `u r₀ᵢ` for a unique semidecidable
+  upper predicate `u` of `P₀` (`InverseDiagram.testsEquiv`).
+* **`J^int`** is admission with `ΔΣ` (`InverseDiagram.internalSubmonad`). An ideal is admitted
+  exactly when `I₀ ∈ J(P₀)` and `χ_{Iᵢ}(u r₀ᵢ) = χ_{I₀}(u)` (`InverseDiagram.admitted_iff`).
 -/
 
 noncomputable section
@@ -278,7 +278,8 @@ theorem related_boundRel (F : Subobject (P.carrier ⊗ Γ)) {D : InverseDiagram 
         extension d' ≫ f = extension (d' ≫ familyMap f) := fun f => by
       apply (freeEquiv W _).injective
       refine Over.OverMorphism.ext ?_
-      change freeUnit W ≫ (extension d' ≫ f).arrow = freeUnit W ≫ (extension (d' ≫ familyMap f)).arrow
+      change freeUnit W ≫ (extension d' ≫ f).arrow =
+        freeUnit W ≫ (extension (d' ≫ familyMap f)).arrow
       rw [comp_arrow, ← Category.assoc, extension_unit, extension_unit]
       rfl
     rw [e, e, e]

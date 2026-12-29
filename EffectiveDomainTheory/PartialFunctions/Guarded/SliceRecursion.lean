@@ -556,7 +556,8 @@ theorem laterSliceHom_bijective
         · refine (congrArg (fun j => 𝒩.le.Factors (lift k j)) hz).mpr ?_
           exact 𝒩.le_succ (𝒩.le_refl _)
         · exact congrArg (lift k ·) (Category.assoc _ _ _).symm
-      obtain ⟨(a : S ⟶ P.total), ⟨ha, hd⟩, -⟩ := (delayed_succ ρ ((toSlice X 𝒩).obj P) hz hr).2 (e ≫ d)
+      obtain ⟨(a : S ⟶ P.total), ⟨ha, hd⟩, -⟩ :=
+        (delayed_succ ρ ((toSlice X 𝒩).obj P) hz hr).2 (e ≫ d)
         (Category.assoc _ _ _)
       have ha' : lift (a ≫ P.stage) (a ≫ P.base) = lift k (e ≫ x) :=
         (comp_lift _ _ _).symm.trans ha

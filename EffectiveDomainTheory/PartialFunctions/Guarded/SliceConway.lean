@@ -7,15 +7,15 @@ import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 
 Let `D` be a cartesian category with pullbacks and a pointed endofunctor `next : 1 → ▷`.
 
-* **The delayed fibre** (`delayed`). Over `S` the shift of `q : A → S` is `S ×_{▷S} ▷A`, where the leg
-  from `S` is `next_S`. The pointing `delayedNext` is induced by `q` and `next_A`.
+* **The delayed fibre** (`delayed`). Over `S` the shift of `q : A → S` is `S ×_{▷S} ▷A`, where the
+  leg from `S` is `next_S`. The pointing `delayedNext` is induced by `q` and `next_A`.
 * If `▷` has a left adjoint `P` and `p : P → 1` is the transpose of `next`, then
   `R_S F_S(q) ≅ S ×_{▷S} ▷A`, where `F_S = p_S*` and `R_S(H) = S ×_{▷PS} ▷H` (`delayedIso`).
 * **Change of slice** (`delayedPullback`): `u* ▷_S(q) ≅ ▷_Y(u* q)` when `▷` preserves pullbacks. The
   comparisons are compatible with the pointing, and those for identities and composites agree by
   their projections (`delayedPullback_next`, `delayedPullback_id`, `delayedPullback_comp`).
-* **Guarded fixed points in every slice** (`GuardedFixedPoints.over`). For `h : Z ×_S ▷_S A → A` there
-  is a unique solution `h♯ : Z → A` over `S`. The equation is one between partial maps
+* **Guarded fixed points in every slice** (`GuardedFixedPoints.over`). For `h : Z ×_S ▷_S A → A`
+  there is a unique solution `h♯ : Z → A` over `S`. The equation is one between partial maps
   `Z × ▷(A_⊥) ⇀ A` in `D`, defined on the delayed fibre. Its solution is total by Löb induction
   (`LoebRule`).
 * So the guarded Conway identities and the guarded trace hold in every slice
