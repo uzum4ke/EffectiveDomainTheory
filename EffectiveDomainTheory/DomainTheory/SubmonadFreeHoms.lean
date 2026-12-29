@@ -137,7 +137,7 @@ theorem extendValue_unit (p : Γ ⟶ B.carrier) (g : Γ ⟶ (OmegaCat.functorObj
     rwa [Category.id_comp, Category.id_comp] at k
 
 variable (B X) in
-theorem exists_restrict : ∃ g : (D.functionObject (D.monad.free.obj B) X).carrier ⟶
+theorem exists_restrictUnit : ∃ g : (D.functionObject (D.monad.free.obj B) X).carrier ⟶
       (OmegaCat.functorObject B X.A).carrier,
     ∀ ⦃T : C⦄ (f : T ⟶ (D.functionObject (D.monad.free.obj B) X).carrier) (p : T ⟶ B.carrier),
       monotoneAt (f ≫ g) p = D.valueAt (D.monad.free.obj B) X f (p ≫ (D.unit B).arrow) := by
@@ -155,9 +155,9 @@ theorem exists_restrict : ∃ g : (D.functionObject (D.monad.free.obj B) X).carr
 variable (B X) in
 /-- Restriction along the unit. -/
 def freeRestrict : D.functionObject (D.monad.free.obj B) X ⟶ OmegaCat.functorObject B X.A :=
-  OmegaFunctor.ofArrow (D.exists_restrict B X).choose
+  OmegaFunctor.ofArrow (D.exists_restrictUnit B X).choose
     fun T f g h => (monotone_relates _ _).mpr fun S e p => by
-      have hs := (D.exists_restrict B X).choose_spec
+      have hs := (D.exists_restrictUnit B X).choose_spec
       rw [← Category.assoc, ← Category.assoc, hs, hs]
       exact (D.pointwise_iff _ _ f g).mp h e _
 
@@ -165,7 +165,7 @@ theorem monotoneAt_freeRestrict
     (f : Γ ⟶ (D.functionObject (D.monad.free.obj B) X).carrier) (p : Γ ⟶ B.carrier) :
     monotoneAt (f ≫ (D.freeRestrict B X).arrow) p =
       D.valueAt (D.monad.free.obj B) X f (p ≫ (D.unit B).arrow) :=
-  (D.exists_restrict B X).choose_spec f p
+  (D.exists_restrictUnit B X).choose_spec f p
 
 /-- The extension of a family of monotone maps, as a family of monotone maps. -/
 theorem exists_extendCode (g : Γ ⟶ (OmegaCat.functorObject B X.A).carrier) :
@@ -305,6 +305,14 @@ theorem valueAt_extend (g : Γ ⟶ (OmegaCat.functorObject B X.A).carrier)
       lift I g ≫ D.extendValue B X := by
   refine ((D.exists_extend (𝟙 _)).choose_spec g I).trans ?_
   rw [Category.comp_id]
+
+/-- The extension `g^#(I)` is the least upper bound of the values `g(p)`, `p ∈ I`. -/
+theorem valueAt_extend_le (g : Γ ⟶ (OmegaCat.functorObject B X.A).carrier)
+    (I : Γ ⟶ (D.obj B).carrier) (z : Γ ⟶ X.A.carrier) :
+    X.A.relates (D.valueAt (D.monad.free.obj B) X (g ≫ (D.freeHomIso B X).inv.arrow) I) z ↔
+      ∀ ⦃T : C⦄ (e : T ⟶ Γ) (p : T ⟶ B.carrier), D.Mem B p (e ≫ I) →
+        X.A.relates (monotoneAt (e ≫ g) p) (e ≫ z) := by
+  rw [valueAt_extend, extendValue_le]
 
 /-- **Naturality in the poset**: `(g ∘ m)^# = g^# ∘ D m`. -/
 theorem extendValue_map {B' : OmegaCat ρ} (m : B' ⟶ B) (I : Γ ⟶ (D.obj B').carrier)
