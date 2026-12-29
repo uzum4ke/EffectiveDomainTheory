@@ -2,7 +2,7 @@ import EffectiveDomainTheory.DomainTheory.ApproximableMaps
 import EffectiveDomainTheory.Foundations.DecidableLogic
 
 /-!
-# A redundant presentation of the one-point dcpo (Remark 20.4)
+# A redundant presentation of the one-point dcpo (§20 and Remark 20.4)
 
 *Remark 20.4.* "One always has `I(b) ⇒ r(b) ≪ I`. The converse need not hold for a redundant
 presentation."
@@ -21,7 +21,15 @@ the decidable truth values `2 = {0 ≤ 1}` as basis and let every row be `r(b) =
   (`RedundantTwo.converse_fails`), and the presentation is not exact
   (`RedundantTwo.not_isExact`).
 
-The basis element `1` is redundant: it has the same row as `0`. `ObservationExamplesEff`
+The basis element `1` is redundant: it has the same row as `0`.
+
+The same basis shows that the square of Theorem 20.1 does not imply roundedness (§20). Take
+`m = y`, the principal ideals, between two copies of the basis. Both splittings are singletons, so
+`m♯ = id` makes the square commute (`RedundantTwo.square_commutes`). Yet `s ⋆ m ⋆ r = r`
+(`RedundantTwo.convolve_yoneda`), which differs from `m` at `(1, 1)`, and so `m` is not rounded
+(`RedundantTwo.square_not_rounded`).
+
+`ObservationExamplesEff`
 instantiates the hypotheses (`⊥ ∈ Σ`, `2` overt, a nondegenerate global context) in `Eff`.
 -/
 
@@ -179,6 +187,52 @@ theorem converse_fails (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ
 theorem not_isExact (hnd : ¬ Truth.Degenerate ρ (𝟙_ C)) : ¬ (presentation ρ).IsExact :=
   fun hx => not_one_le_zero hnd
     ((approx_iff _ _).mp ((hx (Two.one ρ) (Two.one ρ)).mpr (wayBelow_all _ _)))
+
+/-! ## The square of Theorem 20.1 does not imply roundedness -/
+
+variable (ρ) in
+/-- For `m = y` the extension `m♯` is the identity, and with `G_m = q_s m♯ j_r` the square of
+Theorem 20.1 commutes. -/
+theorem square_commutes :
+    Ideal.extend (Ideal.yoneda (presentation ρ).B) = 𝟙 _ ∧
+      (presentation ρ).proj ≫ ((presentation ρ).incl ≫
+        Ideal.extend (Ideal.yoneda (presentation ρ).B) ≫ (presentation ρ).proj) =
+      Ideal.extend (Ideal.yoneda (presentation ρ).B) ≫ (presentation ρ).proj :=
+  ⟨Ideal.extend_yoneda _, OmegaFunctor.ext (rounded_eq _ _)⟩
+
+variable (ρ) in
+/-- `s ⋆ m ⋆ r = r` for `m = y`. -/
+theorem convolve_yoneda :
+    (presentation ρ).r ≫ Ideal.extend (Ideal.yoneda (presentation ρ).B) ≫
+      Ideal.extend (presentation ρ).r = (presentation ρ).r := by
+  rw [(square_commutes ρ).1, Category.id_comp]
+  exact (presentation ρ).idempotent
+
+/-- **The square of Theorem 20.1 alone does not imply roundedness.** On `{0 < 1}` with every row
+`↓0` and `m = y`, the square commutes, but `s ⋆ m ⋆ r = r` and `m` differ at `(1, 1)`, and so `m`
+is not rounded. -/
+theorem square_not_rounded (hnd : ¬ Truth.Degenerate ρ (𝟙_ C)) :
+    (presentation ρ).proj ≫ ((presentation ρ).incl ≫
+        Ideal.extend (Ideal.yoneda (presentation ρ).B) ≫ (presentation ρ).proj) =
+      Ideal.extend (Ideal.yoneda (presentation ρ).B) ≫ (presentation ρ).proj ∧
+    Ideal.Mem (presentation ρ).B (Two.one ρ)
+      (Two.one ρ ≫ (Ideal.yoneda (presentation ρ).B).arrow) ∧
+    ¬ Ideal.Mem (presentation ρ).B (Two.one ρ) (Two.one ρ ≫
+      ((presentation ρ).r ≫ Ideal.extend (Ideal.yoneda (presentation ρ).B) ≫
+        Ideal.extend (presentation ρ).r).arrow) ∧
+    ¬ (presentation ρ).IsApproximable (presentation ρ) (Ideal.yoneda (presentation ρ).B) := by
+  have h₁ : Ideal.Mem (presentation ρ).B (Two.one ρ)
+      (Two.one ρ ≫ (Ideal.yoneda (presentation ρ).B).arrow) :=
+    (Ideal.mem_yoneda ..).mpr ((presentation ρ).B.refl _)
+  have h₂ : ¬ Ideal.Mem (presentation ρ).B (Two.one ρ) (Two.one ρ ≫
+      ((presentation ρ).r ≫ Ideal.extend (Ideal.yoneda (presentation ρ).B) ≫
+        Ideal.extend (presentation ρ).r).arrow) := by
+    rw [convolve_yoneda]
+    exact fun h => not_one_le_zero hnd ((mem_row _ _).mp h)
+  refine ⟨(square_commutes ρ).2, h₁, h₂, fun h => h₂ ?_⟩
+  rw [show (presentation ρ).r ≫ Ideal.extend (Ideal.yoneda (presentation ρ).B) ≫
+    Ideal.extend (presentation ρ).r = Ideal.yoneda (presentation ρ).B from h]
+  exact h₁
 
 end RedundantTwo
 

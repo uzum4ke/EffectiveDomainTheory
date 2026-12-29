@@ -12,6 +12,8 @@ comparison of §22.1 at these coordinates.
 * `AbstractBasis.toLift_defined_iff`: the definedness of `J` is `∃b J(b̄)`.
 * `AbstractBasis.mem_plus_toLift`: an observation of the defined value with
   rounded trace `S` is `∃b [J(b̄) ∧ S(b)]`.
+* `AbstractBasis.exists_extent`: for `B = 1` with principal approximation, `J(∗) = ⊤` and
+  `J(•̄) = p` give `p_J = p` for arbitrary `p : Ω`.
 * `AbstractBasis.toLift_mem_points`, `admissible_extent_toLift`,
   `admissible_value_toLift`: a semidecidable membership predicate for `J` supplies
   semidecisions of the definedness and of every observation made after definition.
@@ -91,6 +93,47 @@ theorem mem_plus_toLift (J : Γ ⟶ R.onePlus.rounded.carrier)
         have k := (hval (𝟙 T) b).mpr (by rw [Category.id_comp]; exact hb)
         rwa [Category.id_comp] at k
       · simpa only [Category.id_comp, Category.assoc] using hbS
+
+/-! ## Arbitrary extents -/
+
+/-- §22.1: **every truth value is an extent.** Let `B = 1` with principal approximation. For a
+truth value `p` in a context `Γ` there is a rounded ideal `J` of `1 + B` with `J(∗) = ⊤` and
+`J(•̄) = p`, and its extent is `p_J = p`. -/
+theorem exists_extent (P : Subobject Γ) :
+    ∃ J : Γ ⟶ (algebraic ρ (OmegaCat.unitCategory ρ)).onePlus.rounded.carrier,
+      (∀ ⦃T : C⦄ (e : T ⟶ Γ), (algebraic ρ (OmegaCat.unitCategory ρ)).onePlus.Mem
+        (toUnit T ≫ star (OmegaCat.unitCategory ρ)) (e ≫ J)) ∧
+      (∀ ⦃T : C⦄ (e : T ⟶ Γ) (b : T ⟶ (OmegaCat.unitCategory ρ).carrier),
+        (algebraic ρ (OmegaCat.unitCategory ρ)).onePlus.Mem
+          (b ≫ bar (OmegaCat.unitCategory ρ)) (e ≫ J) ↔ P.Factors e) ∧
+      pull J (algebraic ρ (OmegaCat.unitCategory ρ)).extentSub = P := by
+  let R : AbstractBasis ρ := algebraic ρ (OmegaCat.unitCategory ρ)
+  let v : (P : C) ⟶ R.rounded.carrier := toUnit _ ≫ R.basic.arrow
+  have hs := (omegaLift ρ R.rounded.carrier).name_pullback P.arrow v (admissible_all _ _)
+  let s := (omegaLift ρ R.rounded.carrier).name P.arrow v (admissible_all _ _)
+  have key : ∀ ⦃T : C⦄ (e : T ⟶ Γ) (b : T ⟶ (OmegaCat.unitCategory ρ).carrier),
+      R.onePlus.Mem (b ≫ bar (OmegaCat.unitCategory ρ)) (e ≫ s ≫ R.ofLift) ↔ P.Factors e := by
+    intro T e b
+    rw [← Category.assoc]
+    refine (bar_mem_ofLift (R := R) b (e ≫ s)).trans ⟨?_, fun h => ?_⟩
+    · rintro ⟨I, hI, -⟩
+      obtain ⟨w, hw, -⟩ := ((omegaLift ρ _).value_iff hs e I).mp hI
+      exact (factors_iff_arrow _ _).mpr ⟨w, hw⟩
+    · obtain ⟨w, hw⟩ := (factors_iff_arrow _ _).mp h
+      refine ⟨w ≫ v, ((omegaLift ρ _).value_iff hs e _).mpr ⟨w, hw, rfl⟩, ?_⟩
+      rw [← Category.assoc]
+      exact (mem_basic (R := R) _ _).mpr ((Ideal.mem_yoneda ..).mpr
+        (OmegaCat.unitCategory_relates _ _))
+  refine ⟨s ≫ R.ofLift, fun T e => onePlus_star_mem _, key, eq_of_holds fun T e => ?_⟩
+  rw [holds_pull, factors_extentSub]
+  constructor
+  · rintro ⟨V, d, hd, b, hb⟩
+    rw [← Category.assoc] at hb
+    exact holds_of_cover d ((key (d ≫ e) b).mp hb)
+  · intro h
+    refine Locally.here ⟨toUnit T, ?_⟩
+    rw [Category.id_comp]
+    exact (key e _).mpr h
 
 /-! ## Semidecisions at coordinates -/
 

@@ -40,6 +40,7 @@ those of the register realization of `Eff` (`NativeComparison.registerRealizatio
 * After Proposition 20.2: `nonhalting_isAlgebraic_eff`, `nonhalting_not_iso_algebraic_eff`.
 * Remark 20.4: `two_overt_eff`, `redundant_isEffective_eff`, `redundant_converse_fails_eff`,
   `redundant_not_isExact_eff`.
+* §20, after Theorem 20.1: `square_not_rounded_eff`.
 * Example 31.1: `truthConstant_points_eff`, `sierpinski_points_eff`,
   `holdsPredicate_not_const_eff`, `truthConstant_obs_ne_eff`, `truthConstant_points_ne_eff`,
   `not_isPullback_sierpinski_eff`.
@@ -243,6 +244,19 @@ theorem redundant_converse_fails_eff :
 /-- **Remark 20.4 in `Eff`**: the redundant presentation is not exact. -/
 theorem redundant_not_isExact_eff : ¬ (RedundantTwo.presentation ρₑ).IsExact :=
   RedundantTwo.not_isExact not_degenerate_eff
+
+/-- **§20 in `Eff`**: the square of Theorem 20.1 commutes for `m = y` on `{0 < 1}` with every row
+`↓0`, and `m` is not rounded. -/
+theorem square_not_rounded_eff :
+    (RedundantTwo.presentation ρₑ).proj ≫ ((RedundantTwo.presentation ρₑ).incl ≫
+        Ideal.extend (Ideal.yoneda (RedundantTwo.presentation ρₑ).B) ≫
+          (RedundantTwo.presentation ρₑ).proj) =
+      Ideal.extend (Ideal.yoneda (RedundantTwo.presentation ρₑ).B) ≫
+        (RedundantTwo.presentation ρₑ).proj ∧
+    ¬ (RedundantTwo.presentation ρₑ).IsApproximable (RedundantTwo.presentation ρₑ)
+      (Ideal.yoneda (RedundantTwo.presentation ρₑ).B) :=
+  have h := RedundantTwo.square_not_rounded not_degenerate_eff
+  ⟨h.1, h.2.2.2⟩
 
 /-! ## Example 31.1 -/
 
