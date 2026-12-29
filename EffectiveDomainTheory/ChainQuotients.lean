@@ -2,9 +2,9 @@ import EffectiveDomainTheory.TreeInterpretation
 import EffectiveTopos.Topos.CartesianClosed
 
 /-!
-# Quotients by chains of tracked steps (proof of Proposition 40.4)
+# Quotients by chains of tracked steps (proof of Proposition 40.3)
 
-Proposition 40.4: "It also gives a monad on families in `Eff`, agreeing on the presented trees."
+Proposition 40.3: "It also gives a monad on families in `Eff`, agreeing on the presented trees."
 Its proof constructs the trees of a family in `Eff` by the same clauses as on presented carriers.
 A family in `RT(B, A)` is presented by names, and two names of trees present the same tree when a
 chain of tracked steps joins them. This module supplies that quotient for any tracked step

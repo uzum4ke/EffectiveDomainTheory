@@ -13,7 +13,7 @@ natural in `D` and compatible with units and multiplication.
   point of `D⊥` exactly when `p ∈ Σ` and `x` is an effective point of `D` under `p`. Evaluating
   definedness `⊤⁺` shows `p ∈ Σ`; under `p`, evaluation of `U⁺` is evaluation of `U` at `x`.
   Conversely each `U⁺(p, x)` lies in `Σ` because `Σ` is a dominance, and the observations
-  taking a `Σ`-value at a partial element form an observation structure (Lemma 15.3).
+  taking a `Σ`-value at a partial element form an observation structure (Lemma 14.3).
 * `Partial.lambda`: an effective point `(p, x)` gives the `Σ`-partial element of `PtΣ(D)`
   with the same extent and value (`Partial.lambda_value`). `Partial.lambdaInv` sends a
   `Σ`-partial element to the Ω-partial element with the same extent and value

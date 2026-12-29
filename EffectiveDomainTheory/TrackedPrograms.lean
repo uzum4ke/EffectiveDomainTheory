@@ -11,7 +11,7 @@ and their labels are arbitrary: nothing is enumerated, and distinct labels may h
   exact domain. `Realized.app`, `Realized.pair`, `Realized.ite` are closure under application,
   pairing and Boolean case distinction. `Realized.natCases`, `Realized.listCases` are case
   distinction on numerals and on lists.
-* `Realized.fix`: recursion with the exact equation `r x ≃ σ (r, x)`, from Theorem 40.9.
+* `Realized.fix`: recursion with the exact equation `r x ≃ σ (r, x)`, from Theorem 40.8.
 * `Tracked.natRec`, `Tracked.listRec`: finite structural recursion, in which the parameter may
   change at the recursive call.
 * `assemblyOf p X`: the partitioned assembly. `homOfTracked`, `tracked_of_hom`: its maps are the
@@ -264,7 +264,7 @@ theorem tracked_nil : Tracked p (fun _ : X => ([] : List Y)) :=
 
 /-! ### Recursion -/
 
-/-- **Recursion with the exact equation** `r x ≃ σ(r, x)`, by the compiler of Theorem 40.9. -/
+/-- **Recursion with the exact equation** `r x ≃ σ(r, x)`, by the compiler of Theorem 40.8. -/
 theorem Realized.fix {σ : Raw p × X → Part A} (h : Realized p σ) :
     ∃ r ∈ p.permitted, ∀ x, p.app r (Programs.name p x) = σ (r, x) := by
   obtain ⟨t, ht, h⟩ := h

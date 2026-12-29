@@ -8,24 +8,24 @@ import EffectiveDomainTheory.SierpinskiDomain
 *§6.2.* "A map is relatively `Σ`-compact when its dependent universal quantifier restricts to
 positive predicates in every slice."
 
-*Lemma 6.2*, last sentence. "When the quantifiers restrict to the positive fragment, their
+*Lemma 6.3*, last sentence. "When the quantifiers restrict to the positive fragment, their
 restricted maps satisfy the same equations."
 
-*Proposition 6.4.* "Relatively overt maps are closed under composition and pullback. The same is
+*Proposition 6.5.* "Relatively overt maps are closed under composition and pullback. The same is
 true for relatively compact maps. A regular epimorphism with overt domain has overt codomain. A
 regular epimorphism with compact domain has compact codomain, with the given compact quantifier
 structure. These assertions hold relatively over a parameter base."
 
-*Lemma 6.5.* "For the family `Fin(n) → 1`, and uniformly for `n` varying in any context,
+*Lemma 6.6.* "For the family `Fin(n) → 1`, and uniformly for `n` varying in any context,
 universal quantification restricts to `Σ`. Finite decidable families are consequently
 `Σ`-compact."
 
-*Proposition 6.6.* "For a displayed finite decidable family, both existential and universal
+*Proposition 6.7.* "For a displayed finite decidable family, both existential and universal
 quantification are positive, uniformly in its finite length. Finite products of overt objects are
 overt, and finite iterated dependent sums of relatively overt families are overt, by successive
 existential projection."
 
-The overt half of 6.4 is `RelativelyOvert.comp`, `Overt.of_cover` (Overtness),
+The overt half of 6.5 is `RelativelyOvert.comp`, `Overt.of_cover` (Overtness),
 `RelativelyOvert.of_isPullback` and `RelativelyOvert.of_cover` (OvertFamilies). This file gives
 the compact half and the finite quantifiers.
 
@@ -33,7 +33,7 @@ the compact half and the finite quantifiers.
   `forallAlong_pullback_cover`: `∀_𝟙 = id`, `∀_{qp} = ∀_q ∀_p`, and `∀_q q* = id` for a regular
   epimorphism `q`.
 * `PreservesPositiveForall`, `positiveForall`: the restricted universal quantifier;
-  `positiveForall_substitute`: its Beck–Chevalley equation (Lemma 6.2);
+  `positiveForall_substitute`: its Beck–Chevalley equation (Lemma 6.3);
   `positiveForall_fubini`.
 * `RelativelyCompact`: relative `Σ`-compactness. `RelativelyCompact.comp`,
   `RelativelyCompact.of_isPullback`, `RelativelyCompact.of_cover`: composition, pullback and
@@ -42,8 +42,8 @@ the compact half and the finite quantifiers.
   `Compact.of_cover`, with the quantifier of the codomain computed on the domain
   (`Compact.forallOn_cover`).
 * `NumeralObject.boundedForall`: `∀ i < k. D(i, γ)`; `NumeralObject.admissible_boundedForall`:
-  it is `Σ`-valued for `Σ`-valued `D`, uniformly in `k` and the parameters (Lemma 6.5);
-  `NumeralObject.admissible_boundedExists`: the same for `∃ i < k` (Proposition 6.6).
+  it is `Σ`-valued for `Σ`-valued `D`, uniformly in `k` and the parameters (Lemma 6.6);
+  `NumeralObject.admissible_boundedExists`: the same for `∃ i < k` (Proposition 6.7).
 * `NumeralObject.isDecidable_lt`: `i < k` is decidable; `NumeralObject.finFamily`: the family
   `Fin(n) → N`.
 * `NumeralObject.relativelyCompact_finite`, `NumeralObject.relativelyOvert_finite`: a displayed
@@ -138,7 +138,7 @@ def positiveForall (f : X ⟶ Y) (h : PreservesPositiveForall ρ σ f)
     (P : PositivePredicate ρ σ X) : PositivePredicate ρ σ Y :=
   ⟨forallAlong ρ f P.val, h P.val P.property⟩
 
-/-- **Lemma 6.2 for `∀`**: Beck–Chevalley for the restricted universal quantifier. -/
+/-- **Lemma 6.3 for `∀`**: Beck–Chevalley for the restricted universal quantifier. -/
 theorem positiveForall_substitute {a : U ⟶ X} {b : U ⟶ V} {f : X ⟶ Y} {g : V ⟶ Y}
     (sq : IsPullback a b f g) (hf : PreservesPositiveForall ρ σ f)
     (hb : PreservesPositiveForall ρ σ b) (P : PositivePredicate ρ σ X) :
@@ -173,7 +173,7 @@ theorem RelativelyCompact.preservesPositiveForall {f : X ⟶ Y} (h : RelativelyC
     PreservesPositiveForall ρ σ f :=
   h IsPullback.of_id_fst
 
-/-- **Proposition 6.4**: relatively compact maps are closed under composition. -/
+/-- **Proposition 6.5**: relatively compact maps are closed under composition. -/
 theorem RelativelyCompact.comp {f : X ⟶ Y} {g : Y ⟶ Z}
     (hf : RelativelyCompact ρ σ f) (hg : RelativelyCompact ρ σ g) :
     RelativelyCompact ρ σ (f ≫ g) := by
@@ -187,7 +187,7 @@ theorem RelativelyCompact.comp {f : X ⟶ Y} {g : Y ⟶ Z}
   rw [← h, ← Category.assoc]
   exact ((preservesPositiveForall_iso comparison.hom).comp (hf top)).comp (hg bottom)
 
-/-- **Proposition 6.4**: relative compactness descends along a regular epimorphism over the
+/-- **Proposition 6.5**: relative compactness descends along a regular epimorphism over the
 base. -/
 theorem RelativelyCompact.of_cover (q : X ⟶ Y) [IsRegularEpi q] {f : Y ⟶ Z}
     (h : RelativelyCompact ρ σ (q ≫ f)) : RelativelyCompact ρ σ f := by
@@ -226,7 +226,7 @@ theorem Compact.product (hX : Compact ρ σ X) (hY : Compact ρ σ Y) : Compact 
   rw [← h, ← Category.assoc]
   exact ((preservesPositiveForall_iso (α_ X Y T).hom).comp (hX (Y ⊗ T))).comp (hY T)
 
-/-- **Proposition 6.4**: the compact quantifier of the codomain of a regular epimorphism is
+/-- **Proposition 6.5**: the compact quantifier of the codomain of a regular epimorphism is
 computed on its domain: `∀b R(b) ⇔ ∀a R(qa)`. -/
 theorem Compact.forallOn_cover (q : X ⟶ Y) [IsRegularEpi q] (P : Subobject (Y ⊗ T)) :
     forallOn ρ Y P = forallOn ρ X ((Subobject.pullback (q ▷ T)).obj P) := by
@@ -235,7 +235,7 @@ theorem Compact.forallOn_cover (q : X ⟶ Y) [IsRegularEpi q] (P : Subobject (Y 
       (show IsRegularEpi q from inferInstance)
   rw [forallOn, forallOn, ← whiskerRight_snd q T, forallAlong_cover]
 
-/-- **Proposition 6.4**: a regular epimorphism with compact domain has compact codomain. -/
+/-- **Proposition 6.5**: a regular epimorphism with compact domain has compact codomain. -/
 theorem Compact.of_cover (q : X ⟶ Y) [IsRegularEpi q] (hX : Compact ρ σ X) : Compact ρ σ Y := by
   intro T P hP
   have e := Compact.forallOn_cover (ρ := ρ) q P
@@ -249,7 +249,7 @@ theorem Compact.dependent_sum {f : X ⟶ Y} (hY : Compact ρ σ Y) (hf : Relativ
   rw [← whiskerRight_snd f T]
   exact (hf (firstProjection_pullback T f).flip).comp (hY T)
 
-/-! ## Finite products and iterated dependent sums (Proposition 6.6) -/
+/-! ## Finite products and iterated dependent sums (Proposition 6.7) -/
 
 /-- The product `X₁ ⊗ (X₂ ⊗ (… ⊗ 1))` of a finite list of objects. -/
 def listProduct : List C → C
@@ -257,7 +257,7 @@ def listProduct : List C → C
   | X :: L => X ⊗ listProduct L
 
 omit [MonoidalClosed C] in
-/-- **Proposition 6.6**: finite products of overt objects are overt. -/
+/-- **Proposition 6.7**: finite products of overt objects are overt. -/
 theorem Overt.listProduct : ∀ L : List C, (∀ X ∈ L, Overt ρ σ X) → Overt ρ σ (listProduct L)
   | [], _ => overt_unit
   | X :: L, h => (h X List.mem_cons_self).product
@@ -276,7 +276,7 @@ def towerMap (X : ℕ → C) (f : ∀ i, X (i + 1) ⟶ X i) : ∀ n, X n ⟶ X 0
   | n + 1 => f n ≫ towerMap X f n
 
 omit [CartesianMonoidalCategory C] [MonoidalClosed C] in
-/-- **Proposition 6.6**: finite iterated dependent sums of relatively overt families are
+/-- **Proposition 6.7**: finite iterated dependent sums of relatively overt families are
 relatively overt over the base. -/
 theorem RelativelyOvert.tower (X : ℕ → C) (f : ∀ i, X (i + 1) ⟶ X i)
     (hf : ∀ i, RelativelyOvert ρ σ (f i)) : ∀ n, RelativelyOvert ρ σ (towerMap X f n)
@@ -286,7 +286,7 @@ theorem RelativelyOvert.tower (X : ℕ → C) (f : ∀ i, X (i + 1) ⟶ X i)
   | n + 1 => (hf n).comp (RelativelyOvert.tower X f hf n)
 
 omit [MonoidalClosed C] in
-/-- **Proposition 6.6**: finite iterated dependent sums of relatively overt families over an
+/-- **Proposition 6.7**: finite iterated dependent sums of relatively overt families over an
 overt object are overt, by successive existential projection. -/
 theorem Overt.tower (X : ℕ → C) (f : ∀ i, X (i + 1) ⟶ X i) (h0 : Overt ρ σ (X 0))
     (hf : ∀ i, RelativelyOvert ρ σ (f i)) (n : ℕ) : Overt ρ σ (X n) :=
@@ -303,7 +303,7 @@ theorem Compact.tower (X : ℕ → C) (f : ∀ i, X (i + 1) ⟶ X i) (h0 : Compa
     (hf : ∀ i, RelativelyCompact ρ σ (f i)) (n : ℕ) : Compact ρ σ (X n) :=
   h0.dependent_sum (RelativelyCompact.tower X f hf n)
 
-/-! ## Bounded quantifiers on the numerals (Lemma 6.5, Proposition 6.6) -/
+/-! ## Bounded quantifiers on the numerals (Lemma 6.6, Proposition 6.7) -/
 
 namespace NumeralObject
 
@@ -360,7 +360,7 @@ theorem boundedForall_succ (D : Subobject (𝒩.N ⊗ Γ)) (n : T ⟶ 𝒩.N) (�
 variable {𝒩} {𝒩' : NumeralObject C} (h : IsRosolini ρ σ 𝒩')
 include h
 
-/-- **Lemma 6.5**: `∀ i < k` of a `Σ`-valued family is `Σ`-valued, uniformly in `k` and in the
+/-- **Lemma 6.6**: `∀ i < k` of a `Σ`-valued family is `Σ`-valued, uniformly in `k` and in the
 parameters. The recursion is `all(0) = ⊤`, `all(k + 1) = all(k) ∧ D(k)`. -/
 theorem admissible_boundedForall {D : Subobject (𝒩.N ⊗ Γ)} (hD : Admissible ρ σ D) :
     Admissible ρ σ (𝒩.boundedForall ρ D) := by
@@ -376,7 +376,7 @@ theorem admissible_boundedForall {D : Subobject (𝒩.N ⊗ Γ)} (hD : Admissibl
   rw [lift_fst_snd, hA, pull, Subobject.pullback_id] at k
   exact k
 
-/-- **Proposition 6.6**: `∃ i < k` of a `Σ`-valued family is `Σ`-valued, uniformly in `k` and in
+/-- **Proposition 6.7**: `∃ i < k` of a `Σ`-valued family is `Σ`-valued, uniformly in `k` and in
 the parameters, by recursion from `⊥` with binary joins. -/
 theorem admissible_boundedExists {D : Subobject (𝒩.N ⊗ Γ)} (hD : Admissible ρ σ D) :
     Admissible ρ σ (𝒩.boundedExists D) := by
@@ -499,19 +499,19 @@ theorem existsAlong_bounded_eq {D : Subobject (𝒩.N ⊗ Γ)} {n : Γ ⟶ 𝒩.
     rw [← Category.assoc, ha]
     simp only [Category.assoc, lift_snd]
 
-/-! ### Lemma 6.5 and Proposition 6.6 for displayed finite families -/
+/-! ### Lemma 6.6 and Proposition 6.7 for displayed finite families -/
 
 variable {D : Subobject (𝒩'.N ⊗ Γ)} {n : Γ ⟶ 𝒩'.N}
 include h
 
-/-- **Lemma 6.5**: a displayed finite decidable family preserves positive predicates under `∀`. -/
+/-- **Lemma 6.6**: a displayed finite decidable family preserves positive predicates under `∀`. -/
 theorem preservesPositiveForall_finite (hdec : Truth.IsDecidable ρ D) (hb : 𝒩'.IsBounded D n) :
     PreservesPositiveForall ρ σ (D.arrow ≫ snd 𝒩'.N Γ) := fun P hP => by
   rw [forallAlong_bounded_eq hb]
   exact admissible_pullback ρ σ _
     (admissible_boundedForall h (admissible_forallAlong_decidable h hdec hP))
 
-/-- **Proposition 6.6**: a displayed finite decidable family preserves positive predicates under
+/-- **Proposition 6.7**: a displayed finite decidable family preserves positive predicates under
 `∃`. -/
 theorem preservesPositive_finite (hdec : Truth.IsDecidable ρ D) (hb : 𝒩'.IsBounded D n) :
     PreservesPositive ρ σ (D.arrow ≫ snd 𝒩'.N Γ) := fun P hP => by
@@ -527,7 +527,7 @@ theorem IsBounded.changeParam (hb : 𝒩'.IsBounded D n) (g : Δ ⟶ Γ) :
   rw [Family.changeParam, holds_pull, lift_whiskerLeft] at hi
   simpa only [Category.assoc] using hb i (γ ≫ g) hi
 
-/-- **Lemma 6.5**: finite decidable families are relatively `Σ`-compact: the positive universal
+/-- **Lemma 6.6**: finite decidable families are relatively `Σ`-compact: the positive universal
 quantifier exists after every parameter substitution. -/
 theorem relativelyCompact_finite (hdec : Truth.IsDecidable ρ D) (hb : 𝒩'.IsBounded D n) :
     RelativelyCompact ρ σ (D.arrow ≫ snd 𝒩'.N Γ) := by
@@ -540,7 +540,7 @@ theorem relativelyCompact_finite (hdec : Truth.IsDecidable ρ D) (hb : 𝒩'.IsB
   exact (preservesPositiveForall_iso comparison.hom).comp
     (preservesPositiveForall_finite h (hdec.pull _) (hb.changeParam g))
 
-/-- **Proposition 6.6**: finite decidable families are relatively overt, uniformly in their
+/-- **Proposition 6.7**: finite decidable families are relatively overt, uniformly in their
 finite length. -/
 theorem relativelyOvert_finite (hdec : Truth.IsDecidable ρ D) (hb : 𝒩'.IsBounded D n) :
     RelativelyOvert ρ σ (D.arrow ≫ snd 𝒩'.N Γ) := by
@@ -599,12 +599,12 @@ abbrev finFamily : (𝒩.lt : C) ⟶ 𝒩.N := 𝒩.lt.arrow ≫ snd 𝒩.N 𝒩
 variable {𝒩}
 include h
 
-/-- **Lemma 6.5**: for the family `Fin(n) → 1`, uniformly for `n` varying in any context (every
+/-- **Lemma 6.6**: for the family `Fin(n) → 1`, uniformly for `n` varying in any context (every
 base change of `Fin(n) → N`), universal quantification restricts to `Σ`. -/
 theorem relativelyCompact_fin : RelativelyCompact ρ σ 𝒩'.finFamily :=
   relativelyCompact_finite h (𝒩'.isDecidable_lt ρ) 𝒩'.isBounded_lt
 
-/-- **Proposition 6.6**: the family `Fin(n) → N` is relatively overt. -/
+/-- **Proposition 6.7**: the family `Fin(n) → N` is relatively overt. -/
 theorem relativelyOvert_fin : RelativelyOvert ρ σ 𝒩'.finFamily :=
   relativelyOvert_finite h (𝒩'.isDecidable_lt ρ) 𝒩'.isBounded_lt
 

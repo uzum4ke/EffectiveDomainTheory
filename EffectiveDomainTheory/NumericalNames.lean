@@ -7,7 +7,7 @@ Proposition 41.1: "The object `PC` is the modest object of partial computable fu
 program indices as names, and the kernel pair of `q` is `e ∼ d ⟺ φ_e = φ_d`." Its proof: "Hence
 the map from codes descends through the PER of extensional equality. The two translations just
 constructed, between point names and program indices, induce inverse maps between `PC` and this
-PER quotient. It is modest by Proposition 4.3."
+PER quotient. It is modest by Proposition 4.8."
 
 §41.1, the second translation: "a program index `e` supplies the stream
 `θ_e(g, s) = 1 ⟺ every pair (n, m) ∈ g is verified by an s-step run of e on n`. The empty graph is
@@ -140,7 +140,7 @@ theorem exists_programNamesIso :
   exact forall_congr' fun v => programPER_rel_iff _ _
 
 /-- **`PC` is the modest object of partial recursive functions with program indices as names**
-(Proposition 41.1, by Proposition 4.3). -/
+(Proposition 41.1, by Proposition 4.8). -/
 theorem isModestObject_PC : IsModestObject (PC.{v} R) := by
   obtain ⟨e, -⟩ := exists_programNamesIso R
   exact ⟨_, inferInstance, ⟨e⟩⟩

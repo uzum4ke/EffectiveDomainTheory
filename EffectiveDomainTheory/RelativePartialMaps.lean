@@ -430,7 +430,7 @@ def compStreamFun (F : ExtPartialMap p ρ τ) (G : ExtPartialMap p τ π)
     streamBits p (G.stream (F.value a ⟨_, hi⟩)) (Programs.diag k).2
   else false
 
-/-- The guarded composite is tracked by `compositeCode` of Theorem 4.8. -/
+/-- The guarded composite is tracked by `compositeCode` of Theorem 4.15. -/
 theorem exists_compStream (F : ExtPartialMap p ρ τ) (G : ExtPartialMap p τ π) :
     ∃ γ : perCover.{u, v} (p := p) ρ ⟶ streams.{u, v} p,
       ∀ a, streamBits p (γ a) = compStreamFun F G a := by

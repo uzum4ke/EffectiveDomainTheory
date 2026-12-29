@@ -12,7 +12,7 @@ Let `f : X → L_Σ(Y + U)`. Its two branches are the partial maps `X ⇀ Y` and
   `bⁿ⁺¹ = b ∘ bⁿ = bⁿ ∘ b` (`power_zero`, `power_succ_value`, `power_succ_value'`) and
   `bᵐ⁺ⁿ = bᵐ ∘ bⁿ` (`power_add_value`), which concatenates finite paths.
 * **Exact returns are complete paths.** For `f : U → L_Σ(Y + U)` with branches `b : U ⇀ U` and
-  `c : U ⇀ Y`, the relation `R_n` of Definition 34.8 is the graph of `c ∘ bⁿ`
+  `c : U ⇀ Y`, the relation `R_n` of Definition 34.9 is the graph of `c ∘ bⁿ`
   (`returnsIn_iff_power`).
 -/
 

@@ -1,11 +1,11 @@
 import EffectiveDomainTheory.SubstitutionMonad
 
 /-!
-# Structural recursion on finite descriptions (Proposition 40.4)
+# Structural recursion on finite descriptions (Proposition 40.3)
 
-Proof of Proposition 40.4 (i): "Relabelling and substitution copy literals and recurse on children,
+Proof of Proposition 40.3 (i): "Relabelling and substitution copy literals and recurse on children,
 supplying their trackers." This module supplies the structural recursion of the finite trees of
-Construction 40.3 into an arbitrary model of the signature, and its trackers.
+Construction 40.2 into an arbitrary model of the signature, and its trackers.
 
 * `Syn.foldM M φ`: **tree recursion** into a model `M`. A variable `x ∈ V_s` returns `φ_s(x)`, a
   literal its value in `M`, and a constructor applies its operation to the values of its children.

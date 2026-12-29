@@ -3,9 +3,9 @@ import EffectiveDomainTheory.SyntaxFolds
 import EffectiveDomainTheory.TermAlgebras
 
 /-!
-# The substitution monad on families in `Eff` (Proposition 40.4)
+# The substitution monad on families in `Eff` (Proposition 40.3)
 
-Proposition 40.4: "It also gives a monad on families in `Eff`, agreeing on the presented trees."
+Proposition 40.3: "It also gives a monad on families in `Eff`, agreeing on the presented trees."
 Its proof: "The internal construction has the same clauses and equations. Encoding and decoding
 are inverse on each constructor, hence inverse on trees by induction."
 

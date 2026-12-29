@@ -15,7 +15,7 @@ sentence by sentence, and proves it from those bundles. Nothing new is construct
 realizability objects over its machine algebra `K₁` (`RelativeNative`). Its `Σ` is the relative
 `Σ` of `RT(K₁, K₁)`, and this is upstream's semidecidable truth
 (`NativeComparison.sigmaTruth_native`).
-The dominance is `Relative.rosoliniDominance` (Theorem 4.8), and `L` is any classifier of
+The dominance is `Relative.rosoliniDominance` (Theorem 4.15), and `L` is any classifier of
 `Σ`-partial maps of `Eff`, for instance the constructed `PartialSingleton.classifier`.
 
 * `TheoremAEff L` has one field for each sentence of Theorem A, and a field `sigma_eq` naming the
@@ -81,7 +81,7 @@ structure TheoremAEff (L : ∀ Y : RealizabilityObject.{0, v} K₁, PartialMapCl
     Nonempty (@MonoidalClosed (Admitted.doctrine ρₑ σₑ).Algebra _
       (Admitted.algebraCartesian ρₑ σₑ).toMonoidalCategory)
   /-- **Sentence 4.** "Free algebras are algebraic, and split algebras are characterized by
-  `t_A ⊣ a_A ⊣ η_A`." The adjoint `t_A` satisfies the equations of Proposition 12.2. -/
+  `t_A ⊣ a_A ⊣ η_A`." The adjoint `t_A` satisfies the equations of Proposition 11.2. -/
   algebras :
     (∀ P : OmegaCat ρₑ, P.IsSeparated →
       (Admitted.doctrine ρₑ σₑ).IsAlgebraic ((Admitted.monad ρₑ σₑ).free.obj P)) ∧
@@ -106,7 +106,7 @@ structure TheoremAEff (L : ∀ Y : RealizabilityObject.{0, v} K₁, PartialMapCl
         ((Partial.algebraMonad hDₑ L).μ.app X).f = (Partial.monad hDₑ L).μ.app X.A)
   /-- **Sentence 6.** "Finite returns give complete Elgot iteration, its coproduct trace and the
   comparison with guarded execution." These are the clauses of `TheoremARecursion` in `Eff`, where
-  `⊥ ∈ Σ` and the numerals are overt (Theorem 4.8). -/
+  `⊥ ∈ Σ` and the numerals are overt (Theorem 4.15). -/
   finite_returns :
     haveI := Admitted.algebra_hasFiniteCoproducts (Relative.bot_mem_sigma.{0, v} (p := K₁))
     TheoremARecursion hDₑ (Relative.bot_mem_sigma.{0, v} (p := K₁))

@@ -5,14 +5,14 @@ import EffectiveDomainTheory.LaterProducts
 import EffectiveDomainTheory.InverseSlices
 
 /-!
-# The temporal indexed theory (Construction 34.15, Theorem 34.16)
+# The temporal indexed theory (Construction 34.18, Theorem 34.19)
 
 Inverse diagrams `T = Seq(E)` over `X` carry a pre-introspective theory in the sense of
 Ramesh (Definitions 2.1 and 2.8):
 
   `C(X) = T/Prior X`,  `u^{C*} = (Prior u)*`,  `F_X = p_X* : T/X → C(X)`
 
-(`InverseDiagram.temporalTheory`). Theorem 34.16 states:
+(`InverseDiagram.temporalTheory`). Theorem 34.19 states:
 
 * **local introspection**: the indexed hom-presheaves between displayed objects are
   representable (`InverseDiagram.temporalTheory_isLocallyIntrospective`). For `A, B ∈ C(X)` the
@@ -59,21 +59,21 @@ variable {X : C} {𝒩 : NumeralObject C}
 
 namespace InverseDiagram
 
-/-! ## Construction 34.15 -/
+/-! ## Construction 34.18 -/
 
 variable (X 𝒩) in
-/-- **The temporal indexed theory** (Construction 34.15): `C(X) = T/Prior X`,
+/-- **The temporal indexed theory** (Construction 34.18): `C(X) = T/Prior X`,
 `u^{C*} = (Prior u)*` and `F_X = p_X* : T/X → C(X)`. -/
 abbrev temporalTheory : PreIntrospectiveTheory (InverseDiagram 𝒩 X) :=
   PreIntrospectiveTheory.ofPullback (priorPNat X 𝒩)
 
-/-! ## Representability of displayed homs (Theorem 34.16(iii)) -/
+/-! ## Representability of displayed homs (Theorem 34.19(iii)) -/
 
 section Representability
 
 variable [HasFiniteCoproducts C]
 
-/-- **`R_X(H) = X ×_{▷ Prior X} ▷H`** (Theorem 34.16(iii)): the induced
+/-- **`R_X(H) = X ×_{▷ Prior X} ▷H`** (Theorem 34.19(iii)): the induced
 `Prior_X : T/X → T/Prior X` has the right adjoint `H ↦ X ×_{▷ Prior X} ▷H`, the pullback along the
 unit `ι_X`, by restricting `Prior ⊣ ▷` to commuting triangles. -/
 def priorSliceAdj (D : InverseDiagram 𝒩 X) :
@@ -86,7 +86,7 @@ def displayedHom {D : InverseDiagram 𝒩 X} (M N : Over (prior D)) : Over D :=
   (Over.post (laterFunctor ρ X 𝒩) ⋙ Over.pullback ((priorLaterAdj ρ X 𝒩).unit.app D)).obj
     ((Slice.expoFunctor ρ M).obj N)
 
-/-- **`R_X(Bᴬ)` represents the indexed hom-presheaf** (Theorem 34.16(iii)): for `u : Y → X`,
+/-- **`R_X(Bᴬ)` represents the indexed hom-presheaf** (Theorem 34.19(iii)): for `u : Y → X`,
 `Hom_{T/X}(Y, R_X(Bᴬ)) ≅ Hom_{T/Prior Y}((Prior u)*A, (Prior u)*B)`, naturally in `u`. -/
 def displayedHomRepresentableBy {D : InverseDiagram 𝒩 X}
     (M N : (temporalTheory X 𝒩).C.obj ⟨op D⟩) :
@@ -95,7 +95,7 @@ def displayedHomRepresentableBy {D : InverseDiagram 𝒩 X}
 
 variable (X 𝒩) in
 include ρ in
-/-- **The temporal theory is locally introspective** (Theorem 34.16). -/
+/-- **The temporal theory is locally introspective** (Theorem 34.19). -/
 theorem temporalTheory_isLocallyIntrospective : (temporalTheory X 𝒩).IsLocallyIntrospective :=
   isLocallyRepresentable_of_isRepresentable fun _ M N =>
     (displayedHomRepresentableBy ρ M N).isRepresentable
@@ -118,7 +118,7 @@ instance isIso_priorP_terminal : IsIso (priorP (⊤_ InverseDiagram 𝒩 X)) :=
   isIso_of_isTerminal (priorTerminal X 𝒩) terminalIsTerminal _
 
 variable (X 𝒩) in
-/-- **The global interpretation is the identity** (Theorem 34.16(iii): `Prior 1 = 1`, so
+/-- **The global interpretation is the identity** (Theorem 34.19(iii): `Prior 1 = 1`, so
 `F_1 = id`): `S t = p_1*(t → 1)` is `t` itself, over the terminal `Prior 1`. -/
 def globalInterpretationIso :
     (temporalTheory X 𝒩).globalInterpretation ≅
@@ -211,7 +211,7 @@ def overTerminalHomEquiv (T : Over (⊤_ InverseDiagram 𝒩 X)) (B : InverseDia
   left_inv _ := Over.OverMorphism.ext rfl
   right_inv _ := rfl
 
-/-- **Indexed global elements of `A` over `Y` are `Hom_T(Prior Y, A)`** (Theorem 34.16(iii)):
+/-- **Indexed global elements of `A` over `Y` are `Hom_T(Prior Y, A)`** (Theorem 34.19(iii)):
 a displayed arrow `1 → S A` over `Prior Y` is an arrow `Prior Y ×_{Prior 1} 1 → S A` over
 `Prior 1`, that is an arrow `Prior Y → A`. -/
 def globalElementsEquiv (A : InverseDiagram 𝒩 X) (T : Over (⊤_ InverseDiagram 𝒩 X)) :
@@ -229,7 +229,7 @@ theorem mapHomEquiv_globalElementsEquiv_symm (A : InverseDiagram 𝒩 X)
         (terminal.from A) (priorP (⊤_ InverseDiagram 𝒩 X)) v :=
   Equiv.apply_symm_apply _ _
 
-/-- **The indexed global-element object at `A` is `▷A`** (Theorem 34.16): indexed global elements
+/-- **The indexed global-element object at `A` is `▷A`** (Theorem 34.19): indexed global elements
 of `A` over `Y` are `Hom_T(Prior Y, A) ≅ Hom_T(Y, ▷A)`, naturally in `Y`. -/
 def globalElementsRepresentableBy (A : InverseDiagram 𝒩 X) :
     ((temporalTheory X 𝒩).C.presheafHom (globOne X 𝒩)
@@ -248,7 +248,7 @@ def globalElementsRepresentableBy (A : InverseDiagram 𝒩 X) :
       (((priorFunctor X 𝒩).map_comp _ _).symm.trans (congrArg priorMap (Over.w p))) _
 
 /-- **The global-element correspondent of `next_A` is the name element**: the transpose of `p_A`
-is `▷p_A ι_A = next_A` (Theorem 34.16(iii)). -/
+is `▷p_A ι_A = next_A` (Theorem 34.19(iii)). -/
 theorem globalElementsRepresentableBy_homEquiv_next (A : InverseDiagram 𝒩 X) :
     (globalElementsRepresentableBy ρ A).homEquiv
         (Over.homMk (next ρ A) (terminal.hom_ext _ _) :
@@ -266,7 +266,7 @@ theorem globalElementsRepresentableBy_homEquiv_next (A : InverseDiagram 𝒩 X) 
         (globOne X 𝒩) A).symm
   · exact (priorTerminal X 𝒩).hom_ext _ _
 
-/-- **The induced name map is `next_A`** (Theorem 34.16). -/
+/-- **The induced name map is `next_A`** (Theorem 34.19). -/
 theorem nameMap_eq_next (A : InverseDiagram 𝒩 X) :
     (temporalTheory X 𝒩).nameMap (globalElementsRepresentableBy ρ A) = next ρ A := by
   rw [PreIntrospectiveTheory.nameMap, ← globalElementsRepresentableBy_homEquiv_next,
@@ -275,14 +275,14 @@ theorem nameMap_eq_next (A : InverseDiagram 𝒩 X) :
 
 end GlobalElements
 
-/-! ## Theorem 34.16 -/
+/-! ## Theorem 34.19 -/
 
 section Theorem
 
 variable [HasFiniteCoproducts C]
 
 variable (X 𝒩) in
-/-- **Theorem 34.16 (local introspection and constructed guarded solutions)**, one field for each
+/-- **Theorem 34.19 (local introspection and constructed guarded solutions)**, one field for each
 clause of the statement. -/
 structure TemporalTheorem : Prop where
   /-- "The displayed theory is locally introspective." -/
@@ -322,7 +322,7 @@ structure TemporalTheorem : Prop where
   trace : Nonempty (GuardedTrace (laterFunctor ρ X 𝒩) (nextNat ρ X 𝒩))
 
 variable (X 𝒩) in
-/-- **Theorem 34.16.** -/
+/-- **Theorem 34.19.** -/
 theorem temporalTheorem : TemporalTheorem ρ X 𝒩 where
   locallyIntrospective := temporalTheory_isLocallyIntrospective ρ X 𝒩
   represents_displayedHom _ M N := ⟨displayedHomRepresentableBy ρ M N⟩

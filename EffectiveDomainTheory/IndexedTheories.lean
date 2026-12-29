@@ -6,9 +6,9 @@ import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 import Mathlib.CategoryTheory.Limits.Preserves.Finite
 
 /-!
-# Indexed categories and introspective theories (Construction 34.15)
+# Indexed categories and introspective theories (Construction 34.18)
 
-Construction 34.15 uses the indexed terminology of [Ramesh, Chapter 2]:
+Construction 34.18 uses the indexed terminology of [Ramesh, Chapter 2]:
 
 * a `𝒯`-indexed category is a pseudofunctor `𝒯ᵒᵖ → Cat`, and an indexed functor is a
   pseudonatural transformation; an indexed lexcategory takes objects to categories with finite
@@ -36,7 +36,7 @@ A displayed arrow `u*M → u*N` of `selfIndexingAlong Φ` is an arrow `M ×_{Φ 
 `Φ S` (`mapHomEquiv`), and the action of the indexed hom-presheaf is precomposition with the
 comparison of pullbacks (`mapHomEquiv_presheafHom_map`). Hence a left adjoint `Φ ⊣ G` and
 exponentials in the slices of `𝒯` represent the indexed homs of `selfIndexingAlong Φ` by
-`X ×_{G Φ X} G(Bᴬ)`, along the unit (`representableBy`), as in the proof of Theorem 34.16 and
+`X ×_{G Φ X} G(Bᴬ)`, along the unit (`representableBy`), as in the proof of Theorem 34.19 and
 Ramesh, Theorem 1.20. A representation over every slice gives local representability
 (`isLocallyRepresentable_of_isRepresentable`).
 -/
@@ -425,7 +425,7 @@ variable {𝒰 : Type u'} [Category.{v} 𝒰] [HasPullbacks 𝒰] (Φ : 𝒰 ⥤
   (adj : Φ ⊣ G)
 
 /-- **Representability of the indexed homs** (Ramesh, Theorem 1.20, as in the proof of
-Theorem 34.16(iii)): if `Φ ⊣ G` and `M ×_{Φ S} − ⊣ E` in `𝒯/Φ S`, the indexed hom-presheaf of
+Theorem 34.19(iii)): if `Φ ⊣ G` and `M ×_{Φ S} − ⊣ E` in `𝒯/Φ S`, the indexed hom-presheaf of
 `M, N` over `S` is represented by `R_S(E N) = S ×_{G Φ S} G(E N)`, the pullback along the unit:
 `Hom_{𝒰/S}(T, R_S(E N)) ≅ Hom_{𝒯/Φ S}(Φ T, E N) ≅ Hom_{𝒯/Φ S}(M ×_{Φ S} Φ T, N)
 ≅ Hom_{𝒯/Φ T}((Φ T)* M, (Φ T)* N)`. -/

@@ -5,9 +5,9 @@ import EffectiveDomainTheory.RoundedPoints
 # Modesty and covers of effective rounded ideals (Theorem 24.2)
 
 Let `(B, r)` be a searchable approximation presentation in `RT(B, A)` with a modest basis. By
-Theorem 19.9, `PtΣ(D_r) = D_r ×_{Ω^B} Σ^B`. This exhibits the point object as a subobject of
+Theorem 19.10, `PtΣ(D_r) = D_r ×_{Ω^B} Σ^B`. This exhibits the point object as a subobject of
 `Σ^B`, cut out by inhabitedness, lower closure, directedness and rounding. In the nondegenerate
-case `Σ^B` is modest (Lemmas 4.4 and 24.1), so `PtΣ(D_r)` is modest.
+case `Σ^B` is modest (Lemmas 4.9 and 24.1), so `PtΣ(D_r)` is modest.
 
 * `points_mono_sigmaPower`: the mono `PtΣ(D_r) ↪ Σ^B`.
 * `points_modest`: **Theorem 24.2**, nondegenerate case. `PtΣ(D_r)` is modest.
@@ -43,7 +43,7 @@ abbrev roundedPoints (R : ApproximationPresentation (truthRepresentation (p := p
     RealizabilityObject.{u, max u v} p :=
   (Points.points (sigmaTruth.{u, v} p) R.rounded (R.obs (sigmaTruth p)) : _)
 
-/-- Theorem 19.9 exhibits `PtΣ(D_r)` as a subobject of `Σ^B`. -/
+/-- Theorem 19.10 exhibits `PtΣ(D_r)` as a subobject of `Σ^B`. -/
 theorem points_mono_sigmaPower (R : ApproximationPresentation (truthRepresentation (p := p)))
     (hR : R.IsSearchable (sigmaTruth.{u, v} p)) :
     ∃ m : roundedPoints.{u, v} R ⟶ (ihom R.B.carrier).obj (sigmaObject.{u, v} p), Mono m := by

@@ -297,7 +297,7 @@ theorem exists_graphDecision : ∃ δ : (ℕ × ℕ) × ℕ → Bool, Tracked p 
 
 variable (R : RegisterRealization p o)
 
-/-- **Point membership of `PC` is `Σ`-classified**: `PtΣ(F) = F ×_{Ω^G} Σ^G` (Theorem 19.9). -/
+/-- **Point membership of `PC` is `Σ`-classified**: `PtΣ(F) = F ×_{Ω^G} Σ^G` (Theorem 19.10). -/
 theorem semidecidable_memberFamily {Γ : RealizabilityObject.{0, v} p} (c : Γ ⟶ PC.{v} R) :
     Semidecidable p ((pres truthRepresentation (modelNumerals.{0, v} p)).memberFamily
       (c ≫ (pts (observed (sigmaTruth.{0, v} p) (modelNumerals.{0, v} p)

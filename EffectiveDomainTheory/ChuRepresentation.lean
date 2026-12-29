@@ -13,13 +13,13 @@ subobject of `Q^P × O^V` on the pairs satisfying the equation (`ChuSpace.homLoc
 of families (`ChuSpace.compPairs`, `ChuSpace.homComp`) makes `Chu(E, Σ)` an `E`-enriched category.
 
 **The representation.** `D ↦ (P_D, O_D, Obs_D)` is a functor from observed dcpos to
-`Chu(E, Σ)`, sending `F` to `(PF, F*)` (`chuFunctor`); the Chu condition is Proposition 15.2. On
+`Chu(E, Σ)`, sending `F` to `(PF, F*)` (`chuFunctor`); the Chu condition is Proposition 14.2. On
 hom-objects it is `chuHom : EDcpoΣ(D, E) → Chu(E, Σ)(D, E)`, built from the families
 `F ↦ (PF, F*)`; it preserves enriched composition and identities (`homComp_chuHom`,
 `homName_id_chuHom`).
 
 **Separation.** For a searchable presentation `(B, r)` the basic points `β_D(b) = r(b)` are
-effective, observations of `D_r` are determined by their traces on them (Proposition 19.5), so
+effective, observations of `D_r` are determined by their traces on them (Proposition 19.6), so
 `R_D : O_D → Σ^{P_D}` is monic (`ApproximationPresentation.restrictObs_mono`). This uses
 generalized effective points only, never global points of `E`.
 
@@ -279,7 +279,7 @@ abbrev ptMap' {D E : ObservedDcpo ρ σ} (F : D ⟶ E) :
     ((underlying D).points : C) ⟶ ((underlying E).points : C) :=
   pointsFunctor.map F
 
-/-- Proposition 15.2 for observed dcpos. -/
+/-- Proposition 14.2 for observed dcpos. -/
 theorem observe_ptMap {D E : ObservedDcpo ρ σ} (F : D ⟶ E) (V : T ⟶ (E.obs : C))
     (x : T ⟶ ((underlying D).points : C)) :
     lift V (x ≫ ptMap' F) ≫ observe σ E.dcpo.A E.obs =
@@ -289,7 +289,7 @@ theorem observe_ptMap {D E : ObservedDcpo ρ σ} (F : D ⟶ E) (V : T ⟶ (E.obs
 
 variable (ρ σ) in
 /-- **The Chu representation** `D ↦ (P_D, O_D, Obs_D)`, `F ↦ (PF, F*)`. The Chu condition is
-Proposition 15.2: `Obs_E(PF(x), V) = Obs_D(x, F*V)`. -/
+Proposition 14.2: `Obs_E(PF(x), V) = Obs_D(x, F*V)`. -/
 @[simps] def chuFunctor : ObservedDcpo ρ σ ⥤ ChuSpace C σ where
   obj := toChu
   map {D E} F := ChuSpace.Hom.mk' (ptMap' F) (obsMap F) fun _ x V => by
@@ -339,7 +339,7 @@ open Points ObservedDcpo ObservedPreorder
 
 variable {hD : IsDominance ρ σ} {R : ApproximationPresentation ρ}
 
-/-- **Proposition 19.5**, pointwise: an observation of `D_r` holds at `I` exactly when it holds
+/-- **Proposition 19.6**, pointwise: an observation of `D_r` holds at `I` exactly when it holds
 at some basic point `r(b)` with `b ∈ I`. -/
 theorem mem_obs_iff_basic {U : Γ ⟶ (Upper.obj R.rounded).carrier} (hU : (R.obs σ).Factors U)
     (I : Γ ⟶ R.rounded.carrier) :
@@ -364,7 +364,7 @@ theorem mem_of_basic {U : Γ ⟶ (Upper.obj R.rounded).carrier} {b : Γ ⟶ R.B.
   Upper.upper R.rounded (R.basic_le hb) h
 
 /-- Observations of `D_r` are determined by their traces on basic points
-(Proposition 19.5). -/
+(Proposition 19.6). -/
 theorem obs_ext {U U' : Γ ⟶ (R.obs σ : C)}
     (h : ∀ ⦃T : C⦄ (e : T ⟶ Γ) (b : T ⟶ R.B.carrier),
       Upper.Mem R.rounded (b ≫ R.basic.arrow) (e ≫ U ≫ (R.obs σ).arrow) ↔
@@ -393,7 +393,7 @@ is defined because the approximation relation is `Σ`-valued. -/
   congrArg OmegaFunctor.arrow (R.basicPoint_ptIncl hD hR)
 
 /-- **`R_D` is monic** for searchable `D`: an observation is determined by its composite with
-`β_D` (Proposition 19.5). This is separation by a family of generalized effective points; it
+`β_D` (Proposition 19.6). This is separation by a family of generalized effective points; it
 does not use global points. -/
 theorem restrictObs_mono (hR : R.IsSearchable σ) :
     Mono (restrictObs (underlying (R.observedCompletion hD))) := by
@@ -849,7 +849,7 @@ theorem gval_chuCode (γ : T ⟶ (homObject D E).carrier) (V : T ⟶ (E.obs : C)
   rw [lift_snd, obsCode, Code.curry_ev, Category.assoc (lift V γ), Subobject.factorThru_arrow,
     comp_comapAt, lift_snd, lift_fst_assoc]
 
-/-- `(PF, F*)` satisfies the Chu condition (Proposition 15.2, for families). -/
+/-- `(PF, F*)` satisfies the Chu condition (Proposition 14.2, for families). -/
 theorem chuCode_factors : (ChuSpace.homLocus (toChu D) (toChu E)).Factors (chuCode D E) := by
   refine (factors_homLocus_iff _).mpr fun T e p v => ?_
   change lift (fval (chuCode D E) e p) v ≫ (toChu E).pair =

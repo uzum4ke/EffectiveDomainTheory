@@ -3,9 +3,9 @@ import EffectiveDomainTheory.FiniteSums
 import EffectiveDomainTheory.LiftedDcpo
 
 /-!
-# Effective points of an initial observation structure (Proposition 15.4)
+# Effective points of an initial observation structure (Proposition 14.4)
 
-*Proposition 15.4.* "Given a finite family of Scott-continuous maps `f_i : D → E_i` into
+*Proposition 14.4.* "Given a finite family of Scott-continuous maps `f_i : D → E_i` into
 effective dcpos, equip `D` with `O_D = clΣ{f_i* V | i, V ∈ O_{E_i}}`. This constructs an
 effective dcpo and makes the following square cartesian:
 
@@ -18,7 +18,7 @@ empty and the structure is the least one.
 * `Initial.generators`, `Initial.mem_generators`, `Initial.generators_cases`: the tagged
   generators and their introduction and elimination rules.
 * `Initial.observed`: `D` with `O_D = clΣ{f_i* V}`, an observed dcpo; `Initial.effective`: the
-  effective dcpo (Theorem 14.5); `Initial.proj`: each `f_i` is effective.
+  effective dcpo (Theorem 13.5); `Initial.proj`: each `f_i` is effective.
 * `Initial.homOfComponents`: a Scott map `g : X → D` all of whose composites `f_i g` are
   effective is effective, so `O_D` is the initial structure making the `f_i` effective.
 * `Initial.isPullback`: **the cartesian square**, including the empty family.
@@ -107,11 +107,11 @@ theorem generators_isScott ⦃T : C⦄ (U : T ⟶ (Upper.obj D.A).carrier)
 
 variable (E f)
 
-/-- **Proposition 15.4.** `D` with `O_D = clΣ{f_i* V | i, V ∈ O_{E_i}}`. -/
+/-- **Proposition 14.4.** `D` with `O_D = clΣ{f_i* V | i, V ∈ O_{E_i}}`. -/
 abbrev observed : ObservedDcpo ρ σ :=
   ofGenerators D (generators E f) generators_isScott
 
-/-- Proposition 15.4: the effective dcpo it constructs (Theorem 14.5). -/
+/-- Proposition 14.4: the effective dcpo it constructs (Theorem 13.5). -/
 abbrev effective : EffectiveDcpo ρ σ := EffectiveDcpo.ofObservedDcpo.obj (observed E f)
 
 /-- Each `f_i` is effective. -/
@@ -184,7 +184,7 @@ theorem factors_pts {W : C} (x : W ⟶ D.A.carrier)
     exact points_value (d ≫ e ≫ y) (Subobject.factors_comp_arrow a)
   exact (holds_sigmaLocus ..).mp k
 
-/-- **Proposition 15.4: the square is cartesian.** For `n = 0` it says `Pt D = D` for the least
+/-- **Proposition 14.4: the square is cartesian.** For `n = 0` it says `Pt D = D` for the least
 observation structure. -/
 theorem isPullback :
     IsPullback (pointsTop E f) (pts (observed E f)).arrow (pointsRight E) (carrierBottom E f) := by

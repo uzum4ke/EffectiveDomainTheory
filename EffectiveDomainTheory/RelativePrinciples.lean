@@ -8,7 +8,7 @@ import EffectiveDomainTheory.RelativeSearch
 §35.2 says where the model principles hold. Here four of them are proved in **every** relative
 realizability topos `RT(B, A)`, with no hypothesis on the algebra:
 
-* `Relative.rosoliniDominance`, `Relative.modelNumerals_overt` (Theorem 4.8): `Σ` is a dominance
+* `Relative.rosoliniDominance`, `Relative.modelNumerals_overt` (Theorem 4.15): `Σ` is a dominance
   and `N` is overt.
 * `Relative.isRosolini`: the members of `Σ` are the countable disjunctions of decidable truth
   values. The categorical part is `isRosolini_of_bits`: it holds for the finite-hit image of any

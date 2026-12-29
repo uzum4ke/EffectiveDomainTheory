@@ -2,7 +2,7 @@ import EffectiveDomainTheory.DcpoProducts
 import EffectiveDomainTheory.AdmittedProducts
 
 /-!
-# Terminal object and equalizers of internal dcpos (used in Proposition 15.5)
+# Terminal object and equalizers of internal dcpos (used in Proposition 14.5)
 
 The one-object Ω-category is a dcpo: the unique map `Idl 1 → 1` is a retraction of Yoneda,
 which by the recognition theorem of §§7–9 makes it an algebra.

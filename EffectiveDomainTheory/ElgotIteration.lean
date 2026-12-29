@@ -3,11 +3,11 @@ import EffectiveDomainTheory.ElgotMonads
 import EffectiveDomainTheory.LiftOrder
 
 /-!
-# Iteration by exact finite returns (equation (34.4) and Theorem 34.10 on `E`)
+# Iteration by exact finite returns (equation (34.4) and Theorem 34.11 on `E`)
 
 Let `f : X → L_Σ(Y + X)` be an arbitrary arrow of the ambient topos. Its iteration
 `f‡ : X → L_Σ Y` (`FiniteReturns.iterate`) classifies the partial map `X ↩ Σ_n R_n(f) → Y` of
-Lemma 34.9: `f‡ x = η(y)` exactly when `R_n(x, y)` for some `n` (`iterate_value`).
+Lemma 34.10: `f‡ x = η(y)` exactly when `R_n(x, y)` for some `n` (`iterate_value`).
 
 * **Exposing the first step** (34.4): `f‡ = [η_Y, f‡]⋆ f` (`iterate_fixed`).
 * **Approximants.** `a₀ = ⊥` and `a_{n+1} = [η_Y, a_n]⋆ f` are defined by recursion in the function
@@ -768,7 +768,7 @@ theorem iterate_uniform {f : X ⟶ (L (Y ⨿ X)).obj} {k : Z ⟶ (L (Y ⨿ Z)).o
   rw [← Category.assoc, iterate_value, iterate_value]
   exact exists_congr fun n => returnsIn_uniform hD h n z y
 
-/-- **Theorem 34.10 on `E`: `L_Σ` is a complete Elgot monad**, with iteration by exact finite
+/-- **Theorem 34.11 on `E`: `L_Σ` is a complete Elgot monad**, with iteration by exact finite
 returns. -/
 def completeElgot : CompleteElgotMonad (PartialMapClassifier.liftingMonad hD L) where
   iterate f := iterate hD hb hN f

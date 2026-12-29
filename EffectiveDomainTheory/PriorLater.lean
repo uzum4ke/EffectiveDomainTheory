@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.LaterFunctor
 
 /-!
-# The prior–later adjunction (Construction 34.15, Theorem 34.16(ii))
+# The prior–later adjunction (Construction 34.18, Theorem 34.19(ii))
 
 The prior diagram has `(Prior A)ₙ = Aₙ₊₁`. Its total object is the pullback of the stage of `A` along
 the successor: an element is a pair `(a, k)` with `stage a = k + 1`, at stage `k` over the base point

@@ -2,19 +2,19 @@ import EffectiveDomainTheory.EffectiveRecursion
 import EffectiveDomainTheory.ConwayOperators
 
 /-!
-# Conway recursion on effectively pointed dcpos (§34.1, Theorem 34.3, Proposition 34.4)
+# Conway recursion on effectively pointed dcpos (§34.1, Theorem 34.4, Proposition 34.5)
 
 `C⊥` is the full subcategory of effectively pointed dcpos (`EffectivelyPointed`); its arrows are all
 effective maps and need not preserve `⊥`. Products of effectively pointed dcpos are effectively
 pointed (`ObservedDcpo.prodBottom`), so `C⊥` has the finite products of `EDcpoΣ(E)`
 (`EffectivelyPointed.cartesian`).
 
-* **Theorem 34.3.** For overt `N`, `F ↦ F†` is a Conway operator on `C⊥`
+* **Theorem 34.4.** For overt `N`, `F ↦ F†` is a Conway operator on `C⊥`
   (`EffectivelyPointed.conway`): the fixed-point and parameter equations, dinaturality (34.3) and
   the double-dagger equation hold between effective maps. Hence `C⊥` with its cartesian product is a
   traced category (`EffectivelyPointed.trace`), with the trace (34.2)
   `Tr^D(h) = π_Y h ∘ ⟨id, (π_D h)†⟩` (`EffectivelyPointed.trace_eq`).
-* **Proposition 34.4 (Bekić decomposition)** (`ObservedDcpo.dagger_bekic`): with
+* **Proposition 34.5 (Bekić decomposition)** (`ObservedDcpo.dagger_bekic`): with
   `b(x, d) = μe. g(x, d, e)` and `a(x) = μd. f(x, d, b(x, d))`, the least simultaneous solution is
   `⟨f, g⟩†(x) = (a(x), b(x, a(x)))`.
 
@@ -104,7 +104,7 @@ abbrev prodAssocInv (X D E : ObservedDcpo ρ σ) : prod X (prod D E) ⟶ prod (p
   prodLift (prodLift (prodFst _ _) (prodSnd X (prod D E) ≫ prodFst D E))
     (prodSnd X (prod D E) ≫ prodSnd D E)
 
-/-- **Proposition 34.4 (Bekić decomposition).** For effective `f : X × D × E → D` and
+/-- **Proposition 34.5 (Bekić decomposition).** For effective `f : X × D × E → D` and
 `g : X × D × E → E`, put `b = g† : X × D → E` and `a = (f ∘ ⟨id, b⟩)† : X → D`. Then the least
 simultaneous solution is `⟨f, g⟩† = ⟨a, b ∘ ⟨id, a⟩⟩`. -/
 theorem dagger_bekic (hD : HasEffectiveBottom D) (hE : HasEffectiveBottom E)
@@ -208,7 +208,7 @@ theorem whiskerRight_eq {X Y : EffectivelyPointed ρ σ} (h : Y ⟶ X) (A : Effe
 /-- The symmetry `(x, y) ↦ (y, x)` of the cartesian product. -/
 instance braided : BraidedCategory (EffectivelyPointed ρ σ) := .ofCartesianMonoidalCategory
 
-/-- **Theorem 34.3: `F ↦ F†` is a Conway operator on `C⊥`** when `N` is overt. -/
+/-- **Theorem 34.4: `F ↦ F†` is a Conway operator on `C⊥`** when `N` is overt. -/
 def conway (hN : Overt ρ σ 𝒩.N) : ConwayOperator (EffectivelyPointed ρ σ) where
   dagger {X A} F := dagger hN (X := X.obj) (D := A.obj) F A.bottom
   fixed {X A} F := dagger_fixed hN (X := X.obj) (D := A.obj) F A.bottom
@@ -219,7 +219,7 @@ def conway (hN : Overt ρ σ 𝒩.N) : ConwayOperator (EffectivelyPointed ρ σ)
     dagger_dinatural hN (X := X.obj) (D := A.obj) (E := B.obj) A.bottom B.bottom f g
   diagonal {X A} h := dagger_dagger hN (X := X.obj) (D := A.obj) A.bottom h
 
-/-- **Theorem 34.3: `C⊥` with its cartesian product is a traced category.** -/
+/-- **Theorem 34.4: `C⊥` with its cartesian product is a traced category.** -/
 def trace (hN : Overt ρ σ 𝒩.N) : SymmetricTrace (EffectivelyPointed ρ σ) := (conway hN).trace
 
 /-- **(34.2)** `Tr^D_{X,Y}(h) = π_Y h ∘ ⟨id_X, (π_D h)†⟩`. -/

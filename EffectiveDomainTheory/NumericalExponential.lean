@@ -5,7 +5,7 @@ import EffectiveDomainTheory.LiftedPresentation
 import EffectiveDomainTheory.ScottExponentials
 
 /-!
-# The effective numerical exponential (§30, Theorem 30.2)
+# The effective numerical exponential (§30, Theorem 30.4)
 
 Let `N` be the discrete dcpo on a natural numbers object observed by `Σ^N`
 (`FunctionObject.numeralsObs`), `N⊥` its observed domain lift (`FunctionObject.liftedObs`,
@@ -15,14 +15,14 @@ Theorem 22.2) and `F` the function object of finite partial graphs (`FunctionObj
   (`FunctionObject.applyArrow`), and every map out of the discrete dcpo `N` is Scott-continuous
   (`Scott.discrete_locus`). The graph `{(n, m) | f(n) = η m}` of a Scott map `f : N → N⊥` is
   functional (`FunctionObject.fromFunction`). These are inverse isomorphisms of Ω-categories
-  (`FunctionObject.functionIso`). With Proposition 30.1 the underlying dcpo of `F` is the Scott
+  (`FunctionObject.functionIso`). With Proposition 30.3 the underlying dcpo of `F` is the Scott
   function space `[N → N⊥]` (`FunctionObject.dcpoIso`); no program index is assigned.
 * **Evaluation** `ev : F × N → N⊥` (`FunctionObject.evalDcpo`) is defined by the functional
   relation `R_I`: `ev(I, n) = η m ⇔ (n, m) ∈ R_I` (`FunctionObject.evalDcpo_eq_iff`). It is
   jointly Scott-continuous, as the evaluation of the Scott exponential.
 * **`ev` is effective** (`FunctionObject.ev`). The inverse image of a generator `U⁺` of `N⊥` is
   the overt union `⋃_{(n₀, m) | U(m)} δ_{{(n₀, m)}} × {n₀}` of rectangle observations
-  (`FunctionObject.comap_evalDcpo_positive`); the observation closure does the rest (Lemma 14.2).
+  (`FunctionObject.comap_evalDcpo_positive`); the observation closure does the rest (Lemma 13.2).
 * **Currying.** For `h : X × N → N⊥`, `λh(x)` is the ideal of finite graphs compatible with
   `n ↦ h(x, n)` (`FunctionObject.mem_curryDcpo`); it preserves directed joins as the Scott
   transpose (`FunctionObject.curryDcpo`). Its coordinate predicate is the finite conjunction
@@ -31,7 +31,7 @@ Theorem 22.2) and `F` the function object of finite partial graphs (`FunctionObj
   numeral** (`ObservedDcpo.obs_insert`), finite folding is uniform in `g`
   (`ObservedDcpo.obs_finiteMeet`), and (30.3) with overtness of `G` shows that `λh` is effective
   (`FunctionObject.obs_comap_curry`, `FunctionObject.lam`).
-* **Theorem 30.2.** `EDcpoΣ(X, F) ≅ EDcpoΣ(X × N, N⊥)` by `k ↦ ev ∘ (k × id)` with inverse
+* **Theorem 30.4.** `EDcpoΣ(X, F) ≅ EDcpoΣ(X × N, N⊥)` by `k ↦ ev ∘ (k × id)` with inverse
   `h ↦ λh` (`FunctionObject.homEquiv`), natural in `X` (`FunctionObject.homEquiv_naturality`). The
   transpose is characterized by the evaluation triangle (`FunctionObject.eval_triangle`,
   `FunctionObject.eq_lam_iff`).
@@ -150,7 +150,7 @@ theorem mem_insertCode (W : Γ ⟶ (Upper.obj (prodDcpo X Y).A).carrier)
 /-- **Insertion of a parameter.** If the observations of `Y` are `Σ`-valued, then fixing the
 second argument of an observation of `X × Y` gives an observation of `X`, uniformly in the
 parameter. A generating rectangle specializes to `V ∧ [W(y)]`, a meet with a `Σ`-constant, and
-inverse image along a family of monotone maps preserves the observation closure (Lemma 14.2). -/
+inverse image along a family of monotone maps preserves the observation closure (Lemma 13.2). -/
 theorem obs_insert (hY : Y.obs ≤ Positive.uppers σ Y.dcpo.A)
     {W : Γ ⟶ (Upper.obj (prodDcpo X Y).A).carrier} (hW : (prod X Y).obs.Factors W)
     (y : Γ ⟶ Y.dcpo.A.carrier) :
@@ -474,7 +474,7 @@ theorem single_mem_iff (q : T ⟶ 𝒩.N ⊗ 𝒩.N) (I : T ⟶ carrier ρ 𝒩)
     exact Mem.reindex h e
 
 variable (ρ) in
-/-- **The underlying dcpo of `F` is the Scott function space `[N → N⊥]`** (Proposition 30.1 with
+/-- **The underlying dcpo of `F` is the Scott function space `[N → N⊥]`** (Proposition 30.3 with
 `functionIso`): an Ω-isomorphism of carriers commutes with ideal suprema. -/
 def dcpoIso : (pres ρ 𝒩).completion ≅ Scott.functionDcpo (numerals ρ 𝒩) (lifted ρ 𝒩) :=
   Ideal.algebraIsoOfIso (graphIso ρ 𝒩 ≪≫ functionIso ρ 𝒩)
@@ -645,10 +645,10 @@ theorem comap_evalDcpo_positive (hD : IsDominance ρ σ) (hbot : σ.Factors (Tru
       simpa only [Category.assoc] using ha
 
 variable (σ) in
-/-- **Theorem 30.2: evaluation `ev : F × N → N⊥` is effective.** It is Scott-continuous as the
+/-- **Theorem 30.4: evaluation `ev : F × N → N⊥` is effective.** It is Scott-continuous as the
 evaluation of the Scott exponential; the generators `U⁺` of `N⊥` pull back to overt unions of
 rectangle observations (`comap_evalDcpo_positive`), and the observation closure completes the
-proof (Lemma 14.2). -/
+proof (Lemma 13.2). -/
 def ev (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ)) (hN : Overt ρ σ 𝒩.N) :
     ObservedDcpo.prod (observed σ 𝒩 hD) (numeralsObs σ 𝒩 hD) ⟶ liftedObs σ 𝒩 hD :=
   ObservedDcpo.homOfGenerators _ (evalDcpo ρ 𝒩) fun T V hV => by
@@ -726,7 +726,7 @@ theorem obs_comap_curry (hbot : σ.Factors (Truth.bot ρ)) (hN : Overt ρ σ �
     (by simpa only [Category.id_comp] using code_finite 𝒩 (𝟙 _)) _
 
 variable (σ hD) in
-/-- **Currying `λh : X → F`** of an effective `h : X × N → N⊥` (Theorem 30.2). -/
+/-- **Currying `λh : X → F`** of an effective `h : X × N → N⊥` (Theorem 30.4). -/
 def lam (hbot : σ.Factors (Truth.bot ρ)) (hN : Overt ρ σ 𝒩.N)
     (h : ObservedDcpo.prod X (numeralsObs σ 𝒩 hD) ⟶ liftedObs σ 𝒩 hD) : X ⟶ observed σ 𝒩 hD :=
   ⟨curryDcpo 𝒩 h.map, fun _ _ hU => obs_comap_curry 𝒩 hD hbot hN h hU⟩
@@ -756,7 +756,7 @@ theorem evalAfter_arrow (k : X ⟶ observed σ 𝒩 hD) :
       lift (fst _ _ ≫ k.map.f.arrow) (snd _ _) ≫ (evalDcpo ρ 𝒩).f.arrow := rfl
 
 variable (σ) in
-/-- **Theorem 30.2 (Effective numerical exponential).** For every effective dcpo `X`,
+/-- **Theorem 30.4 (Effective numerical exponential).** For every effective dcpo `X`,
 `EDcpoΣ(X, F) ≅ EDcpoΣ(X × N, N⊥)` by `k ↦ ev ∘ (k × id)`, with inverse `h ↦ λh`. Evaluation
 and currying are inverse by functionality of the graphs. -/
 def homEquiv (X : ObservedDcpo ρ σ) :

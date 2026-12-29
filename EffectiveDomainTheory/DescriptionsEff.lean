@@ -2,20 +2,20 @@ import EffectiveDomainTheory.SyntaxEff
 import EffectiveDomainTheory.RefinementInvariance
 
 /-!
-# Partial-value descriptions over the trees of `Eff` (Propositions 40.4, 40.6, Theorems 40.7, 40.8)
+# Partial-value descriptions over the trees of `Eff` (Propositions 40.3, 40.5, Theorems 40.6, 40.7)
 
-Proposition 40.6 and Theorems 40.7 and 40.8 interpret the finite descriptions of
-Proposition 40.4 in `Eff`. `PartialInterpretation`, `ExactDescriptions` and
+Proposition 40.5 and Theorems 40.6 and 40.7 interpret the finite descriptions of
+Proposition 40.3 in `Eff`. `PartialInterpretation`, `ExactDescriptions` and
 `RefinementInvariance` prove them for every `TermAlgebra` in a regular category with a
 dominance-classified lifting. `SyntaxEff` constructs the trees of `Eff`. This module states the
 results for those trees in `RT(B, A)`, with the Rosolini dominance and its lifting `L`.
 
-* `effMonad`: **the monad on families in `Eff`** (Proposition 40.4).
+* `effMonad`: **the monad on families in `Eff`** (Proposition 40.3).
 * `interp_eff`: **(40.2)**, `α_X ∘ η^Syn = id` and `α_X ∘ μ^Syn = α_X ∘ Syn(α_X)`.
 * `eval_bind_eff`: **(40.3)** as an equality of partial results: equal extents, and equal values
   on them.
 * `interp_square_eff`: **(40.4)**, `L q ∘ α_C = α_X ∘ Syn(L q)` for an exact implementation.
-* `theorem_40_8_eff`: **Theorem 40.8**. Two exact implementations over projective presentations
+* `theorem_40_8_eff`: **Theorem 40.7**. Two exact implementations over projective presentations
   have a common refinement whose composite covers. On it, (40.5) holds for every
   partial-value environment.
 -/
@@ -46,7 +46,7 @@ set_option hygiene false in
 local notation "𝕋" => termAlgebra (p := p) G P
 
 variable (G P) in
-/-- **Proposition 40.4 in `Eff`**: the monad `Syn` on families of `RT(B, A)`. -/
+/-- **Proposition 40.3 in `Eff`**: the monad `Syn` on families of `RT(B, A)`. -/
 def effMonad : Monad (G.Srt → RealizabilityObject.{u, max u v} p) :=
   (𝕋).monad
 
@@ -81,7 +81,7 @@ theorem interp_square_eff {𝒞 𝒳 : PartialSemantics L G (fun i => Names.{u, 
         𝒳.interp rosoliniDominance 𝕋 s :=
   hq.interp_square 𝕋 s
 
-/-- **Theorem 40.8 for the trees in `Eff`.** Two exact implementations over projective
+/-- **Theorem 40.7 for the trees in `Eff`.** Two exact implementations over projective
 presentations of the same signature and literal symbols have a common refinement whose composite
 `q̄` covers. For every partial-value environment `v : V → L P` the three evaluations agree,
 domains included: `L q eval^C_{L p v} = eval^X_{L q̄ v} = L q' eval^{C'}_{L p' v}` (40.5). -/

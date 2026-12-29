@@ -3,7 +3,7 @@ import EffectiveDomainTheory.LiftedStrength
 /-!
 # Domain lifting is a commutative strong monad (Proposition 22.3)
 
-* `Partial.observedCartesian`: the finite products of Proposition 15.5, chosen as a cartesian
+* `Partial.observedCartesian`: the finite products of Proposition 14.5, chosen as a cartesian
   monoidal structure on effective dcpos. Its structure maps have the underlying arrows of the
   products of `E` (`Partial.associator_hom_arrow` and the lemmas before it).
 * `Partial.observedStrength`: the strength and monad equations. They hold on extents and
@@ -157,7 +157,7 @@ open ObservedDcpo (pts)
 
 variable [MonoidalClosed C]
 
-/-- The finite products of effective dcpos (Proposition 15.5), chosen. -/
+/-- The finite products of effective dcpos (Proposition 14.5), chosen. -/
 instance observedCartesian : CartesianMonoidalCategory (ObservedDcpo ρ σ) :=
   .ofChosenFiniteProducts ⟨asEmptyCone ObservedDcpo.terminal, ObservedDcpo.terminalIsTerminal⟩
     (fun X Y => ⟨BinaryFan.mk (ObservedDcpo.prodFst X Y) (ObservedDcpo.prodSnd X Y),

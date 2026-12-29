@@ -10,7 +10,7 @@ retain a parameter." This file proves the arrow part of that internally. The com
 isomorphism of internal Ω-categories, so it holds for families of arrows over every parameter
 `Γ` and commutes with substitution `Δ → Γ`.
 
-Let `(B, r)` be searchable. By Proposition 19.8, `D_r` is an effective retract of `FΣ B`
+Let `(B, r)` be searchable. By Proposition 19.9, `D_r` is an effective retract of `FΣ B`
 through `j_r : D_r → FΣ B` and `q_r : FΣ B → D_r` (`inclEff`, `projEff`). For an effective
 dcpo `D`:
 
@@ -97,11 +97,11 @@ variable (D : ObservedDcpo ρ σ)
 /-- `(D_r, O_r)` as an observed dcpo. -/
 abbrev observedCompletion : ObservedDcpo ρ σ := EffectiveDcpo.toObservedDcpo.obj (R.effective hD)
 
-/-- Proposition 19.8: the inclusion `j_r : D_r → FΣ B`. -/
+/-- Proposition 19.9: the inclusion `j_r : D_r → FΣ B`. -/
 abbrev inclObs : R.observedCompletion hD ⟶ freeObs (canonical (σ := σ) R.B) :=
   EffectiveDcpo.toObservedDcpo.map (R.inclEff hD hR)
 
-/-- Proposition 19.8: the corestriction `q_r : FΣ B → D_r` of `r♯`. -/
+/-- Proposition 19.9: the corestriction `q_r : FΣ B → D_r` of `r♯`. -/
 abbrev projObs : freeObs (canonical (σ := σ) R.B) ⟶ R.observedCompletion hD :=
   EffectiveDcpo.toObservedDcpo.map (R.projEff hD)
 

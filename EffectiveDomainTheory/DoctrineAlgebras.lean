@@ -2,7 +2,7 @@ import EffectiveDomainTheory.IdealDoctrine
 import EffectiveDomainTheory.Dcpo
 
 /-!
-# Algebras of an ideal doctrine (§12, Definition 12.1)
+# Algebras of an ideal doctrine (§11, Definition 11.1)
 
 For an ideal doctrine `D` (for instance `JΣ`), an algebra is an Ω-category `A` with a
 structure map `a : D A → A` satisfying the unit and multiplication laws. The KZ property
@@ -30,7 +30,7 @@ variable {C : Type u} [Category.{v} C] [Regular C] [CartesianMonoidalCategory C]
 variable [MonoidalClosed C] {Ω Γ : C} {ρ : SubobjectRepresentableBy Ω}
 variable (D : IdealDoctrine ρ) {P Q R : OmegaCat ρ}
 
-/-- Definition 12.1: algebras of the doctrine, with algebra maps as morphisms. For `JΣ`
+/-- Definition 11.1: algebras of the doctrine, with algebra maps as morphisms. For `JΣ`
 these are the computational domains `AΣ`. -/
 abbrev Algebra := Monad.Algebra D.monad
 
@@ -99,7 +99,7 @@ theorem retract_unit_recognition (a : D.obj P ⟶ P) (unit : D.unit P ≫ a = �
       rw [value] at h'
       exact h'
 
-/-- Every algebra is separated (Lemma 11.3). -/
+/-- Every algebra is separated (Lemma 10.4). -/
 theorem algebra_separated (X : D.Algebra) : X.A.IsSeparated :=
   (D.retract_unit_recognition X.a X.unit).1
 

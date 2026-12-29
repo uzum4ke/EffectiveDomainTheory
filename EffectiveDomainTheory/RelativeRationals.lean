@@ -9,9 +9,9 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 
 /-!
-# Rounded rational cuts in a relative realizability topos (Example 19.12, Example 44.5)
+# Rounded rational cuts in a relative realizability topos (Example 19.13, Example 44.5)
 
-Example 19.12 works in a relative realizability topos with the rationals `Q`, their usual order,
+Example 19.13 works in a relative realizability topos with the rationals `Q`, their usual order,
 and `ρ(a, b) ⇔ a < b`. `RationalCuts` proves the example for every `RationalOrder`. This file
 constructs that structure in `RT(B, A)` for every relative PCA, and then proves Example 44.5 for
 every rational order.
@@ -617,8 +617,8 @@ def ratZeroPoint : (rationals.{u, v} p).Point :=
     norm_num⟩
 
 variable (p) in
-/-- **Example 19.12 in a relative realizability topos.** The rationals of `RT(B, A)`, with their
-usual order, satisfy the hypotheses of Example 19.12 for the Rosolini dominance. -/
+/-- **Example 19.13 in a relative realizability topos.** The rationals of `RT(B, A)`, with their
+usual order, satisfy the hypotheses of Example 19.13 for the Rosolini dominance. -/
 def ratOrder : RationalOrder truthRepresentation.{u, v} (sigmaTruth.{u, v} p) where
   Q := ratCat.{u, v} p
   lt := ratLt.{u, v} p
@@ -708,7 +708,7 @@ theorem ratOrder_lt {W : Assembly.{u, max u v} p} (α β : W ⟶ rationals.{u, v
       ∀ w, (α w).down < (β w).down :=
   factors_ratLt α β
 
-/-- **Example 19.12 in `RT(B, A)`.** The rational-cut domain is a searchable presentation and has
+/-- **Example 19.13 in `RT(B, A)`.** The rational-cut domain is a searchable presentation and has
 no compact elements. It is not algebraic. Its effective points are the semidecidable inhabited
 lower cuts, and `δ_a(I)` is the positive test that the cut contains `a`. -/
 theorem ratCuts_example_4_45 :

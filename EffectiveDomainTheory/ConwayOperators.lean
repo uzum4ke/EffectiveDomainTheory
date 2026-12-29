@@ -4,7 +4,7 @@ import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 /-!
 # Conway operators and traces (§34.1)
 
-The external categorical definitions used by Theorem 34.3, Proposition 34.7 and Theorem 34.12.
+The external categorical definitions used by Theorem 34.4, Proposition 34.8 and Theorem 34.13.
 
 * `SymmetricTrace`: a trace on a symmetric monoidal category, in the standard sense of Joyal,
   Street and Verity: tightening, sliding, vanishing, superposing and yanking.

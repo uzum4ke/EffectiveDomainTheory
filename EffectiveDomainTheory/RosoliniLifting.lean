@@ -8,7 +8,7 @@ import EffectiveDomainTheory.SearchableSquareCompat
 The `1 + B` clause of Theorem 22.2, the coordinate lemmas of §22.1 and the domain-lifting
 clause of Theorem 29.1 use two facts about `Σ`: `⊥ ∈ Σ`, and the chain `2` is overt. For an
 arbitrary dominance these are hypotheses (`hbot`, `hover`). For the Rosolini object they are
-Lemma 3.2 and Lemma 6.1 (`IsRosolini.bot_mem`, `IsRosolini.overt_two`). This file states the
+Lemma 3.3 and Lemma 6.1 (`IsRosolini.bot_mem`, `IsRosolini.overt_two`). This file states the
 results for the Rosolini object with no further hypothesis:
 
 * `IsRosolini.isSearchable_onePlus`, `IsRosolini.liftObservedIso`: **Theorem 22.2**, `1 + B`

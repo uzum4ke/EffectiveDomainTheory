@@ -5,7 +5,7 @@ import EffectiveDomainTheory.LiftedAlgebras
 # Positive observations and domain lifting in the adequacy square (Theorem 29.1)
 
 *Positive observations.* The observations of `D_r` are the `Σ`-valued rounded traces `Γ_r`
-(Proposition 19.5, Definition 19.6: `obsTraceIso`). The square identifies them on arrows and on
+(Proposition 19.6, Definition 19.7: `obsTraceIso`). The square identifies them on arrows and on
 points.
 
 * On arrows: a positive rounded matrix `m` acts on observations by the inverse image of `D_m`
@@ -98,7 +98,7 @@ theorem traceHom_comp (m : P ⟶ Q) (n : Q ⟶ R) :
 variable (P)
 
 /-- **Theorem 29.1**, positive observations on points: the Kleisli splitting `A_r` is
-`Spec_Σ(Γ_r)`, through `A_r ≅ PtΣ D_r` (Lemma 19.10) and Theorem 21.2. -/
+`Spec_Σ(Γ_r)`, through `A_r ≅ PtΣ D_r` (Lemma 19.11) and Theorem 21.2. -/
 def splittingSpecIso :
     ((kleisliSplitting hD).obj P).A ≅ sigmaSpec (traceLocus_isObservation (R := P.pres) hD) :=
   (Monad.forget _).mapIso ((splittingComparison hD).app P) ≪≫

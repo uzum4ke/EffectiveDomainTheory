@@ -28,7 +28,7 @@ dcpo of `r × s` is canonically the categorical product of `(D_r, O_r)` and `(D_
   This is an overt union of rectangle observations, the union being over the
   `Σ`-subfamily `{(b, c) | S(b, c)}` of the overt basis. Conversely the rectangles pull
   back to observations of `r × s`. So the observation structure of `r × s` is exactly
-  the one of Proposition 15.5 (`obs_iff`).
+  the one of Proposition 14.5 (`obs_iff`).
 -/
 
 noncomputable section
@@ -521,7 +521,7 @@ theorem coordinate_comap_pair :
 
 include hR hS in
 /-- The rectangles of coordinate observations are among the generators of the product
-observation structure of Proposition 15.5. -/
+observation structure of Proposition 14.5. -/
 theorem rectMap_mem (x : Γ ⟶ R.B.carrier ⊗ S.B.carrier) :
     (ObservedDcpo.prod (R.observed hD) (S.observed hD)).obs.Factors (x ≫ R.rectMap S) := by
   have e : x ≫ R.rectMap S = (x ≫ lift (fst _ _ ≫
@@ -578,7 +578,7 @@ theorem mem_extension_pair {T : C} (t : T ⟶ (Upper.obj (R.prod S).B).carrier)
 
 include hR hS in
 /-- Every observation of `r × s` pulls back along `(I, J) ↦ I × J` to an observation of the
-product of Proposition 15.5. Its trace `S` is `Σ`-valued, so `{(b, c) | S(b, c)}` is an overt
+product of Proposition 14.5. Its trace `S` is `Σ`-valued, so `{(b, c) | S(b, c)}` is an overt
 subfamily of the overt basis. The pulled-back open is the union of rectangles over it. -/
 theorem pairMap_preserves {T : C} (V : T ⟶ (Upper.obj (R.prod S).rounded).carrier)
     (hV : ((R.prod S).obs σ).Factors V) :
@@ -613,7 +613,7 @@ theorem pairMap_preserves {T : C} (V : T ⟶ (Upper.obj (R.prod S).rounded).carr
 
 include hR hS in
 /-- Proposition 20.3: the observation structure of `r × s` is exactly the one of
-Proposition 15.5, read through `(I, J) ↦ I × J`. -/
+Proposition 14.5, read through `(I, J) ↦ I × J`. -/
 theorem obs_iff {T : C} (V : T ⟶ (Upper.obj (R.prod S).rounded).carrier) :
     ((R.prod S).obs σ).Factors V ↔
       (ObservedDcpo.prod (R.observed hD) (S.observed hD)).obs.Factors
@@ -631,7 +631,7 @@ theorem obs_iff {T : C} (V : T ⟶ (Upper.obj (R.prod S).rounded).carrier) :
 
 include hR hS in
 /-- **Proposition 20.3.** The effective dcpo of `r × s` is canonically the product of
-`(D_r, O_r)` and `(D_s, O_s)` (Proposition 15.5). The isomorphism is `K ↦ (π₁ K, π₂ K)`,
+`(D_r, O_r)` and `(D_s, O_s)` (Proposition 14.5). The isomorphism is `K ↦ (π₁ K, π₂ K)`,
 with inverse `(I, J) ↦ I × J`. -/
 def prodIso : (R.prod S).observed hD ≅ ObservedDcpo.prod (R.observed hD) (S.observed hD) where
   hom := projPair hD hR hS
@@ -657,7 +657,7 @@ def prodIsLimit : IsLimit (BinaryFan.mk (fstHom hD hR) (sndHom hD hS)) :=
       (by rw [BinaryFan.mk_snd, BinaryFan.mk_snd, Iso.symm_hom, ← prodIso_hom_snd hD hR hS,
         Iso.inv_hom_id_assoc]))
 
-/-- **Proposition 20.3**, for effective dcpos (Theorem 14.5): `D_{r×s}` with its two
+/-- **Proposition 20.3**, for effective dcpos (Theorem 13.5): `D_{r×s}` with its two
 projections is a product of `D_r` and `D_s`. -/
 def effectiveProdIsLimit :
     IsLimit (BinaryFan.mk (EffectiveDcpo.ofObservedDcpo.map (fstHom hD hR))

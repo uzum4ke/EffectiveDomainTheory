@@ -20,7 +20,7 @@ arbitrary assemblies, not necessarily partitioned.
   iteration (`exists_tracked_iterate`) and, for the tagged transition, of the feedback
   (`exists_tracked_trace`).
 
-The stream lift of a semantic domain through a modest stream object is Lemma 4.2 (milestone S4).
+The stream lift of a semantic domain through a modest stream object is Lemma 4.6 (milestone S4).
 On arbitrary target covers, the representatives come from covered spans, without that selection
 (`CovPres.exists_trackedPartial`).
 -/

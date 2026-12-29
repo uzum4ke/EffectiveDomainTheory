@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.RunningSubstitution
 
 /-!
-# The normal form of a running process (Proposition 34.17, equation (34.11))
+# The normal form of a running process (Proposition 34.22, equation (34.11))
 
 Let `H_n ⊆ X` be the domain of `n` successive continuations of `f : X → L_Σ(Y + X)`
 (`FiniteReturns.survive`), so that `H₀ = X` and `P_X ×_X H_n = H_{n+1}` (`survive_zero`,
@@ -399,7 +399,7 @@ theorem normalForm_isDisjointUnion : FiniteSums.IsDisjointUnion ρ (finishedMap 
       rw [e₁]
       exact holds_precomp h₂ w
 
-/-- **Proposition 34.17, (34.11)**: `G_n ≅ (∑_{k < n} R_k(f)) +_X H_n`, as an isomorphism of
+/-- **Proposition 34.22, (34.11)**: `G_n ≅ (∑_{k < n} R_k(f)) +_X H_n`, as an isomorphism of
 families over `N × X`. -/
 def normalForm : Over.mk (coprod.desc
       (lift ((finished L 𝒩 f).arrow ≫ fst _ _)

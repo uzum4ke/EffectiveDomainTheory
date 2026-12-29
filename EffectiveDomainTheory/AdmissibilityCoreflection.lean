@@ -11,7 +11,7 @@ which `f` admits an `M`-representative. This construction is stable under substi
 iterated admissibility is identified with the one-step pullback by canonical, coherently
 associative pullback-pasting isomorphisms."
 
-*Proposition 6.4*, last two sentences. "For an ordinary quantifier `q` on a family of predicates,
+*Proposition 6.5*, last two sentences. "For an ordinary quantifier `q` on a family of predicates,
 its maximal positive domain is the pullback of `i : Σ ↪ Ω` along `q`, pointwise in any remaining
 variables. A subfamily admits a `Σ`-valued restriction of `q` precisely when it factors through
 this pullback, by Theorem 2.3."
@@ -174,13 +174,13 @@ theorem iterated_rightUnit (f : Over H) :
 
 end Iterated
 
-/-! ## The maximal positive domain of a quantifier (Proposition 6.4) -/
+/-! ## The maximal positive domain of a quantifier (Proposition 6.5) -/
 
 section Positive
 
 variable {Ω : C} (σ : Subobject Ω)
 
-/-- **Proposition 6.4**: the maximal positive domain of an ordinary quantifier `q : F → Ω`, the
+/-- **Proposition 6.5**: the maximal positive domain of an ordinary quantifier `q : F → Ω`, the
 pullback of `i : Σ ↪ Ω` along `q`. -/
 abbrev positiveDomain (q : F ⟶ Ω) : Subobject F := domain σ.arrow q
 
@@ -188,13 +188,13 @@ theorem positiveDomain_eq (q : F ⟶ Ω) : positiveDomain σ q = (Subobject.pull
   change (Subobject.pullback q).obj (Subobject.mk σ.arrow) = _
   rw [Subobject.mk_arrow]
 
-/-- **Proposition 6.4**: a subfamily `s : S → F` admits a `Σ`-valued restriction of `q` exactly
+/-- **Proposition 6.5**: a subfamily `s : S → F` admits a `Σ`-valued restriction of `q` exactly
 when it factors through the maximal positive domain. -/
 theorem factors_positiveDomain_iff (q : F ⟶ Ω) (s : S ⟶ F) :
     (positiveDomain σ q).Factors s ↔ ∃ r : S ⟶ (σ : C), r ≫ σ.arrow = s ≫ q :=
   factors_domain_iff σ.arrow q s
 
-/-- **Proposition 6.4**: the maximal positive domain is formed pointwise in further variables. -/
+/-- **Proposition 6.5**: the maximal positive domain is formed pointwise in further variables. -/
 theorem positiveDomain_substitute (g : F' ⟶ F) (q : F ⟶ Ω) :
     (Subobject.pullback g).obj (positiveDomain σ q) = positiveDomain σ (g ≫ q) :=
   domain_substitute σ.arrow g q
@@ -207,7 +207,7 @@ theorem positiveDomain_homEquiv (φ : Subobject F) :
     positiveDomain σ (ρ.homEquiv.symm φ) = inSigma ρ σ φ :=
   positiveDomain_eq σ _
 
-/-- **Proposition 6.4 for `∃`**: a subfamily `s` of the parameters of a family `P` of predicates
+/-- **Proposition 6.5 for `∃`**: a subfamily `s` of the parameters of a family `P` of predicates
 on `X` lies in the maximal positive domain of `∃_X` exactly when `∃_X` of the substituted family
 is `Σ`-valued. -/
 theorem factors_positiveDomain_existsOn {X : C} (P : Subobject (X ⊗ F)) (s : S ⟶ F) :
@@ -215,7 +215,7 @@ theorem factors_positiveDomain_existsOn {X : C} (P : Subobject (X ⊗ F)) (s : S
       Admissible ρ σ (existsOn X ((Subobject.pullback (X ◁ s)).obj P)) := by
   rw [positiveDomain_homEquiv, inSigma_factors, existsOn_substitute]
 
-/-- **Proposition 6.4 for `∀`**: the same for the universal quantifier. -/
+/-- **Proposition 6.5 for `∀`**: the same for the universal quantifier. -/
 theorem factors_positiveDomain_forallOn [MonoidalClosed C] {X : C} (P : Subobject (X ⊗ F))
     (s : S ⟶ F) :
     (positiveDomain σ (ρ.homEquiv.symm (forallOn ρ X P))).Factors s ↔

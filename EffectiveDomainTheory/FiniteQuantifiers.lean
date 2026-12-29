@@ -11,7 +11,7 @@ On finite subsets this is a finite conjunction: it holds of `∅` and
 So it preserves every class of truth values containing `⊤` and closed under `∧`
 (`FinitePower.forallMem_valued`). In particular a finite conjunction of `Σ`-valued predicates is
 `Σ`-valued (`FinitePower.forallMem_sigma`), the finite folding of conjunction in the proof of
-Theorem 30.2, and a finite conjunction of decidable predicates is decidable.
+Theorem 30.4, and a finite conjunction of decidable predicates is decidable.
 
 When `X` has decidable equality, membership in a finite subset is decidable
 (`FinitePower.decidable_mem`). Hence the inclusion order of the finite subsets

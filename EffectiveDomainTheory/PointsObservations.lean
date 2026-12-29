@@ -226,7 +226,7 @@ theorem compFamily_id_right (F : Γ ⟶ (homObject X Y).carrier) :
 
 end ObservedDcpo
 
-/-! ## Lemma 14.2 for families of maps
+/-! ## Lemma 13.2 for families of maps
 
 A family `F : J → Q^P` of monotone maps acts on upper predicates by `V ↦ V ∘ F(j)`
 (`Upper.comapCode`). Inverse image along each member preserves `Σ`-constants, top, binary
@@ -339,7 +339,7 @@ theorem union_comapCode (S : Subobject ((obj Q).carrier ⊗ Γ)) (f : Γ ⟶ (fu
 end Upper
 
 /-- Inverse image along a family `F : J → Q^P` of monotone maps carries an observation
-structure on `P` in context `J` to one on `Q`: Lemma 14.2 for families. -/
+structure on `P` in context `J` to one on `Q`: Lemma 13.2 for families. -/
 theorem IsObservation.comapCode {P Q : OmegaCat ρ} {J : C} (F : J ⟶ (functorLocus P Q : C))
     {O : Subobject ((Upper.obj P).carrier ⊗ J)} (hO : IsObservation σ P O) :
     IsObservation σ Q
@@ -368,7 +368,7 @@ theorem IsObservation.comapCode {P Q : OmegaCat ρ} {J : C} (F : J ⟶ (functorL
       simpa only [Category.assoc] using ha'
     exact Family.reflect d ha''
 
-/-- Lemma 14.2 for families: if inverse image along `F` sends the generators into `O`, it
+/-- Lemma 13.2 for families: if inverse image along `F` sends the generators into `O`, it
 sends their whole observation closure there. -/
 theorem comapCode_closure {P Q : OmegaCat ρ} {J : C} (F : J ⟶ (functorLocus P Q : C))
     {A₀ : Subobject ((Upper.obj Q).carrier ⊗ J)} {O : Subobject ((Upper.obj P).carrier ⊗ J)}
@@ -386,7 +386,7 @@ theorem comapCode_closure {P Q : OmegaCat ρ} {J : C} (F : J ⟶ (functorLocus P
 
 namespace ObservedDcpo
 
-/-- Lemma 14.2 for families of Scott maps into an observed dcpo with generated observations:
+/-- Lemma 13.2 for families of Scott maps into an observed dcpo with generated observations:
 it suffices that inverse image sends the generators to observations. -/
 theorem homLocus_of_generators {X : ObservedDcpo ρ σ} {D : Ideal.Algebra ρ}
     {G : Subobject (Upper.obj D.A).carrier}

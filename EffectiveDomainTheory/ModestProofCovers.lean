@@ -15,7 +15,7 @@ On PER-presented carriers the names `P⃗x` of a context form a modest partition
   proof cover, with endpoint the composite into `P⃗x`; `exists_modest_proofCover` packages it.
 * **(ii) Equality transport.** `ChoiceFree.ProofCover.transport`: the transport domain `T` is
   partitioned and the comparison `P_R → Q_R` is a regular epimorphism out of a modest
-  assembly, so Lemma 4.2 lifts the transport comparison `T → Q_R` to `tr : T → P_R`.
+  assembly, so Lemma 4.6 lifts the transport comparison `T → Q_R` to `tr : T → P_R`.
 * **(iii) Formula induction and sequents.** Restrictions, fibres, tagged sums and hit
   assemblies of modest assemblies are modest (the instances below; sums and hit assemblies use a
   nondegenerate algebra, so that tags and numerals are distinct). Hence every formula over modest
@@ -220,7 +220,7 @@ variable {P : Assembly.{u, max u v} p} {X : RealizabilityObject.{u, max u v} p}
   {q : Assembly.quotientObject P ⟶ X}
 
 /-- **Lemma 25.5 (iii)**, lifting into a modest proof cover. A map `a` from a partitioned
-assembly to the names whose image lies in `Q_S` lifts to `P_S` over the names, by Lemma 4.2. The
+assembly to the names whose image lies in `Q_S` lifts to `P_S` over the names, by Lemma 4.6. The
 source may carry any tracked parameter. -/
 theorem ProofCover.exists_lift {S : Subobject X} (M : ProofCover q S) [M.obj.IsModest]
     {W : Assembly.{u, max u v} p} [Assembly.IsPartitioned W] (a : W ⟶ P)
@@ -234,7 +234,7 @@ theorem ProofCover.exists_lift {S : Subobject X} (M : ProofCover q S) [M.obj.IsM
     imageSubobject_arrow_comp]
 
 /-- **Lemma 25.5 (iii)** with Corollary 25.4. Into a modest proof cover, `R ≤ S` iff there is a
-tracked map `P_R → P_S` over the names; the map is constructed by Lemma 4.2. -/
+tracked map `P_R → P_S` over the names; the map is constructed by Lemma 4.6. -/
 theorem ProofCover.le_iff [IsRegularEpi q] {R S : Subobject X} (N : ProofCover q R)
     (M : ProofCover q S) [M.obj.IsModest] :
     R ≤ S ↔ ∃ t : N.obj ⟶ M.obj, t ≫ M.endpoint = N.endpoint := by
@@ -273,7 +273,7 @@ end Lifts
 /-- **Lemma 25.5 (ii)**, equality transport. For a context presented by an assembly cover
 `q : P ↠ X`, a modest proof cover admits a tracked equality-transport operation. The transport
 domain `T` is partitioned, and the comparison `P_R → Q_R` is a regular epimorphism out of a
-modest assembly, so Lemma 4.2 lifts the transport comparison `T → Q_R` through it. -/
+modest assembly, so Lemma 4.6 lifts the transport comparison `T → Q_R` through it. -/
 theorem ProofCover.transport {P X : Assembly.{u, max u v} p} [Assembly.IsPartitioned P]
     (q : P ⟶ X) [IsRegularEpi (Assembly.quotientMap q)]
     {R : Subobject (Assembly.quotientObject X)}
@@ -352,7 +352,7 @@ namespace ChoiceFree
 variable [Nontrivial A]
 
 /-- **Lemma 25.5 (iii)** with Corollary 25.4. For a target over modest names, `φ ⊢ ψ` is valid
-iff there is a tracked map `P_φ → P_ψ` over the names, constructed by Lemma 4.2. -/
+iff there is a tracked map `P_φ → P_ψ` over the names, constructed by Lemma 4.6. -/
 theorem Formula.sequent_valid_iff {Γ : NameContext.{u, v} p} (φ ψ : Formula Γ)
     (hψ : ψ.OnModestNames) :
     φ.interp ≤ ψ.interp ↔ ∃ t : φ.proofCover.obj ⟶ ψ.proofCover.obj,

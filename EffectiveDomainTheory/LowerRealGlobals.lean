@@ -2,9 +2,9 @@ import EffectiveDomainTheory.RationalPoints
 import Mathlib.Analysis.Real.Cardinality
 
 /-!
-# Global lower reals that are not computably enumerable (Proposition 19.13)
+# Global lower reals that are not computably enumerable (Proposition 19.14)
 
-*Proposition 19.13*, second sentence. "The underlying object `D` also has global elements with
+*Proposition 19.14*, second sentence. "The underlying object `D` also has global elements with
 rational membership that is not computably enumerable."
 
 *Proof, part (iii).* "For an external real `α ∈ [0, 1]`, form the partitioned assembly
@@ -29,7 +29,7 @@ file proves the second for every `RT(p)` with a register realization, `Eff` amon
 * `Relative.not_factors_ratPoints`: if `{q : q < α}` is not c.e., `lowerRealPoint α` does not
   factor through `Pt D`.
 * `Relative.exists_not_ratCE`: some `α ∈ [0, 1]` has a lower cut that is not c.e., by countability.
-* `Relative.exists_global_not_ratCE`: Proposition 19.13, second sentence.
+* `Relative.exists_global_not_ratCE`: Proposition 19.14, second sentence.
 -/
 
 noncomputable section
@@ -87,12 +87,12 @@ theorem isCut_belowFamily (α : ℝ) : (ratOrder.{0, v} p).IsCut (belowFamily.{v
       Subobject.top_factors _⟩
 
 variable (p) in
-/-- **Proposition 19.13(iii)**: the global element `1 → D` determined by the rounded ideal
+/-- **Proposition 19.14(iii)**: the global element `1 → D` determined by the rounded ideal
 `I_α`. -/
 def lowerRealPoint (α : ℝ) : globalOne.{0, v} p ⟶ (ratCuts.{v} p).rounded.carrier :=
   (ratOrder.{0, v} p).ofCut (isCut_belowFamily α)
 
-/-- **Proposition 19.13(iii)**: `lowerRealPoint α` has external rational support `{q : q < α}`. -/
+/-- **Proposition 19.14(iii)**: `lowerRealPoint α` has external rational support `{q : q < α}`. -/
 theorem mem_lowerRealPoint (α : ℝ) (q : ℚ) :
     (ratCuts.{v} p).Mem (ratPt p q) (lowerRealPoint p α) ↔ (q : ℝ) < α := by
   rw [← Category.id_comp (lowerRealPoint p α), lowerRealPoint, RationalOrder.mem_ofCut,
@@ -125,14 +125,14 @@ theorem mem_lowerRealPoint (α : ℝ) (q : ℚ) :
     exact (ratOrder_lt _ _).mpr fun _ => hqr'
 
 include o in
-/-- **Proposition 19.13(iii)**: if the lower cut of `α` is not c.e., part (i) shows that
+/-- **Proposition 19.14(iii)**: if the lower cut of `α` is not c.e., part (i) shows that
 `lowerRealPoint α` does not factor through `Pt D`. -/
 theorem not_factors_ratPoints (R : RegisterRealization p o) {α : ℝ}
     (hα : ¬ RatCE o {q : ℚ | (q : ℝ) < α}) : ¬ (ratPoints.{v} p).Factors (lowerRealPoint p α) :=
   fun h => hα ((exists_globalPoint_iff R _).mp ⟨lowerRealPoint p α, h, mem_lowerRealPoint α⟩).2
 
 variable (o) in
-/-- **Proposition 19.13(iii)**: some `α ∈ [0, 1]` has a lower cut that is not c.e.: there are only
+/-- **Proposition 19.14(iii)**: some `α ∈ [0, 1]` has a lower cut that is not c.e.: there are only
 countably many c.e. sets of rationals, and the real interval is uncountable. -/
 theorem exists_not_ratCE : ∃ α ∈ Set.Icc (0 : ℝ) 1, ¬ RatCE o {q : ℚ | (q : ℝ) < α} := by
   by_contra h
@@ -159,7 +159,7 @@ theorem exists_not_ratCE : ∃ α ∈ Set.Icc (0 : ℝ) 1, ¬ RatCE o {q : ℚ |
   exact absurd hle (not_le.mpr Cardinal.aleph0_lt_continuum)
 
 include o in
-/-- **Proposition 19.13**, second sentence: the underlying object `D` has global elements whose
+/-- **Proposition 19.14**, second sentence: the underlying object `D` has global elements whose
 rational membership is not c.e.; they do not factor through `Pt D`. -/
 theorem exists_global_not_ratCE (R : RegisterRealization p o) :
     ∃ α ∈ Set.Icc (0 : ℝ) 1,

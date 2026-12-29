@@ -23,7 +23,7 @@ effectiveness (`genCover_eq_iff`). On them:
   (`ProofCover.genEquality`);
 * Proposition 25.1 holds with tracked transport along context evidence
   (`imageSubobject_eq_of_genTransport`);
-* Theorem 4.7 holds for streams saturated along context evidence
+* Theorem 4.14 holds for streams saturated along context evidence
   (`pullback_exists_streamClassifier_gen`);
 * tracked extensional operations descend (`exists_genDesc`).
 
@@ -627,7 +627,7 @@ theorem imageSubobject_eq_of_genTransport {Γ : List S} {D : Assembly.{u, max u 
     rw [Category.assoc, htr, ← Category.assoc]
     exact (congrArg (· ≫ genRight sorts Γ) (Assembly.Hom.ext fun _ => rfl)).trans ht₂
 
-/-- **Theorem 4.7** on arbitrary carriers: a stream saturated along the equality evidence
+/-- **Theorem 4.14** on arbitrary carriers: a stream saturated along the equality evidence
 classifies the pullback of its existential image. -/
 theorem pullback_exists_streamClassifier_gen {Γ : List S}
     (θ : genNames sorts Γ ⟶ streams.{u, v} p)
@@ -892,7 +892,7 @@ theorem pullback_pos (R : T.PosRel) :
       streamClassifier (D.posStream R) :=
   pullback_exists_streamClassifier_gen D.sorts (D.posStream R) (D.pos_saturated R)
 
-/-- **Theorem 4.7** on the selected projective carrier cover: a positive relation given by a
+/-- **Theorem 4.14** on the selected projective carrier cover: a positive relation given by a
 saturated stream is `Σ`-classified. -/
 theorem pos_semidecidable (R : T.PosRel) : Semidecidable p (D.pos R) :=
   semidecidable_of_cover (genCover D.sorts _) _ (by
@@ -1195,7 +1195,7 @@ theorem genCover_left_right {S : Type} (sorts : S → GenSort.{u, v} p) (Γ : Li
 /-- Fullness: an internal homomorphism lifts on the carrier covers. Extensionality and
 operation preservation are effectiveness of the quotients, relation preservation lifts on the
 premise proof covers (Corollary 25.4), and positive preservation is support inclusion
-(Lemma 4.6). -/
+(Lemma 4.12). -/
 theorem exists_genArrow_of_hom {M N : GenModel.{u, v} p T}
     (h : Structure.Hom M.toModel.toStructure N.toModel.toStructure) :
     ∃ f : GenArrow M N, ∀ s, f.map s = h.map s := by

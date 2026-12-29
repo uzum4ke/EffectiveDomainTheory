@@ -2,7 +2,7 @@ import EffectiveDomainTheory.NumericalNames
 import EffectiveDomainTheory.NumericalSubsets
 
 /-!
-# Finite execution certificates (Theorem 4.9)
+# Finite execution certificates (Theorem 4.16)
 
 §4, *Finite execution certificates*: "For the register-program syntax of §3.1, let `Run` be the
 decidable subset of `N` coding finite lists of configurations. Define `V(e, x, y, t) = 1` when `t`
@@ -12,7 +12,7 @@ Invalid encodings are rejected. Parsing, bounded list traversal, and the one-ste
 primitive recursive, so `V : N⁴ → 2` is a total morphism in `Eff`. It checks a supplied finite
 execution; it does not decide whether an arbitrary program eventually halts."
 
-Theorem 4.9 (Operational certificates and exact execution support): "The accepted-run family
+Theorem 4.16 (Operational certificates and exact execution support): "The accepted-run family
 `Cert(e, x, y) = {t : N | V(e, x, y, t) = 1}` has the exact support
 `∃t V(e, x, y, t) = 1 ⟺ φ_e(x) = y`. Its existential support over `y, t` is the `Σ`-classified
 domain of universal evaluation." *Proof.* "An accepted list is a computation of the deterministic
@@ -430,7 +430,7 @@ theorem primrec_runOfStage (o : Syntax) :
 
 /-! ## Exact support -/
 
-/-- **Theorem 4.9, exact support**: `∃t V(e, x, y, t) = 1 ⟺ φ_e(x) = y`. -/
+/-- **Theorem 4.16, exact support**: `∃t V(e, x, y, t) = 1 ⟺ φ_e(x) = y`. -/
 theorem exists_V_iff : (∃ t, V o e x y t = 1) ↔ Eval o e x y :=
   ⟨fun ⟨_, h⟩ => ⟨_, T_stageOfRun h⟩, fun ⟨_, h⟩ => ⟨_, V_runOfStage h⟩⟩
 
@@ -548,7 +548,7 @@ theorem exists_triple_lift {V : Assembly.{0, v} p}
   obtain ⟨γ, hγ⟩ := exists_numerals_lift (x ≫ snd _ _)
   exact ⟨α, β, γ, by rw [h, hγ, ← comp_lift, lift_fst_snd, Category.comp_id]⟩
 
-/-- **Theorem 4.9, exact support**: `∃t V(e, x, y, t) = 1` is the universal family
+/-- **Theorem 4.16, exact support**: `∃t V(e, x, y, t) = 1` is the universal family
 `{((x, y), e) | φ_e(x) = y}`. A certificate gives a stage by counting its transitions; a halting
 stage, found by search, gives a certificate by the tracked translation `runOfStage`. -/
 theorem existsOn_certFamily :
@@ -590,7 +590,7 @@ def supportShape : ((modelNumerals.{0, v} p).N ⊗ (modelNumerals.{0, v} p).N) �
         ((modelNumerals.{0, v} p).N ⊗ (modelNumerals.{0, v} p).N) :=
   lift (lift (snd _ _ ≫ fst _ _) (fst _ _ ≫ fst _ _)) (lift (snd _ _ ≫ snd _ _) (fst _ _ ≫ snd _ _))
 
-/-- **Theorem 4.9: the existential support over `(y, t)` is the domain of universal evaluation**
+/-- **Theorem 4.16: the existential support over `(y, t)` is the domain of universal evaluation**
 `{(x, e) | φ_e(x)↓}`. -/
 theorem existsOn_certFamily_pair :
     existsOn ((modelNumerals.{0, v} p).N ⊗ (modelNumerals.{0, v} p).N)
@@ -708,7 +708,7 @@ theorem factors_certDomain {W : Assembly.{0, v} p} (α γ : W ⟶ numerals.{0, v
   rw [certDomain, holds_pull, lift_numPair, factors_streamClassifier_iff]
   exact forall_congr' fun w => mem_hit_certStreams R _
 
-/-- **Theorem 4.9, uniform form: the finite-hit image of the certificate streams is precisely the
+/-- **Theorem 4.16, uniform form: the finite-hit image of the certificate streams is precisely the
 evaluation domain**, uniformly in `(x, e)`. -/
 theorem certDomain_eq_domFamily : certDomain.{v} R = domFamily R := by
   refine eq_of_holds fun T z => ⟨fun h => ?_, fun h => ?_⟩

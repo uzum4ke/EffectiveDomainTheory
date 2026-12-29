@@ -34,7 +34,7 @@ refinement of the source names instead of lifting on `C` itself.
 * `CovPresOver F`, for a functor `F : B ⥤ C` such as the points functor of effective domains:
   presentations over `F`, with arrows a semantic arrow `f` retained together with a class of
   covered spans denoting `F f`. The class is determined by `f`, so the projection to `B` is an
-  equivalence (`proj_isEquivalence`). No projectivity is used: this is **Theorem 38.18(iv)**, and
+  equivalence (`proj_isEquivalence`). No projectivity is used: this is **Theorem 38.21(iv)**, and
   the categorical content of **Theorem 39.1(4)**. When `F` is faithful the semantic component is
   detected by the denotation of the span (`hom_ext_of_faithful`). On projective presentations it
   agrees with the semantic quotient `PresOver.semFunctor F` (`retainedComparison`,
@@ -481,7 +481,7 @@ variable {B : Type u'} [Category.{v'} B] (F : B ⥤ C)
 abbrev PresOver.underlying (P : PresOver F) : Pres C :=
   ⟨F.obj P.base, P.names, P.cover, P.regular⟩
 
-/-- **Theorem 38.18(iv).** Presentations over `F`. An arrow retains a semantic arrow together
+/-- **Theorem 38.21(iv).** Presentations over `F`. An arrow retains a semantic arrow together
 with a class of covered spans denoting its image under `F`. -/
 structure CovPresOver where
   /-- The underlying presentation over `F`. -/
@@ -529,7 +529,7 @@ instance : (proj F).Full :=
 instance : (proj F).EssSurj :=
   ⟨fun b => ⟨⟨⟨b, F.obj b, 𝟙 _, inferInstance⟩⟩, ⟨Iso.refl _⟩⟩⟩
 
-/-- **Theorem 38.18(iv).** Every semantic arrow has an implementation by covered spans, unique up to
+/-- **Theorem 38.21(iv).** Every semantic arrow has an implementation by covered spans, unique up to
 agreement, so retaining the semantic arrow gives a category equivalent to `B`, without
 projectivity of the names. -/
 instance proj_isEquivalence : (proj F).IsEquivalence where

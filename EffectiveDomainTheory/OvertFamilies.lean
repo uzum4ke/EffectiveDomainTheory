@@ -2,11 +2,11 @@ import EffectiveDomainTheory.Overtness
 import EffectiveDomainTheory.FrameHomomorphisms
 
 /-!
-# Overt subfamilies (§14)
+# Overt subfamilies (§13)
 
 A subfamily `S ↪ X × Γ` in context `Γ` is overt when its projection to `Γ` is
 relatively overt: existential quantification over the members of `S` preserves
-Σ-valued predicates, in every base change. §14 expresses the same
+Σ-valued predicates, in every base change. §13 expresses the same
 condition by a bounded formula on the power object,
 
   `OvertΣ(S) :⇔ ∀ V ∈ P(X). (∀ x ∈ S. [x ∈ V] ∈ Σ) ⇒ [∃ x ∈ S. x ∈ V] ∈ Σ`,
@@ -111,7 +111,7 @@ private abbrev member (X : C) (f : Power (Ω := Ω) X ⊗ Power (Ω := Ω) X ⟶
     Subobject (X ⊗ (Power (Ω := Ω) X ⊗ Power (Ω := Ω) X)) :=
   Family.changeParam (Family.universal ρ X) f
 
-/-- The bounded formula `OvertΣ(S)` of §14, as a subobject of `P(X)`. The
+/-- The bounded formula `OvertΣ(S)` of §13, as a subobject of `P(X)`. The
 first power-object variable is the bound predicate `V`, the second is `S`. -/
 def overtLocus (X : C) : Subobject (Power (Ω := Ω) X) :=
   includesOn ρ (Power (Ω := Ω) X)
@@ -172,7 +172,7 @@ theorem overtLocus_iff (S : Γ ⟶ Power (Ω := Ω) X) :
   refine forall_congr' fun T => forall_congr' fun e => forall_congr' fun V => ?_
   rw [hyp, inSigma_factors, concl]
 
-/-- §14: the internal formula `OvertΣ` classifies exactly the overt subfamilies. -/
+/-- §13: the internal formula `OvertΣ` classifies exactly the overt subfamilies. -/
 theorem factors_overtLocus_iff (S : Γ ⟶ Power (Ω := Ω) X) :
     (overtLocus ρ σ X).Factors S ↔ OvertFamily ρ σ (family ρ S) := by
   rw [overtLocus_iff]

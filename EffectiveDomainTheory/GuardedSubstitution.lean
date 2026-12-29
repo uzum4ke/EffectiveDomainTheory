@@ -1,10 +1,10 @@
 import EffectiveDomainTheory.GuardedExecution
 
 /-!
-# Parameter substitution in guarded execution (Theorem 34.19)
+# Parameter substitution in guarded execution (Theorem 34.24)
 
-The equalities of Theorem 34.19 include parameter substitution, because every construction of
-Definition 34.18 is stable under pullback.
+The equalities of Theorem 34.24 include parameter substitution, because every construction of
+Definition 34.23 is stable under pullback.
 
 Let `h : X + U → L_Σ(Y + U)` and `h' : X' + U' → L_Σ(Y + U')` satisfy
 `h ∘ (r + s) = L_Σ(Y + s) ∘ h'`. Then, along `r : X' → X`:

@@ -14,7 +14,7 @@ All constructions are in a nondegenerate algebra, where the stream object is mod
 * **Theorem 27.1 (ii), externalization.** `ChoiceFree.PartialPresentation.toPartial_surjective`:
   every map `P → LΣ X_τ` from a partitioned `P` is presented. Its classifier is lifted to a stream
   through the modest stream object and its value to the modest support assembly `P_τ`, both by
-  Lemma 4.2. `ChoiceFree.ExtPartialMap.toPartial_surjective`: every internal partial map
+  Lemma 4.6. `ChoiceFree.ExtPartialMap.toPartial_surjective`: every internal partial map
   `X_ρ ⇀ X_τ` is represented by an external partial map whose tracker searches for a first hit.
   Hence internalization is full (`ChoiceFree.realize_full`). With the PER presentation of a
   modest assembly by unique-value comprehension (`ChoiceFree.modest_iso_perAssembly`), it is an
@@ -37,10 +37,10 @@ All constructions are in a nondegenerate algebra, where the stream object is mod
   stream representative transports hits by first-hit search, and changing the output name leaves
   a witness in the kernel pair of the output cover.
 * **Theorem 39.1(4)**, second sentence. For a modest target name cover, the compiler maps of
-  39.1(2) are constructed by Lemma 4.2 and Proposition 27.2:
+  39.1(2) are constructed by Lemma 4.6 and Proposition 27.2:
   `ChoiceFree.exists_total_implementation` and `ChoiceFree.exists_adequate`.
 * **Theorem 39.2**, modest clause. When `C_P` is modest, `ChoiceFree.exists_iterCode` and
-  `ChoiceFree.exists_feedbackCode` construct the upper arrows of the two squares by Lemma 4.2.
+  `ChoiceFree.exists_feedbackCode` construct the upper arrows of the two squares by Lemma 4.6.
 * The selections in `ExtPartialMap.value`, `ExtPartialMap.toPartial` and
   `PartialPresentation.domValue` pick uniquely determined values
   (`ExtPartialMap.value_eq`, `existsUnique_toPartial`, `existsUnique_domValue`).
@@ -101,7 +101,7 @@ variable (L : PartialMapClassifier truthRepresentation (sigmaTruth.{u, v} p)
   (Assembly.quotientObject (perAssembly.{u, v} (p := p) τ)))
 
 /-- **§27.1**, without external choice: every map `P → LΣ X_τ` from a partitioned `P` is
-presented. The domain stream and the value are lifted by Lemma 4.2, through the modest stream
+presented. The domain stream and the value are lifted by Lemma 4.6, through the modest stream
 object and the modest support assembly `P_τ`. -/
 theorem toPartial_surjective [Assembly.IsPartitioned P] :
     Function.Surjective (Relative.PartialPresentation.toPartial (τ := τ) (P := P) L) := by
@@ -175,7 +175,7 @@ variable (L : PartialMapClassifier truthRepresentation (sigmaTruth.{u, v} p)
   (Assembly.quotientObject (perAssembly.{u, v} (p := p) τ)))
 
 /-- **Theorem 27.1**, externalization without external choice: every internal partial map
-`X_ρ → LΣ X_τ` is represented. The classifier and the value are lifted by Lemma 4.2; the tracker
+`X_ρ → LΣ X_τ` is represented. The classifier and the value are lifted by Lemma 4.6; the tracker
 searches for a first hit and outputs the lifted value there. -/
 theorem toPartial_surjective :
     Function.Surjective (Relative.ExtPartialMap.toPartial (p := p) (ρ := ρ) L) := by
@@ -242,7 +242,7 @@ theorem existsUnique_class (X : Assembly.{u, max u v} p) [X.IsModest] (x : X) :
   rintro c ⟨b, hb, rfl⟩
   exact Quotient.sound ⟨x, hb, ha⟩
 
-/-- **Proposition 4.3**, objects, by unique-value comprehension: a modest assembly is isomorphic
+/-- **Proposition 4.8**, objects, by unique-value comprehension: a modest assembly is isomorphic
 to its PER quotient. An element goes to the class of its names, a class to the element its names
 realize. -/
 def modest_iso_perAssembly (X : Assembly.{u, max u v} p) [X.IsModest] :
@@ -466,7 +466,7 @@ theorem exists_domainLift (S : Subobject (Assembly.quotientObject C)) (hS : Semi
 
 omit [Nontrivial A] in
 /-- **Proposition 27.2** for total maps, and **Theorem 39.1(4)**: a map out of partitioned names
-lifts through a modest target cover, by Lemma 4.2. -/
+lifts through a modest target cover, by Lemma 4.6. -/
 theorem exists_total_implementation {X : RealizabilityObject.{u, max u v} p}
     (q : Assembly.quotientObject C ⟶ X) (f : X ⟶ Y) :
     ∃ u : C ⟶ D, Assembly.quotientMap u ≫ r = q ≫ f :=
@@ -547,7 +547,7 @@ variable {C D : Assembly.{u, max u v} p} [Assembly.IsPartitioned C] [D.IsModest]
 /-- **Corollary 27.3**, modest target names. The pulled-back domain of an implemented partial
 operation is classified by a stream on the partitioned input names, lifted through the modest
 stream object, and the value lifts to the modest output names on the hit assembly, both by
-Lemma 4.2. -/
+Lemma 4.6. -/
 theorem exists_hitWitness (F : X ⟶ (L Y).obj) :
     ∃ (θ : C ⟶ streams.{u, v} p) (w : hitAssembly θ ⟶ D),
       streamClassifier θ = pull q (domainOf L F) ∧
@@ -566,7 +566,7 @@ theorem exists_hitWitness (F : X ⟶ (L Y).obj) :
   exact ⟨θ, w, hθ, by rw [hy, ← hw, Category.assoc]⟩
 
 /-- **Corollary 27.3**, modest target names: the finite-hit witness span `C ← H_θ → D`, with its
-stream and value constructed by Lemma 4.2, represents the operation with exactly its
+stream and value constructed by Lemma 4.6, represents the operation with exactly its
 pulled-back domain. -/
 theorem exists_represents_hits [IsRegularEpi q] (F : X ⟶ (L Y).obj) :
     ∃ (θ : C ⟶ streams.{u, v} p) (w : hitAssembly θ ⟶ D),
@@ -611,12 +611,12 @@ variable (L : ∀ Y : RealizabilityObject.{u, max u v} p,
 variable (X Y U : (doctrine (truthRepresentation.{u, v} (p := p)) (sigmaTruth.{u, v} p)).Algebra)
 variable {N D : Assembly.{u, max u v} p} [Assembly.IsPartitioned N] [D.IsModest]
 
-/-- The numeral object of the model is overt, by the choice-free Theorem 4.8. -/
+/-- The numeral object of the model is overt, by the choice-free Theorem 4.15. -/
 theorem modelNumerals_overt :
     Overt truthRepresentation (sigmaTruth.{u, v} p) (modelNumerals.{u, v} p).N :=
   numerals_overt
 
-/-- **Theorem 39.2**, the code of iteration, when `C_P` is modest: Lemma 4.2 constructs the upper
+/-- **Theorem 39.2**, the code of iteration, when `C_P` is modest: Lemma 4.6 constructs the upper
 arrow of the iteration square. -/
 theorem exists_iterCode
     (q : Assembly.quotientObject N ⟶

@@ -2,7 +2,7 @@ import EffectiveDomainTheory.ExactDescriptions
 import EffectiveDomainTheory.RelativeEnhancement
 
 /-!
-# Common-refinement invariance of descriptions (Theorem 40.8)
+# Common-refinement invariance of descriptions (Theorem 40.7)
 
 > Two projective presentations `q_s : C_s ↠ X_s` and `q'_s : C'_s ↠ X_s`, with exact
 > implementations of the same signature and the same interpreted literal symbols, admit
@@ -421,7 +421,7 @@ theorem exists_refined_semantics (𝒳 𝒞 𝒞' : PartialSemantics L G Lit) (q
         rw [Functor.map_comp, ← Category.assoc, e, Category.id_comp, (hUlit i).2] }
   exact ⟨op, lit, h₁, h₂, h₁.comp hq⟩
 
-/-- **Theorem 40.8** in `RT(B, A)`. Two projective presentations with exact implementations of the
+/-- **Theorem 40.7** in `RT(B, A)`. Two projective presentations with exact implementations of the
 same signature and literal symbols have partitioned projective common refinements
 `P_s ↠ C_s ×_{X_s} C'_s` whose composite `q̄_s` covers `X_s`. The paired implementations lift to
 an exact implementation on `P` whose two projections are the given ones. (40.5), with its

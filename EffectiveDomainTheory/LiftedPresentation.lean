@@ -24,7 +24,7 @@ generalized element of `B̃` is `∗` or some `b̄` by case analysis on the deci
 * The carrier is overt when `2` and `B` are (Lemma 6.1, `onePlus_overt`), and the relation
   is `Σ`-classified when `⊥ ∈ Σ`, by cases (`onePlus_classified`); together
   `IsSearchable.onePlus`. With binary coproducts in `C` and `Σ` closed under binary joins
-  (Lemma 3.2), `2` is overt (`Two.overt_two`).
+  (Lemma 3.3), `2` is overt (`Two.overt_two`).
 * A rounded ideal `J` of `B̃` determines the extent `p = ∃b J(b̄)` and, under `p`, the value
   `{b | J(b̄)} ∈ D_r` (`toLift`, `toLift_value`). Conversely a partial ideal `(p, x)` gives
   `J(∗) = ⊤` and `J(b̄) = ∃a : p. x(a)(b)` (`ofLift`, `bar_mem_ofLift`). These are inverse

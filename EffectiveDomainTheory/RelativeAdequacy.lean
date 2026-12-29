@@ -26,7 +26,7 @@ dominance of `RT(B, A)` and to modest bases, together with the upper equivalence
   through `D_(-)` and `PtΣ`, up to the canonical comparison `A_r ≅ PtΣ D_r`. The four edges are
   equivalences (`trackedApproxEquiv`, `semanticEquiv`, `splittingEquiv`, `pointsEquiv`).
 * *Finite products.* Modest objects contain `1` (`IsModestObject.tensorUnit`, the singleton
-  assembly) and are closed under binary products (Lemma 4.4). So `Ap_Σ,mod` and `Ap_trk` have
+  assembly) and are closed under binary products (Lemma 4.9). So `Ap_Σ,mod` and `Ap_trk` have
   finite products. All four edges preserve them, and so do completion into `EDcpoΣ`, Kleisli
   splitting into `AΣ`, and the inclusions of `Search_Σ,mod` and `A_Σ,sp`. On objects they
   are the product presentations of §20.1.
@@ -66,7 +66,7 @@ theorem IsModestObject.tensorUnit :
 /-- Modesty as a property of objects of `RT(B, A)`. -/
 abbrev modest : ObjectProperty (RealizabilityObject.{u, max u v} p) := fun X => IsModestObject X
 
-/-- **Lemma 4.4**, finite products: modest objects contain `1` and are closed under binary
+/-- **Lemma 4.9**, finite products: modest objects contain `1` and are closed under binary
 products. -/
 theorem modest_closedUnderFiniteProducts : ClosedUnderFiniteProducts (modest.{u, v} p) where
   unit := IsModestObject.tensorUnit p
@@ -102,7 +102,7 @@ def trackedSquare :
   Functor.isoWhiskerLeft _ (squareComparison _ (modest.{u, v} p)) ≪≫
     (Functor.associator _ _ _).symm
 
-/-- The components of the square are the comparisons `A_r ≅ PtΣ D_r` of Lemma 19.10. -/
+/-- The components of the square are the comparisons `A_r ≅ PtΣ D_r` of Lemma 19.11. -/
 theorem trackedSquare_hom_app (X : ApTrk.{u, v} p) :
     ((trackedSquare p).hom.app X).hom =
       (ApproximationPresentation.fixedAlgebraIso (rosoliniDominance.{u, v} (p := p))

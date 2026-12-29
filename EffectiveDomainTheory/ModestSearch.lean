@@ -4,7 +4,7 @@ import EffectiveDomainTheory.RelativeEvaluator
 /-!
 # Split search with modest witnesses (Proposition 25.6)
 
-In a nondegenerate algebra, the proof of Proposition 25.6 constructs its maps by Lemma 4.2.
+In a nondegenerate algebra, the proof of Proposition 25.6 constructs its maps by Lemma 4.6.
 
 * **Modesty.** A code `⟨t, a⟩` determines the whole stream family `σ` on valid inputs, so the
   universal evaluator `C_ρ` is modest as well as partitioned (`evaluators_isModest`). The
@@ -16,11 +16,11 @@ In a nondegenerate algebra, the proof of Proposition 25.6 constructs its maps by
   comprehension, and the tracker `t` is supplied with the family.
 * **The evaluator covers `Σ^{X_ρ}`.** Every map from a partitioned parameter object factors
   through `C_ρ` (`ChoiceFree.exists_specialize_eq`): the classifier is lifted to a stream
-  through the modest stream object by Lemma 4.2. Specializing at the canonical partitioned cover
+  through the modest stream object by Lemma 4.6. Specializing at the canonical partitioned cover
   of `Σ^{X_ρ}` proves the evaluator regular epic (`ChoiceFree.isRegularEpi_evaluator`).
 * **Search.** Inclusion of regular images from a partitioned source into a modest target is the
-  existence of a lift (`ChoiceFree.image_le_iff_exists_map`, Lemma 4.2). So both maps of a split
-  search presentation are constructed by Lemma 4.2 (`ChoiceFree.search_on_general_carrier`,
+  existence of a lift (`ChoiceFree.image_le_iff_exists_map`, Lemma 4.6). So both maps of a split
+  search presentation are constructed by Lemma 4.6 (`ChoiceFree.search_on_general_carrier`,
   `ChoiceFree.overt_iff_splitSearchPresentation`).
 * The descended evaluation `evaluationMap ρ` is the unique map with its defining property
   (`existsUnique_evaluationMap`).
@@ -134,7 +134,7 @@ variable [Nontrivial A] (ρ)
 
 /-- **Proposition 25.6 (ii)**. The universal evaluator covers `Σ^{X_ρ}`: every map from a
 partitioned parameter object factors through it by specialization. The classifier is lifted to
-a stream through the modest stream object by Lemma 4.2. -/
+a stream through the modest stream object by Lemma 4.6. -/
 theorem exists_specialize_eq (c : Assembly.quotientObject Q ⟶
     (ihom (Assembly.quotientObject (perAssembly.{u, v} (p := p) ρ))).obj
       (sigmaObject.{u, v} p)) :
@@ -190,7 +190,7 @@ end Specialize
 variable [Nontrivial A] (ρ : PER A)
 
 /-- **Proposition 25.6 (ii)**. The universal evaluator is regular epic: specialize at the
-canonical partitioned cover `{(c, n) : n ∈ E(c, c)}` of `Σ^{X_ρ}` (Remark 4.1). -/
+canonical partitioned cover `{(c, n) : n ∈ E(c, c)}` of `Σ^{X_ρ}` (Remark 4.5). -/
 theorem isRegularEpi_evaluator : IsRegularEpi (evaluator.{u, v} (p := p) ρ) := by
   let Y := (ihom (Assembly.quotientObject (perAssembly.{u, v} (p := p) ρ))).obj
     (sigmaObject.{u, v} p)
@@ -207,7 +207,7 @@ end ChoiceFree
 namespace ChoiceFree
 
 /-- Inclusion of regular images from a partitioned source into a modest target is the existence
-of a lift over the base, constructed by Lemma 4.2. -/
+of a lift over the base, constructed by Lemma 4.6. -/
 theorem image_le_iff_exists_map {W H V : Assembly.{u, max u v} p} [Assembly.IsPartitioned W]
     [H.IsModest] (a : W ⟶ V) (b : H ⟶ V) :
     imageSubobject (Assembly.quotientMap a) ≤ imageSubobject (Assembly.quotientMap b) ↔
@@ -233,7 +233,7 @@ variable {X : RealizabilityObject.{u, max u v} p} {V PX : Assembly.{u, max u v} 
   (qX : Assembly.quotientObject PX ⟶ X)
 
 /-- Search on a general carrier, with modest names. If the parameter names `V` and the carrier
-names `PX` are modest, both witness maps are constructed by Lemma 4.2, and the search stream by
+names `PX` are modest, both witness maps are constructed by Lemma 4.6, and the search stream by
 lifting through the modest stream object. -/
 theorem search_on_general_carrier [Assembly.IsPartitioned V] [Assembly.IsPartitioned PX]
     [V.IsModest] [PX.IsModest] (hv : IsRegularEpi v) [IsRegularEpi qX]
@@ -266,7 +266,7 @@ end Search
 
 /-- **Proposition 25.6** (Split search and overtness), in a nondegenerate algebra. A modest object
 `X_ρ` is Σ-overt iff it admits a split search presentation. Both maps of the presentation are
-constructed by Lemma 4.2 into the modest witness and hit assemblies. -/
+constructed by Lemma 4.6 into the modest witness and hit assemblies. -/
 theorem overt_iff_splitSearchPresentation (ρ : PER A) :
     Overt truthRepresentation (sigmaTruth p)
         (Assembly.quotientObject (perAssembly.{u, v} (p := p) ρ)) ↔

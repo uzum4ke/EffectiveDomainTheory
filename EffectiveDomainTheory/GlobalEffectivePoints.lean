@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.PointsObservations
 
 /-!
-# Global effective points (Example 19.12, `ED(1, D) ≅ E(1, Pt D)`)
+# Global effective points (Example 19.13, `ED(1, D) ≅ E(1, Pt D)`)
 
-*Example 19.12.* "The global *effective* points, namely `ED(Eff)(1, D) ≅ Eff(1, Pt D)`, are the
+*Example 19.13.* "The global *effective* points, namely `ED(Eff)(1, D) ≅ Eff(1, Pt D)`, are the
 lower semicomputable extended real values with nonempty rational lower cut."
 
 The bijection holds for every observed dcpo `D` over a dominance. Global elements of the hom
@@ -34,7 +34,7 @@ namespace ObservedDcpo
 
 variable (hD : IsDominance ρ σ) (D : ObservedDcpo ρ σ)
 
-/-- **Example 19.12, `ED(1, D) ≅ E(1, Pt D)`**: the effective maps from the terminal effective
+/-- **Example 19.13, `ED(1, D) ≅ E(1, Pt D)`**: the effective maps from the terminal effective
 dcpo are the global effective points. -/
 def globalPointsEquiv : (terminal ⟶ D) ≃ (𝟙_ C ⟶ pointsFunctor.obj D) where
   toFun f := nameEquiv f ≫ (pointsIso hD D).hom.arrow

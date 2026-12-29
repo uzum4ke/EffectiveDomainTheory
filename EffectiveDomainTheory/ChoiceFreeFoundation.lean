@@ -4,18 +4,18 @@ import EffectiveDomainTheory.RelativeHitNaturality
 /-!
 # Finite-hit classification and the Rosolini dominance without external choice (§4)
 
-Theorems 4.7 and 4.8 lift through the modest stream object `2ᴺ ↠ Σ` by Lemma 4.2, and cover
-arbitrary objects by the canonical covers `{(x, n) : n ∈ E(x, x)}` of Remark 4.1. Everything
+Theorems 4.14 and 4.15 lift through the modest stream object `2ᴺ ↠ Σ` by Lemma 4.6, and cover
+arbitrary objects by the canonical covers `{(x, n) : n ∈ E(x, x)}` of Remark 4.5. Everything
 here is stated for a nondegenerate relative algebra, so for `K₁`; the modules
 `RelativeModest`, `RelativeHitNaturality` and `RelativeDominance` prove the same statements for
 every relative algebra through upstream projectivity.
 
-* **Theorem 4.7**. `ChoiceFree.exists_stream_of_map`: the stream presenting a map
+* **Theorem 4.14**. `ChoiceFree.exists_stream_of_map`: the stream presenting a map
   `X_ρ → Σ`. `ChoiceFree.finiteHitClassification`: the correspondence with invariant streams
   modulo support. It selects no stream: the class of presenting streams is unique
   (`existsUnique_streamClass`), and so is the map a stream presents (`existsUnique_map`).
   `ChoiceFree.finiteHitClassification_natural`: naturality in tracked maps.
-* **Theorem 4.8**. `ChoiceFree.rosoliniDominance` and `ChoiceFree.numerals_overt`. The
+* **Theorem 4.15**. `ChoiceFree.rosoliniDominance` and `ChoiceFree.numerals_overt`. The
   composite stream of `assembly_domain_comp` names the realizer and the element extracted from
   a hit by unique-value comprehension: application is deterministic and the mono is injective.
 -/
@@ -37,14 +37,14 @@ open Programs
 
 variable {A : Type u} {p : RelativePCA A} [Nontrivial A]
 
-/-! ## Theorem 4.7 -/
+/-! ## Theorem 4.14 -/
 
 section Classification
 
 variable {ρ τ : PER A} {b : A}
 
-/-- **Theorem 4.7**: every map `X_ρ → Σ` is presented by an invariant stream family on `P_ρ`,
-lifted by Lemma 4.2 through the modest stream object. -/
+/-- **Theorem 4.14**: every map `X_ρ → Σ` is presented by an invariant stream family on `P_ρ`,
+lifted by Lemma 4.6 through the modest stream object. -/
 theorem exists_stream_of_map (f : Assembly.quotientObject (perAssembly.{u, v} (p := p) ρ) ⟶
     sigmaObject.{u, v} p) :
     ∃ θ : perCover.{u, v} (p := p) ρ ⟶ streams.{u, v} p, SupportInvariant ρ θ ∧
@@ -86,7 +86,7 @@ theorem existsUnique_map (θ : {θ : perCover.{u, v} (p := p) ρ ⟶ streams.{u,
     (hg.trans hf.symm)⟩
 
 variable (ρ) in
-/-- **Theorem 4.7** (finite-hit classification). Maps `X_ρ → Σ` correspond to tracked streams
+/-- **Theorem 4.14** (finite-hit classification). Maps `X_ρ → Σ` correspond to tracked streams
 on `P_ρ` with `ρ`-invariant hit support, modulo equality of supports. Both directions are
 defined by unique-value comprehension; no stream is selected. -/
 def finiteHitClassification :
@@ -115,7 +115,7 @@ theorem finiteHitClassification_spec (f : Assembly.quotientObject
     finiteHitClassification ρ f = Quotient.mk _ ⟨θ, hθ⟩ :=
   uniqueChoice_eq (existsUnique_streamClass ρ f) ⟨θ, hθ, rfl, h⟩
 
-/-- **Theorem 4.7**, naturality: the classification commutes with precomposition by a tracked
+/-- **Theorem 4.14**, naturality: the classification commutes with precomposition by a tracked
 map `perMap b : X_ρ → X_τ`, acting on streams by substituting the output name. -/
 theorem finiteHitClassification_natural (h : PER.Tracker p ρ τ b)
     (f : Assembly.quotientObject (perAssembly.{u, v} (p := p) τ) ⟶ sigmaObject.{u, v} p) :
@@ -128,9 +128,9 @@ theorem finiteHitClassification_natural (h : PER.Tracker p ρ τ b)
 
 end Classification
 
-/-! ## Theorem 4.8 -/
+/-! ## Theorem 4.15 -/
 
-/-- **Theorem 4.8**, choice-free, the assembly case of dependent composition. The stream for
+/-- **Theorem 4.15**, choice-free, the assembly case of dependent composition. The stream for
 `n` is `α`; the stream for `m`, lifted along the extracted witnesses of `α`-hits, is `β`. The
 guarded composite `γ` presents the domain of `m ≫ n`. -/
 theorem assembly_domain_comp {U V X : Assembly.{u, max u v} p} (m : U ⟶ V) (n : V ⟶ X)
@@ -227,8 +227,8 @@ theorem assembly_domain_comp {U V X : Assembly.{u, max u v} p} (m : U ⟶ V) (n 
     simp only [γfun, hi', ↓reduceDIte]
     exact key _ hk hi'
 
-/-- **Theorem 4.8**, choice-free: classified monos compose. Pull back along the canonical cover
-`{(x, n) : n ∈ E(x, x)}` of Remark 4.1 and compose on assemblies. -/
+/-- **Theorem 4.15**, choice-free: classified monos compose. Pull back along the canonical cover
+`{(x, n) : n ∈ E(x, x)}` of Remark 4.5 and compose on assemblies. -/
 theorem semidecidable_comp {U V X : RealizabilityObject.{u, max u v} p} (m : U ⟶ V) (n : V ⟶ X)
     [Mono m] [Mono n] (hm : Semidecidable p (Subobject.mk m))
     (hn : Semidecidable p (Subobject.mk n)) : Semidecidable p (Subobject.mk (m ≫ n)) := by
@@ -266,7 +266,7 @@ theorem semidecidable_top (X : RealizabilityObject.{u, max u v} p) :
   exact assembly_top _
 
 
-/-- **Theorem 4.8**, first part, without external choice: the canonical Rosolini object of
+/-- **Theorem 4.15**, first part, without external choice: the canonical Rosolini object of
 `RT(B, A)` is a dominance. -/
 theorem rosoliniDominance : IsDominance truthRepresentation (sigmaTruth.{u, v} p) where
   total := semidecidable_top
@@ -329,7 +329,7 @@ theorem semidecidable_exists_numerals {X : RealizabilityObject.{u, max u v} p}
   rw [subobject_exists_beckChevalley (numeralCover_pullback q)]
   exact assembly_exists_numerals _ (semidecidable_pullback _ hS)
 
-/-- **Theorem 4.8**, second part, without external choice: `N` is Σ-overt in `RT(B, A)`. -/
+/-- **Theorem 4.15**, second part, without external choice: `N` is Σ-overt in `RT(B, A)`. -/
 theorem numerals_overt :
     Overt truthRepresentation (sigmaTruth.{u, v} p) (numeralObject.{u, v} p) := by
   intro X

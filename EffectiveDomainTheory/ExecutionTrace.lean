@@ -2,7 +2,7 @@ import EffectiveDomainTheory.FinitePaths
 import EffectiveDomainTheory.AlgebraElgot
 
 /-!
-# Coproduct feedback and the execution formula (§34.5, Theorem 34.12)
+# Coproduct feedback and the execution formula (§34.5, Theorem 34.13)
 
 `KΣ = Kl(L_Σ | AΣ)` is the Kleisli category of the lifted monad on computational algebras. Its
 finite coproducts are those of `AΣ`, with the injections followed by the monad unit
@@ -10,7 +10,7 @@ finite coproducts are those of `AΣ`, with the injections followed by the monad 
 
 * **The trace.** `(KΣ, +, 0)` has a symmetric trace (`AlgebraTrace.executionTrace`), given by
   (34.9): `Tr^U(f) = [η_Y, (f ι_U)‡]⋆ f ι_X` (`AlgebraTrace.executionTrace_of`). It comes from the
-  Conway–trace correspondence applied to the complete Elgot operation of Theorem 34.10.
+  Conway–trace correspondence applied to the complete Elgot operation of Theorem 34.11.
 * **The execution formula.** For `f : X + U → L_Σ(Y + U)` in `E` let `d, a, b, c` be the branches
   `X ⇀ Y`, `X ⇀ U`, `U ⇀ U` and `U ⇀ Y`. The trace is the supremum (34.10)
   `Tr^U(f) = d ∨ ⋁ₙ c ∘ bⁿ ∘ a` in the extension order (`FiniteReturns.traceMap_extLE_iff`), where
@@ -230,7 +230,7 @@ variable [HasFiniteCoproducts C] [HasFiniteCoproducts (doctrine ρ σ).Algebra]
 variable {X Y Z U P Q X' : (doctrine ρ σ).Algebra}
 
 variable (L) in
-/-- **Theorem 34.12: the execution trace of `(KΣ, +, 0)`.** -/
+/-- **Theorem 34.13: the execution trace of `(KΣ, +, 0)`.** -/
 def executionTrace : letI := (kleisliCoproducts (algebraMonad hD L)).monoidal
     letI := (kleisliCoproducts (algebraMonad hD L)).symmetric
     SymmetricTrace (Kleisli (algebraMonad hD L)) :=
@@ -350,7 +350,7 @@ def enter : (doctrine ρ σ).productAlgebra (entries L hD X Y U) (solutions L hD
     solutions L hD X Y :=
   curry (hasProducts σ) (enterValue L hD X Y U)
 
-/-- **Theorem 34.12: the trace is an algebra morphism**
+/-- **Theorem 34.13: the trace is an algebra morphism**
 `[X + U, L_Σ(Y + U)]Σ → [X, L_Σ Y]Σ`, by (34.9). -/
 def traceMorphism : entries L hD (X ⨿ U) Y U ⟶ solutions L hD X Y :=
   (doctrine ρ σ).productLift (restrict coprod.inl ((algebraMonad hD L).obj (Y ⨿ U)))
@@ -527,7 +527,7 @@ def traceWith (f : (doctrine ρ σ).productAlgebra P (X ⨿ U) ⟶ (algebraMonad
   uncurry (curry (hasProducts σ) f ≫ traceMorphism L hD hb hN X Y U)
 
 omit [HasFiniteCoproducts C] in
-/-- **Theorem 34.12: the trace is stable under substitution in parameters.** -/
+/-- **Theorem 34.13: the trace is stable under substitution in parameters.** -/
 theorem traceWith_substitute (h : Q ⟶ P)
     (f : (doctrine ρ σ).productAlgebra P (X ⨿ U) ⟶ (algebraMonad hD L).obj (Y ⨿ U)) :
     traceWith hD hb hN (mapLeft h (X ⨿ U) ≫ f) = mapLeft h X ≫ traceWith hD hb hN f := by

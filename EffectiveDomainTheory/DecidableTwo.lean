@@ -6,7 +6,7 @@ import EffectiveDomainTheory.SierpinskiDomain
 
 The generic setting assumes no coproducts. The library therefore takes the object of decidable
 truth values `Two.obj`, with its points `0 = ⊥` and `1 = ⊤`, for the object `2` of the
-manuscript (Example 16.3, Remark 31.4, Theorem 32.2, Proposition 35.5, Lemma 36.1, Theorem 36.2
+manuscript (Example 15.4, Remark 31.4, Theorem 32.2, Proposition 35.9, Lemma 36.1, Theorem 36.2
 and Theorem 42.1). In every relative realizability topos, hence in `Eff`, this object is the
 coproduct `1 + 1`:
 

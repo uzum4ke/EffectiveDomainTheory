@@ -8,7 +8,7 @@ import EffectiveDomainTheory.SearchableBases
 modesty). An algebraic computational domain `A` (with its left adjoint `t ⊣ a`) has an overt,
 positively ordered algebraic basis in `M` exactly when its canonical compact part `K(A)` is
 overt, positively ordered and in `M` (`Admitted.hasPositiveBasisIn_iff`). The proof combines
-Propositions 12.3 and 21.1: the compact part of `JΣ B` is `B`. The canonical presentation is
+Propositions 11.4 and 21.1: the compact part of `JΣ B` is `B`. The canonical presentation is
 `JΣ K(A) ≅ A`. As a searchable presentation it is the algebraic presentation `(K(A), y)`
 (`SearchablePresentation.algebraic`). Its Kleisli splitting is `JΣ K(A)`, since `y♯ = id`
 (`algebraicSplittingIso`). So `A` lies in `A_Σ,sp` through its canonical presentation
@@ -52,7 +52,7 @@ variable {M} {X : (doctrine ρ σ).Algebra} {t : X.A ⟶ (doctrine ρ σ).obj X.
 
 /-- **Corollary 29.2**: an algebraic computational domain has an overt, positively ordered
 algebraic basis in `M` exactly when its canonical compact part has these properties
-(Propositions 12.3 and 21.1). -/
+(Propositions 11.4 and 21.1). -/
 theorem hasPositiveBasisIn_iff (hM : ∀ {Y Z : C}, (Y ≅ Z) → M Y → M Z)
     (h : OmegaFunctor.IsAdjoint t X.a) :
     HasPositiveBasisIn M X ↔ (doctrine ρ σ).IsAlgebraic X ∧

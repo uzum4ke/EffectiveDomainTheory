@@ -3,9 +3,9 @@ import EffectiveDomainTheory.RelativeFormulas
 import EffectiveDomainTheory.RelativeStreams
 
 /-!
-# Clique covers: lifts out of partitioned assemblies without external choice (Remark 4.1)
+# Clique covers: lifts out of partitioned assemblies without external choice (Remark 4.5)
 
-Remark 4.1 covers an object with equality `E` by `{(x, n) : n ∈ E(x, x)}` without choosing a
+Remark 4.5 covers an object with equality `E` by `{(x, n) : n ∈ E(x, x)}` without choosing a
 realizer for each `x`. Lifting a map into that cover would still select one element `x` for
 each name. The *clique cover* avoids this. Its elements are inhabited sets `U` with a single
 realizer `n` of `E(z, z')` for all `z, z' ∈ U`, named by `n`. A map `f : P → Z` out of a
@@ -83,7 +83,7 @@ instance : Assembly.IsPartitioned (cliqueAssembly E) :=
 def cliquePred : Predicate (A := A) (cliqueAssembly E × Z) :=
   fun m Uz => ∃ w ∈ Uz.1.val.1, ∃ b, m = p.pair Uz.1.val.2 b ∧ E.predicate b (w, Uz.2)
 
-/-- **Remark 4.1**, the clique cover `κ : Ẑ → Z`. -/
+/-- **Remark 4.5**, the clique cover `κ : Ẑ → Z`. -/
 def cliqueMap : Assembly.quotientObject (cliqueAssembly E) ⟶ Z where
   relation := Realizability.Relation.mk (cliquePred E)
   left := by
@@ -149,7 +149,7 @@ def cliqueMap : Assembly.quotientObject (cliqueAssembly E) ⟶ Z where
       (mem_compose (mem_first _ _) (mem_first _ _))) ht)
       (mem_compose (mem_second _ _) (mem_second _ _))) hc, hcE⟩
 
-/-- **Remark 4.1**: the clique cover is regular epic. A realizer `e ⊩ E(z, z')` names the
+/-- **Remark 4.5**: the clique cover is regular epic. A realizer `e ⊩ E(z, z')` names the
 singleton clique `{z}` with the realizer `E(z, z)` computed from `e`. -/
 instance : IsRegularEpi (cliqueMap E) := by
   apply regularEpi_of_full_image
@@ -173,7 +173,7 @@ instance : IsRegularEpi (cliqueMap E) := by
     (mem_fanout hN (mem_identity e)), U, _, _, rfl, ⟨z, Set.mem_singleton z, n, rfl, hnE⟩,
     ⟨z, Set.mem_singleton z, e, rfl, he⟩⟩
 
-/-- **Remark 4.1**, lifting through the clique cover without external choice. A map
+/-- **Remark 4.5**, lifting through the clique cover without external choice. A map
 `f : P → Z` out of a partitioned assembly lifts to `x ↦ ({z : c ⊩ f(x) = z}, n)`. Here `c` is
 computed by the totality tracker from the unique name of `x`, and `n` by the single-valuedness
 tracker from `⟨c, c⟩`. -/

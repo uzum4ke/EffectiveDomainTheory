@@ -3,25 +3,25 @@ import EffectiveDomainTheory.RelativeSigma
 /-!
 # External projectivity, canonical covers and lifting to modest names (§4)
 
-* Remark 4.1, the dependence on external choice. `constantNamed X a₀` names every element of a
+* Remark 4.5, the dependence on external choice. `constantNamed X a₀` names every element of a
   set by one name. An external surjection `u` becomes a cover `constantNamedMap a₀ u`
   (`isRegularEpi_constantNamedMap`). A projective lift of the identity splits `u`
   (`exists_section_of_lift`). Upstream's projectivity of all partitioned assemblies,
   `RealizabilityObject.exists_lift_of_partitioned`, therefore splits every external surjection
   (`exists_section_of_partitioned_projectivity`).
-* Remark 4.1, canonical covers. For an assembly, `Assembly.partitionedCover` (upstream) is the
+* Remark 4.5, canonical covers. For an assembly, `Assembly.partitionedCover` (upstream) is the
   cover `{(x, n) : n ⊩ x}`. For an object with realizability equality `E`, `equalityCover X E`
   is the partitioned assembly `{(x, n) : n ∈ E(x, x)}` named by `n`. Its projection
   `equalityCoverMap X E` is a regular epimorphism (`isRegularEpi_equalityCoverMap`). Neither
   cover chooses a realizer for each element.
-* Lemma 4.2. `exists_modest_lift`: a map from a partitioned assembly lifts through a regular
+* Lemma 4.6. `exists_modest_lift`: a map from a partitioned assembly lifts through a regular
   epimorphism out of a modest assembly. The lift is built by unique-value comprehension
   (`uniqueChoice`), applied to a value that partitionedness, determinacy of application and
   modesty make unique. Neither `Assembly.realizer` nor `exists_lift_of_partitioned` is used.
 * Modest targets. `perCover ρ` is modest as well as partitioned. In a nondegenerate algebra the
   Boolean assembly, hence the stream object `2ᴺ`, is modest (`bits_isModest`).
 * Streams without external choice, for a nondegenerate algebra (namespace `ChoiceFree`):
-  `exists_stream_lift` lifts a map into `Σ` to a stream by Lemma 4.2, through the modest stream
+  `exists_stream_lift` lifts a map into `Σ` to a stream by Lemma 4.6, through the modest stream
   object. `exists_stream_of_semidecidable` and `semidecidable_denoteRaw_iff` are the stream
   presentations of semidecidable subobjects, constructed this way.
 -/
@@ -72,7 +72,7 @@ private theorem mem_first (a b : A) : a ∈ p.app p.first (p.pair a b) := by sim
 
 private theorem mem_second (a b : A) : b ∈ p.app p.second (p.pair a b) := by simp
 
-/-! ## Remark 4.1: projectivity entails external choice -/
+/-! ## Remark 4.5: projectivity entails external choice -/
 
 /-- The constant naming function: every element of `X` is named by `a₀`. -/
 abbrev constantNamed (X : Type v) (a₀ : A) : Assembly.{u, v} p where
@@ -96,7 +96,7 @@ theorem constantNamedMap_cover {X Y : Type v} (a₀ : A) {u : X → Y}
   obtain ⟨x, rfl⟩ := hu y
   exact ⟨x, a, rfl, by simp, h⟩
 
-/-- **Remark 4.1**: the constantly named external surjection is a regular epimorphism. -/
+/-- **Remark 4.5**: the constantly named external surjection is a regular epimorphism. -/
 theorem isRegularEpi_constantNamedMap {X Y : Type v} (a₀ : A) {u : X → Y}
     (hu : Function.Surjective u) :
     IsRegularEpi (Assembly.quotientMap (constantNamedMap (p := p) a₀ u)) := by
@@ -105,7 +105,7 @@ theorem isRegularEpi_constantNamedMap {X Y : Type v} (a₀ : A) {u : X → Y}
   change IsRegularEpi (Assembly.embedding.map _)
   infer_instance
 
-/-- **Remark 4.1**: a lift of the identity of the constantly named `Y` through the constantly
+/-- **Remark 4.5**: a lift of the identity of the constantly named `Y` through the constantly
 named surjection splits the external function. -/
 theorem exists_section_of_lift {X Y : Type v} (a₀ : A) {u : X → Y}
     (g : Assembly.quotientObject (constantNamed (p := p) Y a₀) ⟶
@@ -121,7 +121,7 @@ theorem exists_section_of_lift {X Y : Type v} (a₀ : A) {u : X → Y}
   exact ⟨s.toFun, fun y =>
     congrArg (fun k : constantNamed (p := p) Y a₀ ⟶ constantNamed Y a₀ => k.toFun y) h'⟩
 
-/-- **Remark 4.1**: projectivity of every arbitrary-carrier partitioned assembly, which upstream
+/-- **Remark 4.5**: projectivity of every arbitrary-carrier partitioned assembly, which upstream
 proves as `RealizabilityObject.exists_lift_of_partitioned`, splits every external surjection.
 The section is extracted from the projective lift of the identity of `constantNamed Y a₀`;
 the conclusion is the external axiom of choice for `u`. -/
@@ -132,7 +132,7 @@ theorem exists_section_of_partitioned_projectivity (p : RelativePCA A) {X Y : Ty
     (Assembly.quotientMap (constantNamedMap (p := p) a₀ u)) (𝟙 _)
   exact exists_section_of_lift a₀ g hg
 
-/-! ## Remark 4.1: canonical covers -/
+/-! ## Remark 4.5: canonical covers -/
 
 /-- Equality programs for an object, obtained from a representative of its realizability
 equality. The representative is taken by `Quotient.exists_rep`, by induction on the quotient,
@@ -151,7 +151,7 @@ theorem nonempty_equalityPrograms (X : RealizabilityObject.{u, v} p) :
   exact ⟨⟨P, hP, s, hsB, fun a x y => hs' a (x, y), t, htB,
     fun a b x y z ha hb => ht' (p.pair a b) (x, z) ⟨y, a, b, rfl, ha, hb⟩⟩⟩
 
-/-- **Remark 4.1**: the canonical cover `{(x, n) : n ∈ E(x, x)}` of an object with
+/-- **Remark 4.5**: the canonical cover `{(x, n) : n ∈ E(x, x)}` of an object with
 realizability equality `E`, named by `n`. -/
 abbrev equalityCover (X : RealizabilityObject.{u, max u v} p)
     (E : RealizabilityObject.EqualityPrograms X) : Assembly.{u, max u v} p where
@@ -163,14 +163,14 @@ instance (X : RealizabilityObject.{u, max u v} p) (E : RealizabilityObject.Equal
     Assembly.IsPartitioned (equalityCover X E) where
   unique_realizer _ _ _ h k := h.trans k.symm
 
-/-- **Remark 4.1**: the projection of the canonical cover. Its tracker is the identity. -/
+/-- **Remark 4.5**: the projection of the canonical cover. Its tracker is the identity. -/
 def equalityCoverMap (X : RealizabilityObject.{u, max u v} p)
     (E : RealizabilityObject.EqualityPrograms X) :
     Assembly.quotientObject (equalityCover X E) ⟶ X :=
   RealizabilityObject.mapOfSupport E (fun w => w.val.1) p.identity (by permitted)
     (fun a w h => ⟨a, by simp, by rw [h]; exact w.property⟩)
 
-/-- **Remark 4.1**: the canonical cover covers. A name `n ∈ E(x, x)` is computed from any
+/-- **Remark 4.5**: the canonical cover covers. A name `n ∈ E(x, x)` is computed from any
 evidence of `E(x, y)`, so no realizer is chosen for each `x`. -/
 theorem isRegularEpi_equalityCoverMap (X : RealizabilityObject.{u, max u v} p)
     (E : RealizabilityObject.EqualityPrograms X) : IsRegularEpi (equalityCoverMap X E) := by
@@ -190,9 +190,9 @@ theorem isRegularEpi_equalityCoverMap (X : RealizabilityObject.{u, max u v} p)
     (by simp)), ⟨(x, n), hxx⟩, p.pair n n, p.pair n m, rfl, ⟨n, n, rfl, rfl, hxx⟩,
     ⟨n, m, rfl, rfl, hm⟩⟩
 
-/-! ## Lemma 4.2 -/
+/-! ## Lemma 4.6 -/
 
-/-- **Lemma 4.2** (lifting to a modest name object). Let `C` be partitioned, `D` modest and
+/-- **Lemma 4.6** (lifting to a modest name object). Let `C` be partitioned, `D` modest and
 `r : D ↠ Y` a regular epimorphism. Every `f : C → Y` has a tracked lift `g : C → D` with
 `g ≫ r = f`.
 
@@ -297,7 +297,7 @@ namespace ChoiceFree
 
 variable [Nontrivial A]
 
-/-- The stream lift of Theorem 4.7: Lemma 4.2 through the modest stream object `2ᴺ ↠ Σ`. -/
+/-- The stream lift of Theorem 4.14: Lemma 4.6 through the modest stream object `2ᴺ ↠ Σ`. -/
 theorem exists_stream_lift {V : Assembly.{u, max u v} p} [V.IsPartitioned]
     (f : Assembly.quotientObject V ⟶ sigmaObject.{u, v} p) :
     ∃ θ : V ⟶ streams.{u, v} p, Assembly.quotientMap θ ≫ presentStream p = f :=

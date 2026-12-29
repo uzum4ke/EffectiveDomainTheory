@@ -2,15 +2,15 @@ import EffectiveTopos.Topos.Partiality.NumericalPartiality
 import EffectiveDomainTheory.RelativeEnhancement
 
 /-!
-# Application and represented partial domains (Proposition 40.11)
+# Application and represented partial domains (Proposition 40.10)
 
-Proposition 40.11: "Raw application `K₁ × K₁ ⇀ K₁` has a `Σ`-classified domain in `Eff`: bounded
+Proposition 40.10: "Raw application `K₁ × K₁ ⇀ K₁` has a `Σ`-classified domain in `Eff`: bounded
 universal simulation gives its finite-hit stream. For a presented semantic operation, its
 implemented domain is the pullback of that operation's domain, and its value must satisfy the
 target interpretation equation." *Proof.* "(i) For indices `e, n`, let the `s`th bit record whether
 universal execution of `e` on `n` halts within `s` steps. Bounded simulation is primitive recursive
 and its hit support is exactly defined application. (ii) The second assertion follows by pulling
-back the domain mono and lifting the value map on the hit assembly, as in Theorem 38.18. A raw
+back the domain mono and lifting the value map on the hit assembly, as in Theorem 38.21. A raw
 fixed-point index therefore supplies the displayed application equation, while validity as a name
 in a particular presentation is established by its interpretation and domain equations."
 
@@ -74,7 +74,7 @@ theorem hit_haltingStreams (e n : ℕ) :
   rw [nativeAlgebra_app]
   exact haltingStreams_positive.{v} e n
 
-/-- **Proposition 40.11, first sentence**: raw application `K₁ × K₁ ⇀ K₁` has a `Σ`-classified
+/-- **Proposition 40.10, first sentence**: raw application `K₁ × K₁ ⇀ K₁` has a `Σ`-classified
 domain in `Eff`, and bounded universal simulation gives its finite-hit stream. The extent of raw
 application is the stream family `haltingStreams` presented in `Σ`. -/
 theorem rawApplication_domain :
@@ -122,7 +122,7 @@ variable {A : Type u} {p : RelativePCA A}
 variable (L : ∀ Y : RealizabilityObject.{u, max u v} p,
   PartialMapClassifier truthRepresentation (sigmaTruth.{u, v} p) Y)
 
-/-- **Proposition 40.11, second sentence.** Let `q : N → X` have projective source and `r : D ↠ Y`
+/-- **Proposition 40.10, second sentence.** Let `q : N → X` have projective source and `r : D ↠ Y`
 be a cover. A presented semantic operation `U : X ⇀ Y` has an implementation `f : N ⇀ D`. Its
 implemented domain is the pullback of the operation's domain, and its value satisfies the target
 interpretation equation `r(f(n)) = U(q(n))`. -/

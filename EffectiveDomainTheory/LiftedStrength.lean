@@ -20,7 +20,7 @@ the strength of the Ω-extent lift (`PartialMapClassifier.strength`).
   `st*((π_D* U ∧ π_E* V)⁺)(d, z) = U(d) ∧ V⁺(z)`. Positive extension preserves binary meets
   and overt unions, and a `Σ`-constant extends to its conjunction with definedness
   (`Partial.IsObservation.positive`). So preservation extends first over the generated product
-  observations and then over the generated lift observations (Lemma 14.2).
+  observations and then over the generated lift observations (Lemma 13.2).
 -/
 
 noncomputable section
@@ -349,7 +349,7 @@ theorem IsObservation.positive {J : C}
     rw [ha] at ha'
     exact Family.reflect d (by simpa only [Category.assoc] using ha'))
 
-/-- Lemma 14.2 for positive extension: if the positive extensions of the generators lie in an
+/-- Lemma 13.2 for positive extension: if the positive extensions of the generators lie in an
 observation structure containing definedness, so do those of the whole closure. -/
 theorem positive_closure {J : C} {A₀ : Subobject ((Upper.obj P).carrier ⊗ J)}
     {O : Subobject ((Upper.obj (obj (omegaLift ρ) P)).carrier ⊗ J)}

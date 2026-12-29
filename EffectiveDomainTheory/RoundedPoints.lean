@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.RoundedSplitting
 
 /-!
-# Effective points of a rounded completion (§19: Theorem 19.9, Lemma 19.10)
+# Effective points of a rounded completion (§19: Theorem 19.10, Lemma 19.11)
 
-*Theorem 19.9.* There is a canonical isomorphism over `D_r`,
+*Theorem 19.10.* There is a canonical isomorphism over `D_r`,
 
   `PtΣ(D_r) ≅ D_r ×_{Ω^B} Σ^B`,     (19.5)
 
@@ -13,14 +13,14 @@ of `D_r` (`points_eq`), where `D_r → Ω^B` is membership `I ↦ (b ↦ I(b))` 
 `i^B`. Its generalized elements are the families of rounded ideals whose membership predicate
 is `Σ`-classified, jointly in all variables.
 
-*Lemma 19.10.* For a searchable `(B, r)` and a rounded ideal `I`, uniformly in every parameter
+*Lemma 19.11.* For a searchable `(B, r)` and a rounded ideal `I`, uniformly in every parameter
 context, `I ∈ JΣ B` iff `b ↦ I(b)` factors through `Σ` (`admitted_iff`). Consequently the
 fixed subalgebra of `r♯ : JΣ B → JΣ B` is canonically `PtΣ(D_r)` as a subobject of `Idl(B)`
 (`fixed_eq_points`), with the same algebra structure (`fixedAlgebraIso`). The rows `r(b)` are
 admitted, so `r` corestricts to a `JΣ`-Kleisli arrow `r_J` whose extension is idempotent.
 
-The forward direction of Lemma 19.10 is proved without making the order of `B`
-semidecidable. It goes through the effective projection `q_r` of Proposition 19.8 and the
+The forward direction of Lemma 19.11 is proved without making the order of `B`
+semidecidable. It goes through the effective projection `q_r` of Proposition 19.9 and the
 identification `PtΣ(FΣ B) = JΣ B` of Theorem 18.1.
 
 We also record a general fact used for the algebra structures. Any Ω-isomorphism between
@@ -177,7 +177,7 @@ theorem factors_sigmaRounded_iff (I : Γ ⟶ R.rounded.carrier) :
     (R.sigmaRounded σ).Factors I ↔ Admissible ρ σ (R.memberFamily I) := by
   rw [sigmaRounded, holds_pull, factors_sigmaPower_iff, family_membership]
 
-/-! ## Theorem 19.9 -/
+/-! ## Theorem 19.10 -/
 
 theorem factors_memberFamily_inf (I : Γ ⟶ R.rounded.carrier)
     (V : Γ ⟶ (Upper.obj R.B).carrier) (b : Δ ⟶ R.B.carrier) (t : Δ ⟶ Γ) :
@@ -207,7 +207,7 @@ theorem value_coordinate (I : Γ ⟶ R.rounded.carrier) :
 
 variable {R}
 
-/-- **Theorem 19.9**, (19.5): `PtΣ(D_r) = D_r ×_{Ω^B} Σ^B` as subobjects of `D_r`. -/
+/-- **Theorem 19.10**, (19.5): `PtΣ(D_r) = D_r ×_{Ω^B} Σ^B` as subobjects of `D_r`. -/
 theorem points_eq (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
     Points.points σ R.rounded (R.obs σ) = R.sigmaRounded σ :=
   eq_of_holds fun T I => by
@@ -225,7 +225,7 @@ theorem points_eq (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
         exact admissible_pullback ρ σ _ h
       · exact (Positive.admissible_changeParam_iff _).mpr ((R.factors_obs_iff U).mp hU).2
 
-/-- Theorem 19.9: the canonical isomorphism `PtΣ(D_r) ≅ D_r ×_{Ω^B} Σ^B` over `D_r`. -/
+/-- Theorem 19.10: the canonical isomorphism `PtΣ(D_r) ≅ D_r ×_{Ω^B} Σ^B` over `D_r`. -/
 def pointsIso (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
     ObservedPreorder.ptCat (R.effective hD).A ≅ R.rounded.induced (R.sigmaRounded σ).arrow :=
   R.rounded.inducedIso (points_eq hD hR)
@@ -236,7 +236,7 @@ def pointsIso (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
       (Points.points σ R.rounded (R.obs σ)).arrow :=
   R.rounded.inducedIso_hom_arrow (points_eq hD hR)
 
-/-- Theorem 19.9: under (19.5), `Obs_r(I, S) = ∃^Σ_B b [I(b) ∧ S(b)]`. The left side lands
+/-- Theorem 19.10: under (19.5), `Obs_r(I, S) = ∃^Σ_B b [I(b) ∧ S(b)]`. The left side lands
 in `Σ`, and the right side is the restricted existential over the overt basis. -/
 theorem observe_eq (u : Γ ⟶ (R.obs σ : C))
     (x : Γ ⟶ (Points.points σ R.rounded (R.obs σ) : C)) :
@@ -259,13 +259,13 @@ theorem memberFamily_basic : R.memberFamily R.basic.arrow = R.relation := by
 
 variable {R}
 
-/-- Theorem 19.9: each basic point `r(b)` is an effective point, uniformly in `b`. -/
+/-- Theorem 19.10: each basic point `r(b)` is an effective point, uniformly in `b`. -/
 theorem basic_mem_points (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
     (Points.points σ R.rounded (R.obs σ)).Factors R.basic.arrow := by
   rw [points_eq hD hR, factors_sigmaRounded_iff, memberFamily_basic]
   exact hR.classified
 
-/-- Theorem 19.9: the basic family `κ : B → PtΣ(D_r)`, an effective parametrization of the
+/-- Theorem 19.10: the basic family `κ : B → PtΣ(D_r)`, an effective parametrization of the
 basic points by `B`. -/
 def basicPoint (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) : R.B ⟶ ObservedPreorder.ptCat (R.effective hD).A :=
   OmegaCat.inducedLift R.rounded _ R.basic (basic_mem_points hD hR)
@@ -274,7 +274,7 @@ def basicPoint (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) : R.B ⟶ Obser
     basicPoint hD hR ≫ ObservedPreorder.ptIncl (R.effective hD).A = R.basic :=
   OmegaCat.inducedLift_inductionMap ..
 
-/-! ## Lemma 19.10 -/
+/-! ## Lemma 19.11 -/
 
 /-- Effective maps send effective points to effective points, at generalized elements. -/
 theorem _root_.EffectiveDomainTheory.ObservedPreorder.points_map {X Y : ObservedPreorder ρ σ}
@@ -283,7 +283,7 @@ theorem _root_.EffectiveDomainTheory.ObservedPreorder.points_map {X Y : Observed
   have h := holds_precomp (ObservedPreorder.points_map_factors f) (X.points.factorThru x hx)
   rwa [← Category.assoc, Subobject.factorThru_arrow] at h
 
-/-- **Lemma 19.10.** For a searchable presentation and a family `I` of rounded ideals in any
+/-- **Lemma 19.11.** For a searchable presentation and a family `I` of rounded ideals in any
 context, `I ∈ JΣ B` iff its membership `b ↦ I(b)` factors through `Σ`. -/
 theorem admitted_iff (hD : IsDominance ρ σ) (hR : R.IsSearchable σ)
     (I : Γ ⟶ R.rounded.carrier) :
@@ -305,7 +305,7 @@ theorem admitted_iff (hD : IsDominance ρ σ) (hR : R.IsSearchable σ)
   · intro h
     exact ObservedPreorder.points_map (R.inclEff hD hR).f h
 
-/-- Lemma 19.10, proof: every row `r(b)` is admitted. -/
+/-- Lemma 19.11, proof: every row `r(b)` is admitted. -/
 theorem r_admitted (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
     (Admitted.locus σ R.B).Factors R.r.arrow := by
   have h := (admitted_iff hD hR R.basic.arrow).mpr (by rw [memberFamily_basic]; exact hR.classified)
@@ -410,7 +410,7 @@ def pointsToFixed (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
       (Points.points σ R.rounded (R.obs σ)).arrow ≫ R.locus.arrow := by
   rw [pointsToFixed, Subobject.factorThru_arrow_assoc, Subobject.factorThru_arrow]
 
-/-- **Lemma 19.10.** The fixed subalgebra of `r♯ : JΣ B → JΣ B` is `PtΣ(D_r)`, as a subobject
+/-- **Lemma 19.11.** The fixed subalgebra of `r♯ : JΣ B → JΣ B` is `PtΣ(D_r)`, as a subobject
 of `Idl(B)`. -/
 theorem fixed_eq_points (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
     Subobject.mk ((fixedLocus hD hR).arrow ≫ (Admitted.locus σ R.B).arrow) =
@@ -459,7 +459,7 @@ def fixedCarrierIso (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :
       exact h)
     (fixedToPoints_pointsToFixed hD hR) (pointsToFixed_fixedToPoints hD hR)
 
-/-- **Lemma 19.10.** The fixed subalgebra of `r♯` on `JΣ B` and the `JΣ`-algebra `PtΣ(D_r)`
+/-- **Lemma 19.11.** The fixed subalgebra of `r♯` on `JΣ B` and the `JΣ`-algebra `PtΣ(D_r)`
 of Theorem 18.1 are isomorphic as `JΣ`-algebras, compatibly with their inclusions into
 `Idl(B)`: both structures compute the supremum, being left adjoint to the unit. -/
 def fixedAlgebraIso (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) :

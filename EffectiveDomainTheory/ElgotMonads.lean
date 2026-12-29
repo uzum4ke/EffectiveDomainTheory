@@ -6,7 +6,7 @@ import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 /-!
 # Complete Elgot monads and the coproduct trace (§34.4 and §34.5)
 
-The external categorical definitions used by Theorems 34.10 and 34.12.
+The external categorical definitions used by Theorems 34.11 and 34.13.
 
 * `CompleteElgotMonad T`: an operation `f ↦ f‡` from `X → T(Y + X)` to `X → T Y` satisfying the
   fixed-point law (34.5), naturality (34.6), the codiagonal law (34.7) and uniformity (34.8).

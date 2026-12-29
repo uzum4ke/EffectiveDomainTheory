@@ -730,7 +730,7 @@ abbrev idealPointsArrow : idealPoints X ⟶ (interpretAp p X).pres.rounded.carri
   (Points.points (sigmaTruth.{u, v} p) (interpretAp p X).pres.rounded
     ((interpretAp p X).pres.obs (sigmaTruth.{u, v} p))).arrow
 
-/-- **Theorem 19.9** for `X`: a rounded ideal is an effective point exactly when its membership
+/-- **Theorem 19.10** for `X`: a rounded ideal is an effective point exactly when its membership
 predicate is semidecidable. -/
 theorem factors_idealPoints_iff {T : RealizabilityObject.{u, max u v} p}
     (J : T ⟶ (interpretAp p X).pres.rounded.carrier) :

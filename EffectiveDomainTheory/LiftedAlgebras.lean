@@ -19,7 +19,7 @@ The distributive law `λ : JΣ LΣ ⇒ LΣ JΣ` of Theorem 23.1 lifts `LΣ` to t
   `χ_I(def)` and, under it, value the supremum of the values of the defined members of `I`
   (`Partial.algebraMonad_a_value`).
 * `Partial.comparisonIso`: under the semantic comparison `K` (Theorem 18.1, through
-  Theorem 14.5), the partiality isomorphism `PtΣ(D⊥) ≅ LΣ PtΣ D` of (22.1) is an isomorphism of
+  Theorem 13.5), the partiality isomorphism `PtΣ(D⊥) ≅ LΣ PtΣ D` of (22.1) is an isomorphism of
   `JΣ`-algebras `K(D⊥) ≅ L̃Σ(K D)`. The isomorphism of points is order-preserving in both
   directions (`Partial.lambdaOrderIso`), and on algebras an order isomorphism of carriers
   preserves the selected suprema (`IdealDoctrine.algebraIsoOfIso`). As in the manuscript, the
@@ -190,7 +190,7 @@ theorem algebraMonad_a_value (X : (Admitted.monad ρ σ).Algebra)
 /-! ## The semantic comparison -/
 
 /-- The semantic comparison `K : EDcpoΣ → AΣ` of Theorem 18.1, on observed dcpos through
-Theorem 14.5: `K D = (PtΣ D, sup)`. -/
+Theorem 13.5: `K D = (PtΣ D, sup)`. -/
 abbrev pointAlgebra : ObservedDcpo ρ σ ⥤ (Admitted.monad ρ σ).Algebra :=
   EffectiveDcpo.ofObservedDcpo ⋙ pointComparison hD
 

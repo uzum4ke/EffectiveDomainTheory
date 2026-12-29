@@ -5,7 +5,7 @@ import EffectiveDomainTheory.Signatures
 /-!
 # Observed directed-cover presentations as finitary models (§26.3)
 
-The order, cover endpoints, row membership and observation generators of Definition 17.1 form
+The order, cover endpoints, row membership and observation generators of Definition 16.1 form
 finitary presentation data. The observed directed-cover theory `ocTheory` has three sorts:
 generators `P`, cover indices `C` and observation generators `G`. Its one operation is the
 endpoint `ℓ : C → P`. Its three ordinary relations are the order `≤`, row membership
@@ -22,7 +22,7 @@ The rows become the family `I : C → Idl P`. The observation structure is the o
 closure of the generators (Section C.6). The closure consists of compatible predicates,
 because compatible predicates form an observation structure (`compatible_isObservation`).
 Neither the completed carrier nor its ideal object is a generating sort. They are formed
-internally by the completion of Lemma 17.2.
+internally by the completion of Lemma 16.2.
 
 Every observed presentation arises this way up to isomorphism in `Cov_Σ`
 (`ofPresentation`, `ofPresentationIso`). Isomorphic models give isomorphic presentations
@@ -30,8 +30,8 @@ Every observed presentation arises this way up to isomorphism in `Cov_Σ`
 
 *Empty covers.* A presentation without cover indices (`ObservedPresentation.IsEmptyCover`)
 completes to the free algebra `T̂(P, O_P)` (`emptyCoverIso`), so its completion is algebraic
-(Theorem 16.1, `isAlgebraic_of_isEmptyCover`). Conversely every algebraic effective dcpo is
-the completion of an empty-cover presentation (`exists_emptyCover`, Theorem 16.2).
+(Theorem 15.1, `isAlgebraic_of_isEmptyCover`). Conversely every algebraic effective dcpo is
+the completion of an empty-cover presentation (`exists_emptyCover`, Theorem 15.3).
 -/
 
 noncomputable section
@@ -62,7 +62,7 @@ theorem mem_constant_transfer {P : OmegaCat ρ} (p q : Γ ⟶ P.carrier) (t : Γ
   rw [Upper.mem_constant, Upper.mem_constant]
   exact id
 
-/-- The compatible predicates (17.1) of a cover presentation form an observation structure:
+/-- The compatible predicates (16.1) of a cover presentation form an observation structure:
 rows are inhabited (constants, `⊤`), directed (binary meets), and unions are tested on
 members. Hence the observation closure of compatible generators is compatible. -/
 theorem compatible_isObservation : IsObservationStructure σ X.base X.compatible where
@@ -280,7 +280,7 @@ def emptyCoverIso (h : X.IsEmptyCover) :
   hom_inv_id := emptyCover_hom_inv h
   inv_hom_id := emptyCover_inv_hom h
 
-/-- With no covers the completion is algebraic (Theorem 16.1). -/
+/-- With no covers the completion is algebraic (Theorem 15.1). -/
 theorem isAlgebraic_of_isEmptyCover (h : X.IsEmptyCover) :
     Ideal.IsAlgebraic (EffectiveDcpo.dcpo (covEquivEffective.functor.obj X)) :=
   (EffectiveDcpo.isAlgebraic_iff_free _).mpr ⟨_, ⟨(emptyCoverIso h).symm⟩⟩
@@ -315,7 +315,7 @@ def emptyCoverOf (K : ObservedPreorder ρ σ) {I : C} (hI : IsInitial I) :
 theorem emptyCoverOf_isEmptyCover (K : ObservedPreorder ρ σ) {I : C} (hI : IsInitial I) :
     (emptyCoverOf K hI).IsEmptyCover := ⟨hI⟩
 
-/-- **Every algebraic effective dcpo is presented without covers** (Theorems 16.1 and 16.2),
+/-- **Every algebraic effective dcpo is presented without covers** (Theorems 15.1 and 15.3),
 given an initial object. -/
 theorem exists_emptyCover {I : C} (hI : IsInitial I) (D : EffectiveDcpo ρ σ)
     (hD : Ideal.IsAlgebraic (EffectiveDcpo.dcpo D)) :
@@ -903,7 +903,7 @@ abbrev coverPresentation : CoverPresentation ρ where
 /-- The generating observations `{U(g, -) | g ∈ G}`. -/
 def generators : Subobject (Upper.obj (base M)).carrier := imageSubobject (generator M)
 
-/-- Cover compatibility makes every generator compatible (17.1). -/
+/-- Cover compatibility makes every generator compatible (16.1). -/
 theorem generators_le_compatible : generators M ≤ (coverPresentation M).compatible := by
   refine le_iff_holds.mpr fun T U hU => ?_
   rw [generators, factors_imageSubobject] at hU

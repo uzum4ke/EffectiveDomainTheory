@@ -18,7 +18,7 @@ Let `LΣ` be a `Σ`-partial map classifier. Every numeral is an effective point 
   (`FunctionObject.admissible_graph_defined`, `FunctionObject.admissible_partialFamily`).
   Membership of a finite graph in the ideal of finite subgraphs of `φ` (`FunctionObject.ofPartial`)
   is a finite conjunction of such predicates (`FunctionObject.mem_ofPartial`). The ideal is
-  therefore `Σ`-classified, hence an effective point by Theorem 19.9
+  therefore `Σ`-classified, hence an effective point by Theorem 19.10
   (`FunctionObject.ofPartial_points`).
 * **(30.2)** `PtΣ(F) ≅ (LΣ N)^N` (`FunctionObject.pointsIso`): `I ↦ (n ↦ U_sem(I, n))`
   (`FunctionObject.pointsHom_value`), with inverse sending `φ` to the finite subgraphs of its graph

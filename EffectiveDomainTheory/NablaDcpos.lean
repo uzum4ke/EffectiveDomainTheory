@@ -4,9 +4,9 @@ import EffectiveDomainTheory.IntrinsicModels
 import EffectiveTopos.Topos.GlobalSections
 
 /-!
-# A noncontinuous effective dcpo in `Eff` (Example 16.6)
+# A noncontinuous effective dcpo in `Eff` (Example 15.6)
 
-*Example 16.6.* "The distinction between general and continuous observed domains occurs in `Eff`
+*Example 15.6.* "The distinction between general and continuous observed domains occurs in `Eff`
 itself. Use its double-negation sheaf reflection `a : Eff → Set` and fully faithful inclusion
 `∇ : Set → Eff`. Let `D₀` be the ordered set with bottom `0`, top `1`, and two increasing chains
 `c_i(n)`, `i ∈ 2`, `n ∈ ℕ`, with supremum `1`; elements on different chains have meet `0`. Form
@@ -341,19 +341,19 @@ theorem setWayBelow_of_wayBelow {q x : D}
 
 end Ideals
 
-/-! ## Example 16.6: `∇D₀` -/
+/-! ## Example 15.6: `∇D₀` -/
 
 section TwoChain
 
 open SetModel.TwoChain
 
 variable (p) in
-/-- **Example 16.6**: `D = ∇D₀`, the two chains with common bottom and top, as an internal dcpo of
+/-- **Example 15.6**: `D = ∇D₀`, the two chains with common bottom and top, as an internal dcpo of
 the realizability topos. -/
 def nablaTwoChain : Ideal.Algebra (truthRepresentation.{0, v} (p := p)) :=
   dcpo (p := p) SetModel.TwoChain.directedSup.{v}
 
-/-- **Example 16.6**: for each `i`, the ideal of the chain `c_i(n)` (with `0`) has supremum
+/-- **Example 15.6**: for each `i`, the ideal of the chain `c_i(n)` (with `0`) has supremum
 `1`. -/
 theorem side_sup (b : Bool) :
     idealOf (p := p) (side b) (side_isSetIdeal b) ≫ (nablaTwoChain p).a.arrow = pt p top := by
@@ -377,7 +377,7 @@ theorem wayBelow_bot_top (T : RealizabilityObject.{0, v} p) :
     rw [value_cst]
     exact bot_le _) hz
 
-/-- **Example 16.6**: `⇓1 = {0}`, in every context. -/
+/-- **Example 15.6**: `⇓1 = {0}`, in every context. -/
 theorem wayBelow_top_iff (b : T ⟶ nabla p SetModel.TwoChain.{v}) :
     (Ideal.wayBelow (nablaTwoChain p)).Holds b (cst T top) ↔ b = cst T bot := by
   constructor
@@ -394,7 +394,7 @@ theorem wayBelow_top_iff (b : T ⟶ nabla p SetModel.TwoChain.{v}) :
   · rintro rfl
     exact wayBelow_bot_top T
 
-/-- **Example 16.6**: `⇓1 = {0}` has supremum `0 ≠ 1`, so `D = ∇D₀` is not continuous. -/
+/-- **Example 15.6**: `⇓1 = {0}` has supremum `0 ≠ 1`, so `D = ∇D₀` is not continuous. -/
 theorem not_isContinuous : ¬ Ideal.IsContinuous (nablaTwoChain.{v} p) := by
   intro hc
   have hr : (Ideal.approximation _ hc.ideal).arrow ≫ (nablaTwoChain p).a.arrow = 𝟙 _ := by
@@ -425,7 +425,7 @@ theorem not_isContinuous : ¬ Ideal.IsContinuous (nablaTwoChain.{v} p) := by
 
 variable (σ : Subobject (truthValues.{0, v} p))
 
-/-- **Example 16.6**: `D = ∇D₀` with the `Σ`-constant observation structure, an effective
+/-- **Example 15.6**: `D = ∇D₀` with the `Σ`-constant observation structure, an effective
 dcpo. -/
 abbrev nablaObserved (hD : IsDominance (truthRepresentation.{0, v} (p := p)) σ) :
     ObservedDcpo (truthRepresentation.{0, v} (p := p)) σ :=

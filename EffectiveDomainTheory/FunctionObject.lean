@@ -2,7 +2,7 @@ import EffectiveDomainTheory.FiniteGraphs
 import EffectiveDomainTheory.FiniteInformation
 
 /-!
-# The typed function object (§30, Proposition 30.1 and formula (30.3))
+# The typed function object (§30, Proposition 30.3 and formula (30.3))
 
 Let `N` be a natural numbers object (`NumeralObject`) and `G` the object of finite partial graphs
 from `N` to `N` (`FiniteGraph.obj`), a positive basis when `N` is overt
@@ -14,7 +14,7 @@ from `N` to `N` (`FiniteGraph.obj`), a positive basis when `N` is overt
 * **The graph of an ideal.** `R_I(n, m) ⇔ ∃g ∈ I. (n, m) ∈ g` (`FunctionObject.graph`,
   `FunctionObject.mem_graph`). Directedness of `I` makes `R_I` functional
   (`FunctionObject.graph_functional`): two witnesses lie in a common graph of `I`.
-* **Proposition 30.1, first part.** `I ↦ R_I` is an isomorphism of Ω-categories from the
+* **Proposition 30.3, first part.** `I ↦ R_I` is an isomorphism of Ω-categories from the
   underlying dcpo of `F` onto the Ω-partial maps `N ⇀ N` ordered by graph inclusion
   (`FunctionObject.partialMaps`, `FunctionObject.graphIso`). Its inverse sends a partial graph `R`
   to its finite subgraphs (`FunctionObject.subgraphs`, `FunctionObject.mem_subgraphs`): these
@@ -279,7 +279,7 @@ abbrev observed (hD : IsDominance ρ σ) : ObservedDcpo ρ σ where
   isObservation := (pres ρ 𝒩).obs_isObservation hD
   scott _ U hU := (((pres ρ 𝒩).factors_obs_iff U).mp hU).1
 
-/-- `F` is the observed rounded completion of `(G, y_G)` (Lemma 19.7). -/
+/-- `F` is the observed rounded completion of `(G, y_G)` (Lemma 19.8). -/
 theorem observed_eq (hD : IsDominance ρ σ) : observed σ 𝒩 hD = (pres ρ 𝒩).observed hD := rfl
 
 theorem pres_locus : (pres ρ 𝒩).locus = ⊤ :=
@@ -348,7 +348,7 @@ theorem graph_functional (I : T ⟶ carrier ρ 𝒩) : IsFunctional ρ 𝒩 (I �
     (by simpa only [Category.id_comp] using hqc) (by simp only [Category.assoc, hpq])
   simpa only [Category.assoc] using k
 
-/-! ### Proposition 30.1: partial maps -/
+/-! ### Proposition 30.3: partial maps -/
 
 variable (ρ) in
 /-- **The Ω-partial maps `N ⇀ N`**, as functional relations ordered by graph inclusion. -/
@@ -471,7 +471,7 @@ def graphArrow : carrier ρ 𝒩 ⟶ (partialMaps ρ 𝒩).carrier :=
   Subobject.factorThru_arrow _ _ _
 
 variable (ρ) in
-/-- **Proposition 30.1**: the underlying dcpo of `F` is isomorphic to the Ω-partial maps
+/-- **Proposition 30.3**: the underlying dcpo of `F` is isomorphic to the Ω-partial maps
 `N ⇀ N` ordered by graph inclusion, by `I ↦ R_I`, with inverse `R ↦ {g | g ⊆ R}`. -/
 def graphIso : (pres ρ 𝒩).rounded ≅ partialMaps ρ 𝒩 where
   hom := OmegaFunctor.ofArrow (graphArrow 𝒩) fun T I J hIJ =>

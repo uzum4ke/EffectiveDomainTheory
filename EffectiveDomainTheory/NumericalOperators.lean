@@ -14,10 +14,10 @@ extends uniquely to an effective Scott-continuous operation on the dcpo of all p
   by Corollary 36.4 (`IntrinsicTheory.extension`); `restrictEquiv_subsets` for `W`.
 * Theorem 44.2, proof: "The extensional map `qt` descends through the kernel pair of `q` to
   `f : PC → PC`; conversely a map of effective points lifts through the modest program-name cover
-  by Lemma 4.2": `exists_unique_descent_index`, and conversely `exists_index_lift`, a lift to a
+  by Lemma 4.6": `exists_unique_descent_index`, and conversely `exists_index_lift`, a lift to a
   total `t : N → N` which is extensional (`ext_of_index_lift`), for every cover with a given
   kernel pair (`programCover`, and `subsetsCover` for Corollary 44.3). The lift here uses
-  projectivity of the program cover, not the choice-free lift of Lemma 4.2.
+  projectivity of the program cover, not the choice-free lift of Lemma 4.6.
 * `myhillShepherdson`: **Theorem 44.2**, the unique effective Scott-continuous extension of the
   operation induced by `t`; `myhillShepherdson_subsets`: **Corollary 44.3**.
 

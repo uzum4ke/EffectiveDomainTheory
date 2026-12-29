@@ -36,7 +36,7 @@ apply to the axioms.
   `ctxCover_eq_iff`, `exists_ctxDesc` (descent of extensional name maps), `nameCtx`,
   `nameCtx_cons` (context extension is §25.2's `NameContext.extend`), `ctxVar`, `nameTuple`.
 * Objects: `ExtData`, `ExtModel`; the internalization `ExtData.toStructure` (operations by
-  descent, ordinary relations by regular images, positive relations by Theorem 4.7,
+  descent, ordinary relations by regular images, positive relations by Theorem 4.14,
   `ExtData.pos_semidecidable`, search by Proposition 25.6, `ExtData.overt`), with the selected
   proof covers `ExtData.relCover` (Proposition 25.1, `imageSubobject_eq_of_transport`),
   `ExtData.translate`, `ExtData.interp_translate` and `ExtModel.toModel` (validity by
@@ -450,7 +450,7 @@ theorem pullback_pos (R : T.PosRel) :
   rw [pos, ctxCover_eq, pullback_exists_comp_iso,
     pullback_exists_streamClassifier_of_invariant _ _ (D.pos_saturated R)]
 
-/-- **Theorem 4.7**: a positive relation given by a saturated stream is `Σ`-classified. -/
+/-- **Theorem 4.14**: a positive relation given by a saturated stream is `Σ`-classified. -/
 theorem pos_semidecidable (R : T.PosRel) : Semidecidable p (D.pos R) :=
   semidecidable_of_cover (ctxCover p D.per _) _ (by
     rw [pullback_pos]
@@ -744,7 +744,7 @@ instance internalize_faithful : (internalize p T).Faithful where
 
 /-- Fullness: an internal homomorphism lifts on the carrier covers. Operation preservation is
 equality after interpretation, ordinary relation preservation splits the pulled-back target
-proof cover (Corollary 25.4), and positive preservation is support inclusion (Lemma 4.6). -/
+proof cover (Corollary 25.4), and positive preservation is support inclusion (Lemma 4.12). -/
 theorem exists_arrow_of_names {M N : ExtModel.{u, v} p T}
     (h : Structure.Hom M.toModel.toStructure N.toModel.toStructure)
     (name : ∀ s, perCover.{u, v} (p := p) (M.per s) ⟶ perCover (N.per s))
@@ -953,7 +953,7 @@ def extModelIso : (extModel per K e).toModel ≅ K :=
   modelIsoOfEq (extData_toStructure per K e) ≪≫ K.transportIso e
 
 /-- Every internal model on modest carriers is the internalization of a split external model:
-select PER covers of the carriers (Proposition 4.3). -/
+select PER covers of the carriers (Proposition 4.8). -/
 theorem exists_extModel (K : InternalModel.{u, v} p T) (hK : ∀ s, IsModestObject (K.carrier s)) :
     ∃ M : ExtModel.{u, v} p T, Nonempty (M.toModel ≅ K) := by
   choose X hX e using hK

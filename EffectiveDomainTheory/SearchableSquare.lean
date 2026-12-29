@@ -10,7 +10,7 @@ algebras it gives the restriction of its extension (`splitMap`). This is defined
 semantic completion. It is the functor `kleisliSplitting`.
 
 *The comparison.* Proposition 20.2 identifies `splitMap m` with `PtΣ(D_m)` through the
-identification `A_r ≅ PtΣ D_r` of Lemma 19.10 (`splitMap_comm`). Hence `kleisliSplitting` is a
+identification `A_r ≅ PtΣ D_r` of Lemma 19.11 (`splitMap_comm`). Hence `kleisliSplitting` is a
 functor, and the square
 
   `kleisliSplitting ≅ D_(-) ⋙ PtΣ`
@@ -85,7 +85,7 @@ theorem splitMap_eq_fixedEquiv {P Q : SearchablePresentation hD} (m : P ⟶ Q) :
   rw [h]
   rfl
 
-/-- **Proposition 20.2**, through Lemma 19.10: the algebra map of a matrix `m` is `PtΣ(D_m)`. -/
+/-- **Proposition 20.2**, through Lemma 19.11: the algebra map of a matrix `m` is `PtΣ(D_m)`. -/
 theorem splitMap_comm {P Q : SearchablePresentation hD} (m : P ⟶ Q) :
     splitMap hD m ≫ (fixedAlgebraIso hD Q.searchable).hom =
       (fixedAlgebraIso hD P.searchable).hom ≫
@@ -117,7 +117,7 @@ def kleisliSplitting : SearchablePresentation hD ⥤ (Admitted.monad ρ σ).Alge
     (kleisliSplitting hD).map m = splitMap hD m := rfl
 
 /-- **Theorem 29.1**, commutativity: Kleisli splitting is `PtΣ ∘ D_(-)` up to the canonical
-comparison `A_r ≅ PtΣ D_r` of Lemma 19.10. -/
+comparison `A_r ≅ PtΣ D_r` of Lemma 19.11. -/
 def splittingComparison : kleisliSplitting hD ≅ toEffective hD ⋙ pointComparison hD :=
   NatIso.ofComponents (fun P => fixedAlgebraIso hD P.searchable) fun m => splitMap_comm hD m
 

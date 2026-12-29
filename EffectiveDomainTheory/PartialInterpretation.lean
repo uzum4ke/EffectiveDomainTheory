@@ -3,7 +3,7 @@ import EffectiveDomainTheory.LiftedStrengthLaws
 import EffectiveDomainTheory.PresentationEnhancement
 
 /-!
-# Interpretation on partial values (Construction 40.5, Proposition 40.6)
+# Interpretation on partial values (Construction 40.4, Proposition 40.5)
 
 > For each primitive `o : ∏_{k=1}^n X_{s_k} → L X_t`, put
 > `o♯ : ∏ L X_{s_k} --seq--> L(∏ X_{s_k}) --L(o)--> L² X_t --μ^L--> L X_t`.
@@ -25,7 +25,7 @@ finite products, and the trees are those of a `TermAlgebra`.
 * `PartialSemantics`: the semantic sorts `X_s`, the primitives `o_r` and the partial values of the
   literals. `PartialSemantics.ofTotal`: total literals enter through `η^L`.
 * `interp`: `α_X`, with its clauses `var_interp`, `lit_interp`, `node_interp`.
-* **Proposition 40.6.** `var_interp` and `join_interp` are the algebra equations (40.2).
+* **Proposition 40.5.** `var_interp` and `join_interp` are the algebra equations (40.2).
   `eval v = α_X ∘ Syn(v)`; `eval_bind` is the substitution equation (40.3). `eval_bind_extent`
   spells out that it is an equality of extents and of values on them. The proofs are the
   manuscript's: the clauses, then uniqueness of tree recursion.
@@ -172,7 +172,7 @@ open Descriptions
 
 variable {I : Type} {R : Type w₃} (G : TreeSignature I R) (Lit : I → C)
 
-/-- The semantic data of Construction 40.5: sorts, primitives into partial values, and the
+/-- The semantic data of Construction 40.4: sorts, primitives into partial values, and the
 supplied partial values of the literals. -/
 structure PartialSemantics where
   /-- The semantic sorts. -/
@@ -195,13 +195,13 @@ variable {D L} (𝒳 : PartialSemantics L G Lit) (T : TermAlgebra G Lit)
 variable {V W : G.Srt → C}
 
 variable (D) in
-/-- The clauses of Construction 40.5: a variable returns its partial value, a literal its
+/-- The clauses of Construction 40.4: a variable returns its partial value, a literal its
 supplied interpretation, and a constructor applies `o♯` to the results of its children. -/
 def algebra : TreeAlgebra G Lit (lifted L 𝒳.X) (lifted L 𝒳.X) :=
   ⟨fun _ => 𝟙 _, 𝒳.lit, fun r => sharp D L 𝒳.X (𝒳.op r)⟩
 
 variable (D) in
-/-- **The interpretation `α_X : Syn(LX) → LX`** of Construction 40.5. -/
+/-- **The interpretation `α_X : Syn(LX) → LX`** of Construction 40.4. -/
 def interp (s : G.Srt) : T.obj (lifted L 𝒳.X) s ⟶ (L (𝒳.X s)).obj :=
   T.fold (𝒳.algebra D) s
 

@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.OracleAlgebra
 
 /-!
-# Primitive recursion relative to an oracle (§41)
+# Primitive recursion relative to an oracle (§3.1)
 
-§41 asserts that program codes, configurations, one-step execution and bounded simulation are
+Construction 3.6 asserts that program codes, configurations, one-step execution and bounded simulation are
 primitive recursive. The earlier manuscript, *Synthetic Algorithmic Information and Randomness*,
 relativizes this to an oracle `Z` in its §7.8; the standalone manuscript has no counterpart.
 `PrimrecIn Z` is the least class of total functions `ℕ → ℕ` containing zero, the successor, the

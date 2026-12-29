@@ -15,12 +15,12 @@ import EffectiveDomainTheory.RecursionWitnesses
   is projective. First-hit search gives the section.
 * `Relative.exists_adequate`: a `Σ`-partial operation has a partial implementation on names, with
   the exact domain, along every cover of its output object.
-* `Relative.denotationEquivalence`: **Theorem 38.18**. `Relative.semanticEquivalence`:
-  **Theorem 38.18**, for every full subcategory of effective dcpos.
+* `Relative.denotationEquivalence`: **Theorem 38.21**. `Relative.semanticEquivalence`:
+  **Theorem 38.21**, for every full subcategory of effective dcpos.
 * `Relative.exists_dagger_implementation`: **equation (38.3)**.
 * `Relative.exists_implementedPresentation`: every semantic model of a computational signature has
-  an implemented presentation on any projective covers of its sorts (Definition 38.17,
-  Theorem 38.18). `ImplementedPresentation.total_agree` and `partial_agree` compare two choices on
+  an implemented presentation on any projective covers of its sorts (Definition 38.20,
+  Theorem 38.21). `ImplementedPresentation.total_agree` and `partial_agree` compare two choices on
   common refinements.
 -/
 
@@ -61,7 +61,7 @@ namespace ImplementedPresentation
 
 variable {S : ComputationalSignature} {M : SemanticModel L S}
 
-/-- **Theorem 38.18**, independence of the choices for total operations. On common refinements of
+/-- **Theorem 38.21**, independence of the choices for total operations. On common refinements of
 two systems of covers, two implementations of a total operation have the same denotation. -/
 theorem total_agree (I J : ImplementedPresentation hD L M) {R : S.Sorts → C}
     (a : ∀ s, R s ⟶ I.names s) (b : ∀ s, R s ⟶ J.names s)
@@ -71,7 +71,7 @@ theorem total_agree (I J : ImplementedPresentation hD L M) {R : S.Sorts → C}
     ← Category.assoc, ← ctxMap_comp, ← ctxMap_comp]
   simp only [h]
 
-/-- **Theorem 38.18**, independence of the choices for partial operations: the two partial maps of
+/-- **Theorem 38.21**, independence of the choices for partial operations: the two partial maps of
 names have the same domain and denote the same values. -/
 theorem partial_agree (I J : ImplementedPresentation hD L M) {R : S.Sorts → C}
     (a : ∀ s, R s ⟶ I.names s) (b : ∀ s, R s ⟶ J.names s)
@@ -239,9 +239,9 @@ theorem exists_adequate {N X D Y : RealizabilityObject.{u, max u v} p}
     exact ⟨w ≫ d, ((L D).value_iff ((L D).name_pullback S.arrow d hS') _ _).mpr ⟨w, hw, rfl⟩,
       by rw [Category.assoc, hd]⟩
 
-/-! ## Theorem 38.18 -/
+/-! ## Theorem 38.21 -/
 
-/-- **Theorem 38.18** (Conservativity and enhancement by projective name presentations). In
+/-- **Theorem 38.21** (Conservativity and enhancement by projective name presentations). In
 `RT(B, A)`, presented domains over searchable domains with projective name covers, with
 implementations of equal denotation identified, form a category equivalent to the category of
 searchable domains. The
@@ -252,7 +252,7 @@ instance denotationEquivalence (M : ObjectProperty (RealizabilityObject.{u, max 
       (rosoliniDominance.{u, v} (p := p)) M)).IsEquivalence :=
   PresOver.isEquivalence_denFunctor enoughRegularProjectives
 
-/-- **Theorem 38.18** (Presentation enhancement for arbitrary effective domains). For every full
+/-- **Theorem 38.21** (Presentation enhancement for arbitrary effective domains). For every full
 subcategory of effective dcpos, projective presentations with retained semantic arrows, identified
 when these agree, are equivalent to the subcategory. -/
 instance semanticEquivalence (𝒟 : ObjectProperty
@@ -262,7 +262,7 @@ instance semanticEquivalence (𝒟 : ObjectProperty
         RealizabilityObject.{u, max u v} p))).IsEquivalence :=
   PresOver.isEquivalence_semFunctor enoughRegularProjectives
 
-/-- **Theorem 38.18**, last clause. On searchable objects equality of point denotations already
+/-- **Theorem 38.21**, last clause. On searchable objects equality of point denotations already
 detects equality of the retained semantic components. -/
 theorem denotation_iff_semantic (M : ObjectProperty (RealizabilityObject.{u, max u v} p))
     {P Q : PresOver.Proj (SearchablePresentation.searchPoints
@@ -270,7 +270,7 @@ theorem denotation_iff_semantic (M : ObjectProperty (RealizabilityObject.{u, max
     PresOver.denRel _ φ ψ ↔ PresOver.semRel _ φ ψ :=
   PresOver.denRel_iff_semRel φ ψ
 
-/-- **Theorem 38.18**, operations. Every arrow of `RT(B, A)` has an implementation between
+/-- **Theorem 38.21**, operations. Every arrow of `RT(B, A)` has an implementation between
 projective covers of its actual input and output objects, and any two have the same denotation. -/
 theorem exists_total_implementation {N X D Y : RealizabilityObject.{u, max u v} p}
     (hN : RegularProjective N) (q : N ⟶ X) (r : D ⟶ Y) [IsRegularEpi r] (f : X ⟶ Y) :
@@ -287,7 +287,7 @@ theorem exists_dagger_implementation
       qX ≫ ObservedDcpo.pointsFunctor.map (ObservedDcpo.dagger modelNumerals_overt F hb) :=
   exists_total_implementation hN qX qD _
 
-/-- **Definition 38.17, Theorem 38.18** and **Theorem 39.1 (2)**. Every semantic model of a
+/-- **Definition 38.20, Theorem 38.21** and **Theorem 39.1 (2)**. Every semantic model of a
 computational signature has an implemented presentation on any given projective covers of its
 sorts. -/
 theorem exists_implementedPresentation {S : ComputationalSignature} (M : SemanticModel L S)

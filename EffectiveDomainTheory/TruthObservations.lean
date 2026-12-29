@@ -5,7 +5,7 @@ import EffectiveDomainTheory.PointsObservations
 # The observation structure is genuine input (Example 31.1)
 
 *Example 31.1.* "The same underlying dcpo `Ω` carries different observation structures, and the
-naturality square of Proposition 15.2 is not generally cartesian."
+naturality square of Proposition 14.2 is not generally cartesian."
 
 (i) "On `Ω` take only the constant predicates with values in `Σ`. Finite meets and overt unions
 remain constant, with values given by the corresponding operations in `Σ`, so this already is an
@@ -94,7 +94,7 @@ theorem truthConstant_points_ne (hD : IsDominance ρ σ) (hσ : σ ≠ ⊤) :
   exact fun h => hσ h.symm
 
 /-- **Example 31.1(ii)**: if `Σ ↪ Ω` is not invertible, the naturality square
-`PtΣ(S) → PtΣ(1)` over `S → 1` of Proposition 15.2 is not a pullback. The effective points of
+`PtΣ(S) → PtΣ(1)` over `S → 1` of Proposition 14.2 is not a pullback. The effective points of
 `1` are all of `1`, so a pullback would make `Σ = PtΣ(S) ↪ Ω` invertible. -/
 theorem not_isPullback_sierpinski (hD : IsDominance ρ σ) (hσ : ¬ IsIso σ.arrow) :
     ¬ IsPullback (pointsFunctor.map (toTerminal (sierpinski ρ σ))) (pts (sierpinski ρ σ)).arrow

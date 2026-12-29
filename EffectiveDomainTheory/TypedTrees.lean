@@ -2,7 +2,7 @@ import EffectiveDomainTheory.FiniteTrees
 import EffectiveDomainTheory.Signatures
 
 /-!
-# Well-typed trees, interpretation and quotation (Proposition 40.4)
+# Well-typed trees, interpretation and quotation (Proposition 40.3)
 
 For a many-sorted signature the raw tree carrier precedes well-formedness. `TreeSignature I R` has
 sorts, literal families `i : I` with their sorts, and a presented family `R` of formation rules with

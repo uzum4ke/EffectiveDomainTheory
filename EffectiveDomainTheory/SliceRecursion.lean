@@ -3,9 +3,9 @@ import EffectiveDomainTheory.SliceIndexedExtension
 import EffectiveDomainTheory.SliceNumerals
 
 /-!
-# Recursion commutes with substitution in the ambient topos (§34.1, Theorem 34.3)
+# Recursion commutes with substitution in the ambient topos (§34.1, Theorem 34.4)
 
-Theorem 34.3 ends: "these constructions commute with substitution in the ambient topos". For
+Theorem 34.4 ends: "these constructions commute with substitution in the ambient topos". For
 `u : T ⟶ S` let `u* : EDcpoΣ(E/S) → EDcpoΣ(E/T)` be the reindexing of Proposition 33.3.
 
 * `u*` preserves finite products of effective dcpos (`prodObsIso`, `terminalObsIso`), and
@@ -374,7 +374,7 @@ theorem isLeastSolution_reindex {F : ObservedDcpo.prod X D ⟶ D} {g : X ⟶ D}
     rw [e]
     exact hg.least (toS x) (toS d) h'
 
-/-- **Theorem 34.3, substitution in the ambient topos**: `u*(F†) = (u* F)†`, for any overt
+/-- **Theorem 34.4, substitution in the ambient topos**: `u*(F†) = (u* F)†`, for any overt
 natural numbers objects of the two slices. -/
 theorem observedMap_dagger {𝒩 : NumeralObject (Over S)} {𝒩' : NumeralObject (Over T)}
     (hN : Overt (rho ρ S) (sigma σ S) 𝒩.N) (hN' : Overt (rho ρ T) (sigma σ T) 𝒩'.N)

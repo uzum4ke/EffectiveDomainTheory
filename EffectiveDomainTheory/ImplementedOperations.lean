@@ -15,7 +15,7 @@ equal domains for the partial operations.
 * `evalAt_compAt`, `runAt_kcompAt`: composition of programs.
 * `evalAt_lfpAt`, `lfpAt_least`, `evalAt_daggerAt`: the least-solution operators.
 * `iter_denotes`, `feedback_denotes`: the codes of iteration and feedback denote the algebra maps of
-  Theorems 34.10 and 34.12, so the statements of `PresentedIteration` apply to them.
+  Theorems 34.11 and 34.13, so the statements of `PresentedIteration` apply to them.
 * `observe_value`: a positive observation is defined exactly at the true values.
 -/
 
@@ -325,7 +325,7 @@ def iterCode (a b : CompSort ι κ) :
     names I (.fn a (.lift (.sum b a))) ⟶ names I (.fn a (.lift b)) :=
   args₁ (X := I.names) (𝟙 (names I (.fn a (.lift (.sum b a))))) ≫ I.total (.iter a b)
 
-/-- **The code of iteration denotes the iteration map of Theorem 34.10.** -/
+/-- **The code of iteration denotes the iteration map of Theorem 34.11.** -/
 theorem iter_denotes (a b : CompSort ι κ) :
     Denotes (cover I (.fn a (.lift (.sum b a)))) (cover I (.fn a (.lift b))) (iterCode I a b)
       (AlgebraIteration.iterationMap L hD (algebra M L hD a) (algebra M L hD b) hb hN).f.arrow := by
@@ -340,7 +340,7 @@ def feedbackCode (a b c : CompSort ι κ) :
   args₁ (X := I.names) (𝟙 (names I (.fn (.sum a c) (.lift (.sum b c))))) ≫
     I.total (.feedback a b c)
 
-/-- **The code of feedback denotes the trace map of Theorem 34.12.** -/
+/-- **The code of feedback denotes the trace map of Theorem 34.13.** -/
 theorem feedback_denotes (a b c : CompSort ι κ) :
     Denotes (cover I (.fn (.sum a c) (.lift (.sum b c)))) (cover I (.fn a (.lift b)))
       (feedbackCode I a b c) (AlgebraTrace.traceMorphism L hD hb hN (algebra M L hD a)

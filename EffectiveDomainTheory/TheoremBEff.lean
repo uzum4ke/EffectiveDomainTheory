@@ -14,7 +14,7 @@ theorem in `Eff`, sentence by sentence, and proves it from those bundles and fro
 
 `Eff` is `RT(K₁, K₁)`, with the `Σ` of `NativeComparison.sigmaTruth_native` and the dominance
 `Relative.rosoliniDominance` (see `TheoremAEff`). The bases of sentence 4 are the modest objects
-`Relative.modest`, which contain `1` and are closed under binary products (Lemma 4.4); the
+`Relative.modest`, which contain `1` and are closed under binary products (Lemma 4.9); the
 searchable presentations have overt bases by definition (`ApproximationPresentation.IsSearchable`).
 
 * `TheoremBEff` has one field for each sentence of Theorem B, and a field `sigma_eq` naming the
@@ -54,7 +54,7 @@ structure TheoremBEff : Prop where
   /-- The `Σ` of `RT(K₁, K₁)` is the `Σ` of `Eff`, the semidecidable truth values. -/
   sigma_eq : σₑ = semidecidableTruth.{v}
   /-- **Sentence 1.** "Observed directed-cover presentations characterize effective dcpos and
-  their maps in `Eff`." The equivalence `Cov_Σ ≃ EDcpo_Σ` is locally ordered (Theorem 17.4). Its
+  their maps in `Eff`." The equivalence `Cov_Σ ≃ EDcpo_Σ` is locally ordered (Theorem 16.4). Its
   tracked form: tracked observed directed-cover presentations and tracked arrows present all
   effective dcpos and their maps, empty-cover ones the algebraic effective dcpos, compatibly with
   substitution in parameters (Theorem 26.5). -/
@@ -71,7 +71,7 @@ structure TheoremBEff : Prop where
       Relative.trackedFamilyEquiv X Y Δ (s ≫ φ) = s ≫ Relative.trackedFamilyEquiv X Y Γ φ)
   /-- **Sentence 2.** "Free observed completions present the algebraic objects and their retracts
   present the continuous ones." The locally ordered equivalences `Kl(T̂) ≃ AlgED_Σ` and
-  `Kar Kl(T̂) ≃ Cont_Σ` (Theorems 16.2 and 16.7). -/
+  `Kar Kl(T̂) ≃ Cont_Σ` (Theorems 15.3 and 15.8). -/
   completions :
     (∀ {X Y : ObservedKleisli ρₑ σₑ} (f g : X ⟶ Y),
       (algebraicEquiv (ρ := ρₑ) (σ := σₑ)).functor.map f ≤ algebraicEquiv.functor.map g ↔
@@ -84,7 +84,7 @@ structure TheoremBEff : Prop where
   isomorphism of internal Ω-categories (Theorem 18.1); the induced monad is `JΣ`
   (`pointMonadIso`); `CΣ ≃ Spl(AΣ)` (Theorem 18.2, `canonicalEquiv`); and the comparison
   `Kar Kl(JΣ) → Spl(AΣ)` is an equivalence preserving and reflecting the order
-  (Proposition 12.2). -/
+  (Proposition 11.2). -/
   points :
     (∀ (P : OmegaCat ρₑ) (D : EffectiveDcpo ρₑ σₑ),
       (effectivePointAdj hDₑ).homEquiv P D = (effectivePointHomIso hDₑ P D).toEquiv) ∧
@@ -104,7 +104,7 @@ structure TheoremBEff : Prop where
   * The searchable comparison on modest bases: Kleisli splitting is completion followed by the
     point comparison; the edges of the square are equivalences and the square commutes; arrows
     are the trace homomorphisms of the positive observations and points the `Σ`-characters
-    (Theorems 19.2, 19.9, 20.1, 21.2).
+    (Theorems 19.3, 19.10, 20.1, 21.2).
   * Tracked searchable modest presentations and tracked rounded relations present
     `Search_Σ,mod` and `A_Σ,sp`, compatibly with the square (Corollary 26.6, Theorem 29.1). An
     algebra whose compact part has an overt modest positive basis is a tracked Kleisli splitting

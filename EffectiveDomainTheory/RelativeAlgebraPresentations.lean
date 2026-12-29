@@ -6,7 +6,7 @@ import EffectiveDomainTheory.EffectiveDcpos
 
 `RelativePresentations` proves Proposition 26.7 for arbitrary objects and maps of `RT(B, A)`.
 This module states its instance for the algebra structure of an effective dcpo, following the
-spelled-out form of §26.7. An effective dcpo is a `T̂`-algebra (Definition 14.4): an observed
+spelled-out form of §26.7. An effective dcpo is a `T̂`-algebra (Definition 13.4): an observed
 preorder `X = (D, O_D)` with a supremum map `a : Idl D → D`.
 
 * `AlgebraCovers X`: exact-completion presentations of the carrier `D`, the actual ideal
@@ -15,13 +15,13 @@ preorder `X = (D, O_D)` with a supremum map `a : Idl D → D`.
 * `IsEffective X a`: the unit and multiplication laws of a `T̂`-algebra and preservation of the
   observations. `ofEffective` is the resulting effective dcpo and `isEffective_of` recovers the
   condition from any effective dcpo. `isEffective_iff` restates it on the underlying maps; there,
-  given the unit law, preservation of the observations is the observation equation (14.3)
-  `U ∘ sup = U†` on `O_D` (Theorem 14.5).
+  given the unit law, preservation of the observations is the observation equation (13.3)
+  `U ∘ sup = U†` on `O_D` (Theorem 13.5).
 * `StructureLifts`: tracked lifts `ŷ`, `â`, `μ̂`, `T̂a` of the unit, the supremum, the
-  multiplication and the lower image of the supremum, and lifts of the two sides of (14.3).
+  multiplication and the lower image of the supremum, and lifts of the two sides of (13.3).
 * `isEffective_iff_proofNames`: descent preserves and reflects the unit, multiplication and
   observation equations. `a` is effective iff `(â ŷ, id)` and `(â μ̂, â T̂a)` have tracked proof
-  names in a proof cover of the kernel pair of the carrier cover, and the lifted sides of (14.3)
+  names in a proof cover of the kernel pair of the carrier cover, and the lifted sides of (13.3)
   have them in one of the kernel pair of the cover of `Up (Idl D)`.
 * `isEffectiveMap_iff_proofNames`: the same for an effective map `f : D → E`. Its algebra
   equation is the lifted pair `(T̂f ; â_E, â_D ; f̂)`, and its observation component is a lift
@@ -93,7 +93,7 @@ theorem AlgebraCovers.nonempty : Nonempty (AlgebraCovers X) := by
   obtain ⟨c₆⟩ := CoverOf.nonempty (Upper.obj (Ideal.obj X.carrier)).carrier
   exact ⟨⟨c₁, c₂, c₃, c₄, c₅, c₆⟩⟩
 
-/-- A candidate supremum `a : Idl D → D` makes `X` an effective dcpo (Definition 14.4): the unit
+/-- A candidate supremum `a : Idl D → D` makes `X` an effective dcpo (Definition 13.4): the unit
 and multiplication laws of a `T̂`-algebra, and preservation of the observations. -/
 def IsEffective (a : Ideal.obj X.carrier ⟶ X.carrier) : Prop :=
   Ideal.yoneda X.carrier ≫ a = 𝟙 _ ∧
@@ -121,8 +121,8 @@ theorem isEffective_of (D : EffectiveDcpo truthRepresentation (sigmaTruth.{u, v}
   ⟨congrArg ObservedPreorder.Hom.map D.unit, congrArg ObservedPreorder.Hom.map D.assoc,
     D.a.preserves⟩
 
-/-- Definition 14.4 on the underlying maps. Given the unit law, preservation of the observations
-is the observation equation (14.3), `U ∘ sup = U†` for the generic observation `U` (Theorem 14.5).
+/-- Definition 13.4 on the underlying maps. Given the unit law, preservation of the observations
+is the observation equation (13.3), `U ∘ sup = U†` for the generic observation `U` (Theorem 13.5).
 -/
 theorem isEffective_iff (a : Ideal.obj X.carrier ⟶ X.carrier) :
     IsEffective X a ↔
@@ -139,7 +139,7 @@ theorem isEffective_iff (a : Ideal.obj X.carrier ⟶ X.carrier) :
   rw [IsEffective, hu, hm]
   refine and_congr_right fun hunit => and_congr_right fun _ => ⟨fun hpres => ?_, fun h => ?_⟩
   · -- effectiveness of the supremum gives `V` with `U ∘ sup = V†`; restricting along `y` gives
-    -- `V = U` by the unit law and (14.2)
+    -- `V = U` by the unit law and (13.2)
     obtain ⟨V, _, hV⟩ := (Upper.factors_daggerObs _).mp
       (hpres X.obs.arrow ((Subobject.factors_iff _ _).mpr ⟨𝟙 _, Category.id_comp _⟩))
     have hunit' : Ideal.yoneda X.carrier ≫ a = 𝟙 _ := OmegaFunctor.ext hunit
@@ -158,7 +158,7 @@ variable {X}
 
 /-- §26.7: tracked lifts of the structure maps of a candidate supremum `a`: the unit `ŷ`, the
 supremum `â`, the multiplication `μ̂`, the lower image `T̂a` of the supremum, and the two sides
-`O_D → Up (Idl D)` of the observation equation (14.3). -/
+`O_D → Up (Idl D)` of the observation equation (13.3). -/
 structure StructureLifts (P : AlgebraCovers X) (a : Ideal.obj X.carrier ⟶ X.carrier) where
   unit : TrackedLift P.carrier P.ideals
   unit_spec : unit.interpret = (Ideal.yoneda X.carrier).arrow
@@ -192,7 +192,7 @@ theorem StructureLifts.nonempty (P : AlgebraCovers X)
 /-- **Proposition 26.7** for the algebra structure (§26.7): descent preserves and reflects the
 unit, multiplication and observation equations. A candidate supremum `a` makes `X` an effective
 dcpo iff `(â ŷ, id)` and `(â μ̂, â T̂a)` have tracked proof names in a proof cover `E` of the kernel
-pair of the carrier cover, and the lifted sides of (14.3) have tracked proof names in a proof cover
+pair of the carrier cover, and the lifted sides of (13.3) have tracked proof names in a proof cover
 `E'` of the kernel pair of the cover of `Up (Idl D)`. -/
 theorem isEffective_iff_proofNames {P : AlgebraCovers X}
     {a : Ideal.obj X.carrier ⟶ X.carrier} (L : StructureLifts P a)

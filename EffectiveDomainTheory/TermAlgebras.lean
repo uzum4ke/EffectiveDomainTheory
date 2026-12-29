@@ -3,7 +3,7 @@ import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 import Mathlib.CategoryTheory.Pi.Basic
 
 /-!
-# Finite descriptions as a free term monad on families (Construction 40.3, Proposition 40.4)
+# Finite descriptions as a free term monad on families (Construction 40.2, Proposition 40.3)
 
 > For a family `V = (V_s)_{s ∈ S}`, let `Syn(V)` be the family of finite well-sorted trees with
 > variable leaves in `V`, the fixed supplied literal leaves, and the specified constructor nodes.
@@ -20,7 +20,7 @@ objects of `SyntaxEff` give the same structure.
 * `TermAlgebra G Lit`: for every family `Y`, a family `obj Y` with the constructors
   `var`, `lit`, `node`, and **tree recursion** `fold`: the unique family of maps satisfying the
   three clauses (`fold_var`, `fold_lit`, `fold_node`, `fold_unique`). This is the finite-tree
-  construction "with the same clauses and equations" (proof of Proposition 40.4).
+  construction "with the same clauses and equations" (proof of Proposition 40.3).
 * `TermAlgebra.map u`: relabelling `Syn(u)`; `TermAlgebra.bind σ`: substitution `σ^#`;
   `TermAlgebra.join`: `μ^Syn`. Naturality, both unit laws, associativity and the Kleisli laws
   (`bind_var`, `var_bind`, `bind_bind`, `bind_eq_join_map`) are equalities of maps, proved from
@@ -229,7 +229,7 @@ def functor : (G.Srt → C) ⥤ (G.Srt → C) where
   map_id V := funext (T.map_id V)
   map_comp u u' := funext (T.map_comp u u')
 
-/-- **Proposition 40.4**: the finite trees form a monad on families, with unit the variable
+/-- **Proposition 40.3**: the finite trees form a monad on families, with unit the variable
 insertion and multiplication the flattening. -/
 @[simps!]
 def monad : Monad (G.Srt → C) where

@@ -17,26 +17,26 @@ interpretation (`interpretCov`) interprets the generating data by Theorem 26.4, 
 internal observation closure, and forms the observed presentation
 (`OCModel.toObservedPresentation`). Its arrows are the interpreted completion maps, the arrows
 of `Cov_Σ` between the interpretations (`TrackedCov`). Completion (`trackedCompletion`) is an
-equivalence onto the effective dcpos (`trackedCovEquiv`). It is fully faithful by Theorem 17.3
-and essentially surjective by the canonical presentation of Theorem 17.4
+equivalence onto the effective dcpos (`trackedCovEquiv`). It is fully faithful by Theorem 16.3
+and essentially surjective by the canonical presentation of Theorem 16.4
 (`ObservedCoverTheory.ofPresentation`) and Theorem 26.4.
 
 *Arrows* (`TrackedCovArrow`). An arrow is presented by its map from the source generators into
 the completed target, on projective covers (`TrackedLift`, Proposition 26.7). It comes with
 tracked proof-name transformations (`TrackedLE`, Corollary 25.4) for monotonicity, cover
 preservation and observation preservation (`monoRel`, `respectsRel`, `preservesRel`). Their
-regular images give exactly the conditions of the universal property (Theorem 17.3).
+regular images give exactly the conditions of the universal property (Theorem 16.3).
 Conversely every arrow restricts to such a map on generators and lifts with these proofs by
 projectivity. Extension and restriction are inverse on arrows modulo equality of
 interpretations (`TrackedCovArrow.interpretEquiv`).
 
 *Empty covers* (`TrackedIsEmptyCover`). Without cover indices the completion is the free
-algebra `T̂(P, O_P)`, so it is algebraic (Theorem 16.1). Conversely every algebraic effective
+algebra `T̂(P, O_P)`, so it is algebraic (Theorem 15.1). Conversely every algebraic effective
 dcpo is presented without covers. Empty-cover tracked presentations are therefore equivalent
-to `AlgED_Σ` (`emptyCoverEquiv`), and by Theorem 16.2 to the Kleisli category whose arrows are
-the maps of (16.1) (`emptyCoverKleisliEquiv`).
+to `AlgED_Σ` (`emptyCoverEquiv`), and by Theorem 15.3 to the Kleisli category whose arrows are
+the maps of (15.1) (`emptyCoverKleisliEquiv`).
 
-*Parameters and refinement.* The comparison on arrows is Theorem 17.3 on internal hom-objects
+*Parameters and refinement.* The comparison on arrows is Theorem 16.3 on internal hom-objects
 (`trackedHomObjectIso`), natural in the target. It therefore holds for families over every
 parameter and commutes with substitution (`trackedFamilyEquiv`, `trackedFamilyEquiv_subst`).
 Refinements of a presentation, tracked isomorphisms of external models, preserve the
@@ -154,7 +154,7 @@ instance : (trackedCompletion.{u, v} p).Faithful := by
   unfold trackedCompletion; infer_instance
 
 /-- Every effective dcpo is the completion of a tracked presentation: take its canonical
-presentation (Theorem 17.4), regard it as an internal model of `ocTheory`, and present that
+presentation (Theorem 16.4), regard it as an internal model of `ocTheory`, and present that
 model externally (Theorem 26.4). -/
 instance : (trackedCompletion.{u, v} p).EssSurj where
   mem_essImage D := by
@@ -233,7 +233,7 @@ abbrev RTAlgebraicEffectiveDcpo :=
     (sigmaTruth.{u, v} p)
 
 variable (p) in
-/-- Completion of empty-cover presentations: algebraic by Theorem 16.1. -/
+/-- Completion of empty-cover presentations: algebraic by Theorem 15.1. -/
 def emptyCoverCompletion : EmptyCoverTrackedCov.{u, v} p ⥤ RTAlgebraicEffectiveDcpo.{u, v} p :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ trackedCompletion.{u, v} p) fun X =>
     ObservedPresentation.isAlgebraic_of_isEmptyCover
@@ -251,7 +251,7 @@ instance : (emptyCoverCompletion.{u, v} p).Faithful := by
   exact ObjectProperty.instFaithfulFullSubcategoryLift _ _ _
 
 /-- Every algebraic effective dcpo is the completion of an empty-cover tracked presentation:
-present it without covers (Theorem 16.1), present that model externally (Theorem 26.4), and
+present it without covers (Theorem 15.1), present that model externally (Theorem 26.4), and
 transport initiality of the index carrier along the model isomorphism. -/
 instance : (emptyCoverCompletion.{u, v} p).EssSurj where
   mem_essImage D := by
@@ -279,8 +279,8 @@ theorem emptyCoverCompletion_order {X Y : EmptyCoverTrackedCov.{u, v} p} (f g : 
   trackedCompletion_order f.hom g.hom
 
 variable (p) in
-/-- **Theorem 26.5** with Theorem 16.2: empty-cover tracked presentations are equivalent to the
-Kleisli category of the observed ideal completion, whose arrows are the maps of (16.1). -/
+/-- **Theorem 26.5** with Theorem 15.3: empty-cover tracked presentations are equivalent to the
+Kleisli category of the observed ideal completion, whose arrows are the maps of (15.1). -/
 def emptyCoverKleisliEquiv : EmptyCoverTrackedCov.{u, v} p ≌
     ObservedKleisli (C := RealizabilityObject.{u, max u v} p) truthRepresentation
       (sigmaTruth.{u, v} p) :=
@@ -474,7 +474,7 @@ def map (a : TrackedCovArrow X Y PD PO) :
   OmegaFunctor.ofArrow a.lift.interpret ((le_monoRel_iff _).mp a.monotone.le)
 
 /-- The regular images of the proof-name transformations are the conditions of the universal
-property (Theorem 17.3). -/
+property (Theorem 16.3). -/
 theorem isObsMap (a : TrackedCovArrow X Y PD PO) :
     (interpretCov p X).IsObsMap (completedDcpo Y) a.map :=
   ⟨(top_le_respectsRel_iff a.map).mp a.respects.le,
@@ -569,7 +569,7 @@ variable {p}
 
 variable (X Y : TrackedCovPresentation.{u, v} p) in
 /-- **Theorem 26.5**, parameters: the comparison on arrows holds on internal hom-objects
-(Theorem 17.3), so it holds for families of arrows over every parameter and commutes with
+(Theorem 16.3), so it holds for families of arrows over every parameter and commutes with
 substitution. -/
 def trackedHomObjectIso :
     ObservedDcpo.homObject (interpretCov p X).completion (interpretCov p Y).completion ≅

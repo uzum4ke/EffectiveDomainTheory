@@ -17,7 +17,7 @@ This is the form of (34.11).
   stage `n` (`IsNormalForm.strata_iff`). So `C_0` is the first completed stratum of `A`, and `C_n`
   is the `(n + 1)`-st. The stratum `C_n` enters the diagram at stage `n + 1`
   (`IsNormalForm.completedPoint`).
-* Proposition 34.17 says that the finite returns `R_n(f)` are the completed strata of `Run(f)`, with
+* Proposition 34.22 says that the finite returns `R_n(f)` are the completed strata of `Run(f)`, with
   the unfinished part `H_n(f)` (`FiniteReturns.run_isNormalForm`).
 
 The extent of `▷_X B` is the shift of the extent of `B` (`InverseDiagram.shift`,

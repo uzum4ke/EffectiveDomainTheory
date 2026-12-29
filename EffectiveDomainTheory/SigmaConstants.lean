@@ -2,9 +2,9 @@ import EffectiveDomainTheory.DiscreteDecisions
 import EffectiveDomainTheory.DecidableLogic
 
 /-!
-# The `Σ`-constant observations (Examples 16.3, 16.6 and 31.1)
+# The `Σ`-constant observations (Examples 15.4, 15.6 and 31.1)
 
-Examples 16.3, 16.6 and 31.1 equip an internal dcpo with "the family of `Σ`-constant
+Examples 15.4, 15.6 and 31.1 equip an internal dcpo with "the family of `Σ`-constant
 observations": the upper predicates `x ↦ s` with `s ∈ Σ`. The manuscript notes that they form an
 observation structure, because finite meets and overt joins of constants are computed pointwise.
 This file proves that for any preorder with a global point. Each of the three examples has one:
@@ -17,7 +17,7 @@ This file proves that for any preorder with a global point. Each of the three ex
   and takes the value it has at `p` everywhere (`Upper.factors_constLocus_iff`).
 * `Upper.constLocus_isObservation`: **the `Σ`-constants form an observation structure.** Meets
   and overt unions of constants are constant, and the `Σ`-valued predicates are closed under
-  them (Proposition 19.8).
+  them (Proposition 19.9).
 * `ObservedDcpo.sigmaConstant D p`: an internal dcpo observed by its `Σ`-constants. Constants are
   Scott open.
 * `ObservedPreorder.points_eq_top_of_le_uppers`: if every observation is `Σ`-valued then every
@@ -146,7 +146,7 @@ theorem constLocus_le_uppers : constLocus σ P ≤ Positive.uppers σ P :=
   le_iff_holds.mpr fun _ U hU => ((factors_constLocus_iff p U).mp hU).1
 
 include p in
-/-- **The `Σ`-constants form an observation structure** (Examples 16.3, 16.6 and 31.1):
+/-- **The `Σ`-constants form an observation structure** (Examples 15.4, 15.6 and 31.1):
 finite meets and overt unions of constants are constant, computed pointwise. -/
 theorem constLocus_isObservation (hD : IsDominance ρ σ) :
     IsObservationStructure σ P (constLocus σ P) where

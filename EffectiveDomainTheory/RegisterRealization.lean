@@ -21,7 +21,7 @@ The other direction is a theorem for every numerical algebra (`realize`): every 
 recursive in the oracle runs in `p` on numerals, with its exact domain. The total machine
 operations are programmed by structural recursion (`Programs.Tracked.natRec`). The machine `K₁^Z`
 of `EffectiveDomainTheory.Oracle` is run by the stopped machine `watch`; its first halting stage is
-found by the first-hit search of Lemma 4.5, guarded by the halting program of `IsNumerical`. The
+found by the first-hit search of Lemma 4.11, guarded by the halting program of `IsNumerical`. The
 guard is what gives divergence: the fixed-point equation of a search does not exclude a spurious
 value.
 

@@ -2,7 +2,7 @@ import EffectiveDomainTheory.FeedbackTransformers
 import EffectiveDomainTheory.RecursionWitnesses
 
 /-!
-# Realized evidence for feedback (§34.5, Corollary 34.14, the realizability clause)
+# Realized evidence for feedback (§34.5, Corollary 34.16, the realizability clause)
 
 "In a realizability presentation, the witness translations of §25 retain the finite path
 and the terminal observation witness."
@@ -354,7 +354,7 @@ theorem stream_presents : streamClassifier E.stream = (Subobject.pullback q).obj
 
 end FeedbackEvidence
 
-/-- **Corollary 34.14, realizability clause.** Initial states and positive observations have a
+/-- **Corollary 34.16, realizability clause.** Initial states and positive observations have a
 projective presentation. Over every such presentation there is evidence, consisting of a stream for
 the finite successful paths and a stream for the terminal observation, whose combined stream
 presents the positive observation of feedback; its hits are the pairs of a finite path and a witness

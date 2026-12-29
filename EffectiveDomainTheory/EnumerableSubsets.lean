@@ -92,7 +92,7 @@ abbrev observed (hD : IsDominance ρ σ) : ObservedDcpo ρ σ where
   isObservation := (pres ρ 𝒩).obs_isObservation hD
   scott _ U hU := (((pres ρ 𝒩).factors_obs_iff U).mp hU).1
 
-/-- `W` is the observed rounded completion of `(Fin(N), y)` (Lemma 19.7). -/
+/-- `W` is the observed rounded completion of `(Fin(N), y)` (Lemma 19.8). -/
 theorem observed_eq (hD : IsDominance ρ σ) : observed σ 𝒩 hD = (pres ρ 𝒩).observed hD := rfl
 
 theorem pres_locus : (pres ρ 𝒩).locus = ⊤ :=
@@ -372,7 +372,7 @@ section Points
 variable (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ)) (hN : Overt ρ σ 𝒩.N)
 
 include hbot hN in
-/-- `PtΣ(W)` is the object of `Σ`-classified ideals (Theorem 19.9). -/
+/-- `PtΣ(W)` is the object of `Σ`-classified ideals (Theorem 19.10). -/
 theorem pts_eq : pts (observed σ 𝒩 hD) = (pres ρ 𝒩).sigmaRounded σ :=
   ApproximationPresentation.points_eq hD (isSearchable 𝒩 hD hbot hN)
 

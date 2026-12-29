@@ -4,7 +4,7 @@ import EffectiveDomainTheory.LiftedStrength
 /-!
 # Typed composition (§30.1)
 
-The exponential universal property of `F` (Theorem 30.2) gives a semantic composition operation
+The exponential universal property of `F` (Theorem 30.4) gives a semantic composition operation
 `comp : F × F → F`. No program index is assigned to either input function.
 
 * **Evaluation at generalized elements.** `(n, m) ∈ R_I ⇔ ev(I, n) = η m`
@@ -22,7 +22,7 @@ The exponential universal property of `F` (Theorem 30.2) gives a semantic compos
   (`FunctionObject.mem_graph_idPoint`, `FunctionObject.comp_id`, `FunctionObject.id_comp`).
 * Since `comp` is a map of `EDcpoΣ`, functions given in an arbitrary context `X`, as effective
   maps `X → F`, are composed by `⟨k₁, k₂⟩ ≫ comp`. They are evaluated by `ev` and specialized by
-  the transpose of Theorem 30.2, without code.
+  the transpose of Theorem 30.4, without code.
 
 At effective points, composition is composition of `Σ`-partial functions
 (`FunctionObject.usem_compPt_value`, in `FunctionPoints`).
@@ -131,7 +131,7 @@ theorem seqEval_value (f g : T ⟶ carrier ρ 𝒩) (n m : T ⟶ 𝒩.N) :
 
 variable (σ) in
 /-- **Typed composition** `comp : F × F → F`, `comp(f, g) = f ∘ g`: the transpose of sequential
-evaluation under the exponential universal property (Theorem 30.2). No program index is assigned
+evaluation under the exponential universal property (Theorem 30.4). No program index is assigned
 to either input function. -/
 def comp : ObservedDcpo.prod (observed σ 𝒩 hD) (observed σ 𝒩 hD) ⟶ observed σ 𝒩 hD :=
   lam σ 𝒩 hD hbot hN (seqEval σ 𝒩 hD hbot hN)

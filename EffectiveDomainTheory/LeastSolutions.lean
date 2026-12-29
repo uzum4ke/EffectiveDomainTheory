@@ -17,8 +17,8 @@ pre-fixed point `F(x, z) ≤ z` (`IsLeastSolution`). This module contains the or
   parameter and in `F` (`IsLeastSolution.monotone`, `IsLeastSolution.mono`), substitution of
   parameters (`IsLeastSolution.param`), dinaturality (34.3) (`IsLeastSolution.dinatural`), the
   double-dagger equation (`IsLeastSolution.diagonal`) and the Bekić decomposition of
-  Proposition 34.4 (`IsLeastSolution.bekic`).
-* **Strict simulation** (Proposition 34.5) at the level of iterates (`iterate_simulation`).
+  Proposition 34.5 (`IsLeastSolution.bekic`).
+* **Strict simulation** (Proposition 34.6) at the level of iterates (`iterate_simulation`).
 -/
 
 noncomputable section
@@ -148,7 +148,7 @@ theorem diagonal {h : (P.product Q).product Q ⟶ Q} {k : P.product Q ⟶ Q} (se
   -- `h(x, c, c) = c`, so the inner least fixed point at `(x, c)` is at most `c`.
   exact hi.le_of_fixed (x := lift x (x ≫ c)) hfc
 
-/-- **The Bekić decomposition (Proposition 34.4).** With `b(x, d) = μe. g(x, d, e)` and
+/-- **The Bekić decomposition (Proposition 34.5).** With `b(x, d) = μe. g(x, d, e)` and
 `a(x) = μd. f(x, d, b(x, d))`, the least simultaneous solution is `(a(x), b(x, a(x)))`. -/
 theorem bekic {f : (P.product Q).product R ⟶ Q} {g : (P.product Q).product R ⟶ R}
     {fg : P.product (Q.product R) ⟶ Q.product R}
@@ -329,7 +329,7 @@ theorem iterate_param (h : P' ⟶ P) {F' : P'.product Q ⟶ Q}
       rw [← Category.assoc, ← Category.assoc, lift_whiskerLeft, lift_whiskerLeft, iterate_succ,
         hF])
 
-/-- **Strict simulation (Proposition 34.5), on iterates.** If `k ⊥ = ⊥'` and
+/-- **Strict simulation (Proposition 34.6), on iterates.** If `k ⊥ = ⊥'` and
 `k(F(x, d)) = G(x, k(d))`, then `k(aₙᶠ(x)) = aₙᴳ(x)`. -/
 theorem iterate_simulation {H : P.product Q' ⟶ Q'} {b' : 𝟙_ C ⟶ Q'.carrier} (k : Q ⟶ Q')
     (hk : b ≫ k.arrow = b')
@@ -368,7 +368,7 @@ theorem isChainSup_pair {a : 𝒩.N ⊗ Γ ⟶ Q.carrier} {s : Γ ⟶ Q.carrier}
   · refine fun h => ⟨?_, fun S e n => ((hr e n).mp (h e n)).2⟩
     simpa only [Category.id_comp] using ((hr (𝟙 T) (𝒩.zeroAt T)).mp (h _ _)).1
 
-/-- **Theorem 34.1, order-theoretic part.** If `F` preserves suprema of sequences, the supremum
+/-- **Theorem 34.2, order-theoretic part.** If `F` preserves suprema of sequences, the supremum
 of the iterates is the least solution:
 `F(x, ⋁ₙ aₙ(x)) = ⋁ₙ aₙ₊₁(x) = ⋁ₙ aₙ(x)`. -/
 theorem isLeastSolution_of_isChainSup (sep : Q.IsSeparated)
@@ -394,7 +394,7 @@ theorem isLeastSolution_of_isChainSup (sep : Q.IsSeparated)
   least T x z hz := (hs x z).mpr fun _ e n => iterate_le hb hz e n
 
 /-- Suprema of iterates commute with strict simulations that preserve suprema of sequences
-(Proposition 34.5). -/
+(Proposition 34.6). -/
 theorem isChainSup_simulation {H : P.product Q' ⟶ Q'} {b' : 𝟙_ C ⟶ Q'.carrier} (k : Q ⟶ Q')
     (hb : ∀ ⦃T : C⦄ (z : T ⟶ Q.carrier), Q.relates (toUnit T ≫ b) z)
     (hk : b ≫ k.arrow = b') (hk' : 𝒩.PreservesChainSup k)

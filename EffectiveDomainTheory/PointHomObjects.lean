@@ -16,7 +16,7 @@ This is an isomorphism of Ω-categories
   `OPreΣ((P, clΣ(UΣ P)), Y) ≅ Pos(P, PtΣ Y)`,
 
 natural in both variables. Composing it with the free extension on hom-objects
-(Proposition 14.6, `FreeHomObjects`) gives
+(Proposition 13.6, `FreeHomObjects`) gives
 
   `EDcpoΣ(FΣ P, D) ≅ Pos(P, PtΣ D)`.
 
@@ -65,7 +65,7 @@ theorem value_valueAt {X Y : ObservedPreorder ρ σ} (F : Γ ⟶ (homObject X Y)
   eq_of_holds fun _ k => by
     rw [factors_value, factors_value, comp_valueAt, comp_comapAt, mem_comapAt]
 
-/-- Lemma 15.3 in context: every element of `P` is an effective point of `(P, clΣ(UΣ P))`. -/
+/-- Lemma 14.3 in context: every element of `P` is an effective point of `(P, clΣ(UΣ P))`. -/
 theorem canonical_factors_points (hD : IsDominance ρ σ) {P : OmegaCat ρ} (x : Γ ⟶ P.carrier) :
     (canonical (σ := σ) P).points.Factors x := by
   simpa only [Category.comp_id] using Subobject.factors_of_factors_right x (canonical_points hD P)

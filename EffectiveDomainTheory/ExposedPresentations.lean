@@ -4,27 +4,27 @@ import EffectiveDomainTheory.RelativeEnhancement
 import EffectiveDomainTheory.RelativeFormulas
 
 /-!
-# Exposed names and change of presentation (Proposition 38.16, Definition 38.17)
+# Exposed names and change of presentation (Proposition 38.17, Definition 38.20)
 
-* **§38, after Proposition 38.16.** For a partitioned assembly `C`, `Q C ≅ C`: the name of `c` is
+* **§38, after Proposition 38.17.** For a partitioned assembly `C`, `Q C ≅ C`: the name of `c` is
   its unique realizer (`partitionedExpose`, `partitionedExpose_counit`,
   `counit_partitionedExpose`).
-* **Proposition 38.16 (i).** `Q X_ρ ≅ P_ρ` by the inverse tracked maps `(x, a) ↦ a` and
+* **Proposition 38.17 (i).** `Q X_ρ ≅ P_ρ` by the inverse tracked maps `(x, a) ↦ a` and
   `a ↦ ([a], a)` (`exposedPerHom`, `exposedPerInv`, `exposedPerIso`), and `ε_{X_ρ}` is the name
   cover `P_ρ ↠ X_ρ` under this isomorphism (`exposedPerHom_perQuotient`).
-* **Proposition 38.16 (ii).** Exposed names interpret by `q ε_C` (`exposedCover`), a regular
+* **Proposition 38.17 (ii).** Exposed names interpret by `q ε_C` (`exposedCover`), a regular
   epimorphism with partitioned, hence projective, names (`regularProjective_exposed`). A tracked
   implementation `(f̂, r)` of `G` on presentations gives the exposed implementation square
   (`TrArrow.Implements`, `expose_implements`).
-* **Proposition 38.16 (iii).** The comparisons respect refinements (`expose_refinement`), and
+* **Proposition 38.17 (iii).** The comparisons respect refinements (`expose_refinement`), and
   successive refinements are compared by the exposure composition law
   (`expose_refinement_comp`). Parameter pullback followed by projective refinement is implemented
   by a tracked arrow with exposed square (`exists_pullback_refinement`). The semantic quotient of
   tracked presentations (`TrPres`, `TrPresSem`, `trSemFunctor`) is equivalent to the base, and
-  its comparison with the category of Theorem 38.18 is an equivalence over the base
+  its comparison with the category of Theorem 38.21 is an equivalence over the base
   (`trPresComparison`, `trPresComparison_isEquivalence`, `trPresComparison_semFunctor`), also for
   every full subcategory of effective dcpos (`trackedSemanticEquivalence`).
-* **Definition 38.17.** `TrackedImplementation`: name presentations by assemblies with selected
+* **Definition 38.20.** `TrackedImplementation`: name presentations by assemblies with selected
   tracked implementations of the operations. A partial implementation `TrPartial` retains its
   domain on the names and its tracked arrow on that domain; its classified partial map has
   exactly the pulled-back semantic domain and the specified value (`Adequate`). Forgetting the
@@ -82,7 +82,7 @@ theorem counit_partitionedExpose (C : Assembly.{u, max u v} p) [C.IsPartitioned]
   exact Subtype.ext (Prod.ext
     (uniqueChoice_eq (existsUnique_partitionedRealizer C ax.val.2) ax.property) rfl)
 
-/-! ## Proposition 38.16 (i): exposed modest assemblies -/
+/-! ## Proposition 38.17 (i): exposed modest assemblies -/
 
 section Modest
 
@@ -110,14 +110,14 @@ theorem exposedPerHom_inv :
 theorem exposedPerInv_hom :
     (exposedPerInv.{u, v} (p := p) ρ).comp (exposedPerHom ρ) ≈ TrArrow.id _ := rfl
 
-/-- **Proposition 38.16 (i)**: `Q X_ρ ≅ P_ρ`, canonically. -/
+/-- **Proposition 38.17 (i)**: `Q X_ρ ≅ P_ρ`, canonically. -/
 def exposedPerIso : exposed (perAssembly.{u, v} (p := p) ρ) ≅ perCover ρ where
   hom := (exposedPerHom ρ).toHom
   inv := (exposedPerInv ρ).toHom
   hom_inv_id := TrArrow.equiv_iff_toHom.mp (exposedPerHom_inv ρ)
   inv_hom_id := TrArrow.equiv_iff_toHom.mp (exposedPerInv_hom ρ)
 
-/-- **Proposition 38.16 (i)**: under `Q X_ρ ≅ P_ρ`, the counit `ε_{X_ρ}` is the name cover
+/-- **Proposition 38.17 (i)**: under `Q X_ρ ≅ P_ρ`, the counit `ε_{X_ρ}` is the name cover
 `P_ρ ↠ X_ρ`. -/
 theorem exposedPerHom_perQuotient :
     (exposedPerHom.{u, v} (p := p) ρ).toHom ≫ perQuotient ρ = (exposureCounit _).toHom :=
@@ -125,7 +125,7 @@ theorem exposedPerHom_perQuotient :
 
 end Modest
 
-/-! ## Proposition 38.16 (ii): exposed implementation squares -/
+/-! ## Proposition 38.17 (ii): exposed implementation squares -/
 
 section Squares
 
@@ -141,7 +141,7 @@ instance isRegularEpi_quotientMap_counit (C : Assembly.{u, max u v} p) :
   change IsRegularEpi (Assembly.embedding.map _)
   infer_instance
 
-/-- **Proposition 38.16 (ii)**: exposed names interpret by `q ε_C`. -/
+/-- **Proposition 38.17 (ii)**: exposed names interpret by `q ε_C`. -/
 abbrev exposedCover (q : Assembly.quotientObject C ⟶ X) :
     Assembly.quotientObject (exposed C) ⟶ X :=
   Assembly.quotientMap (exposureCounit C).toHom ≫ q
@@ -149,7 +149,7 @@ abbrev exposedCover (q : Assembly.quotientObject C ⟶ X) :
 instance (q : Assembly.quotientObject C ⟶ X) [IsRegularEpi q] : IsRegularEpi (exposedCover q) :=
   isRegularEpi_comp _ _
 
-/-- **Proposition 38.16 (iii)**: exposed names are partitioned, hence projective. -/
+/-- **Proposition 38.17 (iii)**: exposed names are partitioned, hence projective. -/
 theorem regularProjective_exposed (C : Assembly.{u, max u v} p) :
     RegularProjective (Assembly.quotientObject (exposed C)) :=
   regularProjective_quotientObject _
@@ -163,7 +163,7 @@ theorem counit_toHom_natural (f : TrArrow C D) :
     (expose f).toHom ≫ (exposureCounit D).toHom = (exposureCounit C).toHom ≫ f.toHom :=
   TrArrow.equiv_iff_toHom.mp (exposureCounit_natural f)
 
-/-- **Proposition 38.16 (ii)**: a tracked implementation `(f̂, r)` of `G` gives the exposed square
+/-- **Proposition 38.17 (ii)**: a tracked implementation `(f̂, r)` of `G` gives the exposed square
 `q_E ε Q(f̂, r) = G q_D ε`. -/
 theorem expose_implements {f : TrArrow C D} {q : Assembly.quotientObject C ⟶ X}
     {r : Assembly.quotientObject D ⟶ Y} {G : X ⟶ Y} (h : f.Implements q r G) :
@@ -186,16 +186,16 @@ theorem TrArrow.Implements.of_equiv {f g : TrArrow C D} (e : f ≈ g)
   unfold TrArrow.Implements at h ⊢
   rwa [← TrArrow.equiv_iff_toHom.mp e]
 
-/-! ## Proposition 38.16 (iii): refinements and parameter pullback -/
+/-! ## Proposition 38.17 (iii): refinements and parameter pullback -/
 
-/-- **Proposition 38.16 (iii)**: a refinement `u` with `q u = q'` gives exposed names with
+/-- **Proposition 38.17 (iii)**: a refinement `u` with `q u = q'` gives exposed names with
 `q ε Q u = q' ε`. -/
 theorem expose_refinement {u : TrArrow D C} {q : Assembly.quotientObject C ⟶ X}
     {q' : Assembly.quotientObject D ⟶ X} (h : u.Implements q' q (𝟙 X)) :
     (expose u).Implements (exposedCover q') (exposedCover q) (𝟙 X) :=
   expose_implements h
 
-/-- **Proposition 38.16 (iii)**: successive refinements compose, and the exposure composition law
+/-- **Proposition 38.17 (iii)**: successive refinements compose, and the exposure composition law
 `Q(u u') ∼ Q u Q u'` compares the exposed refinements. -/
 theorem expose_refinement_comp {u' : TrArrow E D} {u : TrArrow D C}
     {q : Assembly.quotientObject C ⟶ X} {q' : Assembly.quotientObject D ⟶ X}
@@ -206,7 +206,7 @@ theorem expose_refinement_comp {u' : TrArrow E D} {u : TrArrow D C}
   refine ⟨expose_implements ?_, realizerExposure.map_comp u' u⟩
   simpa using h'.comp h
 
-/-- **Proposition 38.16 (iii)**: parameter pullback followed by projective refinement. Given a
+/-- **Proposition 38.17 (iii)**: parameter pullback followed by projective refinement. Given a
 presentation `q` of `X` and a parameter map `g : X' → X`, a partitioned assembly `C'` refines the
 pullback of `q` along `g`, and its names map to those of `q` by a tracked arrow implementing `g`.
 Its exposed square commutes. -/
@@ -233,7 +233,7 @@ instance (q : Assembly.quotientObject C ⟶ X) [IsRegularEpi q]
 
 end Squares
 
-/-! ## Proposition 38.16 (iii): the semantic quotient -/
+/-! ## Proposition 38.17 (iii): the semantic quotient -/
 
 section Quotient
 
@@ -323,7 +323,7 @@ theorem TrPres.exists_over (b : B) : ∃ P : TrPres F, P.base = b := by
   obtain ⟨V, _, q, hq⟩ := exists_partitioned_cover (F.obj b)
   exact ⟨⟨b, V, q, hq, regularProjective_quotientObject V⟩, rfl⟩
 
-/-- **Proposition 38.16 (iii)**: the semantic quotient of tracked projective presentations is
+/-- **Proposition 38.17 (iii)**: the semantic quotient of tracked projective presentations is
 equivalent to the base. -/
 instance trSemFunctor_isEquivalence : (trSemFunctor F).IsEquivalence where
   faithful := ⟨fun {_ _} f g h => by
@@ -337,17 +337,17 @@ instance trSemFunctor_isEquivalence : (trSemFunctor F).IsEquivalence where
     obtain ⟨P, rfl⟩ := TrPres.exists_over (F := F) b
     exact ⟨⟨P⟩, ⟨Iso.refl _⟩⟩⟩
 
-/-- The presentation of Theorem 38.18 underlying a tracked presentation. -/
+/-- The presentation of Theorem 38.21 underlying a tracked presentation. -/
 def TrPres.toProj (P : TrPres F) : PresOver.Proj F :=
   ⟨⟨P.base, Assembly.quotientObject P.names, P.cover, P.regular⟩, P.projective⟩
 
-/-- The implementation arrow of Theorem 38.18 underlying a tracked one: forget the tracker. -/
+/-- The implementation arrow of Theorem 38.21 underlying a tracked one: forget the tracker. -/
 def TrPres.Hom.toProj {P Q : TrPres F} (φ : TrPres.Hom P Q) : P.toProj ⟶ Q.toProj :=
   ObjectProperty.homMk ⟨φ.base, Assembly.quotientMap φ.impl.toHom, φ.comm⟩
 
 variable (F) in
-/-- **Proposition 38.16 (iii)**: the comparison of the semantic quotient of tracked presentations
-with the category of Theorem 38.18. -/
+/-- **Proposition 38.17 (iii)**: the comparison of the semantic quotient of tracked presentations
+with the category of Theorem 38.21. -/
 def trPresComparison : TrPresSem F ⥤ CategoryTheory.Quotient (PresOver.semRel F) where
   obj P := ⟨P.as.toProj⟩
   map f := Quotient.lift (fun φ : TrPres.Hom _ _ =>
@@ -361,7 +361,7 @@ def trPresComparison : TrPresSem F ⥤ CategoryTheory.Quotient (PresOver.semRel 
     exact CategoryTheory.Quotient.sound _ rfl
 
 variable (F) in
-/-- **Proposition 38.16 (iii)**: the comparison lies over the base. -/
+/-- **Proposition 38.17 (iii)**: the comparison lies over the base. -/
 def trPresComparison_semFunctor :
     trPresComparison F ⋙ PresOver.semFunctor F ≅ trSemFunctor F :=
   NatIso.ofComponents (fun _ => Iso.refl _) fun {P Q} f => by
@@ -369,8 +369,8 @@ def trPresComparison_semFunctor :
     simp only [Iso.refl_hom, Category.comp_id, Category.id_comp]
     rfl
 
-/-- **Proposition 38.16 (iii)**: the semantic quotient of tracked presentations recovers the
-category of Theorem 38.18. -/
+/-- **Proposition 38.17 (iii)**: the semantic quotient of tracked presentations recovers the
+category of Theorem 38.21. -/
 instance trPresComparison_isEquivalence : (trPresComparison F).IsEquivalence := by
   have : (PresOver.semFunctor F).IsEquivalence :=
     PresOver.isEquivalence_semFunctor enoughRegularProjectives
@@ -380,7 +380,7 @@ instance trPresComparison_isEquivalence : (trPresComparison F).IsEquivalence := 
 
 end Quotient
 
-/-- **Proposition 38.16 (iii)** with **Theorem 38.18**: for every full subcategory of effective
+/-- **Proposition 38.17 (iii)** with **Theorem 38.21**: for every full subcategory of effective
 dcpos, tracked projective presentations with retained semantic arrows, identified when these
 agree, are equivalent to the subcategory. -/
 instance trackedSemanticEquivalence (𝒟 : ObjectProperty
@@ -390,7 +390,7 @@ instance trackedSemanticEquivalence (𝒟 : ObjectProperty
         RealizabilityObject.{u, max u v} p))).IsEquivalence :=
   inferInstance
 
-/-! ## Definition 38.17: tracked implemented presentations -/
+/-! ## Definition 38.20: tracked implemented presentations -/
 
 section Signature
 
@@ -433,7 +433,7 @@ instance (cover : ∀ s, Assembly.quotientObject (C s) ⟶ X s) [∀ s, IsRegula
 instance (V : Assembly.{u, max u v} p) (P : V → Prop) : Mono (Assembly.inclusion V P) :=
   Assembly.mono_of_injective _ Subtype.val_injective
 
-/-- **Definition 38.17**, a tracked partial implementation: its domain of definition on the names,
+/-- **Definition 38.20**, a tracked partial implementation: its domain of definition on the names,
 with a tracked arrow on that domain. -/
 structure TrPartial (V W : Assembly.{u, max u v} p) where
   /-- The domain of definition. -/
@@ -451,7 +451,7 @@ def TrPartial.toPartial {V W : Assembly.{u, max u v} p} (t : TrPartial V W) :
   (L _).name (Assembly.quotientMap (Assembly.inclusion V t.dom))
     (Assembly.quotientMap t.value.toHom) t.semidecidable
 
-/-- **Definition 38.17**: an implemented presentation whose names are assemblies and whose
+/-- **Definition 38.20**: an implemented presentation whose names are assemblies and whose
 operations are retained as tracked arrows, with partial operations implemented on exactly the
 pulled-back semantic domain. -/
 structure TrackedImplementation {S : ComputationalSignature} (M : SemanticModel L S) where
@@ -472,7 +472,7 @@ namespace TrackedImplementation
 
 variable {L} {S : ComputationalSignature} {M : SemanticModel L S}
 
-/-- **Definition 38.17**: forgetting the trackers gives an implemented presentation. -/
+/-- **Definition 38.20**: forgetting the trackers gives an implemented presentation. -/
 def toImplementedPresentation (T : TrackedImplementation L M) :
     ImplementedPresentation rosoliniDominance L M where
   names s := Assembly.quotientObject (T.names s)
@@ -518,7 +518,7 @@ theorem exists_trPartial {V W : Assembly.{u, max u v} p} [V.IsPartitioned]
     refine ⟨w, hw, (cancel_mono (L _).defined).mp ?_⟩
     rw [Category.assoc, ← hd, ← Category.assoc, show w ≫ i = x from hw, e]
 
-/-- **Definition 38.17** with **Theorem 38.18**: every semantic model of a computational
+/-- **Definition 38.20** with **Theorem 38.21**: every semantic model of a computational
 signature has a tracked implementation on any partitioned name covers of its sorts. -/
 theorem exists_trackedImplementation {S : ComputationalSignature} (M : SemanticModel L S)
     (names : S.Sorts → Assembly.{u, max u v} p) [∀ s, (names s).IsPartitioned]

@@ -7,11 +7,11 @@ import EffectiveDomainTheory.RoundedMaps
 - The rounded `JΣ`-Kleisli arrows `m : B → JΣ C` are exactly the rounded ideal-valued
   relations whose membership matrix `m(b, c)` is `Σ`-classified (`roundedKleisliEquiv`).
 - Their extensions are exactly the algebra maps between the corresponding fixed algebras
-  (`karoubiHomEquiv`, with the splitting of Proposition 12.2).
+  (`karoubiHomEquiv`, with the splitting of Proposition 11.2).
 - They are exactly the effective Scott maps `D_r → D_s` under passage to effective points
   (`fixedEquiv`, `fixedEquiv_comm`).
 
-The proof applies Lemma 19.10 to the rows of `m`, uses that `JΣ`-Kleisli equations are
+The proof applies Lemma 19.11 to the rows of `m`, uses that `JΣ`-Kleisli equations are
 ordinary equations because `JΣ C ↪ Idl(C)` reflects equality, and then applies
 Theorem 20.1 to the same positive matrix. The result is fullness and faithfulness of
 `PtΣ` on actual morphisms between searchable completions
@@ -76,7 +76,7 @@ theorem isRoundedJ_iff (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) (hS : S
   exact ⟨fun h => by rw [h], fun h => (Admitted.doctrine ρ σ).hom_ext h⟩
 
 /-- **Proposition 20.2**, rows: a rounded ideal-valued relation is `JΣ`-valued iff its
-membership matrix is `Σ`-classified (Lemma 19.10 in the context `b : B`). -/
+membership matrix is `Σ`-classified (Lemma 19.11 in the context `b : B`). -/
 theorem admitted_iff_classified (hD : IsDominance ρ σ) (hS : S.IsSearchable σ)
     {m : R.B ⟶ Ideal.obj S.B} (hm : R.IsRoundedArrow S m) :
     (Admitted.locus σ S.B).Factors m.arrow ↔ Admissible ρ σ (Ideal.kleisliMatrix m).relation := by
@@ -164,7 +164,7 @@ theorem fixedEquiv_apply (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) (hS :
   rfl
 
 /-- **Proposition 20.2**, under passage to effective points: through the identification of
-Lemma 19.10, the algebra map attached to `F` is `PtΣ(F)`. -/
+Lemma 19.11, the algebra map attached to `F` is `PtΣ(F)`. -/
 theorem fixedEquiv_comm (hD : IsDominance ρ σ) (hR : R.IsSearchable σ) (hS : S.IsSearchable σ)
     (f : R.effective hD ⟶ S.effective hD) :
     R.fixedEquiv S hD hR hS f ≫ (fixedAlgebraIso hD hS).hom =

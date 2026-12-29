@@ -2,31 +2,31 @@ import EffectiveDomainTheory.RelativeModest
 import EffectiveDomainTheory.RelativeCountable
 
 /-!
-# Tracked assemblies and realizer exposure (Definition 38.11 – Example 38.15)
+# Tracked assemblies and realizer exposure (Definition 38.12 – Example 38.16)
 
 Assemblies over a relative combinatory algebra `p`, with permitted trackers; for `K₁` every
 element is permitted.
 
-* **Definition 38.11.** `TrArrow X Y`: a pair `(f, r)` of a carrier map and a permitted tracker
+* **Definition 38.12.** `TrArrow X Y`: a pair `(f, r)` of a carrier map and a permitted tracker
   with `a ⊩_X x ⟹ r a↓ ∧ r a ⊩_Y f x`. Extensional equality `(f, r) ∼ (g, s)` is `f = g`
   (`TrArrow.setoid`). Identity is tracked by `i` and composition by `[a] s (r a)`; identity and
   associativity hold up to `∼`, and composition preserves `∼` (`TrArrow.comp_congr`).
   `Exposure` is an exposure of this P-category: it preserves identities and composition up to `∼`
   and reflects `∼`.
-* **Construction 38.12.** The terminal assembly `terminalStar` has one point with the unique
+* **Construction 38.13.** The terminal assembly `terminalStar` has one point with the unique
   realizer `numeral 0`, and its terminal maps are tracked by the constant-zero program. Products
   are `Assembly.product` with realizers `⟨a, b⟩`, projections tracked by `first` and `second`,
   pairing by `fanout`. The universal properties hold up to `∼`.
-* **Definition 38.13.** `exposed X = {(x, a) : a ⊩ x}` named by `a` (upstream's
+* **Definition 38.14.** `exposed X = {(x, a) : a ⊩ x}` named by `a` (upstream's
   `Assembly.partitionedCover`, whose pairs are written `(a, x)`), `expose (f, r) (x, a) =
   (f x, r a)` with retained tracker `r`, counit `exposureCounit` and duplication
   `exposureDup`, both with identity tracker.
-* **Theorem 38.14.** `realizerExposure` is an exposure; `ε` and `δ` are P-natural and satisfy the
+* **Theorem 38.15.** `realizerExposure` is an exposure; `ε` and `δ` are P-natural and satisfy the
   counit and coassociativity equations; `productComparison` (`m_{X,Y}`) and `terminalComparison`
   (`m₀`) are P-natural isomorphisms, coherent with the associator, symmetry and unitors; product
   beta and eta and terminal uniqueness hold up to `≡_Q`; quotation `δ u ∼ Q u m₀` holds for every
   tracked point.
-* **Example 38.15.** `T = Assembly.unit` has one point, realized by every element. It is terminal
+* **Example 38.16.** `T = Assembly.unit` has one point, realized by every element. It is terminal
   up to `∼` (`unit_terminal`) and isomorphic to `1_*` up to `∼` (`terminalStar_equiv_unit`), but
   `Q T` has one point for each element of the algebra (`exposedUnitEquiv`). The constant-zero and
   constant-one trackers of the identity have different exposures, so `Q` does not preserve `∼`
@@ -64,9 +64,9 @@ private theorem mem_second (a b : A) : b ∈ p.app p.second (p.pair a b) := by s
 
 private theorem mem_identity (a : A) : a ∈ p.app p.identity a := by simp
 
-/-! ## Definition 38.11: tracked arrows -/
+/-! ## Definition 38.12: tracked arrows -/
 
-/-- **Definition 38.11**: a tracked arrow `(f, r) : X → Y`. The tracker is permitted, and on every
+/-- **Definition 38.12**: a tracked arrow `(f, r) : X → Y`. The tracker is permitted, and on every
 name `a ⊩ x` it converges to a name of `f x`. -/
 structure TrArrow (X Y : Assembly.{u, v} p) where
   /-- The carrier map `f`. -/
@@ -166,7 +166,7 @@ theorem toHom_comp (f : TrArrow X Y) (g : TrArrow Y Z) :
 
 end TrArrow
 
-/-- **Definition 38.11**: an exposure of the P-category of tracked assemblies. It preserves
+/-- **Definition 38.12**: an exposure of the P-category of tracked assemblies. It preserves
 identities and composition up to `∼` and reflects `∼`; preserving `∼` is not required. -/
 structure Exposure where
   /-- The object map. -/
@@ -183,7 +183,7 @@ def Exposure.Rel (Q : Exposure.{u, v} (p := p)) {X Y : Assembly.{u, max u v} p}
     (f g : TrArrow X Y) : Prop :=
   Q.map f ≈ Q.map g
 
-/-! ## Construction 38.12: chosen cartesian presentations -/
+/-! ## Construction 38.13: chosen cartesian presentations -/
 
 variable (p) in
 /-- The terminal assembly `1_*`: one point, with the unique realizer `0`. -/
@@ -241,7 +241,7 @@ def prod (f : TrArrow X X') (g : TrArrow Y Y') :
     TrArrow (Assembly.product X Y) (Assembly.product X' Y') :=
   pair ((fst X Y).comp f) ((snd X Y).comp g)
 
-/-- **Construction 38.12**: the product universal property holds up to `∼`. -/
+/-- **Construction 38.13**: the product universal property holds up to `∼`. -/
 theorem pair_fst (f : TrArrow Z X) (g : TrArrow Z Y) : (pair f g).comp (fst X Y) ≈ f := rfl
 
 theorem pair_snd (f : TrArrow Z X) (g : TrArrow Z Y) : (pair f g).comp (snd X Y) ≈ g := rfl
@@ -270,7 +270,7 @@ def rightUnitor : TrArrow (Assembly.product X (terminalStar.{u, v} p)) X := fst 
 
 end TrArrow
 
-/-! ## Definition 38.13: the retained-realizer exposure -/
+/-! ## Definition 38.14: the retained-realizer exposure -/
 
 section Exposure
 
@@ -311,7 +311,7 @@ def exposureDup : TrArrow (exposed X) (exposed (exposed X)) where
 theorem expose_id_apply (ax : exposed X) : (expose (TrArrow.id X)).toFun ax = ax :=
   Subtype.ext (Prod.ext ((TrArrow.id X).apply_eq ax.property (mem_identity _)) rfl)
 
-/-- **Theorem 38.14**: `Q` is an exposure. -/
+/-- **Theorem 38.15**: `Q` is an exposure. -/
 def realizerExposure : Exposure.{u, v} (p := p) where
   obj := exposed
   map := expose
@@ -322,15 +322,15 @@ def realizerExposure : Exposure.{u, v} (p := p) where
     obtain ⟨a, ha⟩ := X'.inhabited x
     exact congrArg (fun ax : exposed _ => ax.val.2) (congrFun h ⟨(a, x), ha⟩)
 
-/-- **Theorem 38.14**: `ε` is P-natural. -/
+/-- **Theorem 38.15**: `ε` is P-natural. -/
 theorem exposureCounit_natural (f : TrArrow X Y) :
     (expose f).comp (exposureCounit Y) ≈ (exposureCounit X).comp f := rfl
 
-/-- **Theorem 38.14**: `δ` is P-natural. -/
+/-- **Theorem 38.15**: `δ` is P-natural. -/
 theorem exposureDup_natural (f : TrArrow X Y) :
     (expose f).comp (exposureDup Y) ≈ (exposureDup X).comp (expose (expose f)) := rfl
 
-/-- **Theorem 38.14**, counit equations: `ε_{QX} δ_X ∼ id` and `Q ε_X δ_X ∼ id`. -/
+/-- **Theorem 38.15**, counit equations: `ε_{QX} δ_X ∼ id` and `Q ε_X δ_X ∼ id`. -/
 theorem exposureDup_counit : (exposureDup X).comp (exposureCounit (exposed X)) ≈
     TrArrow.id (exposed X) := rfl
 
@@ -340,7 +340,7 @@ theorem exposureDup_expose_counit : (exposureDup X).comp (expose (exposureCounit
     ((exposureCounit X).apply_eq (show (exposed X).realizes ax.val.1 ax from rfl)
       (mem_identity _)) rfl)
 
-/-- **Theorem 38.14**, coassociativity: `δ_{QX} δ_X ∼ Q δ_X δ_X`. -/
+/-- **Theorem 38.15**, coassociativity: `δ_{QX} δ_X ∼ Q δ_X δ_X`. -/
 theorem exposureDup_coassoc : (exposureDup X).comp (exposureDup (exposed X)) ≈
     (exposureDup X).comp (expose (exposureDup X)) :=
   funext fun ax => Subtype.ext (Prod.ext
@@ -407,7 +407,7 @@ def productComparisonInv :
     rw [pair_first_second c.property]
     exact h, rfl, rfl⟩
 
-/-- **Theorem 38.14**: `m_{X,Y}` is an isomorphism; both composites are carrier identities. -/
+/-- **Theorem 38.15**: `m_{X,Y}` is an isomorphism; both composites are carrier identities. -/
 theorem productComparison_inv :
     (productComparison X Y).comp (productComparisonInv X Y) ≈ TrArrow.id _ := by
   funext z
@@ -430,7 +430,7 @@ def terminalComparison :
   tracker_mem := RelativePCA.identity_mem
   tracks a _ h := ⟨a, mem_identity a, h⟩
 
-/-- **Theorem 38.14**: `m₀` is an isomorphism with inverse the counit. -/
+/-- **Theorem 38.15**: `m₀` is an isomorphism with inverse the counit. -/
 theorem terminalComparison_counit :
     (terminalComparison p).comp (exposureCounit _) ≈ TrArrow.id (terminalStar.{u, max u v} p) :=
   rfl
@@ -441,7 +441,7 @@ theorem counit_terminalComparison :
   funext ax
   exact Subtype.ext (Prod.ext ax.property.symm rfl)
 
-/-- **Theorem 38.14**: `m_{X,Y}` is P-natural, for the chosen product tracker of `f × g`. -/
+/-- **Theorem 38.15**: `m_{X,Y}` is P-natural, for the chosen product tracker of `f × g`. -/
 theorem productComparison_natural {X' Y' : Assembly.{u, max u v} p} (f : TrArrow X X')
     (g : TrArrow Y Y') :
     (TrArrow.prod (expose f) (expose g)).comp (productComparison X' Y') ≈
@@ -453,7 +453,7 @@ theorem productComparison_natural {X' Y' : Assembly.{u, max u v} p} (f : TrArrow
   exact ((TrArrow.prod f g).apply_eq h0 (mem_fanout (mem_compose (mem_first a b) (f.apply_mem ha))
     (mem_compose (mem_second a b) (g.apply_mem hb)))).symm
 
-/-- **Theorem 38.14**, coherence with the associator. -/
+/-- **Theorem 38.15**, coherence with the associator. -/
 theorem productComparison_assoc :
     ((TrArrow.prod (productComparison X Y) (TrArrow.id (exposed Z))).comp
         (productComparison (Assembly.product X Y) Z)).comp (expose (TrArrow.assocHom X Y Z)) ≈
@@ -469,7 +469,7 @@ theorem productComparison_assoc :
     (mem_fanout (mem_compose (mem_first _ c) (mem_first a b))
       (mem_fanout (mem_compose (mem_first _ c) (mem_second a b)) (mem_second _ c)))
 
-/-- **Theorem 38.14**, coherence with the symmetry. -/
+/-- **Theorem 38.15**, coherence with the symmetry. -/
 theorem productComparison_braid :
     (productComparison X Y).comp (expose (TrArrow.braid X Y)) ≈
       (TrArrow.braid (exposed X) (exposed Y)).comp (productComparison Y X) := by
@@ -479,7 +479,7 @@ theorem productComparison_braid :
   have h0 : (Assembly.product X Y).realizes (p.pair a b) (x, y) := ⟨a, b, rfl, ha, hb⟩
   exact (TrArrow.braid X Y).apply_eq h0 (mem_fanout (mem_second a b) (mem_first a b))
 
-/-- **Theorem 38.14**, coherence with the left unitor. -/
+/-- **Theorem 38.15**, coherence with the left unitor. -/
 theorem productComparison_leftUnitor :
     ((TrArrow.prod (terminalComparison p) (TrArrow.id (exposed X))).comp
         (productComparison _ X)).comp (expose (TrArrow.leftUnitor X)) ≈
@@ -491,7 +491,7 @@ theorem productComparison_leftUnitor :
       (p.pair (numeral p 0) a) (u, x) := ⟨numeral p 0, a, rfl, rfl, ha⟩
   exact (TrArrow.leftUnitor X).apply_eq h0 (mem_second _ a)
 
-/-- **Theorem 38.14**, coherence with the right unitor. -/
+/-- **Theorem 38.15**, coherence with the right unitor. -/
 theorem productComparison_rightUnitor :
     ((TrArrow.prod (TrArrow.id (exposed X)) (terminalComparison p)).comp
         (productComparison X _)).comp (expose (TrArrow.rightUnitor X)) ≈
@@ -503,7 +503,7 @@ theorem productComparison_rightUnitor :
       (p.pair a (numeral p 0)) (x, u) := ⟨a, numeral p 0, rfl, ha, rfl⟩
   exact (TrArrow.rightUnitor X).apply_eq h0 (mem_first a _)
 
-/-- **Theorem 38.14**, cartesianness: product beta up to `≡_Q`. -/
+/-- **Theorem 38.15**, cartesianness: product beta up to `≡_Q`. -/
 theorem expose_pair_fst (f : TrArrow Z X) (g : TrArrow Z Y) :
     realizerExposure.Rel ((TrArrow.pair f g).comp (TrArrow.fst X Y)) f := by
   funext az
@@ -522,7 +522,7 @@ theorem expose_pair_snd (f : TrArrow Z X) (g : TrArrow Z Y) :
       ((TrArrow.pair f g).apply_eq az.property (mem_fanout (f.apply_mem az.property)
         (g.apply_mem az.property)) ▸ mem_second _ _))
 
-/-- **Theorem 38.14**, cartesianness: product eta up to `≡_Q`. Pairing the projections of a
+/-- **Theorem 38.15**, cartesianness: product eta up to `≡_Q`. Pairing the projections of a
 product realizer returns that realizer. -/
 theorem expose_pair_eta (h : TrArrow Z (Assembly.product X Y)) :
     realizerExposure.Rel
@@ -536,7 +536,7 @@ theorem expose_pair_eta (h : TrArrow Z (Assembly.product X Y)) :
   · exact mem_compose (h.apply_mem az.property) (he ▸ mem_first a b)
   · exact mem_compose (h.apply_mem az.property) (he ▸ mem_second a b)
 
-/-- **Theorem 38.14**, cartesianness: terminal uniqueness up to `≡_Q`. Every terminal arrow sends
+/-- **Theorem 38.15**, cartesianness: terminal uniqueness up to `≡_Q`. Every terminal arrow sends
 a valid realizer to `0`. -/
 theorem expose_terminal_unique (f g : TrArrow X (terminalStar.{u, max u v} p)) :
     realizerExposure.Rel f g := by
@@ -544,7 +544,7 @@ theorem expose_terminal_unique (f g : TrArrow X (terminalStar.{u, max u v} p)) :
   refine Subtype.ext (Prod.ext ?_ rfl)
   exact (f.realizes_apply ax.property).trans (g.realizes_apply ax.property).symm
 
-/-- **Theorem 38.14**, quotation: for a tracked point `u : 1_* → Q X`, `δ_X u ∼ Q u m₀`. -/
+/-- **Theorem 38.15**, quotation: for a tracked point `u : 1_* → Q X`, `δ_X u ∼ Q u m₀`. -/
 theorem quotation (u : TrArrow (terminalStar.{u, max u v} p) (exposed X)) :
     u.comp (exposureDup X) ≈ (terminalComparison p).comp (expose u) := by
   funext x
@@ -554,7 +554,7 @@ theorem quotation (u : TrArrow (terminalStar.{u, max u v} p) (exposed X)) :
 
 end Exposure
 
-/-! ## Example 38.15: exposure depends on retained presentations -/
+/-! ## Example 38.16: exposure depends on retained presentations -/
 
 section Example
 
@@ -569,11 +569,11 @@ def constId (c : A) (hc : c ∈ p.permitted) : TrArrow (Assembly.unit.{u, max u 
   tracks _ _ _ := ⟨c, by simp [p.app_kApply], trivial⟩
 
 omit [Nontrivial A] in
-/-- **Example 38.15**: the constant-zero and constant-one trackers implement the same `id_T`. -/
+/-- **Example 38.16**: the constant-zero and constant-one trackers implement the same `id_T`. -/
 theorem constId_equiv :
     constId.{u, v} (numeral p 0) (by permitted) ≈ constId (numeral p 1) (by permitted) := rfl
 
-/-- **Example 38.15**: their exposed carrier maps differ, so `Q` does not preserve `∼`. -/
+/-- **Example 38.16**: their exposed carrier maps differ, so `Q` does not preserve `∼`. -/
 theorem not_expose_constId_equiv :
     ¬ expose (constId.{u, v} (numeral p 0) (by permitted)) ≈
       expose (constId (numeral p 1) (by permitted)) := by
@@ -588,12 +588,12 @@ theorem not_expose_constId_equiv :
   exact absurd (numeral_injective p this) (by decide)
 
 omit [Nontrivial A] in
-/-- **Example 38.15**: `T` is terminal up to `∼`: maps into it are unique. -/
+/-- **Example 38.16**: `T` is terminal up to `∼`: maps into it are unique. -/
 theorem unit_terminal {X : Assembly.{u, max u v} p} (f g : TrArrow X (Assembly.unit p)) :
     f ≈ g := funext fun _ => rfl
 
 omit [Nontrivial A] in
-/-- **Example 38.15**: `T` and `1_*` are isomorphic up to `∼`. -/
+/-- **Example 38.16**: `T` and `1_*` are isomorphic up to `∼`. -/
 theorem terminalStar_equiv_unit :
     ∃ (i : TrArrow (terminalStar.{u, max u v} p) (Assembly.unit p))
       (j : TrArrow (Assembly.unit p) (terminalStar.{u, max u v} p)),
@@ -602,7 +602,7 @@ theorem terminalStar_equiv_unit :
     fun a _ _ => ⟨a, mem_identity a, trivial⟩⟩, toTerminal _, rfl, rfl⟩
 
 omit [Nontrivial A] in
-/-- **Example 38.15**: `Q T` has one point for each element of the algebra (for `K₁`, carrier `ℕ`).
+/-- **Example 38.16**: `Q T` has one point for each element of the algebra (for `K₁`, carrier `ℕ`).
 -/
 def exposedUnitEquiv : exposed (Assembly.unit.{u, max u v} p) ≃ A where
   toFun t := t.val.1
@@ -610,7 +610,7 @@ def exposedUnitEquiv : exposed (Assembly.unit.{u, max u v} p) ≃ A where
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- **Example 38.15**: `Q` does not preserve the extensional isomorphism `1_* ≅ T`: `Q 1_*` has
+/-- **Example 38.16**: `Q` does not preserve the extensional isomorphism `1_* ≅ T`: `Q 1_*` has
 one point and `Q T` has one for every element. -/
 theorem not_exposed_iso :
     ¬ ∃ (i : TrArrow (exposed (terminalStar.{u, max u v} p)) (exposed (Assembly.unit p)))

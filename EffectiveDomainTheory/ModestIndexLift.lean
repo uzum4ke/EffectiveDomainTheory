@@ -5,7 +5,7 @@ import EffectiveDomainTheory.NumericalOperators
 # Index lifts through the modest program-name cover (Theorem 44.2)
 
 The proof of Theorem 44.2 lifts a map of effective points through the program-name cover
-`q : N ↠ PC` by Lemma 4.2. The numeral assembly is partitioned, and modest since distinct numbers
+`q : N ↠ PC` by Lemma 4.6. The numeral assembly is partitioned, and modest since distinct numbers
 have distinct numerals. So `ChoiceFree.exists_index_lift` constructs the lift by uniqueness,
 without the projectivity of the numeral object used by `Relative.exists_index_lift`.
 -/
@@ -34,7 +34,7 @@ variable {P : RealizabilityObject.{0, v} p} (q : (modelNumerals.{0, v} p).N ⟶ 
 
 include R in
 /-- **Theorem 44.2**, the index lift. An arrow `P → P` lifts along a cover `q : N ↠ P` to a total
-recursive `t : N → N`, through the modest numeral names by Lemma 4.2. -/
+recursive `t : N → N`, through the modest numeral names by Lemma 4.6. -/
 theorem exists_index_lift [IsRegularEpi q] (f : P ⟶ P) :
     ∃ (t : ℕ → ℕ) (ht : Tracked p t), TotalIn o.oracle t ∧
       numQ (numeralsMap.{v} t ht) ≫ q = q ≫ f := by

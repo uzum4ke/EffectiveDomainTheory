@@ -4,11 +4,11 @@ import EffectiveDomainTheory.RestrictionNotOnto
 import EffectiveDomainTheory.FiniteSubsets
 
 /-!
-# Discrete dcpos: observations, continuity and presentations (16.3, 19.4, 31.4)
+# Discrete dcpos: observations, continuity and presentations (15.4, 19.5, 31.4)
 
 The manuscript uses discrete objects three times.
 
-* **Example 16.3.** "Give the discrete object `2` either the family of `Σ`-constant observations
+* **Example 15.4.** "Give the discrete object `2` either the family of `Σ`-constant observations
   or the family `Σ^2` of all positive predicates. Both are observation structures … A directed
   inhabited ideal of a discrete order is a singleton, so both observed domains are algebraic.
   Every point is effective in both, and both effective-point algebras are the same discrete
@@ -17,7 +17,7 @@ The manuscript uses discrete objects three times.
   constant, as evaluation at `0` and `1` shows."
 * **Remark 31.4.** "For the discrete object `2` with only `Σ`-constant observations …, the map
   `R_D : O_D → Σ^{Pt D}` misses the predicate `b ↦ [b = 1]`."
-* **Example 19.4.** A discrete dcpo is continuous, since way-below is equality. In any rounded
+* **Example 19.5.** A discrete dcpo is continuous, since way-below is equality. In any rounded
   presentation of a discrete dcpo the basic-family map is regular epic, so a searchable
   presentation would make the dcpo overt. After Proposition 20.2 the same object shows that an
   effective algebraic object need not have the algebraic searchable presentation.
@@ -32,7 +32,7 @@ instantiates them in `Eff`.
   `DiscreteDcpo.wayBelow_iff` (way-below is equality).
 * `DiscreteDcpo.overt_of_presentation`: a rounded presentation of a discrete dcpo with an overt
   basis makes the dcpo overt. `DiscreteDcpo.not_presented` and
-  `DiscreteDcpo.not_iso_algebraic` give Example 19.4 and the remark after Proposition 20.2.
+  `DiscreteDcpo.not_iso_algebraic` give Example 19.5 and the remark after Proposition 20.2.
 * `DiscreteDcpo.twoConstant`, `DiscreteDcpo.two`: `2` with its `Σ`-constant observations and with
   `Σ^2`. `DiscreteDcpo.oneUpper` is `b ↦ [b = 1]`. It is `Σ`-valued but not constant
   (`DiscreteDcpo.oneUpper_not_const`), so no effective map `(2, const) → (2, Σ^2)` is the identity
@@ -97,12 +97,12 @@ def freeIso : Ideal.completionMonad.free.obj (discrete ρ A) ≅ dcpo ρ A :=
     (Ideal.leftAdjoint_preservesSup (D := Ideal.completionMonad.free.obj (discrete ρ A))
       (E := dcpo ρ A) (OmegaFunctor.isAdjoint_of_iso (idealIso ρ A)))
 
-/-- **A discrete dcpo is algebraic** (Example 16.3; the remark after Proposition 20.2): it is the
+/-- **A discrete dcpo is algebraic** (Example 15.4; the remark after Proposition 20.2): it is the
 free dcpo on its discrete order, so every element is compact. -/
 theorem isAlgebraic : Ideal.IsAlgebraic (dcpo ρ A) :=
   Ideal.IsAlgebraic.of_iso (freeIso ρ A) (Ideal.isAlgebraic_free (discrete ρ A))
 
-/-- **A discrete dcpo is continuous** (Example 19.4): principal ideals are left adjoint to
+/-- **A discrete dcpo is continuous** (Example 19.5): principal ideals are left adjoint to
 suprema. -/
 theorem isContinuous : Ideal.IsContinuous (dcpo ρ A) :=
   (Ideal.continuous_iff_adjoint _).mpr
@@ -110,7 +110,7 @@ theorem isContinuous : Ideal.IsContinuous (dcpo ρ A) :=
 
 variable {ρ A}
 
-/-- **Example 19.4**: way-below is equality on a discrete dcpo. -/
+/-- **Example 19.5**: way-below is equality on a discrete dcpo. -/
 theorem wayBelow_iff (p x : Γ ⟶ A) : (Ideal.wayBelow (dcpo ρ A)).Holds p x ↔ p = x := by
   constructor
   · intro h
@@ -124,7 +124,7 @@ theorem wayBelow_iff (p x : Γ ⟶ A) : (Ideal.wayBelow (dcpo ρ A)).Holds p x �
 
 end Free
 
-/-! ## Example 19.4: no searchable presentation of a non-overt discrete dcpo -/
+/-! ## Example 19.5: no searchable presentation of a non-overt discrete dcpo -/
 
 section Presentations
 
@@ -145,7 +145,7 @@ theorem existsOn_pull_graph {X : C} (m : A ⟶ X) [Mono m] :
     exact ha
 
 omit [MonoidalClosed C] in
-/-- **Example 19.4, first paragraph.** If `m : A ↪ X` is `Σ`-overt and equality on `X` is
+/-- **Example 19.5, first paragraph.** If `m : A ↪ X` is `Σ`-overt and equality on `X` is
 `Σ`-classified, the positive predicate `(a, e) ↦ [m a = e]` gives `e ↦ ∃ a : A. [m a = e]`,
 which classifies `A` as a `Σ`-subobject of `X`. -/
 theorem admissible_mk_of_overt {X : C} (m : A ⟶ X) [Mono m] (hA : Overt ρ σ A)
@@ -188,7 +188,7 @@ theorem overt_of_presentation (R : ApproximationPresentation ρ) (φ : R.complet
   have := isRegularEpi_basic R φ
   Overt.of_cover (R.basic.arrow ≫ φ.hom.f.arrow) hB
 
-/-- **Example 19.4.** If `A` is not overt, no searchable approximation presentation of the
+/-- **Example 19.5.** If `A` is not overt, no searchable approximation presentation of the
 discrete dcpo on `A` exists. -/
 theorem not_presented (hA : ¬ Overt ρ σ A) (R : ApproximationPresentation ρ)
     (hR : R.IsSearchable σ) : IsEmpty (R.completion ≅ dcpo ρ A) :=
@@ -205,7 +205,7 @@ theorem not_iso_algebraic (hD : IsDominance ρ σ) (hA : ¬ Overt ρ σ A) (B : 
 
 end Presentations
 
-/-! ## Example 16.3: `2` with two observation structures -/
+/-! ## Example 15.4: `2` with two observation structures -/
 
 section Two
 
@@ -258,7 +258,7 @@ private theorem factors_comp_of_eq_id {X Y : C} {S : Subobject Y} {V : X ⟶ Y} 
 
 variable (σ)
 
-/-- **Example 16.3**: `2` with its `Σ`-constant observations. -/
+/-- **Example 15.4**: `2` with its `Σ`-constant observations. -/
 abbrev twoConstant (hD : IsDominance ρ σ) : ObservedDcpo ρ σ :=
   ObservedDcpo.sigmaConstant σ hD (dcpo ρ (Two.obj ρ).carrier) (Two.zero ρ)
 
@@ -272,7 +272,7 @@ def twoToConstant (hD : IsDominance ρ σ) : two σ hD ⟶ twoConstant σ hD :=
         (Upper.constLocus_le_uppers (P := discrete ρ (Two.obj ρ).carrier) (Two.zero ρ)) hV
     exact (factors_comp_of_eq_id (Upper.comap_id (discrete ρ (Two.obj ρ).carrier))).mpr hV'⟩
 
-/-- **Example 16.3**: the identity from the constant-observation domain to the full
+/-- **Example 15.4**: the identity from the constant-observation domain to the full
 positive-observation domain is not effective: its inverse image of `b ↦ [b = 1]` is not
 constant. -/
 theorem not_exists_constantToTwo (hD : IsDominance ρ σ) (hbot : σ.Factors (Truth.bot ρ))
@@ -284,13 +284,13 @@ theorem not_exists_constantToTwo (hD : IsDominance ρ σ) (hbot : σ.Factors (Tr
   rw [hF]
   exact Upper.comap_id (discrete ρ (Two.obj ρ).carrier)
 
-/-- **Example 16.3**: every point of either structure is effective. -/
+/-- **Example 15.4**: every point of either structure is effective. -/
 theorem two_points (hD : IsDominance ρ σ) :
     (ObservedPreorder.underlying (two σ hD)).points = ⊤ ∧
       (ObservedPreorder.underlying (twoConstant σ hD)).points = ⊤ :=
   ⟨observed_points hD _, ObservedDcpo.sigmaConstant_points hD _ _⟩
 
-/-- **Example 16.3**: both effective-point algebras are the same discrete algebra `2`: the point
+/-- **Example 15.4**: both effective-point algebras are the same discrete algebra `2`: the point
 comparison `K` inverts the identity `(2, Σ^2) → (2, const)`. -/
 theorem isIso_pointComparison_twoToConstant (hD : IsDominance ρ σ) :
     IsIso ((pointComparison hD).map (EffectiveDcpo.ofObservedDcpo.map (twoToConstant hD))) := by

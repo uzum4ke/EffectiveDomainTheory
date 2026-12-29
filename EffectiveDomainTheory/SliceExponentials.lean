@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.InverseExponentials
 
 /-!
-# Exponentials in the slices of inverse diagrams (Theorem 34.16(i))
+# Exponentials in the slices of inverse diagrams (Theorem 34.19(i))
 
 In the slice over a diagram `D`, the exponential of `g : B → D` by `f : A → D` uses, at an element
 `d ∈ Dₙ`, the same compatible families of maps as in `InverseDiagram.expo`, between the fibres over

@@ -3,9 +3,9 @@ import EffectiveDomainTheory.RelativeFlattening
 import EffectiveDomainTheory.SliceNumerals
 
 /-!
-# Finite evidence for recursion (§34, Proposition 34.2, the realizability clause)
+# Finite evidence for recursion (§34, Proposition 34.3, the realizability clause)
 
-Proposition 34.2: "In `Eff`, under projective presentations of effective inputs and observations,
+Proposition 34.3: "In `Eff`, under projective presentations of effective inputs and observations,
 a positive observation of `F†(x)` is represented by a finite iteration number and a proof of the
 observation at that iterate". This file proves it in every relative realizability model
 `RT(B, A)`. Here `x` ranges over `PtΣ(X)` and `U` over `O_D`.
@@ -134,7 +134,7 @@ def modelNumerals : NumeralObject (RealizabilityObject.{u, max u v} p) where
     (by rw [Iso.refl_hom, Category.comp_id])
     (by rw [Iso.refl_hom, Category.comp_id, Category.id_comp])
 
-/-- **`N` is overt in `RT(B, A)`** (Theorem 4.8): the standing hypothesis of §34 holds in every
+/-- **`N` is overt in `RT(B, A)`** (Theorem 4.15): the standing hypothesis of §34 holds in every
 relative realizability model. -/
 theorem modelNumerals_overt :
     Overt truthRepresentation (sigmaTruth.{u, v} p) (modelNumerals.{u, v} p).N :=
@@ -310,7 +310,7 @@ theorem dovetail_presents {θ : Assembly.product P (numerals.{u, v} p) ⟶ strea
 
 variable (F hb)
 
-/-- **Proposition 34.2, realizability clause.** Effective inputs and observations have a projective
+/-- **Proposition 34.3, realizability clause.** Effective inputs and observations have a projective
 presentation `q : P ↠ PtΣ(X) × O_D`. For every such presentation there is a stream `θ` on `P × N`
 presenting the observations `U(aₙ(x))`, whose dovetailing `γ` presents `U(F†(x))`; and the
 names of positive observations of `F†(x)`, the hits of `γ`, correspond over the parameter names to

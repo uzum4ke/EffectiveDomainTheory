@@ -314,7 +314,7 @@ theorem isRoundedRelation :
   (edgeLaws_iff_isRoundedRelation _ _).mp
     ((edgeLaws_iff_proofs _ _).mpr fun a => ⟨t.proof a, t.proof_endpoint a⟩)
 
-/-- The interpreted relation is `Σ`-classified (Theorem 4.7). -/
+/-- The interpreted relation is `Σ`-classified (Theorem 4.14). -/
 theorem admissible : Admissible truthRepresentation (sigmaTruth.{u, v} p)
     (pairRelation t.stream t.saturated) :=
   admissible_pullback _ _ _
@@ -332,7 +332,7 @@ def interpret : ApTrkHom p X Y :=
 end TrackedRoundedRel
 
 /-- Every rounded matrix between interpreted presentations is tracked: lift its classifier on
-the pairs of names to a stream (Theorem 4.7), and extract the proof-name transformations from
+the pairs of names to a stream (Theorem 4.14), and extract the proof-name transformations from
 validity (Corollary 25.4). -/
 theorem TrackedRoundedRel.exists_interpret (f : ApTrkHom p X Y) :
     ∃ t : TrackedRoundedRel X Y, t.interpret = f := by

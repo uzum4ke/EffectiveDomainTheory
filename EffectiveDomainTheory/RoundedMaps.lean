@@ -165,7 +165,7 @@ theorem incl_extend_mapKleisli (F : R.completion ⟶ S.completion) :
   simp only [← Category.assoc]
   rw [Category.assoc R.incl, R.reconstruct, Category.id_comp]
 
-/-- Theorem 19.3: `m_F` satisfies (20.1). -/
+/-- Theorem 19.4: `m_F` satisfies (20.1). -/
 theorem mapKleisli_rounded (F : R.completion ⟶ S.completion) :
     R.IsRoundedArrow S (R.mapKleisli S F.f) := by
   rw [isRoundedArrow_iff]
@@ -212,13 +212,13 @@ theorem extend_eq_proj_mapOf_incl {m : R.B ⟶ Ideal.obj S.B} (hm : R.IsRoundedA
   rw [mapOf_incl hm, ← Category.assoc, proj_incl, ext, Ideal.extend_assoc,
     ((isRoundedArrow_iff m).mp hm).2]
 
-/-- Theorem 19.3: `F_m(r(b)) = (m ⋆ r)(b) = m(b)`, so `m` is the trace relation of `F_m`. -/
+/-- Theorem 19.4: `F_m(r(b)) = (m ⋆ r)(b) = m(b)`, so `m` is the trace relation of `F_m`. -/
 theorem mapKleisli_mapOf {m : R.B ⟶ Ideal.obj S.B} (hm : R.IsRoundedArrow S m) :
     R.mapKleisli S (R.mapOf S m).f = m := by
   change R.basic ≫ (R.mapOf S m).f ≫ S.incl = m
   rw [mapOf_incl hm, ← Category.assoc, basic_incl, ((isRoundedArrow_iff m).mp hm).2]
 
-/-- Theorem 19.3: `F_(m_F) = F`, by (19.2). -/
+/-- Theorem 19.4: `F_(m_F) = F`, by (19.2). -/
 theorem mapOf_mapKleisli (F : R.completion ⟶ S.completion) :
     R.mapOf S (R.mapKleisli S F.f) = F := by
   apply Monad.Algebra.Hom.ext

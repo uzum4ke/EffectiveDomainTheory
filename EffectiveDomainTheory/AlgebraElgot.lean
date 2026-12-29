@@ -2,15 +2,15 @@ import EffectiveDomainTheory.AlgebraStrength
 import EffectiveDomainTheory.AlgebraRecursion
 
 /-!
-# Complete Elgot iteration in computational algebras (Theorem 34.10 on `AΣ`)
+# Complete Elgot iteration in computational algebras (Theorem 34.11 on `AΣ`)
 
 For algebras `X` and `Y` put `E = [X, L_Σ(Y + X)]Σ` and `S = [X, L_Σ Y]Σ`.
 
 * **The algebra morphism `Φ`** (`step`): `Φ : E × S → S` with `Φ(f, a) = [η_Y, a]⋆ f`
   (`value_step`). It is formed from evaluation, the strength of `L_Σ`, Kleisli extension and the
-  copairing of Lemma 34.6. The algebra `S` is pointed by the everywhere undefined map
+  copairing of Lemma 34.7. The algebra `S` is pointed by the everywhere undefined map
   (`undefinedPoint`).
-* **The iteration morphism** `(−)‡ : E → S` (`iterationMap`) is the operator of Proposition 34.7
+* **The iteration morphism** `(−)‡ : E → S` (`iterationMap`) is the operator of Proposition 34.8
   applied to `Φ`, so it is an algebra morphism and the least solution of `Φ(f, a) = a`
   (`iterationMap_isLeast`, `iterationMap_eq_lfp`).
 * **Its `n`th approximant is `a_n`** (`value_iterates`), with `a₀ = ⊥` and
@@ -23,7 +23,7 @@ For algebras `X` and `Y` put `E = [X, L_Σ(Y + X)]Σ` and `S = [X, L_Σ Y]Σ`.
 * **The Elgot laws** (34.5)–(34.8) follow from those of underlying arrows, so the lift of `L_Σ` to
   `AΣ` is a complete Elgot monad (`completeElgot`). Iteration is compatible with the strength
   (`strength_iterateHom`).
-* **Remark 34.11.** An equation which only continues is solved by every map, and its iteration is
+* **Remark 34.12.** An equation which only continues is solved by every map, and its iteration is
   the undefined map (`continue_solution`, `iterateHom_continue`).
 -/
 
@@ -112,7 +112,7 @@ def stepValue : (doctrine ρ σ).productAlgebra
     AlgebraLift.strength L hD (solutions L hD X Y) (Y ⨿ X) ≫
       kleisliExt (algebraMonad hD L) (copair L hD X Y)
 
-/-- **Theorem 34.10, proof: `Φ : [X, L_Σ(Y + X)]Σ × [X, L_Σ Y]Σ → [X, L_Σ Y]Σ`**,
+/-- **Theorem 34.11, proof: `Φ : [X, L_Σ(Y + X)]Σ × [X, L_Σ Y]Σ → [X, L_Σ Y]Σ`**,
 `Φ(f, a) = [η_Y, a]⋆ f`, as an algebra morphism. -/
 def step : (doctrine ρ σ).productAlgebra (equations L hD X Y) (solutions L hD X Y) ⟶
     solutions L hD X Y :=
@@ -300,13 +300,13 @@ def undefinedPoint : LeastPoint (solutions L hD X Y) where
 
 variable (hN : Overt ρ σ 𝒩.N)
 
-/-- **Theorem 34.10: iteration `(−)‡ : [X, L_Σ(Y + X)]Σ → [X, L_Σ Y]Σ` is an algebra morphism**,
-the operator of Proposition 34.7 applied to `Φ`. -/
+/-- **Theorem 34.11: iteration `(−)‡ : [X, L_Σ(Y + X)]Σ → [X, L_Σ Y]Σ` is an algebra morphism**,
+the operator of Proposition 34.8 applied to `Φ`. -/
 def iterationMap : equations L hD X Y ⟶ solutions L hD X Y :=
   dagger hN (step L hD X Y) (undefinedPoint L hD X Y hb)
 
 omit [HasFiniteCoproducts C] in
-/-- **Iteration is the intrinsic least-fixed-point iteration** of Proposition 34.7. -/
+/-- **Iteration is the intrinsic least-fixed-point iteration** of Proposition 34.8. -/
 theorem iterationMap_eq_lfp : iterationMap L hD X Y hb hN =
     curry (hasProducts σ) (step L hD X Y) ≫ lfp (undefinedPoint L hD X Y hb) hN := rfl
 
@@ -358,7 +358,7 @@ theorem exists_value_of_family {f : T ⟶ (equations L hD X Y).A.carrier} {x : T
   obtain ⟨w', hw', -⟩ := k
   exact ⟨w', hw'⟩
 
-/-- **The `n`th approximant of Proposition 34.7 is the `a_n` of (34.4).** -/
+/-- **The `n`th approximant of Proposition 34.8 is the `a_n` of (34.4).** -/
 theorem value_iterates (n : T ⟶ 𝒩.N) (f : T ⟶ (equations L hD X Y).A.carrier)
     (x : T ⟶ X.A.carrier) :
     solValue hD (lift n f ≫ 𝒩.iterate (P := (equations L hD X Y).A)
@@ -404,7 +404,7 @@ theorem value_iterates (n : T ⟶ 𝒩.N) (f : T ⟶ (equations L hD X Y).A.carr
       rw [sub, (continues_family hD hb h).approx_succ 𝒩 hD hb, ← (hQ _ _ _).mp (ih e _),
         ← Category.assoc e, comp_lift]
 
-/-- **Theorem 34.10: the iteration morphism is the iteration by exact finite returns.** The
+/-- **Theorem 34.11: the iteration morphism is the iteration by exact finite returns.** The
 supremum of the approximants is computed by the union of their extents and the corresponding
 values. -/
 theorem value_iterationMap (f : T ⟶ (equations L hD X Y).A.carrier) (x : T ⟶ X.A.carrier) :
@@ -661,7 +661,7 @@ theorem iterateHom_uniform (r : Z ⟶ X) (f : X ⟶ (algebraMonad hD L).obj (Y �
   rfl
 
 variable (L) in
-/-- **Theorem 34.10 on `AΣ`: the lift of `L_Σ` to computational algebras is a complete Elgot
+/-- **Theorem 34.11 on `AΣ`: the lift of `L_Σ` to computational algebras is a complete Elgot
 monad**, with the iteration by exact finite returns. -/
 def completeElgot : CompleteElgotMonad (algebraMonad hD L) where
   iterate f := iterateHom hD hb hN f
@@ -760,16 +760,16 @@ theorem strength_iterateHom (P : (doctrine ρ σ).Algebra)
     n, Category.assoc]
   rfl
 
-/-! ## Remark 34.11 -/
+/-! ## Remark 34.12 -/
 
 omit [HasFiniteCoproducts C] in
-/-- **Remark 34.11.** Every map solves the equation `ι_X : X → L_Σ(Y + X)` which only continues. -/
+/-- **Remark 34.12.** Every map solves the equation `ι_X : X → L_Σ(Y + X)` which only continues. -/
 theorem continue_solution (b : X ⟶ (algebraMonad hD L).obj Y) :
     ((coprod.inr : X ⟶ Y ⨿ X) ≫ (algebraMonad hD L).η.app (Y ⨿ X)) ≫
       kleisliExt (algebraMonad hD L) (coprod.desc ((algebraMonad hD L).η.app Y) b) = b := by
   rw [Category.assoc, unit_kleisliExt, coprod.inr_desc]
 
-/-- **Remark 34.11.** The iteration of the equation which only continues is everywhere
+/-- **Remark 34.12.** The iteration of the equation which only continues is everywhere
 undefined. -/
 theorem iterateHom_continue :
     iterateHom hD hb hN ((coprod.inr : X ⟶ Y ⨿ X) ≫ (algebraMonad hD L).η.app (Y ⨿ X)) =

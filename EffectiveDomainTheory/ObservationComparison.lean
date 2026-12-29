@@ -14,15 +14,15 @@ ordered by inclusion and algebra maps by the pointwise order. Here it is constru
 as restriction to effective points, `U ↦ U|PtΣ D`, and the argument is the
 idempotent-completion step of Theorem 18.2 carried out for this one representable.
 
-* An observation is `Σ`-valued on effective points (Definition 15.1), so its restriction is a
+* An observation is `Σ`-valued on effective points (Definition 14.1), so its restriction is a
   monotone map `PtΣ D → Σ`. It is a `JΣ`-algebra map. Observations are Scott open
-  (Theorem 14.5): `U(sup I) ⇔ ∃x ∈ I. U(x)`, and `K` computes the supremum of an admitted
+  (Theorem 13.5): `U(sup I) ⇔ ∃x ∈ I. U(x)`, and `K` computes the supremum of an admitted
   ideal of effective points in `D` (Theorem 18.1). On the other side the structure map of `Σ`
-  is `I ↦ ∃p ∈ I. p` (Proposition 11.4).
+  is `I ↦ ∃p ∈ I. p` (Proposition 10.5).
 * Restriction is natural in effective maps: `(f*V)|PtΣ D = V|PtΣ E ∘ PtΣ f`
-  (Proposition 15.2).
+  (Proposition 14.2).
 * On a canonical completion `FΣ P` restriction is bijective. An observation `W` of `FΣ P` is
-  `u†` for its trace `u = W(↓-)` (Theorem 14.3), and principal ideals are effective points,
+  `u†` for its trace `u = W(↓-)` (Theorem 13.3), and principal ideals are effective points,
   so `W` is determined by its restriction. An algebra map out of `K FΣ P ≅ JΣ P` is
   determined by its restriction `v` along `η`. That restriction is a positive upper predicate,
   and the observation `(↑v)†` restricts to it.
@@ -120,7 +120,7 @@ theorem holds_obsRestrict_of_eq (X : ObservedPreorder ρ σ) (U : 𝟙_ C ⟶ (X
   rw [← hy]
   exact holds_obsRestrict X U x
 
-/-- Proposition 15.2 for restriction: `(f*V)|PtΣ X = V|PtΣ Y ∘ PtΣ f`. -/
+/-- Proposition 14.2 for restriction: `(f*V)|PtΣ X = V|PtΣ Y ∘ PtΣ f`. -/
 theorem obsRestrict_comap {X Y : ObservedPreorder ρ σ} (f : X ⟶ Y) (V : 𝟙_ C ⟶ (Y.obs : C)) :
     obsRestrict X (V ≫ obsComap f) = ptFunctor.map f ≫ obsRestrict Y V := by
   apply OmegaFunctor.ext
@@ -161,7 +161,7 @@ theorem mem_obsComap {X Y : ObservedPreorder ρ σ} (f : X ⟶ Y) (V : 𝟙_ C �
     simp only [Category.assoc, obsComap_arrow]
   rw [h, Upper.mem_comap]
 
-/-- Proposition 15.2: inverse image `f* : O_Y → O_X` is monotone. -/
+/-- Proposition 14.2: inverse image `f* : O_Y → O_X` is monotone. -/
 def Observation.comap {X Y : ObservedPreorder ρ σ} (f : X ⟶ Y) :
     Observation Y →o Observation X where
   toFun V := (V : 𝟙_ C ⟶ (Y.obs : C)) ≫ obsComap f

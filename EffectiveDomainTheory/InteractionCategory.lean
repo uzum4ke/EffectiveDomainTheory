@@ -2,7 +2,7 @@ import EffectiveDomainTheory.InteractionFeedback
 import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
 
 /-!
-# The interaction category of a coproduct trace (Corollary 34.21)
+# The interaction category of a coproduct trace (Corollary 34.27)
 
 Let `K` be a category with finite coproducts and an iteration operator `I`.
 
@@ -139,7 +139,7 @@ instance exactPairing (A : Interaction I) : ExactPairing A (dual A) where
 instance rightRigid : RightRigidCategory (Interaction I) where
   rightDual A := { rightDual := dual A, exact := exactPairing A }
 
-/-- **Corollary 34.21: the interaction category is compact closed**: it is symmetric monoidal and
+/-- **Corollary 34.27: the interaction category is compact closed**: it is symmetric monoidal and
 every object has a dual. -/
 instance rigid : RigidCategory (Interaction I) :=
   BraidedCategory.rigidCategoryOfRightRigidCategory

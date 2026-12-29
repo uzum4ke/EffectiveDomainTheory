@@ -10,8 +10,8 @@ computational algebras `AΣ`.
 * `AlgebraInteraction.homEquiv` is (34.13):
   `IΣ((A⁺, A⁻), (B⁺, B⁻)) = AΣ(A⁺ + B⁻, L_Σ(B⁺ + A⁻))`.
 * `AlgebraInteraction.comp_eq_trace`: composition traces out the shared interface `B⁻ + B⁺` by the
-  execution trace of Theorem 34.12, hence performs the finite-return execution.
-* Corollary 34.21: `IΣ` is compact closed with `(A⁺, A⁻)* = (A⁻, A⁺)`
+  execution trace of Theorem 34.13, hence performs the finite-return execution.
+* Corollary 34.27: `IΣ` is compact closed with `(A⁺, A⁻)* = (A⁻, A⁺)`
   (`AlgebraInteraction.compactClosed`), and `A ↦ (A, 0)` embeds `KΣ` fully faithfully and preserves
   its symmetric monoidal trace (`AlgebraInteraction.embedding`, `.embeddingFullyFaithful`,
   `.embeddingBraided`, `.embedding_executionTrace`).
@@ -65,7 +65,7 @@ def homEquiv (A A' B B' : (doctrine ρ σ).Algebra) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- **Composition traces out the shared interface** by the execution trace of Theorem 34.12. -/
+/-- **Composition traces out the shared interface** by the execution trace of Theorem 34.13. -/
 theorem comp_eq_trace {A B D : InteractionAlgebra L hD hb hN} (f : A ⟶ B) (g : B ⟶ D) :
     let S := kleisliCoproducts (algebraMonad hD L)
     f ≫ g = (letI := S.monoidal; letI := S.symmetric;
@@ -78,7 +78,7 @@ theorem comp_eq_trace {A B D : InteractionAlgebra L hD hb hN} (f : A ⟶ B) (g :
 
 variable (L hD hb hN)
 
-/-- **Corollary 34.21: `IΣ` is compact closed**, as a symmetric monoidal category in which every
+/-- **Corollary 34.27: `IΣ` is compact closed**, as a symmetric monoidal category in which every
 object has a dual. -/
 abbrev compactClosed : RigidCategory (InteractionAlgebra L hD hb hN) := Interaction.rigid
 

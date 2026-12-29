@@ -20,11 +20,11 @@ objects `L P`: an algebra map `h : (RLP, Rε) → (RLQ, Rε)` is `R` of the tran
 `K(FΣ P) ≅ JΣ P` is the free algebra by Theorem 18.1.
 
 *Retracts.* Full faithfulness passes from objects to their retracts. A retract of `FΣ P`
-goes to a retract of `JΣ P`, which is split (Proposition 12.2). Conversely, a split algebra
+goes to a retract of `JΣ P`, which is split (Proposition 11.2). Conversely, a split algebra
 `X` is a retract `s, q` of a free algebra `JΣ B ≅ K(FΣ B)`. The idempotent `q s` is `K e`
 for a unique idempotent `e` on `FΣ B`. Its splitting through an equalizer
-(Proposition 15.5) lies in `CΣ`, and `K` carries it to a splitting of `q s`, so to `X`.
-The second equivalence is Proposition 12.2.
+(Proposition 14.5) lies in `CΣ`, and `K` carries it to a splitting of `q s`, so to `X`.
+The second equivalence is Proposition 11.2.
 
 *Order.* `K` acts on maps by `PtΣ`, which is monotone. On a retract `D` of `FΣ P` an
 effective map is determined, with its order, by its restriction along `P → PtΣ(FΣ P)`

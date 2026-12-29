@@ -18,7 +18,7 @@ model with a partial map `u` of names that satisfies the adequacy square (38.4).
 * `PresentedSort.sum`, `PresentedSort.zero`: **finite sums of projective presentations** are
   presented by the coproduct of their covers.
 * `Implemented.iterate`, `Implemented.trace`: the wrappers on codes. `returnsIn_iterate` identifies
-  the finite executions of the wrapper with the relations `R_n` of Lemma 34.9, of the same length.
+  the finite executions of the wrapper with the relations `R_n` of Lemma 34.10, of the same length.
 * `sums`, `iteration`, `interpretation_tr`, `interactionFunctor`: **Theorem 39.2, last clause**. The
   quotient has coproducts, iteration and trace computed on codes, the interpretation preserves them,
   and it induces an equivalence of the interaction categories.
@@ -498,7 +498,7 @@ def iterate (φ : Implemented L hD X (Y.sum hb X)) : Implemented L hD X Y where
     exact iterate_adequate hD hb hN (code_equation hb φ)
 
 include hN in
-/-- **The finite executions of the wrapper are the relations `R_n` of Lemma 34.9.** The semantic
+/-- **The finite executions of the wrapper are the relations `R_n` of Lemma 34.10.** The semantic
 loop returns `y` from the element named by `c` after exactly `n` continuing steps if and only if
 the wrapper returns a name of `y` from `c` after exactly `n` continuing steps. -/
 theorem returnsIn_iterate (φ : Implemented L hD X (Y.sum hb X)) {T : C} (n : T ⟶ 𝒩.N)

@@ -2,7 +2,7 @@ import EffectiveDomainTheory.DirectedCovers
 import EffectiveDomainTheory.EffectiveDcpos
 
 /-!
-# The universal property of the directed-cover completion (Lemma 17.2, (17.2))
+# The universal property of the directed-cover completion (Lemma 16.2, (16.2))
 
 For a dcpo `D`, `Γ_D` is the object of Scott-closed lower subsets: lower subsets closed under
 directed suprema. A cover-respecting monotone `f : P → D` pulls Scott-closed subsets back to
@@ -521,7 +521,7 @@ theorem respects_comp (g : X.dcpo ⟶ D) : X.Respects (X.unitHom ≫ g.f) := by
   simpa only [OmegaFunctor.arrow_comp, Category.assoc] using h
 
 variable (D) in
-/-- **Lemma 17.2.** Restriction along `η_C` is an order isomorphism between Scott maps
+/-- **Lemma 16.2.** Restriction along `η_C` is an order isomorphism between Scott maps
 `D_C(P) → D` and monotone maps `P → D` respecting the covers. -/
 def restrictIso : (X.dcpo ⟶ D) ≃o {f : X.base ⟶ D.A // X.Respects f} where
   toFun g := ⟨X.unitHom ≫ g.f, X.respects_comp g⟩

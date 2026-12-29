@@ -16,7 +16,7 @@ internal: each is stated at every generalized element, and stable under substitu
 * **Least-index search** (`NumeralObject.least`). If `P ⊆ N × Γ` is decidable and
   `∃n. P(n, γ)` for every `γ`, there is an arrow `Γ → N` with the least such `n`. The relation
   "`n` is the least index" is total and functional, so the arrow exists by unique choice; no
-  choice principle is used (Lemma 35.4).
+  choice principle is used (Lemma 35.8).
 * **Pairs are enumerated by numerals** (`NumeralObject.walk`, `NumeralObject.walk_surjective`):
   the walk along the diagonals is a regular epimorphism `N ↠ N × N`.
 -/

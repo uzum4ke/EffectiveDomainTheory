@@ -12,7 +12,7 @@ A family `κ : B → D` into a continuous dcpo is a *Scott basis* when every Sco
 the induced Ω-category need not be separated.
 
 * The basic predicates `x ↦ d ≪ x` are Scott open, uniformly in `d` (`Ideal.isScott_wayAbove`).
-* **Theorem 19.11.** `ρ(a, b) ⇔ κa ≪ κb`, read as `r(b)(a) = ρ(a, b)`, is an approximation
+* **Theorem 19.12.** `ρ(a, b) ⇔ κa ≪ κb`, read as `r(b)(a) = ρ(a, b)`, is an approximation
   idempotent (`IsScottBasis.presentation`), and `D ≅ D_r` by `x ↦ W_x = {b | κb ≪ x}` and
   `I ↦ ⋁_{b∈I} κb` (`IsScottBasis.iso`). The isomorphism sends `κb` to `r(b)`.
 * The effective clause. `D` is equipped with the Scott opens whose traces along `κ` are
@@ -156,7 +156,7 @@ end IsScottBasis
 
 end Basis
 
-/-! ## Theorem 19.11 -/
+/-! ## Theorem 19.12 -/
 
 namespace IsScottBasis
 
@@ -177,7 +177,7 @@ theorem holds_family (b : Γ ⟶ (basis D κ).carrier) (x : Γ ⟶ D.A.carrier) 
 variable (h : Ideal.IsContinuous D) (hb : IsScottBasis D κ)
 
 include h hb in
-/-- Proof of Theorem 19.11: `W_x = {b | κb ≪ x}` is an ideal of `B`. It is inhabited by (19.6)
+/-- Proof of Theorem 19.12: `W_x = {b | κb ≪ x}` is an ideal of `B`. It is inhabited by (19.6)
 for the top open, lower since `κa ≤ κb ≪ x ⇒ κa ≪ x`, and directed by (19.6) for
 `{z | κb ≪ z} ∩ {z | κc ≪ z}`. -/
 theorem family_isIdeal : Ideal.IsIdeal (basis D κ) (family κ) where
@@ -194,7 +194,7 @@ theorem family_isIdeal : Ideal.IsIdeal (basis D κ) (family κ) where
     · exact (OmegaCat.induced_relates ..).mpr
         (by simpa only [Category.assoc] using Ideal.wayBelow_le D hbc)
 
-/-- Theorem 19.11: `x ↦ W_x = {b | κb ≪ x}`, a monotone map `D → Idl(B)`. -/
+/-- Theorem 19.12: `x ↦ W_x = {b | κb ≪ x}`, a monotone map `D → Idl(B)`. -/
 def ideal : D.A ⟶ Ideal.obj (basis D κ) :=
   OmegaFunctor.ofArrow (Ideal.encode (basis D κ) (family κ) (family_isIdeal h hb)) (by
     intro T x y hxy
@@ -208,7 +208,7 @@ def ideal : D.A ⟶ Ideal.obj (basis D κ) :=
   change Ideal.Mem _ b (x ≫ Ideal.encode (basis D κ) (family κ) (family_isIdeal h hb)) ↔ _
   rw [Ideal.mem_encode, holds_family]
 
-/-- Theorem 19.11: `r(b) = W_{κb}`, so that `r(b)(a) = ρ(a, b) ⇔ κa ≪ κb`. -/
+/-- Theorem 19.12: `r(b) = W_{κb}`, so that `r(b)(a) = ρ(a, b) ⇔ κa ≪ κb`. -/
 def approx : basis D κ ⟶ Ideal.obj (basis D κ) := D.A.inductionMap κ ≫ ideal h hb
 
 theorem mem_approx (a b : Γ ⟶ (basis D κ).carrier) :
@@ -217,7 +217,7 @@ theorem mem_approx (a b : Γ ⟶ (basis D κ).carrier) :
   change Ideal.Mem _ a (b ≫ κ ≫ (ideal h hb).arrow) ↔ _
   rw [← Category.assoc, mem_ideal]
 
-/-- Proof of Theorem 19.11: `W_x(a) ⇔ ∃b [W_x(b) ∧ ρ(a, b)]`, by (19.6) for the basic open
+/-- Proof of Theorem 19.12: `W_x(a) ⇔ ∃b [W_x(b) ∧ ρ(a, b)]`, by (19.6) for the basic open
 `z ↦ κa ≪ z`. Each `W_x` is therefore fixed by `r♯`. -/
 theorem ideal_extend : ideal h hb ≫ Ideal.extend (approx h hb) = ideal h hb := by
   apply OmegaFunctor.ext
@@ -238,7 +238,7 @@ theorem ideal_extend : ideal h hb ≫ Ideal.extend (approx h hb) = ideal h hb :=
     · rw [mem_approx]
       simpa only [Category.assoc] using hac
 
-/-- Theorem 19.11: refinement, `ρ(a, b) ⇒ a ≤ b`, from `≪ ⊆ ≤`. -/
+/-- Theorem 19.12: refinement, `ρ(a, b) ⇒ a ≤ b`, from `≪ ⊆ ≤`. -/
 theorem approx_le_yoneda : approx h hb ≤ Ideal.yoneda (basis D κ) := by
   intro T b
   apply (Ideal.relates_iff ..).mpr
@@ -247,13 +247,13 @@ theorem approx_le_yoneda : approx h hb ≤ Ideal.yoneda (basis D κ) := by
   rw [← Category.assoc, Ideal.mem_yoneda, OmegaCat.induced_relates]
   exact Ideal.wayBelow_le D ha
 
-/-- Theorem 19.11: interpolation, `r ⋆ r = r`. -/
+/-- Theorem 19.12: interpolation, `r ⋆ r = r`. -/
 theorem approx_idempotent : approx h hb ≫ Ideal.extend (approx h hb) = approx h hb := by
   change (D.A.inductionMap κ ≫ ideal h hb) ≫ Ideal.extend (approx h hb) = _
   rw [Category.assoc, ideal_extend]
   rfl
 
-/-- **Theorem 19.11.** `r(b)(a) = ρ(a, b) ⇔ κa ≪ κb` is an approximation idempotent on `B`. -/
+/-- **Theorem 19.12.** `r(b)(a) = ρ(a, b) ⇔ κa ≪ κb` is an approximation idempotent on `B`. -/
 abbrev presentation : ApproximationPresentation ρ where
   B := basis D κ
   r := approx h hb
@@ -262,7 +262,7 @@ abbrev presentation : ApproximationPresentation ρ where
 
 @[simp] theorem presentation_B : (presentation h hb).B = basis D κ := rfl
 
-/-- Theorem 19.11: `ρ(a, b) ⇔ κa ≪ κb`. -/
+/-- Theorem 19.12: `ρ(a, b) ⇔ κa ≪ κb`. -/
 theorem presentation_approx (a b : Γ ⟶ (basis D κ).carrier) :
     (presentation h hb).Approx a b ↔ (Ideal.wayBelow D).Holds (a ≫ κ) (b ≫ κ) :=
   mem_approx h hb a b
@@ -288,7 +288,7 @@ def toRounded : D.A ⟶ (presentation h hb).rounded :=
     toRounded h hb ≫ (presentation h hb).incl = ideal h hb :=
   OmegaCat.inducedLift_inductionMap ..
 
-/-- Theorem 19.11: `W_x = {b | κb ≪ x}`. -/
+/-- Theorem 19.12: `W_x = {b | κb ≪ x}`. -/
 theorem mem_toRounded (b : Γ ⟶ (basis D κ).carrier) (x : Γ ⟶ D.A.carrier) :
     (presentation h hb).Mem b (x ≫ (toRounded h hb).arrow) ↔
       (Ideal.wayBelow D).Holds (b ≫ κ) x := by
@@ -302,7 +302,7 @@ theorem mem_toRounded (b : Γ ⟶ (basis D κ).carrier) (x : Γ ⟶ D.A.carrier)
 def ofRounded : (presentation h hb).rounded ⟶ D.A :=
   (presentation h hb).incl ≫ Ideal.completionFunctor.map (D.A.inductionMap κ) ≫ D.a
 
-/-- Proof of Theorem 19.11: `x = ⋁_{b ∈ W_x} κb`. Every `κb` with `κb ≪ x` lies below `x`.
+/-- Proof of Theorem 19.12: `x = ⋁_{b ∈ W_x} κb`. Every `κb` with `κb ≪ x` lies below `x`.
 Conversely `d ≪ x` gives `b ∈ W_x` with `d ≤ κb` by (19.6) for `z ↦ d ≪ z`, and continuity
 gives `x = ⋁ ⇓x`. -/
 theorem toRounded_ofRounded : toRounded h hb ≫ ofRounded h hb = 𝟙 D.A := by
@@ -346,7 +346,7 @@ theorem toRounded_ofRounded : toRounded h hb ≫ ofRounded h hb = 𝟙 D.A := by
     simpa only [OmegaFunctor.arrow_comp, OmegaFunctor.arrow_id, Category.comp_id,
       Category.assoc] using key
 
-/-- Proof of Theorem 19.11: `W_{x_I} = I` for `x_I = ⋁_{c ∈ I} κc`. If `b ∈ I`, rounding gives
+/-- Proof of Theorem 19.12: `W_{x_I} = I` for `x_I = ⋁_{c ∈ I} κc`. If `b ∈ I`, rounding gives
 `c ∈ I` with `κb ≪ κc ≤ x_I`. If `κb ≪ x_I`, the defining test for `≪` gives `c ∈ I` with
 `κb ≤ κc`, so `b ≤ c` and `b ∈ I`. -/
 theorem ofRounded_toRounded : ofRounded h hb ≫ toRounded h hb = 𝟙 _ := by
@@ -380,14 +380,14 @@ theorem ofRounded_toRounded : ofRounded h hb ≫ toRounded h hb = 𝟙 _ := by
     have hle := Ideal.le_sup D (Ideal.mem_lowerImage_of_mem (D.A.inductionMap κ) hc')
     simpa only [Category.assoc] using (Ideal.wayBelow D).upper hbc hle
 
-/-- The Ω-isomorphism `D ≅ D_r` of Theorem 19.11. -/
+/-- The Ω-isomorphism `D ≅ D_r` of Theorem 19.12. -/
 def omegaIso : D.A ≅ (presentation h hb).rounded where
   hom := toRounded h hb
   inv := ofRounded h hb
   hom_inv_id := toRounded_ofRounded h hb
   inv_hom_id := ofRounded_toRounded h hb
 
-/-- **Theorem 19.11.** `D ≅ D_r` as dcpos, by `x ↦ W_x = {b | κb ≪ x}` and
+/-- **Theorem 19.12.** `D ≅ D_r` as dcpos, by `x ↦ W_x = {b | κb ≪ x}` and
 `I ↦ ⋁_{b∈I} κb`. Inverse order maps preserve all directed suprema. -/
 def iso : D ≅ (presentation h hb).completion :=
   Monad.Algebra.isoMk (omegaIso h hb)
@@ -398,7 +398,7 @@ def iso : D ≅ (presentation h hb).completion :=
 
 @[simp] theorem iso_inv_f : (iso h hb).inv.f = ofRounded h hb := rfl
 
-/-- Proof of Theorem 19.11: the isomorphism sends `κb` to `r(b)`. -/
+/-- Proof of Theorem 19.12: the isomorphism sends `κb` to `r(b)`. -/
 theorem inductionMap_toRounded :
     D.A.inductionMap κ ≫ toRounded h hb = (presentation h hb).basic := by
   apply OmegaCat.inductionMap_cancel
@@ -408,7 +408,7 @@ theorem inductionMap_toRounded :
 theorem basic_ofRounded : (presentation h hb).basic ≫ ofRounded h hb = D.A.inductionMap κ := by
   rw [← inductionMap_toRounded h hb, Category.assoc, toRounded_ofRounded, Category.comp_id]
 
-/-- Theorem 19.11: `⋁_{b ∈ r(c)} κb = κc`. -/
+/-- Theorem 19.12: `⋁_{b ∈ r(c)} κb = κc`. -/
 theorem ofRounded_basic (c : Γ ⟶ (basis D κ).carrier) :
     c ≫ (presentation h hb).basic.arrow ≫ (ofRounded h hb).arrow = c ≫ κ :=
   congrArg (c ≫ ·) (congrArg OmegaFunctor.arrow (basic_ofRounded h hb))
@@ -442,7 +442,7 @@ theorem obs_isObservation (hD : IsDominance ρ σ) : IsObservationStructure σ D
   exact (Upper.scottLocus_isObservation D).inf
     ((Positive.uppers_isObservation hD (basis D κ)).comap (D.A.inductionMap κ))
 
-/-- Theorem 19.11: `D` equipped with the Scott opens having `Σ`-valued traces along `κ`. -/
+/-- Theorem 19.12: `D` equipped with the Scott opens having `Σ`-valued traces along `κ`. -/
 def observed (hD : IsDominance ρ σ) : ObservedDcpo ρ σ where
   dcpo := D
   obs := obs D κ σ
@@ -472,7 +472,7 @@ theorem ofRounded_preserves {V : Γ ⟶ (Upper.obj D.A).carrier} (hV : (obs D κ
   rw [Category.assoc, ← Upper.comap_comp, basic_ofRounded]
   exact ht
 
-/-- **Theorem 19.11**, effective clause: with the Scott opens having `Σ`-valued traces along `κ`,
+/-- **Theorem 19.12**, effective clause: with the Scott opens having `Σ`-valued traces along `κ`,
 `D ≅ D_r` is an isomorphism of dcpos with observations. -/
 def observedIso : observed D κ hD ≅ (presentation h hb).observed hD where
   hom := ⟨(iso h hb).hom, fun _ _ hV => toRounded_preserves h hb hV⟩
@@ -480,12 +480,12 @@ def observedIso : observed D κ hD ≅ (presentation h hb).observed hD where
   hom_inv_id := ObservedDcpo.hom_ext (toRounded_ofRounded h hb)
   inv_hom_id := ObservedDcpo.hom_ext (ofRounded_toRounded h hb)
 
-/-- **Theorem 19.11**, effective clause: an isomorphism of effective dcpos. -/
+/-- **Theorem 19.12**, effective clause: an isomorphism of effective dcpos. -/
 def effectiveIso :
     EffectiveDcpo.ofObservedDcpo.obj (observed D κ hD) ≅ (presentation h hb).effective hD :=
   EffectiveDcpo.ofObservedDcpo.mapIso (observedIso h hb hD)
 
-/-- Theorem 19.11: when `B` is overt and `ρ(a, b) ⇔ κa ≪ κb` is `Σ`-classified, the
+/-- Theorem 19.12: when `B` is overt and `ρ(a, b) ⇔ κa ≪ κb` is `Σ`-classified, the
 presentation is searchable. -/
 theorem presentation_isSearchable (hO : Overt ρ σ B) (hc : Admissible ρ σ (relation κ)) :
     (presentation h hb).IsSearchable σ where
@@ -494,12 +494,12 @@ theorem presentation_isSearchable (hO : Overt ρ σ B) (hc : Admissible ρ σ (r
     rw [presentation_relation]
     exact hc
 
-/-- The searchable presentation of Theorem 19.11. -/
+/-- The searchable presentation of Theorem 19.12. -/
 def searchablePresentation (hO : Overt ρ σ B) (hc : Admissible ρ σ (relation κ)) :
     SearchablePresentation hD :=
   ⟨presentation h hb, presentation_isSearchable h hb hO hc⟩
 
-/-- **Theorem 19.11**, effective clause, in the form stated. If `B` is overt and `ρ` is
+/-- **Theorem 19.12**, effective clause, in the form stated. If `B` is overt and `ρ` is
 `Σ`-classified, `D` with the Scott opens having `Σ`-valued traces along `κ` is isomorphic, as an
 effective dcpo, to the effective rounded completion of the searchable presentation `(B, r)`. -/
 def searchableIso (hO : Overt ρ σ B) (hc : Admissible ρ σ (relation κ)) :

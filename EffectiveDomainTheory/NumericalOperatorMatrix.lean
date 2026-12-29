@@ -13,7 +13,7 @@ and `CodeData.extOpSubsets` of that file are the same formulas read on external 
 
 * `ApproximationPresentation.mem_map_iff_basic`: a Scott-continuous map out of a rounded
   completion is the union of its values on the basic points, `c ∈ F(I) ⇔ ∃b [I(b) ∧ c ∈ F(r(b))]`.
-  The proof uses (19.2), `I = ⋁_{b ∈ I} r(b)`, preservation of this supremum, and Theorem 19.2:
+  The proof uses (19.2), `I = ⋁_{b ∈ I} r(b)`, preservation of this supremum, and Theorem 19.3:
   directed suprema of rounded ideals are unions.
 * `mem_map_iff_principal`: for every effective map `F → F`, `c ⊆ F(I) ⇔ ∃b [I(b) ∧ c ⊆ F(↓b)]`,
   and `mem_map_iff_principal_subsets` for `W → W`.
@@ -53,7 +53,7 @@ variable {R R' : ApproximationPresentation ρ}
 
 /-- **A Scott-continuous map is the union of its values on basic points**:
 `c ∈ F(I) ⇔ ∃b [I(b) ∧ c ∈ F(r(b))]`. By (19.2) `I = ⋁_{b ∈ I} r(b)`; `F` preserves this
-supremum, and directed suprema of rounded ideals are unions (Theorem 19.2). -/
+supremum, and directed suprema of rounded ideals are unions (Theorem 19.3). -/
 theorem mem_map_iff_basic (F : R.completion ⟶ R'.completion) (I : Γ ⟶ R.rounded.carrier)
     (c : Γ ⟶ R'.B.carrier) :
     R'.Mem c (I ≫ F.f.arrow) ↔ Locally Γ (fun T e => ∃ b : T ⟶ R.B.carrier,

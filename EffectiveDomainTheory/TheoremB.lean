@@ -14,14 +14,14 @@ import EffectiveDomainTheory.RelativeLifting
 # Theorem B (semantic and numerical presentations)
 
 The standalone manuscript, *Synthetic Computability via Effective Domain Theory*, makes the
-comparison of Theorem B on searchable bases explicit in Theorems 19.2, 19.9 and 20.1, and treats
+comparison of Theorem B on searchable bases explicit in Theorems 19.3, 19.10 and 20.1, and treats
 arbitrary carriers and the recognition by compact elements in Theorems 26.5 and 29.1 and Corollary
-29.2. This file collects the results behind Theorem B into three statements: Theorems 16.2, 16.7,
-17.4, 18.1, 18.2, 21.2, 26.5, 27.1 and 29.1, Corollary 29.2 and Propositions 12.3 and 29.3. Each
+29.2. This file collects the results behind Theorem B into three statements: Theorems 15.3, 15.8,
+16.4, 18.1, 18.2, 21.2, 26.5, 27.1 and 29.1, Corollary 29.2 and Propositions 11.4 and 29.3. Each
 conjunct restates a declaration proved earlier. Nothing new is constructed here.
 
 * `theoremB_semantic`. The locally ordered equivalences `Kl(T̂) ≃ AlgED_Σ`,
-  `Kar Kl(T̂) ≃ Cont_Σ` and `Cov_Σ ≃ EDcpo_Σ` (Theorems 16.2, 16.7, 17.4). The
+  `Kar Kl(T̂) ≃ Cont_Σ` and `Cov_Σ ≃ EDcpo_Σ` (Theorems 15.3, 15.8, 16.4). The
   adjunction `FΣ ⊣ PtΣ` (Theorem 18.1). Its hom-isomorphism is an order isomorphism, and it is
   an isomorphism of internal Ω-categories (`ObservedDcpo.effectivePointHomIso`). The induced
   monad is `JΣ` (`pointMonadIso`). The comparison restricts to `CΣ ≃ Spl(AΣ)`

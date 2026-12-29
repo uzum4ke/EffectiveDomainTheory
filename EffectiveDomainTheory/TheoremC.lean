@@ -6,10 +6,10 @@ import EffectiveDomainTheory.TypedTrees
 # Theorem C (names and finite descriptions)
 
 The standalone manuscript, *Synthetic Computability via Effective Domain Theory*, proves the
-presentation and compilation clauses of Theorem C in Theorems 38.4, 38.5, 38.18, 39.1 and 39.2,
-Proposition 40.4 and Theorem 40.9. This file collects the clauses on projective covers: Theorems
-38.18, 39.1 and 39.2, using Theorem 27.1, the description clauses of Propositions 40.2 and 40.4 and
-Theorem 40.9, and the fibration of Proposition 38.2. The quotients on arbitrary covers, Theorems
+presentation and compilation clauses of Theorem C in Theorems 38.4, 38.5, 38.21, 39.1 and 39.2,
+Proposition 40.3 and Theorem 40.8. This file collects the clauses on projective covers: Theorems
+38.21, 39.1 and 39.2, using Theorem 27.1, the description clauses of Propositions 40.1 and 40.3 and
+Theorem 40.8, and the fibration of Proposition 38.2. The quotients on arbitrary covers, Theorems
 38.4 and 38.5, are in `CoveredSpans` and `PartialCoveredSpans`. Each conjunct restates a
 declaration proved earlier. Nothing new is constructed here. The statement is split into five
 theorems, one for each group of clauses.
@@ -22,29 +22,29 @@ theorems, one for each group of clauses.
   * The construction is invariant under change of approximation presentation
     (Proposition 29.3).
 * `Relative.theoremC_refinement`, in `RT(B, A)`. The construction is invariant under common
-  refinement of name covers (Theorem 38.18).
+  refinement of name covers (Theorem 38.21).
 * `Relative.theoremC_operations`, in `RT(B, A)`.
   * Projective presentations implement every total and `Σ`-partial operation of a computational
     signature. The signature `compSignature` has evaluation, composition, specialization,
     constants, Kleisli composition, observations and least fixed points, and `coding` implements
-    it on projective names (Theorems 38.18 and 39.1(2)).
+    it on projective names (Theorems 38.21 and 39.1(2)).
   * Complete Elgot iteration and coproduct feedback have codes on any projective cover
     (Theorem 39.2).
   * Interpretation preserves domains of definition and values: an implementation of a partial
     map has the pulled-back domain and the same values (§38.5, equation (38.4)).
 * `Relative.theoremC_quotient`, in `RT(B, A)`.
   * Quotienting implementations by equality of semantic arrows gives an equivalence with every
-    full subcategory of effective domains (Theorem 38.18).
+    full subcategory of effective domains (Theorem 38.21).
   * On the searchable comparison category, equality of effective-point denotations detects the
-    quotient (Theorem 38.18). The canonical coding gives `C_ad` (Theorem 39.1(3)).
+    quotient (Theorem 38.21). The canonical coding gives `C_ad` (Theorem 39.1(3)).
   * On presented partial computations the quotient is equivalent to `KΣ` and preserves the
     execution trace. Hence the interaction categories are equivalent (Theorem 39.2).
 * `Programs.theoremC_descriptions`, in any relative PCA `B`.
   * Finite trees, with names supplied for the parameters, have tracked constructors, substitution
-    and data quotation (Proposition 40.4).
-  * There are uniform compilers for constants, composition and specialization (Proposition 40.2).
+    and data quotation (Proposition 40.3).
+  * There are uniform compilers for constants, composition and specialization (Proposition 40.1).
   * A uniform delayed compiler satisfies the raw application equation `r x ≃ (t r) x` under the
-    two-sided pca convention (Theorem 40.9).
+    two-sided pca convention (Theorem 40.8).
 
 Under the weaker convention only the implication `WeakRelativePCA.le_app_recAt` holds. The typed
 interpretation of finite descriptions in `RT(B, A)`, with its substitution law, is
@@ -70,7 +70,7 @@ namespace PresOver
 
 variable {C : Type*} [Category* C] {B : Type*} [Category* B] {F : B ⥤ C} [Regular C]
 
-/-- Implementations of the same arrow agree on common projective refinements (Theorem 38.18): the
+/-- Implementations of the same arrow agree on common projective refinements (Theorem 38.21): the
 two refinements lie over the given denotations, their comparison arrows are regular epimorphisms
 on names interpreting identities, and one implementation between them interprets both arrows. -/
 theorem exists_refinement_implementation (hC : EnoughRegularProjectives C)
@@ -142,7 +142,7 @@ theorem theoremC_fibration :
 set_option maxHeartbeats 400000 in
 -- Elaborating the statement runs many `Category` instance searches over `RT(B, A)` and its
 -- effective dcpos, which exceed the default budget.
-/-- **Theorem C, invariance under common refinement**, in `RT(B, A)` (Theorem 38.18). Any two name
+/-- **Theorem C, invariance under common refinement**, in `RT(B, A)` (Theorem 38.21). Any two name
 presentations of isomorphic effective domains have a common projective refinement, whose
 comparison arrows interpret the identity and the given isomorphism. Implementations of the same
 arrow agree on common projective refinements: the refinements lie over the same denotations, their
@@ -180,7 +180,7 @@ theorem theoremC_refinement :
 
 /-- **Theorem C, implemented operations**, in `RT(B, A)`.
 * Projective presentations implement the total and `Σ`-partial operations of every computational
-  signature (Theorem 38.18). The computational signature `compSignature` (evaluation, composition,
+  signature (Theorem 38.21). The computational signature `compSignature` (evaluation, composition,
   specialization, constants, Kleisli composition, observations, least fixed points) is
   implemented on projective names by `coding` (Theorem 39.1(2)).
 * Complete Elgot iteration and coproduct feedback have codes on any cover with projective source
@@ -217,9 +217,9 @@ theorem theoremC_operations :
 
 /-- **Theorem C, the quotient**, in `RT(B, A)`.
 * Quotienting implementations by equality of their semantic arrows gives an equivalence with every
-  full subcategory of effective domains (Theorem 38.18).
+  full subcategory of effective domains (Theorem 38.21).
 * On the searchable comparison category, equality of effective-point denotations already detects
-  this quotient, and the quotient by denotation is an equivalence (Theorem 38.18). The
+  this quotient, and the quotient by denotation is an equivalence (Theorem 38.21). The
   canonical coding gives `C_ad`, and parallel implementations are identified exactly when their
   interpreted maps agree (Theorem 39.1(3)).
 * Presented partial computations modulo denotation are equivalent to `KΣ`. The equivalence
@@ -274,11 +274,11 @@ variable {A : Type u} (p : RelativePCA A)
 /-- **Theorem C, finite descriptions and compilers**, in a relative PCA `B`.
 * Finite trees whose parameters carry supplied names have tracked constructors, tracked
   substitution and tracked data quotation, and the quotation of a tree evaluates to the tree
-  (Proposition 40.4).
+  (Proposition 40.3).
 * Constants, composition and specialization have uniform permitted compilers
-  (Proposition 40.2).
+  (Proposition 40.1).
 * A uniform delayed compiler satisfies the raw application equation `r x ≃ (t r) x` exactly under
-  the two-sided pca convention, with a parametrized form (Theorem 40.9). -/
+  the two-sided pca convention, with a parametrized form (Theorem 40.8). -/
 theorem theoremC_descriptions {I : Type} {P : I → Type w₂} {K : Type w₃} [Named p I]
     [∀ i, Named p (P i)] [Named p K] {b : K → List ℕ} (hb : Tracked p b) :
     Tracked p (fun j : ℕ => (.var j : RawTree P K)) ∧

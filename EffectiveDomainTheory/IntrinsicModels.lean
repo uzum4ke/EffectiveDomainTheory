@@ -8,11 +8,11 @@ import EffectiveDomainTheory.FiniteSums
 The model theorems of §§35–37 are proved from the model principles in the files before this one.
 Here they are stated in the models, with no hypothesis left.
 
-* `SyntheticModel ρ 𝒩` is the statement of Theorem 35.2: fixed points of maps and of total
+* `SyntheticModel ρ 𝒩` is the statement of Theorem 35.5: fixed points of maps and of total
   relations on countably generated ω-cppos, and continuity of maps into domains, in every
   parameter context.
 * `IntrinsicTheory hM L` lists the further statements about the function object
-  `P = PtΣ(F) ≅ (LΣ N)ᴺ` and the enumerable subsets `W ≅ Σᴺ`: Lemma 35.3, Proposition 35.5,
+  `P = PtΣ(F) ≅ (LΣ N)ᴺ` and the enumerable subsets `W ≅ Σᴺ`: Lemma 35.7, Proposition 35.9,
   Theorems 36.2 and 36.3, Corollaries 36.4 and 36.5, and Proposition 37.1 for every presentation
   of `P` and of `W`.
 * `NativeComparison.syntheticModel` and `NativeComparison.intrinsicTheory` are the instances in the
@@ -23,7 +23,7 @@ A statement "there is no such arrow" is internal: if it exists in a context, the
 degenerate. The global context of a realizability topos is not (`Relative.not_degenerate_unit`), so
 the plain forms follow: `NativeComparison.halting_undecidable` and `Oracle.halting_undecidable`.
 
-Theorem 35.1 (`FixedPoints.lawvere`), Lemma 35.4 (`NumeralObject.IsCofinalSearch`), Lemma 36.1
+Theorem 35.1 (`FixedPoints.lawvere`), Lemma 35.8 (`NumeralObject.IsCofinalSearch`), Lemma 36.1
 (`FixedPoints.decision_constant`) and Proposition 37.1 (`Relational.transport`) hold in every topos
 and need no instance.
 -/
@@ -55,7 +55,7 @@ open FunctionObject
 /-! ## The statements -/
 
 variable (ρ) in
-/-- **Theorem 35.2 (Synthetic model theorem)**, as a statement about a topos with numerals. The
+/-- **Theorem 35.5 (Synthetic model theorem)**, as a statement about a topos with numerals. The
 parameters are the objects `Γ`. -/
 structure SyntheticModel (𝒩 : NumeralObject C) : Prop where
   /-- Every countably generated ω-cppo has the fixed-point property. -/
@@ -75,16 +75,16 @@ structure SyntheticModel (𝒩 : NumeralObject C) : Prop where
 
 variable {𝒩 : NumeralObject C}
 
-/-- **Lemma 35.3, Proposition 35.5, Theorems 36.2 and 36.3, Corollaries 36.4 and 36.5 and
+/-- **Lemma 35.7, Proposition 35.9, Theorems 36.2 and 36.3, Corollaries 36.4 and 36.5 and
 Proposition 37.1**, as statements about a model. `P` is the object of effective points of the
 function object, `W` that of the enumerable subsets. -/
 structure IntrinsicTheory (hM : ModelPrinciples ρ σ 𝒩)
     (L : ∀ A : C, PartialMapClassifier ρ σ A) : Prop where
-  /-- **Lemma 35.3**: `JΣ B = ω Idl(B)`. -/
+  /-- **Lemma 35.7**: `JΣ B = ω Idl(B)`. -/
   locus_eq : ∀ ⦃B : OmegaCat ρ⦄ (ν : 𝒩.N ⟶ B.carrier), IsRegularEpi ν →
     Truth.IsDecidable ρ B.matrix → Truth.IsDecidable ρ (graph (𝟙 B.carrier)) →
       Admitted.locus σ B = 𝒩.countableIdeals B
-  /-- **Proposition 35.5**: `P ≅ ω Idl(G)`. -/
+  /-- **Proposition 35.9**: `P ≅ ω Idl(G)`. -/
   computation_iso : Nonempty
     (computation σ 𝒩 hM.dominance ≅ 𝒩.countableCompletion (FiniteGraph.obj ρ 𝒩))
   /-- `P` is a domain. -/
@@ -177,7 +177,7 @@ namespace ModelPrinciples
 variable (hM : ModelPrinciples ρ σ 𝒩)
 include hM
 
-/-- **Theorem 35.2 from the model principles.** -/
+/-- **Theorem 35.5 from the model principles.** -/
 theorem syntheticModel : SyntheticModel ρ 𝒩 where
   fixedPoints _ hD := hM.hasFixedPoints hD
   relational _ hD := hM.relational_hasFixedPoints hD
@@ -266,7 +266,7 @@ abbrev partialMaps (Y : RealizabilityObject.{0, v} K₁) :
     PartialMapClassifier truthRepresentation semidecidableTruth.{v} Y :=
   PartialSingleton.classifier modelPrinciples.dominance Y
 
-/-- **Theorem 35.2 in the effective topos.** -/
+/-- **Theorem 35.5 in the effective topos.** -/
 theorem syntheticModel :
     SyntheticModel truthRepresentation.{0, v} (Relative.modelNumerals.{0, v} K₁) :=
   modelPrinciples.syntheticModel
@@ -293,7 +293,7 @@ abbrev partialMaps (Y : RealizabilityObject.{0, v} (algebra Z).absolute) :
       (Relative.sigmaTruth.{0, v} (algebra Z).absolute) Y :=
   PartialSingleton.classifier (modelPrinciples Z).dominance Y
 
-/-- **Theorem 35.2 in `RT(K₁^Z, K₁^Z)`.** -/
+/-- **Theorem 35.5 in `RT(K₁^Z, K₁^Z)`.** -/
 theorem syntheticModel : SyntheticModel truthRepresentation.{0, v}
     (Relative.modelNumerals.{0, v} (algebra Z).absolute) :=
   (modelPrinciples Z).syntheticModel

@@ -7,7 +7,7 @@ import EffectiveDomainTheory.Overtness
 import EffectiveDomainTheory.UpperPredicates
 
 /-!
-# Approximation presentations and the rounded completion (§19: Definition 19.1, Theorem 19.2)
+# Approximation presentations and the rounded completion (§19: Definition 19.1, Theorem 19.3)
 
 A Kleisli arrow `m : B → Idl(C)` is a monotone family of ideals, and its extension and
 Kleisli composite are (8.2)
@@ -27,7 +27,7 @@ The defining equations are refinement and interpolation (19.1):
 The presentation is searchable when `B` is `Σ`-overt and `ρ` factors through `Σ`. Neither the
 order of `B` nor inclusion of completed ideals is required to be `Σ`-classified.
 
-*Theorem 19.2.* The fixed object `D_r = {I ∈ Idl B | r♯ I = I}` is a continuous dcpo whose
+*Theorem 19.3.* The fixed object `D_r = {I ∈ Idl B | r♯ I = I}` is a continuous dcpo whose
 directed suprema are unions. It is the splitting `j_r q_r = r♯`, `q_r j_r = id` of the Scott
 idempotent `r♯`. The basic family `κ(b) = r(b)` reconstructs every rounded ideal (19.2),
 
@@ -169,7 +169,7 @@ theorem IsSearchable.admissible (h : R.IsSearchable σ) (a b : Γ ⟶ R.B.carrie
 
 variable (R)
 
-/-! ## The rounded completion (Theorem 19.2) -/
+/-! ## The rounded completion (Theorem 19.3) -/
 
 /-- The Kleisli extension `r♯ : Idl B → Idl B`. -/
 abbrev ext : Ideal.obj R.B ⟶ Ideal.obj R.B := Ideal.extend R.r
@@ -292,7 +292,7 @@ def completionLaws : Ideal.Algebra ρ :=
   Ideal.algebraOfSup R.sup (Ideal.retract_yoneda_recognition R.sup R.yoneda_sup).1
     (Ideal.retract_yoneda_recognition R.sup R.yoneda_sup).2
 
-/-- **Theorem 19.2.** The rounded completion `D_r` as an internal dcpo. Its carrier and
+/-- **Theorem 19.3.** The rounded completion `D_r` as an internal dcpo. Its carrier and
 supremum are definitionally `rounded` and `sup`. -/
 abbrev completion : Ideal.Algebra ρ where
   A := R.rounded
@@ -304,7 +304,7 @@ abbrev completion : Ideal.Algebra ρ where
 
 @[simp] theorem completion_a : R.completion.a = R.sup := rfl
 
-/-- Theorem 19.2: directed suprema in `D_r` are unions. -/
+/-- Theorem 19.3: directed suprema in `D_r` are unions. -/
 theorem mem_sup (K : Γ ⟶ (Ideal.obj R.rounded).carrier) (b : Γ ⟶ R.B.carrier) :
     R.Mem b (K ≫ R.sup.arrow) ↔ Locally Γ (fun T e => ∃ I : T ⟶ R.rounded.carrier,
       Ideal.Mem R.rounded I (e ≫ K) ∧ R.Mem (e ≫ b) I) := by
@@ -337,20 +337,20 @@ def projScott : Ideal.completionMonad.free.obj R.B ⟶ R.completion where
     rw [Category.assoc, sup_incl, ← Category.assoc, ← Functor.map_comp, proj_incl,
       Category.assoc, proj_incl, flatten_ext]
 
-/-- Theorem 19.2: `q_r j_r = id`. -/
+/-- Theorem 19.3: `q_r j_r = id`. -/
 theorem inclScott_projScott : R.inclScott ≫ R.projScott = 𝟙 R.completion := by
   apply Monad.Algebra.Hom.ext
   apply OmegaCat.inductionMap_cancel
   change (R.incl ≫ R.proj) ≫ R.incl = 𝟙 R.rounded ≫ R.incl
   rw [Category.assoc, proj_incl, incl_ext, Category.id_comp]
 
-/-- Theorem 19.2: `j_r q_r = r♯`. -/
+/-- Theorem 19.3: `j_r q_r = r♯`. -/
 theorem projScott_inclScott : R.projScott ≫ R.inclScott = Ideal.extendScott R.r := by
   apply Monad.Algebra.Hom.ext
   rw [Ideal.extendScott_f]
   exact R.proj_incl
 
-/-- Theorem 19.2: `D_r` is a continuous dcpo. -/
+/-- Theorem 19.3: `D_r` is a continuous dcpo. -/
 theorem continuous : Ideal.IsContinuous R.completion :=
   Ideal.continuous_of_free_retract R.inclScott_projScott
 
@@ -402,7 +402,7 @@ theorem mem_iff_basic (I : Γ ⟶ R.rounded.carrier) (a : Γ ⟶ R.B.carrier) :
   simp only [mem_basic]
   exact mem_iff_rounded I a
 
-/-! ## Every continuous dcpo is a rounded completion (Theorem 19.2, last clause) -/
+/-! ## Every continuous dcpo is a rounded completion (Theorem 19.3, last clause) -/
 
 section Continuous
 
@@ -439,7 +439,7 @@ theorem approximation_idempotent :
     · rw [Ideal.mem_approximation]
       exact hap
 
-/-- Theorem 19.2: every continuous dcpo has an approximation presentation, with `B = D` and
+/-- Theorem 19.3: every continuous dcpo has an approximation presentation, with `B = D` and
 `r(x) = ⇓x`. -/
 def ofContinuous : ApproximationPresentation ρ where
   B := D.A
@@ -473,7 +473,7 @@ theorem ofRounded_toRounded : ofRounded D h ≫ toRounded D h = 𝟙 _ := by
         congrArg ((ofContinuous D h).incl ≫ ·) (Ideal.map_mul_eq_extend _)
     _ = _ := (ofContinuous D h).incl_ext
 
-/-- Theorem 19.2: a continuous dcpo is isomorphic to the rounded completion of its
+/-- Theorem 19.3: a continuous dcpo is isomorphic to the rounded completion of its
 presentation `r(x) = ⇓x`. Supremum and `x ↦ ⇓x` are the two Scott-continuous inverses. -/
 def continuousIso : D ≅ (ofContinuous D h).completion where
   hom :=

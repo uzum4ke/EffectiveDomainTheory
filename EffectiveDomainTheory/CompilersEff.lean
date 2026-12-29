@@ -2,9 +2,9 @@ import EffectiveDomainTheory.RelativeCompilers
 import EffectiveTopos.Computability.TuringMachine.Examples
 
 /-!
-# Remark 40.10 in `K₁`
+# Remark 40.9 in `K₁`
 
-Remark 40.10 says that the recursion theorem (Theorem 40.9) proves an equality of one-argument
+Remark 40.9 says that the recursion theorem (Theorem 40.8) proves an equality of one-argument
 behaviors, but not the raw-name equation `r = t r`, and that `r` need not belong to a given name
 presentation. The library proves both for relative PCAs:
 
@@ -30,7 +30,7 @@ theorem nativeAlgebra_app_loop (n : ℕ) :
   rw [TuringMachine.nativeAlgebra_app, TuringMachine.universal_code,
     TuringMachine.Examples.loop_eval]
 
-/-- **Remark 40.10** in `K₁`: the recursion theorem does not give the raw-name equation `r = t r`.
+/-- **Remark 40.9** in `K₁`: the recursion theorem does not give the raw-name equation `r = t r`.
 For some `t`, `t r` is undefined, and so is every application of `r`. -/
 theorem exists_not_mem_app_recAt_native :
     ∃ t, TuringMachine.nativeAlgebra.absolute.app t
@@ -39,7 +39,7 @@ theorem exists_not_mem_app_recAt_native :
         (recAt TuringMachine.nativeAlgebra.absolute t) x = Part.none :=
   exists_not_mem_app_recAt _ (nativeAlgebra_app_loop 0)
 
-/-- **Remark 40.10** in `K₁`: the recursion `r` of the successor program belongs to no numeral
+/-- **Remark 40.9** in `K₁`: the recursion `r` of the successor program belongs to no numeral
 presentation: it names no numeral. -/
 theorem recAt_succ_ne_numeral_native (n : ℕ) :
     recAt TuringMachine.nativeAlgebra.absolute

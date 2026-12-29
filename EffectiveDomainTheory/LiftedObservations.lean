@@ -19,9 +19,9 @@ generators the inverse images are
   `(f⊥)*(U⁺) = (f*U)⁺`,  `η_D*(U⁺) = U`,  `μ_D*(U⁺) = (U⁺)⁺`
 
 (`Partial.positive_comap_map`, `Partial.positive_comap_eta`, `Partial.positive_comap_mult`).
-By the closure lemma (Lemma 14.2) the functor, unit and multiplication are effective, and
+By the closure lemma (Lemma 13.2) the functor, unit and multiplication are effective, and
 `Partial.observedMonad` is domain lifting as a monad on observed dcpos, that is on `EDcpoΣ(E)`
-(Theorem 14.5). Its unit, action on maps and multiplication are those of `Partial.liftMonad`
+(Theorem 13.5). Its unit, action on maps and multiplication are those of `Partial.liftMonad`
 on underlying dcpos, so the lifting monad of §5 on carriers.
 -/
 
@@ -265,7 +265,7 @@ def multObs : observed (observed X) ⟶ observed X :=
 
 variable (ρ σ) in
 /-- Theorem 22.2: domain lifting is a monad on `EDcpoΣ(E)`, in its form as observed dcpos
-(Theorem 14.5). On underlying carriers it is the lifting monad of Section 2. -/
+(Theorem 13.5). On underlying carriers it is the lifting monad of Section 2. -/
 def observedMonad : Monad (ObservedDcpo ρ σ) where
   obj := observed
   map := mapObs

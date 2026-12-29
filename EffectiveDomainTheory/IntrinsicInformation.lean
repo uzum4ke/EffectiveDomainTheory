@@ -21,7 +21,7 @@ completion, `β : B → P_B` the principal ideals. Assume the model principles o
   `O_W ≅ Σ^W` (`ModelPrinciples.subsetsObsIso`).
 * **Corollary 36.5.** Totality (`ModelPrinciples.totality_not_admissible`) and the property of
   being the nowhere-defined element (`ModelPrinciples.undefined_not_admissible`) are not
-  `Σ`-classified on `P`. The first is the last assertion of Example 30.3.
+  `Σ`-classified on `P`. The first is the last assertion of Example 30.6.
 -/
 
 noncomputable section
@@ -46,7 +46,7 @@ namespace NumeralObject
 
 variable (𝒩 : NumeralObject C)
 
-/-- The finite data of Proposition 35.5: a pointed poset with an enumeration `N ↠ B` and
+/-- The finite data of Proposition 35.9: a pointed poset with an enumeration `N ↠ B` and
 decidable order. -/
 structure IsFiniteData (B : OmegaCat ρ) : Prop where
   /-- There is a regular-epimorphic enumeration. -/
@@ -125,7 +125,7 @@ theorem mem_of_principal_le (hB : 𝒩.IsFiniteData B) {g : T ⟶ B.carrier}
 
 variable [HasFiniteCoproducts C]
 
-/-- `P_B` is a domain (Proposition 35.5). -/
+/-- `P_B` is a domain (Proposition 35.9). -/
 theorem isDomain_idealPoints (hB : 𝒩.IsFiniteData B) : 𝒩.IsDomain (hM.idealPoints B) := by
   obtain ⟨ν, hν⟩ := hB.enumerated
   exact (hM.isDomain_admitted ν hB.separated hB.decidable hB.pointed).of_iso
@@ -411,7 +411,7 @@ theorem chainSup_points : (pts (observed σ 𝒩 hM.dominance)).Factors (chainSu
   exact k
 
 /-- **Corollary 36.5: totality is not a `Σ`-predicate on `P`**, which is the last assertion of
-Example 30.3. By Theorem 36.3, if it held at the total identity function it would hold at a finite
+Example 30.6. By Theorem 36.3, if it held at the total identity function it would hold at a finite
 graph below some `g_k`. -/
 theorem totality_not_admissible (h : Admissible ρ σ
     (pull (fst (pts (observed σ 𝒩 hM.dominance) : C) Γ)

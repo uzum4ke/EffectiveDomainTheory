@@ -13,7 +13,7 @@ import EffectiveDomainTheory.Rosolini
 so the admitted ideals are exactly the semidecidable ideals (`Admitted.factors_locus_iff`,
 `Admitted.locus_eq_semidecidable`, `Admitted.isPullback`).
 
-The paragraph after Proposition 21.1 combines it with Proposition 12.3 into a basis-independent
+The paragraph after Proposition 21.1 combines it with Proposition 11.4 into a basis-independent
 criterion within the algebraic part. The algebras admitting an overt, positively ordered
 algebraic basis are exactly the algebraic ones whose compact part `K(A)` is overt and has
 `Σ`-classified order (`Admitted.hasPositiveBasis_iff`). Their presentation is the canonical map
@@ -144,7 +144,7 @@ def HasPositiveBasis (X : (doctrine ρ σ).Algebra) : Prop :=
 
 variable {X : (doctrine ρ σ).Algebra} {t : X.A ⟶ (doctrine ρ σ).obj X.A}
 
-/-- **§21, after Proposition 21.1.** Combining Propositions 12.3 and 21.1: the algebras
+/-- **§21, after Proposition 21.1.** Combining Propositions 11.4 and 21.1: the algebras
 admitting an overt, positively ordered algebraic basis are exactly the algebraic ones whose
 canonical compact part `K(A)` is overt and has `Σ`-classified order. -/
 theorem hasPositiveBasis_iff (h : OmegaFunctor.IsAdjoint t X.a) :
@@ -214,7 +214,7 @@ theorem separation_isPositive {P : OmegaCat ρ} (hP : IsPositiveBasis σ P) :
     rw [hm]
     exact hP.classified
 
-/-- The free algebra on a preorder is the free algebra on its separated quotient (Lemma 11.3). -/
+/-- The free algebra on a preorder is the free algebra on its separated quotient (Lemma 10.4). -/
 def freeSeparationIso (P : OmegaCat ρ) :
     (doctrine ρ σ).monad.free.obj P ≅ (doctrine ρ σ).monad.free.obj (OmegaCat.separation P) :=
   have : IsIso ((doctrine ρ σ).monad.forget.map

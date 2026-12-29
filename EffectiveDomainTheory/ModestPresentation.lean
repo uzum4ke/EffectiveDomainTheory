@@ -9,7 +9,7 @@ theorem (Theorem 26.1) are constructed without external choice, in a nondegenera
 
 * the names of a context are modest as well as partitioned (`ctxNames_isModest`);
 * **operation lifts**: `ChoiceFree.exists_opName`, through the modest PER cover of the target
-  sort by Lemma 4.2;
+  sort by Lemma 4.6;
 * **carrier homomorphisms**: `ChoiceFree.exists_carrierName` lifts an internal carrier map to the
   PER names; `ChoiceFree.exists_perLift` is the version with an arbitrary partitioned parameter;
 * **ordinary proof covers**: `ChoiceFree.exists_relCover` is the PER support cover of
@@ -25,7 +25,7 @@ theorem (Theorem 26.1) are constructed without external choice, in a nondegenera
 
 The uniformly tracked parameter versions are the same lifts from an arbitrary partitioned
 parameter assembly: `ChoiceFree.exists_perLift` for carrier maps and
-`ChoiceFree.ProofCover.exists_lift` (Lemma 25.5) for proof covers; Lemma 4.2 itself
+`ChoiceFree.ProofCover.exists_lift` (Lemma 25.5) for proof covers; Lemma 4.6 itself
 (`exists_modest_lift`) has an arbitrary partitioned source.
 
 Each lemma constructs one witness. Assembling an external model or an arrow of external models
@@ -149,7 +149,7 @@ theorem ExtModel.toModel_valid (M : ExtModel.{u, v} p T) (a : T.Axiom) :
 
 omit [Nontrivial A] in
 /-- **Remark 26.2**, carrier maps with a partitioned parameter: a map from a partitioned `Q`
-into `X_τ` lifts to the modest PER names `P_τ`, by Lemma 4.2. -/
+into `X_τ` lifts to the modest PER names `P_τ`, by Lemma 4.6. -/
 theorem exists_perLift {τ : PER A} {Q : Assembly.{u, max u v} p} [Assembly.IsPartitioned Q]
     (y : Assembly.quotientObject Q ⟶ Assembly.quotientObject (perAssembly.{u, v} (p := p) τ)) :
     ∃ w : Q ⟶ perCover.{u, v} (p := p) τ, Assembly.quotientMap (w ≫ perQuotient τ) = y := by
@@ -211,7 +211,7 @@ variable {T : Theory} (per : T.Sorts → PER A) (K : InternalModel.{u, v} p T)
 
 omit [Nontrivial A] in
 /-- **Remark 26.2**, operation lifts: on the canonical PER covers, an operation lifts on the
-product of the source names through the modest target names, by Lemma 4.2. -/
+product of the source names through the modest target names, by Lemma 4.6. -/
 theorem exists_opName (ω : T.Op) :
     ∃ n : ctxNames.{u, v} p per (T.opArity ω) ⟶ perCover (per (T.opSort ω)),
       Assembly.quotientMap (n ≫ perQuotient _) = ctxCover p per _ ≫ (K.transport e).op ω :=

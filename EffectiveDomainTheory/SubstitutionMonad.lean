@@ -1,9 +1,9 @@
 import EffectiveDomainTheory.TreeInterpretation
 
 /-!
-# Finite descriptions with variable carriers (Construction 40.3, Proposition 40.4)
+# Finite descriptions with variable carriers (Construction 40.2, Proposition 40.3)
 
-Construction 40.3: "For a family `V = (V_s)_{s∈S}`, let `Syn(V)` be the family of finite
+Construction 40.2: "For a family `V = (V_s)_{s∈S}`, let `Syn(V)` be the family of finite
 well-sorted trees with variable leaves in `V`, the fixed supplied literal leaves, and the specified
 constructor nodes. A map `u : V → W` relabels variable leaves and fixes literals and operation
 symbols. There are maps `η_V : V → Syn(V)`, `μ_V : Syn(Syn(V)) → Syn(V)`, given by variable
@@ -37,7 +37,7 @@ namespace EffectiveDomainTheory
 
 open EffectiveTopos.Computability
 
-/-! ## Construction 40.3: the trees -/
+/-! ## Construction 40.2: the trees -/
 
 section Syntax
 
@@ -45,7 +45,7 @@ variable {I : Type} {R : Type w₃} (G : TreeSignature I R) (P : I → Type w₂
 
 mutual
 
-/-- **Construction 40.3**: the finite well-sorted trees with variable leaves in `V`, the fixed
+/-- **Construction 40.2**: the finite well-sorted trees with variable leaves in `V`, the fixed
 supplied literal leaves, and the specified constructor nodes. -/
 inductive Syn (V : G.Srt → Type w) : G.Srt → Type (max w w₂ w₃)
   | var {s : G.Srt} (x : V s) : Syn V s
@@ -438,7 +438,7 @@ theorem uniformlyTracked_bind (hσ : UniformlyTracked p σ) :
 
 end Names
 
-/-! ## Proposition 40.4: uniform trackers -/
+/-! ## Proposition 40.3: uniform trackers -/
 
 section Trackers
 
@@ -517,7 +517,7 @@ theorem tracked_synQuote :
 
 end Trackers
 
-/-! ## Proposition 40.4: the monad on partitioned assembly families -/
+/-! ## Proposition 40.3: the monad on partitioned assembly families -/
 
 section Family
 
@@ -569,7 +569,7 @@ variable [Named p I] [∀ i, Named p (P i)] [Named p R]
 def NamedFamily.syn (X : NamedFamily.{u, ℓ} p G.Srt) : NamedFamily.{u, ℓ} p G.Srt :=
   ⟨fun s => Syn G P X.V s, fun _ => inferInstance⟩
 
-/-- **Proposition 40.4**: the substitution monad on the category of partitioned assembly
+/-- **Proposition 40.3**: the substitution monad on the category of partitioned assembly
 families and tracked carrier maps. Relabelling, insertion and substitution have one tracker for
 all sorts (`uniformlyTracked_map`, `uniformlyTracked_var`, `uniformlyTracked_join`), and the
 equations hold as equalities of carrier maps. -/

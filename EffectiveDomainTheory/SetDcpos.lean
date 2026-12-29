@@ -7,7 +7,7 @@ import EffectiveDomainTheory.Approximation
 This file works in the model in sets, which the standalone manuscript, *Synthetic Computability via
 Effective Domain Theory*, does not use. It is an extension (see the Extensions section of
 `docs/standalone-index.md`), and its numbers refer to the earlier manuscript *Synthetic Algorithmic
-Information and Randomness*. The standalone's Example 16.6 states the corresponding example in
+Information and Randomness*. The standalone's Example 15.6 states the corresponding example in
 `Eff`.
 
 In the Set model a subobject contains a map exactly when it contains each of its values. So a

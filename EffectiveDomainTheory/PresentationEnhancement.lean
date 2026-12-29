@@ -12,12 +12,12 @@ projectives. The realizability instances are in `EffectiveDomainTheory.RelativeE
 
 * `PresOver.Proj F`: presentations with projective names. It supplies implementation lifts and is
   not claimed to inherit the cartesian arrows of `PresOver F`.
-* `isEquivalence_denFunctor`: the categorical content of **Theorem 38.18**. When `F` is faithful,
+* `isEquivalence_denFunctor`: the categorical content of **Theorem 38.21**. When `F` is faithful,
   projective presentations with implementations of equal denotation identified form a category
-  equivalent to `B`. `isEquivalence_semFunctor` is the content of **Theorem 38.18**, where the
+  equivalent to `B`. `isEquivalence_semFunctor` is the content of **Theorem 38.21**, where the
   semantic arrow is retained and `F` is arbitrary. `denRel_iff` compares the two relations.
 * `exists_common_refinement`, `exists_refined_implementation`: independence of the choices.
-* `ComputationalSignature`, `SemanticModel`, `ImplementedPresentation`: **Definition 38.17**.
+* `ComputationalSignature`, `SemanticModel`, `ImplementedPresentation`: **Definition 38.20**.
 * `Adequate`: the adequacy square (38.4) in `ParΣ`. `adequate_iff` separates agreement of
   definedness from agreement of values. `Adequate.compiler` is invariance under a compiler,
   `Adequate.reindex` the parameterized equation, and `adequate_coherence`,
@@ -38,7 +38,7 @@ open EffectiveTopos.Partiality PositiveGeometric
 
 variable {C : Type u} [Category.{v} C] {B : Type u₁} [Category.{v₁} B]
 
-/-! ## Theorem 38.18: quotients of implementations -/
+/-! ## Theorem 38.21: quotients of implementations -/
 
 namespace PresOver
 
@@ -47,11 +47,11 @@ variable (F : B ⥤ C)
 /-- Presentations with regular-projective names. -/
 abbrev Proj := ObjectProperty.FullSubcategory fun P : PresOver F => RegularProjective P.names
 
-/-- Two implementations have the same retained semantic component (Theorem 38.18). -/
+/-- Two implementations have the same retained semantic component (Theorem 38.21). -/
 def semRel : HomRel (Proj F) := fun _ _ φ ψ => φ.hom.base = ψ.hom.base
 
 /-- Two implementations have the same denotation: they agree after the target interpretation
-(Theorem 38.18). -/
+(Theorem 38.21). -/
 def denRel : HomRel (Proj F) := fun _ Q φ ψ =>
   φ.hom.names ≫ Q.obj.cover = ψ.hom.names ≫ Q.obj.cover
 
@@ -107,7 +107,7 @@ theorem exists_proj (hC : EnoughRegularProjectives C) (b : B) : ∃ P : Proj F, 
   obtain ⟨W, q, hW, hq⟩ := hC (F.obj b)
   exact ⟨⟨⟨b, W, q, hq⟩, hW⟩, rfl⟩
 
-/-- **Theorem 38.18**, the categorical content. Projective presentations with the semantic arrow
+/-- **Theorem 38.21**, the categorical content. Projective presentations with the semantic arrow
 retained, identified when the semantic arrows agree, are equivalent to `B`. -/
 theorem isEquivalence_semFunctor (hC : EnoughRegularProjectives C) :
     (semFunctor F).IsEquivalence where
@@ -122,7 +122,7 @@ theorem isEquivalence_semFunctor (hC : EnoughRegularProjectives C) :
     obtain ⟨P, rfl⟩ := exists_proj (F := F) hC b
     exact ⟨⟨P⟩, ⟨Iso.refl _⟩⟩⟩
 
-/-- **Theorem 38.18**, the categorical content. When `F` is faithful, projective presentations with
+/-- **Theorem 38.21**, the categorical content. When `F` is faithful, projective presentations with
 implementations of equal denotation identified are equivalent to `B`. -/
 theorem isEquivalence_denFunctor [F.Faithful] (hC : EnoughRegularProjectives C) :
     (denFunctor F).IsEquivalence where
@@ -160,7 +160,7 @@ theorem exists_common_refinement (hC : EnoughRegularProjectives C) (P Q : PresOv
   refine Eq.trans ?_ (congrArg (· ≫ F.map e.hom) wb)
   simp [← F.map_comp]
 
-/-- **Theorem 38.18**, independence of the choices. Two implementations of one semantic arrow
+/-- **Theorem 38.21**, independence of the choices. Two implementations of one semantic arrow
 between two systems of covers are compared by an implementation on common projective
 refinements. -/
 theorem exists_refined_implementation (hC : EnoughRegularProjectives C) {P P' Q Q' : PresOver F}
@@ -186,7 +186,7 @@ end Refinement
 
 end PresOver
 
-/-! ## Definition 38.17: implemented presentations of a computational signature -/
+/-! ## Definition 38.20: implemented presentations of a computational signature -/
 
 section Signature
 
@@ -266,7 +266,7 @@ structure SemanticModel (S : ComputationalSignature) where
   /-- The partial operations. -/
   partialOp : ∀ ω, ctx carrier (S.partialArgs ω) ⟶ (L (carrier (S.partialRes ω))).obj
 
-/-- **Definition 38.17.** An implemented presentation: name presentations of the semantic sorts
+/-- **Definition 38.20.** An implemented presentation: name presentations of the semantic sorts
 together with implementations of the operations. A partial operation is implemented by a `Σ`-partial
 map of names with the same domain and value after interpretation. -/
 structure ImplementedPresentation {S : ComputationalSignature} (M : SemanticModel L S) where

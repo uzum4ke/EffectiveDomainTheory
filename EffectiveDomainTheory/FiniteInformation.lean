@@ -11,7 +11,7 @@ Let `(B, r)` be a searchable presentation and `D_r` its observed rounded complet
   (`factors_roundedObs_iff`).
 * Restriction to the basic-point family `β_D : B → P_D` is `R_D` followed by `Σ^{β_D}`
   (`basicRestrict`, `basicRestrict_locus`). Read in `Up(B)` it is the trace `tr = κ*` of
-  Proposition 19.5 (`basicRestrict_toUpper`), so it lands in `RO_Σ(B, r)`.
+  Proposition 19.6 (`basicRestrict_toUpper`), so it lands in `RO_Σ(B, r)`.
 * **Theorem 32.1.** Restriction is an isomorphism of Ω-categories `O_D ≅ RO_Σ(B, r)`
   (`finiteInfoIso`). Its inverse sends `S` to `U_S(I) ⇔ ∃b [I(b) ∧ S(b)]` (32.1), as an equation
   of truth values in every context (`value_finiteInfoIso_inv`, `mem_finiteInfoIso_inv`). For an
@@ -22,7 +22,7 @@ Let `(B, r)` be a searchable presentation and `D_r` its observed rounded complet
   `W_U = {(I, b) ∈ P_D × B | I(b) ∧ U(r(b))}` (`witness`) has image exactly the subobject of
   `P_D` classified by `R_D(U)` (`ObservedPreorder.classifiedObs`) under the projection to `P_D`
   (`image_witness`). No section of the epimorphism `W_U ↠ R_D(U)` is chosen.
-* Example 19.12, the rational cuts, satisfies the theorem although it has no compact elements
+* Example 19.13, the rational cuts, satisfies the theorem although it has no compact elements
   (`RationalOrder.finiteInfoIso`).
 * **General searchable `D`.** For `iD : D ≅ D_r` the basic-point family is
   `β_D = P(iD⁻¹) ∘ β` (`basicPointOf`), and the same statements hold for `D`
@@ -195,7 +195,7 @@ theorem mem_basicRestrict (hR : R.IsSearchable σ)
     Category.assoc]
 
 /-- Read in `Up(B)`, restriction to the basic points is the trace `tr = κ*` of
-Proposition 19.5: this is the trace isomorphism interpreted through Proposition 31.2. -/
+Proposition 19.6: this is the trace isomorphism interpreted through Proposition 31.2. -/
 theorem basicRestrict_toUpper (hR : R.IsSearchable σ) :
     basicRestrict (hD := hD) hR ≫ toUpper σ R.B = (R.obs σ).arrow ≫ R.traceMap.arrow := by
   apply Upper.ext
@@ -283,7 +283,7 @@ theorem finiteInfoIso_hom_locus (hR : R.IsSearchable σ) :
         Code.pre (basicPointArrow hR) := by
   rw [← Category.assoc, finiteInfoIso_hom_arrow, basicRestrict_locus]
 
-/-- Theorem 32.1: in `Up(B)` the isomorphism is the trace of Proposition 19.5. -/
+/-- Theorem 32.1: in `Up(B)` the isomorphism is the trace of Proposition 19.6. -/
 theorem finiteInfoIso_hom_toUpper (hR : R.IsSearchable σ) :
     (finiteInfoIso hD hR).hom.arrow ≫ (R.roundedObs σ).arrow ≫ toUpper σ R.B =
       (R.obs σ).arrow ≫ R.traceMap.arrow := by
@@ -667,7 +667,7 @@ theorem image_witnessOf (hR : R.IsSearchable σ) (iD : D ≅ R.observedCompletio
 end ApproximationPresentation
 
 /-- Theorem 32.1 needs no compact elements or literal finite sets: the rational-cut domain of
-Example 19.12 is continuous without being algebraic (`RationalOrder.not_isAlgebraic`), and its
+Example 19.13 is continuous without being algebraic (`RationalOrder.not_isAlgebraic`), and its
 observations are still the rounded `Σ`-valued predicates on the basic rationals. -/
 def RationalOrder.finiteInfoIso (O : RationalOrder ρ σ) (hD : IsDominance ρ σ) :
     (Upper.obj O.presentation.rounded).induced (O.presentation.obs σ).arrow ≅

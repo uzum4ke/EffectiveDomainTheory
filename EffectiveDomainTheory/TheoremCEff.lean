@@ -21,7 +21,7 @@ here.
 `Relative.rosoliniDominance` (see `TheoremAEff`). `L` is any classifier of `Σ`-partial maps of
 `Eff`. The carriers of finite descriptions are types of the universe of the carriers of `Eff`.
 
-* `theorem_38_18_iv_eff`: **Theorem 38.18(iv) in `Eff`**, over every full subcategory of effective
+* `theorem_38_18_iv_eff`: **Theorem 38.21(iv) in `Eff`**, over every full subcategory of effective
   domains: retaining the semantic arrow with a class of covered spans gives a category equivalent
   to it, with the same semantic quotient as the projective route, and arrows between assembly
   presentations are classes of tracked spans.
@@ -68,7 +68,7 @@ local notation "hDₑ" => rosoliniDominance.{0, v} (p := K₁)
 set_option hygiene false in
 local notation "Ptₑ" => (EffectiveDcpo.pointsFunctor : EffectiveDcpo ρₑ σₑ ⥤ Effₑ)
 
-/-- **Theorem 38.18(iv) in `Eff`.** For a full subcategory `𝒟` of effective domains, take the
+/-- **Theorem 38.21(iv) in `Eff`.** For a full subcategory `𝒟` of effective domains, take the
 presentations of the point objects `Pt D`, `D ∈ 𝒟`, with arbitrary name covers. Retaining the
 semantic arrow together with a class of covered spans that denotes it gives a category equivalent
 to `𝒟`, without projectivity of the names. Its quotient agrees with the semantic quotient of the
@@ -114,13 +114,13 @@ structure _root_.EffectiveDomainTheory.TheoremCEff
   * Every total and `Σ`-partial operation of a computational signature is implemented on
     projective names; `coding` implements the signature `compSignature` of evaluation,
     composition, specialization, constants, Kleisli composition, observations and least fixed
-    points (Theorems 38.18 and 39.1(2)).
+    points (Theorems 38.21 and 39.1(2)).
   * Least solutions (complete Elgot iteration) and coproduct feedback have codes on projective
     covers (Theorem 39.2).
   * A `Σ`-partial map has an implementation with the pulled-back domain and the same values
     (§38.5, (38.4)).
   * Constants, composition and specialization have uniform permitted compilers in `K₁`
-    (Proposition 40.2). -/
+    (Proposition 40.1). -/
   implement :
     (∀ {P Q : PresOver Ptₑ}, RegularProjective P.names →
       ∀ f : P.base ⟶ Q.base, ∃ φ : P ⟶ Q, φ.base = f) ∧
@@ -160,11 +160,11 @@ structure _root_.EffectiveDomainTheory.TheoremCEff
   /-- **Sentence 3.** "Quotienting implementations over projective covers by equality of their
   semantic arrows recovers the semantic category."
   * For every full subcategory of effective domains the quotient is equivalent to it
-    (Theorem 38.18(i)); the canonical coding gives `C_ad`, identifying parallel implementations
+    (Theorem 38.21(i)); the canonical coding gives `C_ad`, identifying parallel implementations
     exactly when their interpreted maps agree (Theorem 39.1(3)).
   * Presented partial computations modulo denotation are `KΣ`, preserving the execution trace
     and the interaction categories (Theorem 39.2).
-  * Implementations of the same arrow agree on common projective refinements (Theorem 38.18(iii)).
+  * Implementations of the same arrow agree on common projective refinements (Theorem 38.21(iii)).
   -/
   quotient :
     (∀ 𝒟 : ObjectProperty (EffectiveDcpo ρₑ σₑ),
@@ -201,7 +201,7 @@ structure _root_.EffectiveDomainTheory.TheoremCEff
   /-- **Sentence 4, first clause.** "Covered spans and descent give the refinement quotient."
   Denotation of covered spans is an equivalence with `Eff` (Theorem 38.4), and denotation of
   partial covered spans with the `Σ`-partial maps (Theorem 38.5). Over effective domains this is
-  Theorem 38.18(iv) (`theorem_38_18_iv_eff`). -/
+  Theorem 38.21(iv) (`theorem_38_18_iv_eff`). -/
   covered_spans :
     (CovPres.den Effₑ).IsEquivalence ∧
     (PCovPres.den hDₑ L).IsEquivalence ∧
@@ -211,7 +211,7 @@ structure _root_.EffectiveDomainTheory.TheoremCEff
         PresOver.semFunctor (𝒟.ι ⋙ Ptₑ))
   /-- **Sentence 4, second clause.** "A modest target name cover gives a fixed-carrier lift
   without external choice." Every map from a partitioned assembly into an object covered by a
-  modest assembly has a tracked lift (Lemma 4.2), defined by unique-value comprehension. -/
+  modest assembly has a tracked lift (Lemma 4.6), defined by unique-value comprehension. -/
   modest_lift :
     ∀ {C D : Assembly.{0, v} K₁} [C.IsPartitioned] [D.IsModest] {Y : Effₑ}
       (r : Assembly.quotientObject D ⟶ Y) [IsRegularEpi r] (f : Assembly.quotientObject C ⟶ Y),
@@ -219,7 +219,7 @@ structure _root_.EffectiveDomainTheory.TheoremCEff
   /-- **Sentence 5.** "On the searchable comparison, effective points detect equality." The
   effective-point functor is faithful on searchable completions (Proposition 20.5), and on
   searchable presentations equality of point denotations detects the semantic quotient, which
-  is then an equivalence (Theorem 38.18(ii)). -/
+  is then an equivalence (Theorem 38.21(ii)). -/
   detection :
     (∀ {R S : ApproximationPresentation ρₑ} (_ : R.IsSearchable σₑ)
       {f g : R.effective hDₑ ⟶ S.effective hDₑ},
@@ -229,7 +229,7 @@ structure _root_.EffectiveDomainTheory.TheoremCEff
     (∀ (M : ObjectProperty Effₑ) {P Q : PresOver.Proj (SearchablePresentation.searchPoints hDₑ M)}
       (φ ψ : P ⟶ Q), PresOver.denRel _ φ ψ ↔ PresOver.semRel _ φ ψ)
   /-- **Sentence 6.** "Finite descriptions with supplied parameters admit tracked substitution and
-  quotation." (Proposition 40.4.)
+  quotation." (Proposition 40.3.)
   * Raw trees whose literals carry supplied names: the constructors and substitution are tracked,
     and quotation is tracked and evaluates back to the tree.
   * Trees over varying families of variable carriers: substitution and the finite shifts have one
@@ -268,7 +268,7 @@ structure _root_.EffectiveDomainTheory.TheoremCEff
             presented P X' s)
   /-- **Sentence 7.** "A uniform delayed compiler returns `r` with `rx ≃ (tr)x` in `K₁`." A
   permitted code sends every `t` to `r = recAt t`, and `r x ≃ (t r) x`; the parametrized form
-  returns `r` with `r x ≃ (h (z, r)) x` (Theorem 40.9). -/
+  returns `r` with `r x ≃ (h (z, r)) x` (Theorem 40.8). -/
   delayed_compiler :
     (∃ c ∈ (K₁).permitted, ∀ t : ℕ, (K₁).app c t = Part.some (Compilers.recAt K₁ t)) ∧
     (∀ t x, (K₁).app (Compilers.recAt K₁ t) x =

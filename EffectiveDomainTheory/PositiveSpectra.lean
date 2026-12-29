@@ -19,7 +19,7 @@ structure `O`, since the construction uses only the operations of `O`.
 
 * `Spec_Ω(O)` (`spec`) is a subobject of `Ω^O`. It is cut out by a bounded formula
   (`condition`) whose join clause quantifies internally over `OvertΣ ⊆ P(O)` of
-  §14. Its generalized elements are exactly the families satisfying
+  §13. Its generalized elements are exactly the families satisfying
   `IsSpectral`.
 * `Spec_Σ(O)` (`sigmaSpec`) is the subobject of `Σ^O` whose composite with `i` lies in
   `Spec_Ω(O)`. The map `i ∘ − : Spec_Σ(O) → Spec_Ω(O)` is `postcompose`, the restriction
@@ -39,7 +39,7 @@ effective-point inclusion. The maps are `χ_I(u) = ∃b [I(b) ∧ u(b)]` and
 *Corollary 21.3* (`positiveDuality`): effective Scott maps `D_r → D_s` are in bijection
 with the maps `Γ_s → Γ_r` that preserve finite meets, overt joins and `Σ`-constants
 (`IsHom`). The forward map is inverse image on observations, transported through
-Definition 19.6 (`inverseImage`). The backward map takes `h` to the ideal extension of
+Definition 19.7 (`inverseImage`). The backward map takes `h` to the ideal extension of
 the matrix `m(b, c) = h(δ_c)(b)` (`matrix`, `mem_matrix`). The correspondence is
 contravariantly functorial (`positiveDuality_id`, `positiveDuality_comp`). Composition
 is composition of inverse images. On matrices it is the overt relational convolution of
@@ -1288,7 +1288,7 @@ theorem mem_trace_iff (u : Γ ⟶ (R.traceLocus σ : C)) (b : Γ ⟶ R.B.carrier
 variable {S : ApproximationPresentation ρ} (hS : S.IsSearchable σ)
 variable (hOS : IsObservationStructure σ S.B (S.traceLocus σ))
 
-/-- Definition 19.6: the extension `⟨v⟩` of a positive trace is an observation of `D_s`. -/
+/-- Definition 19.7: the extension `⟨v⟩` of a positive trace is an observation of `D_s`. -/
 theorem extensionMap_obs (v : Γ ⟶ (S.traceLocus σ : C)) :
     (S.obs σ).Factors (v ≫ (S.traceLocus σ).arrow ≫ S.extensionMap.arrow) := by
   have h₀ := S.scottLocus_extensionMap (v ≫ (S.traceLocus σ).arrow)
@@ -1300,14 +1300,14 @@ theorem extensionMap_obs (v : Γ ⟶ (S.traceLocus σ : C)) :
   rw [e]
   exact traceLocus_positive v
 
-/-- Definition 19.6: the trace of an observation of `D_r` is a positive trace. -/
+/-- Definition 19.7: the trace of an observation of `D_r` is a positive trace. -/
 theorem traceMap_traceLocus {U : Γ ⟶ (Upper.obj R.rounded).carrier} (hU : (R.obs σ).Factors U) :
     (R.traceLocus σ).Factors (U ≫ R.traceMap.arrow) := by
   have h := (R.factors_obs_iff U).mp hU
   rw [traceLocus, holds_inf]
   exact ⟨R.roundedLocus_traceMap ((Upper.factors_scottLocus _).mpr h.1), h.2⟩
 
-/-- An effective Scott map acts by inverse image on observations. Through Definition 19.6 this
+/-- An effective Scott map acts by inverse image on observations. Through Definition 19.7 this
 is `f* : Γ_s → Γ_r`, `v ↦ tr_r(f⁻¹⟨v⟩_s)`. -/
 def inverseImage (f : R.effective hD ⟶ S.effective hD) :
     (S.traceLocus σ : C) ⟶ (R.traceLocus σ : C) :=

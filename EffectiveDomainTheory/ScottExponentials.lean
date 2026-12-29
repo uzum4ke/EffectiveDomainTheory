@@ -1,6 +1,6 @@
 import EffectiveDomainTheory.ScottFunctionObjects
 
-/-! # Cartesian closure of internal dcpos (Proposition 8.6) -/
+/-! # Cartesian closure of internal dcpos (Proposition 8.8) -/
 
 noncomputable section
 

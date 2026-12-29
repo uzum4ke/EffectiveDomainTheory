@@ -20,7 +20,7 @@ comparison of §22.1 at these coordinates.
   supplies all the lifted coordinates.
 
 The semidecision statements are read through the isomorphism of Theorem 22.2 and the
-description `PtΣ(D_r) = D_r ×_{Ω^B} Σ^B` of Theorem 19.9, applied to `r` and to `r̃` on `1 + B`.
+description `PtΣ(D_r) = D_r ×_{Ω^B} Σ^B` of Theorem 19.10, applied to `r` and to `r̃` on `1 + B`.
 -/
 
 noncomputable section

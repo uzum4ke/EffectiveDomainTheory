@@ -9,15 +9,15 @@ predicate is positive. The canonical observed preorder of a poset is `(P, clΣ(U
 `FΣ P = T̂(P, clΣ(UΣ P)) = (Idl P, {u† | u ∈ clΣ(UΣ P)})` is the lifted free completion
 applied to it: the family is determined before taking the ideal completion.
 
-`PtΣ D` is the object of effective points with the order of `D` (Definition 15.1,
-Proposition 15.2). When `Σ` is a dominance, every element of `P` is an effective point of
-`(P, clΣ(UΣ P))` (Lemma 15.3), so a map of observed preorders `(P, clΣ(UΣ P)) → Y` factors
+`PtΣ D` is the object of effective points with the order of `D` (Definition 14.1,
+Proposition 14.2). When `Σ` is a dominance, every element of `P` is an effective point of
+`(P, clΣ(UΣ P))` (Lemma 14.3), so a map of observed preorders `(P, clΣ(UΣ P)) → Y` factors
 through `PtΣ Y`. Conversely `V f` is `Σ`-valued for a monotone `f : P → PtΣ Y` and an
 observation `V`, hence positive. This is an order isomorphism
 
   `OPreΣ((P, clΣ(UΣ P)), Y) ≅ Pos(P, PtΣ Y)`,
 
-natural in both variables. Composing with the free extension of Proposition 14.6 gives the
+natural in both variables. Composing with the free extension of Proposition 13.6 gives the
 internally enriched, locally ordered adjunction `FΣ ⊣ PtΣ` of Theorem 18.1: an effective Scott
 map `FΣ P → D` restricts on principal ideals to a monotone `P → PtΣ D`, and a monotone map
 into `PtΣ D` has a unique effective Scott extension.
@@ -140,7 +140,7 @@ abbrev ptCat (Y : ObservedPreorder ρ σ) : OmegaCat ρ := Y.carrier.induced Y.p
 abbrev ptIncl (Y : ObservedPreorder ρ σ) : ptCat Y ⟶ Y.carrier :=
   Y.carrier.inductionMap Y.points.arrow
 
-/-- Proposition 15.2 with the induced orders: `PtΣ : OPreΣ ⥤ Pos`. -/
+/-- Proposition 14.2 with the induced orders: `PtΣ : OPreΣ ⥤ Pos`. -/
 def ptFunctor : ObservedPreorder ρ σ ⥤ OmegaCat ρ where
   obj := ptCat
   map f := OmegaFunctor.ofArrow (pointsFunctor.map f) (by
@@ -154,7 +154,7 @@ def ptFunctor : ObservedPreorder ρ σ ⥤ OmegaCat ρ where
 @[simp] theorem ptFunctor_map_arrow {X Y : ObservedPreorder ρ σ} (f : X ⟶ Y) :
     (ptFunctor.map f).arrow = pointsFunctor.map f := rfl
 
-/-- Lemma 15.3: if `Σ` is a dominance, every element of `P` is an effective point of
+/-- Lemma 14.3: if `Σ` is a dominance, every element of `P` is an effective point of
 `(P, clΣ(UΣ P))`. -/
 theorem canonical_points (hD : IsDominance ρ σ) (P : OmegaCat ρ) :
     (canonical (σ := σ) P).points.Factors (𝟙 P.carrier) := by

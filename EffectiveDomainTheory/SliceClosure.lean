@@ -5,7 +5,7 @@ import EffectiveDomainTheory.EffectiveLimits
 # The observation closure under reindexing (§33.2, Proposition 33.3)
 
 The least observation closure of a family of generators is the internal intersection of all
-observation structures containing them (Lemma 14.2): a bounded quantifier over the power
+observation structures containing them (Lemma 13.2): a bounded quantifier over the power
 object of upper predicates. Reindexing preserves it. A family of upper sets of `u* P`
 parametrized by a stage `W` over `T` is a family of upper sets of `P` parametrized by
 `Σ_u W`, and it is an observation family over `S` exactly when it is one over `T`: the

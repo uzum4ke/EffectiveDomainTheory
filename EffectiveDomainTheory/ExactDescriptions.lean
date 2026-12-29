@@ -1,7 +1,7 @@
 import EffectiveDomainTheory.PartialInterpretation
 
 /-!
-# Exact interpretation of descriptions (Theorem 40.7)
+# Exact interpretation of descriptions (Theorem 40.6)
 
 > For the supplied presentations `q_s : C_s ↠ X_s`, the implementation and semantic tree algebras
 > satisfy the commuting square
@@ -12,7 +12,7 @@ import EffectiveDomainTheory.PartialInterpretation
 An implementation of the semantic data `𝒳` over `q` is a second `PartialSemantics` `𝒞` on the
 carriers `C_s`. It interprets the same primitive and literal symbols, and it is exact
 (`PartialSemantics.Implements`): every primitive implementation is adequate in the sense of
-Theorem 38.18, `L(q_t) ô = o (∏_k q_{s_k})`, and every literal satisfies its supplied adequacy
+Theorem 38.21, `L(q_t) ô = o (∏_k q_{s_k})`, and every literal satisfies its supplied adequacy
 equation `L(q) ĉ = c`. The square needs no hypothesis on `q`, so it holds for every presentation.
 
 * `Implements.sharp_square`: step (i), `L(q_t) ô♯ = o♯ (∏_k L(q_{s_k}))`, from the naturality of
@@ -53,7 +53,7 @@ namespace PartialSemantics
 literal symbols, each primitive implementation adequate, `L(q_t) ô = o (∏_k q_{s_k})`, and each
 literal with its supplied adequacy equation. -/
 structure Implements (𝒞 𝒳 : PartialSemantics L G Lit) (q : ∀ s, 𝒞.X s ⟶ 𝒳.X s) : Prop where
-  /-- Exact adequacy of the primitive implementations (Theorem 38.18). -/
+  /-- Exact adequacy of the primitive implementations (Theorem 38.21). -/
   op : ∀ r, Adequate D L (ctxMap q (G.dom r)) (q (G.cod r)) (𝒳.op r) (𝒞.op r)
   /-- The supplied adequacy equation of a literal. -/
   lit : ∀ i, 𝒞.lit i ≫ (liftingFunctor D L).map (q _) = 𝒳.lit i
@@ -64,7 +64,7 @@ variable {D} {𝒞 𝒳 : PartialSemantics L G Lit} {q : ∀ s, 𝒞.X s ⟶ �
 variable (hq : Implements D 𝒞 𝒳 q) (T : TermAlgebra G Lit)
 include hq
 
-/-- **Theorem 40.7, step (i)**: `L(q_t) ô♯ = o♯ (∏_k L(q_{s_k}))`. -/
+/-- **Theorem 40.6, step (i)**: `L(q_t) ô♯ = o♯ (∏_k L(q_{s_k}))`. -/
 theorem sharp_square (r : R) :
     sharp D L 𝒞.X (𝒞.op r) ≫ (liftingFunctor D L).map (q _) =
       ctxMap (fun s => (liftingFunctor D L).map (q s)) _ ≫ sharp D L 𝒳.X (𝒳.op r) :=
@@ -82,7 +82,7 @@ theorem interp_square (s : G.Srt) :
   · rw [lit_interp_assoc, hq.lit]
   · rw [node_interp_assoc, hq.sharp_square, ← Category.assoc, ← ctxMap_comp]
 
-/-- **Theorem 40.7, step (ii)**: `L q ∘ eval^C_w = eval^X_{L q ∘ w}`. -/
+/-- **Theorem 40.6, step (ii)**: `L q ∘ eval^C_w = eval^X_{L q ∘ w}`. -/
 theorem eval_square {W : G.Srt → C} (w : ∀ s, W s ⟶ (L (𝒞.X s)).obj) (s : G.Srt) :
     𝒞.eval D T w s ≫ (liftingFunctor D L).map (q s) =
       𝒳.eval D T (fun s => w s ≫ (liftingFunctor D L).map (q s)) s := by

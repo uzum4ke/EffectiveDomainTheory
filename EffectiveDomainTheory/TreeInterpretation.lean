@@ -3,7 +3,7 @@ import EffectiveDomainTheory.ExtensionalDecisions
 import EffectiveDomainTheory.RelativeCoding
 
 /-!
-# Interpretation of finite trees in relative realizability (Proposition 40.4)
+# Interpretation of finite trees in relative realizability (Proposition 40.3)
 
 The typed finite trees of a finite fragment of the computational signature are interpreted by actual
 arrows of `RT(B, A)`.
