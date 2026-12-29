@@ -7,8 +7,9 @@ import EffectiveDomainTheory.PartialFunctions.Guarded.StageZero
 Let `u : P → Σ` be a semidecision with domain `U = {f : P | u(f)}`, and let
 `S = {g : F G | u(↓g)}` be the finite graphs which it accepts. An *extensional clock* on `u` is a
 map `t : U → N`. **Theorem 36.15**: restriction to finite graphs identifies `N^U` with the subobject
-of `N^S` consisting of the maps which agree on compatible pairs, where two finite graphs are compatible
-when their union is a partial graph. In particular a clock defined on all of `P` is constant.
+of `N^S` consisting of the maps which agree on compatible pairs, where two finite graphs are
+compatible when their union is a partial graph. In particular a clock defined on all of `P` is
+constant.
 
 The argument uses only a basis of finite data (`ComputationBasis`), and it is carried out for a
 semidecision with parameters: a mono `m : A → X × Γ` with `Σ`-classified image, and the pullback
@@ -287,7 +288,8 @@ theorem exists_finite (a : T ⟶ A) : Locally T fun S e => ∃ b : S ⟶ B,
 
 include hM hm sq in
 /-- **Every labelling which agrees on compatible pairs is the restriction of exactly one clock.**
-The relation assigning `ℓ(g)` to `(x, γ)`, for accepted finite `g ≤ x`, is total and single-valued. -/
+The relation assigning `ℓ(g)` to `(x, γ)`, for accepted finite `g ≤ x`, is total and
+single-valued. -/
 theorem existsUnique_clock {ℓ : B ⟶ 𝒩.N} (hℓ : β.AgreesOnCompatible s ℓ) :
     ∃! t : A ⟶ 𝒩.N, r ≫ t = ℓ := by
   obtain ⟨V, q, hq, b, h₁, h₂⟩ := β.exists_finite hM hm sq (𝟙 A)
@@ -345,6 +347,30 @@ end Restriction
 
 /-! ## The objects `N^U` and `N^S` -/
 
+omit [Regular C] [MonoidalClosed C] in
+instance {A : C} (U : Subobject A) (Γ : C) : Mono (U.arrow ▷ Γ) := ⟨fun a b h => by
+  have h₁ := congrArg (· ≫ fst _ _) h
+  have h₂ := congrArg (· ≫ snd _ _) h
+  simp only [Category.assoc, whiskerRight_fst, whiskerRight_snd] at h₁ h₂
+  exact CartesianMonoidalCategory.hom_ext _ _ ((cancel_mono U.arrow).mp (by
+    simpa only [Category.assoc] using h₁)) h₂⟩
+
+omit [MonoidalClosed C] in
+/-- A `Σ`-classified domain with a parameter added is `Σ`-classified. -/
+theorem admissible_whisker {A : C} (U : Subobject A) (hU : Admissible ρ σ U) (Γ : C) :
+    Admissible ρ σ (Subobject.mk (U.arrow ▷ Γ)) := by
+  refine admissible_of_holds_iff (admissible_pullback ρ σ (fst A Γ) hU) fun T x => ?_
+  refine (holds_pull _ _ _).trans ?_
+  rw [Subobject.mk_factors_iff]
+  constructor
+  · intro h
+    exact ⟨lift (U.factorThru _ h) (x ≫ snd _ _), (lift_whiskerRight _ _ _).trans (by
+      rw [Subobject.factorThru_arrow]; exact AbstractBasis.lift_comp_fst_snd x)⟩
+  · rintro ⟨a, ha⟩
+    have ha : a ≫ U.arrow ▷ Γ = x := ha
+    rw [← ha, Category.assoc, whiskerRight_fst, ← Category.assoc]
+    exact Subobject.factors_comp_arrow _
+
 section Objects
 
 variable (U : Subobject X.carrier)
@@ -390,28 +416,6 @@ theorem uncurry_restriction (a : T ⟶ (ihom (U : C)).obj 𝒩.N) :
     MonoidalClosed.uncurry_eq, whisker_exchange_assoc]
 
 variable [HasFiniteCoproducts C] (hM : ModelPrinciples ρ σ 𝒩) (hU : Admissible ρ σ U)
-
-instance (Γ : C) : Mono (U.arrow ▷ Γ) := ⟨fun a b h => by
-  have h₁ := congrArg (· ≫ fst _ _) h
-  have h₂ := congrArg (· ≫ snd _ _) h
-  simp only [Category.assoc, whiskerRight_fst, whiskerRight_snd] at h₁ h₂
-  exact CartesianMonoidalCategory.hom_ext _ _ ((cancel_mono U.arrow).mp (by
-    simpa only [Category.assoc] using h₁)) h₂⟩
-
-omit [HasFiniteCoproducts C] [MonoidalClosed C] in
-theorem admissible_whisker (hU : Admissible ρ σ U) (Γ : C) :
-    Admissible ρ σ (Subobject.mk (U.arrow ▷ Γ)) := by
-  refine admissible_of_holds_iff (admissible_pullback ρ σ (fst X.carrier Γ) hU) fun T x => ?_
-  refine (holds_pull _ _ _).trans ?_
-  rw [Subobject.mk_factors_iff]
-  constructor
-  · intro h
-    exact ⟨lift (U.factorThru _ h) (x ≫ snd _ _), (lift_whiskerRight _ _ _).trans (by
-      rw [Subobject.factorThru_arrow]; exact AbstractBasis.lift_comp_fst_snd x)⟩
-  · rintro ⟨a, ha⟩
-    have ha : a ≫ U.arrow ▷ Γ = x := ha
-    rw [← ha, Category.assoc, whiskerRight_fst, ← Category.assoc]
-    exact Subobject.factors_comp_arrow _
 
 include hM hU in
 /-- Restriction to finite elements is a monomorphism. -/
@@ -495,7 +499,8 @@ include β hM in
 theorem isIso_constantClock : IsIso (constantClock X 𝒩) := by
   refine ⟨lift (toUnit _ ≫ β.leastPoint) (𝟙 _) ≫ (ihom.ev X.carrier).app 𝒩.N, ?_, ?_⟩
   · rw [comp_lift_assoc, Category.comp_id, ← Category.assoc,
-      toUnit_unique (_ ≫ toUnit _) (toUnit _), ← FunctionValue.app, ← Category.id_comp (constantClock X 𝒩), constantClock,
+      toUnit_unique (_ ≫ toUnit _) (toUnit _), ← FunctionValue.app,
+      ← Category.id_comp (constantClock X 𝒩), constantClock,
       ← FunctionValue.lam, FunctionValue.app_lam, lift_snd]
   · apply MonoidalClosed.uncurry_injective
     rw [MonoidalClosed.uncurry_natural_left, constantClock, MonoidalClosed.uncurry_curry,
