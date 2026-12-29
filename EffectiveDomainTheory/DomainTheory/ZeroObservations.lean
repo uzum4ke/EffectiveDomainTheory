@@ -11,7 +11,7 @@ Point data can fail to distinguish maps. Take the discrete dcpo `D = 2` with
 * `DiscreteDcpo.zeroObs`, `DiscreteDcpo.factors_zeroObs_iff`, `DiscreteDcpo.twoZero`: evaluation at
   `0` verifies the closure conditions of an observation structure.
 * `DiscreteDcpo.twoZero_zero_mem`: the point `0` is effective.
-* `DiscreteDcpo.degenerate_of_one_mem`: `1` is not. The observations `(⊥, r)` for variable `r : Ω`
+* `DiscreteDcpo.all_semidecidable_of_one_mem`: `1` is not. The observations `(⊥, r)` for variable `r : Ω`
   would put every truth value in `Σ`.
 * `DiscreteDcpo.twoZero_points`: so `PtΣ D = {0}`, when it is internally false that every truth
   value lies in `Σ`.
