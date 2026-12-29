@@ -94,7 +94,7 @@ For a later draft, replace the source, run `statement_map.py --compare` to see w
 **Done.**
 
 - The [index](standalone-index.md) follows the new text. It has a table for the statements, one for the 76 displays and one for the claims in the running text. A statement has several rows when its clauses differ in proof or status.
-- Every open row names the milestone that closes it. All 269 statements have a row, and 39 of them have an open one. The index counts the open rows by milestone.
+- Every open row names the milestone that closes it. All 269 statements have a row, and 17 of them have an open one. The index counts the open rows by milestone.
 - [`IndexAudit`](../scripts/IndexAudit.lean) now fails when a statement or display has no row, when a number differs from the manuscript, or when a row is open without a milestone.
 - The [README](../README.md) names the new source.
 
@@ -115,12 +115,12 @@ The reading corrected this plan in five places:
 | Folder | Manuscript | Modules |
 | --- | --- | --- |
 | `Foundations/` | shared tools: the internal logic, the numerals, lists and finite subsets | 13 |
-| `Semidecidability/` | Part I, §§2–6 | 38 |
+| `Semidecidability/` | Part I, §§2–6 | 44 |
 | `OrderTheory/` | Part II, §§7–9 | 32 |
-| `DomainTheory/` | Part III, §§10–23 | 79 |
-| `Realizers/` | Part IV, §§24–29 | 33 |
-| `PartialFunctions/` | Part V, §§30–37, with `Slices/`, `Recursion/` and `Guarded/` | 109 |
-| `Programs/` | Part VI, §§38–45 | 67 |
+| `DomainTheory/` | Part III, §§10–23 | 84 |
+| `Realizers/` | Part IV, §§24–29 | 34 |
+| `PartialFunctions/` | Part V, §§30–37, with `Slices/`, `Recursion/` and `Guarded/` | 114 |
+| `Programs/` | Part VI, §§38–45 | 71 |
 | `MainTheorems/` | Theorems A–C | 6 |
 | `Extensions/` | results that are not in the manuscript | 17 |
 
@@ -149,39 +149,43 @@ Modules named after the old words changed with them. The index has a [short glos
 
 ### R3 — Short additions
 
+**Done.** Each addition has its rows in the index. Unless a row says otherwise, it is proved for every model in the scope of the library and holds in `Eff`.
+
 **Statements**
 
-| Statement | Already in Lean | To add |
+| Statement | Added | Where |
 | --- | --- | --- |
-| 3.6, 4.1 `K₁` from the register interpreter | `NativeComparison.registerRealization`; upstream `ApplicationTranslation`, `Assembly.retargetEquivalence`, `RealizabilityObject.completionEquivalence` | the algebra with application `φ_e(n)` and the two index translations; upstream then gives the equivalence with `Eff` |
-| 3.5 overtness in a slice | `RelativelyOvert`, `Slice.sigma`, `Slice.factors_sigma` | `Slice.sigma` is the Rosolini dominance of the slice |
-| 4.2 `Eff ≃ PAsm(K₁)_ex` | upstream partitioned covers and projectivity | the equivalence |
-| 4.12 hit support | `Relative.support_order`, `Relative.hitProj_image`, `Relative.exists_restrict_eq` | the statement that names the hit support |
-| 14.5 finite limits | the limits, and preservation by `Pt` | preservation by `U`, the "if and only if" for limiting cones, and creation by `U_obs` |
-| 15.4 | `DiscreteDcpo.twoToConstant` | `U` does not reflect finite limits |
-| 19.13 | the rational cuts; upstream `semidecidable_stable` | a semidecidable cut with no greatest element is rounded |
-| 25.7, display (25.2) | `Relative.exists_genDesc` | the converse |
-| 34.12 | `FiniteReturns.iterate_least`, `FiniteReturns.solution_value`, `AlgebraIteration.continue_solution` | every constant solves the equation of a total continuation |
-| 34.14 discrete algebras | `IdealSubmonad.discreteAlgebra`, `IdealSubmonad.discreteDesc`, coproducts and trace on algebras | the embedding is fully faithful and preserves coproducts and trace |
-| 34.15 | `FiniteReturns.traceMap`, `traceMap_eq_iterate`, `TraceHistory.valid_returnsIn` | `Tr([f, f]) = f‡`, and the count of passages |
-| 35.3 weak sequential openness | the argument inside `ModelPrinciples.sigma_inductive` | the lemma by itself |
-| 35.4 witnesses in a modest object | `Relative.exists_modest_lift` | the version for a relation |
-| 38.5 | `Relative.exists_trPartial`, `ChoiceFree.exists_hitWitness` | a partial map is implemented on a refinement of all of `C`, without external choice; `L` then preserves regular epimorphisms |
-| 38.20 | `Relative.TrPartial` | the form that keeps the stream and the value on hits |
-| 40.7 | `PartialSemantics.Refinement.eval_eq` | the label projections `R_V`, `R'_V`, `R^X_V` |
+| 3.6, 4.1 `K₁` from the register interpreter | the algebra with application `φ_e(n)`, the two index translations and the equivalence of its realizability topos with `Eff` | RegisterAlgebra |
+| 3.5 overtness in a slice | `Slice.sigma` is the Rosolini dominance of the slice, and overtness relative to it is overtness in the slice | SliceDominance |
+| 4.2 `Eff ≃ PAsm(K₁)_ex` | the equivalence with the exact/lex completion | ExactLexCompletion |
+| 4.12 hit support | the statement that names it | HitSupport |
+| 14.5 finite limits | preservation by `U`, the criterion for limiting cones, and creation by `U_obs` | FiniteLimitCriterion |
+| 15.4 | `U` does not reflect finite limits | FiniteLimitCriterion, ObservationExamplesEff |
+| 19.13 | a semidecidable cut with no greatest element is rounded | SemidecidableCuts |
+| 25.7, display (25.2) | the converse | OperationDescent |
+| 34.12 | every constant solves the equation of a total continuation | IterationFeedback |
+| 34.14 discrete algebras | the embedding is fully faithful and preserves coproducts and trace | DiscreteAlgebras, DiscreteFeedback |
+| 34.15 | `Tr([f, f]) = f‡`, and the count of passages | IterationFeedback |
+| 35.3 weak sequential openness | the lemma by itself | WeakOpenness |
+| 35.4 witnesses in a modest object | the version for a relation, without external choice | ModestWitness |
+| 38.5 | the implementation on a refinement of all of `C`, without external choice; `L` preserves regular epimorphisms | SourceRefinements |
+| 38.20 | the form that keeps the stream and the value on hits | HitImplementations |
+| 40.7 | the label projections `R_V`, `R'_V`, `R^X_V` | LabelRefinements |
 
-**Recorded differences that can now be closed**
+**Recorded differences, now closed**
 
-| Lean today | Manuscript | To add |
+| Before | Manuscript | Added |
 | --- | --- | --- |
 | `Eff` is built from Turing machines | `K₁` is defined by the register interpreter | the 3.6 row above |
-| finite graphs are finite subsets | 30.1 now fixes sorted lists | the isomorphism between the two |
-| 4.8 is proved in three parts | modest objects *are equivalent to* PER presentations | one `Equivalence` |
-| 8.10 and (16.2) are bijections of families | isomorphisms of objects | the isomorphisms, by Yoneda |
-| 15.5(3) is a retract | the splitting of a deflationary idempotent | the splitting |
-| 38.13 uses the pairing of `K₁` | a computable bijective pairing | the isomorphism between the two products |
+| finite graphs were finite subsets | 30.1 fixes sorted lists | the isomorphism between the two, in SortedGraphs |
+| 4.8 was proved in three parts | modest objects *are equivalent to* PER presentations | one `Equivalence`, in PerPresentations |
+| 8.10 and (16.2) were bijections of families | isomorphisms of objects | the isomorphisms, in ScottOpens |
+| 15.5(3) was a retract | the splitting of a deflationary idempotent | the splitting, in ContinuousSplitting |
+| 38.13 used the pairing of `K₁` | a computable bijective pairing | the isomorphism between the two products, in NumericalPairing |
 
 The other differences listed in the index are kept and stated there: the order object `2`, the form of `L Y`, `Γ ⊣ ∇` in 15.6, the cut in 19.14, and results proved in greater generality.
+
+[`ChoiceWalk.lean`](../scripts/ChoiceWalk.lean) now also covers 35.4 and 38.5, which claim to use no external choice. Three upstream facts about `Eff` that 38.5 uses had proofs by projectivity; ChoiceFreeNative proves them without it. The run now fails if it reaches a forbidden constant.
 
 ### R4 — The topos of trees
 
@@ -242,7 +246,7 @@ The manuscript also makes claims outside numbered statements. Those tied to R4�
 | §29 | `M^Z` is modest; an effective basis can be replaced by a modest one | `Relative.IsModestObject.exponential` gives the first; the replacement is to add |
 | §30 | the observation of a composite | CompositionMatrix |
 | §34 | the higher-order `fix` rule | `InverseDiagram.fix_rule` |
-| §38 | the first-hit section; an effective dcpo on `2` with `O_D = {U \| U(0) ∈ Σ}` | `Relative.hitSection` gives the first; the second is to add |
+| §38 | the first-hit section; an effective dcpo on `2` with `O_D = {U \| U(0) ∈ Σ}` | `Relative.HitPartial.leastHit` gives the first; the second is to add |
 | §39 | the transition `h_count`, which keeps the count | to add |
 | §40 | uniformly tracked families against maps tracked one component at a time | to add |
 | §40 | substitution and the strict `let` differ | to add |

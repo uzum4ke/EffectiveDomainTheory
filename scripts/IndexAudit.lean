@@ -15,7 +15,8 @@ The run fails if a check below fails.
   Every label of the index is in the manuscript.
 
 * **Names.** Every backticked name of the index is a constant, matched as a suffix of its full
-  name, or a module; the rest is notation, which the report lists. A constant followed by a module
+  name, or a module; the rest is notation, which the report lists. A name with a namespace in a
+  table must resolve. A constant followed by a module
   in parentheses must be declared in that module. The index gives the file name of a module; no two
   modules share one.
 * **Folders.** No module outside `Extensions` imports one of `Extensions`.
@@ -348,6 +349,9 @@ run_cmd do
       | .code s =>
         if isIdent s then
           let t := toName s
+          -- A hierarchical name in the table must resolve.
+          if t.components.length ≥ 2 && symbols.contains t then
+            failures := failures.push s!"line {r.line} {r.number}: `{t}` is not a declaration"
           unless (found.getD t #[]).isEmpty do
             nConst := nConst + 1
             pending := pending.push t

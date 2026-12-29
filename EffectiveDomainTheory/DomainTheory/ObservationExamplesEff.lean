@@ -1,4 +1,5 @@
 import EffectiveDomainTheory.DomainTheory.DiscreteObservations
+import EffectiveDomainTheory.DomainTheory.FiniteLimitCriterion
 import EffectiveDomainTheory.PartialFunctions.TruthObservations
 import EffectiveDomainTheory.DomainTheory.RedundantTwo
 import EffectiveDomainTheory.DomainTheory.NablaDcpos
@@ -29,7 +30,7 @@ those of the register realization of `Eff` (`NativeComparison.registerRealizatio
 * `sigma_arrow_not_iso_eff`: `Σ ↪ Ω` is not an isomorphism in `Eff` (Example 31.1(ii)).
 * Example 15.4: `two_isAlgebraic_eff`, `two_points_eff`,
   `isIso_pointComparison_twoToConstant_eff`, `oneUpper_not_const_eff`,
-  `not_exists_constantToTwo_eff`.
+  `not_exists_constantToTwo_eff`, `not_reflectsFiniteLimits_toDcpo_eff`.
 * Example 15.6: `nabla_side_sup_eff`, `nabla_wayBelow_top_iff_eff`, `nabla_not_isContinuous_eff`,
   `nablaObserved_points_eff`.
 * Example 19.5: `nonhalting` is `A = {e : N | ¬K(e)}`; `nonhalting_wayBelow_iff_eff`,
@@ -117,6 +118,18 @@ theorem not_exists_constantToTwo_eff :
     ¬ ∃ F : DiscreteDcpo.twoConstant σₑ hDₑ ⟶ DiscreteDcpo.two σₑ hDₑ,
       F.map = 𝟙 (DiscreteDcpo.dcpo ρₑ (Two.obj ρₑ).carrier) :=
   DiscreteDcpo.not_exists_constantToTwo hDₑ bot_mem_sigma not_degenerate_eff
+
+/-- **Example 15.4 in `Eff`**: the identity from `2` with all semidecidable observations to `2` with
+the constant ones is a cone over a diagram with one object and only its identity arrow. Its
+underlying dcpo cone is limiting, but it is not an isomorphism of effective dcpos, so the forgetful
+functor `U` of Proposition 14.5 does not reflect finite limits. -/
+theorem not_reflectsFiniteLimits_toDcpo_eff :
+    IsIso (EffectiveDcpo.toDcpo.map (DiscreteDcpo.twoIdentity hDₑ)) ∧
+      ¬ IsIso (DiscreteDcpo.twoIdentity hDₑ) ∧
+      ¬ ReflectsFiniteLimits (EffectiveDcpo.toDcpo : EffectiveDcpo ρₑ σₑ ⥤ Ideal.Algebra ρₑ) :=
+  ⟨inferInstanceAs (IsIso (𝟙 (DiscreteDcpo.dcpo ρₑ (Two.obj ρₑ).carrier))),
+    DiscreteDcpo.not_isIso_twoIdentity hDₑ bot_mem_sigma not_degenerate_eff,
+    DiscreteDcpo.not_reflectsFiniteLimits_toDcpo hDₑ bot_mem_sigma not_degenerate_eff⟩
 
 /-! ## Example 15.6 -/
 

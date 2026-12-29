@@ -656,12 +656,12 @@ def ratOrder : RationalOrder truthRepresentation.{u, v} (sigmaTruth.{u, v} p) wh
     rw [comp_lift, ← hα, factors_ratLt] at k
     exact Truth.Degenerate.of_cover d
       (degenerate_quotientObject_iff.mpr ⟨fun w => lt_irrefl _ (k w)⟩)
-  total {Γ} a b P h₁ h₂ := by
-    refine (isDecidable_ratRel (fun z => decide (z.1 ≤ z.2)) leCode (tracked_leCode p)
-      leCode_eq).by_cases (lift a b) (R := P) (w := 𝟙 Γ)
+  lt_or_le {Γ} a b P h₁ h₂ := by
+    refine (isDecidable_ratRel (fun z => decide (z.1 < z.2)) ltCode (tracked_ltCode p)
+      ltCode_eq).by_cases (lift a b) (R := P) (w := 𝟙 Γ)
       (fun S e he => ?_) (fun S e he => ?_)
     · rw [Category.comp_id]
-      exact h₁ e ((ratCat_relates _ _).mpr (by rwa [comp_lift] at he))
+      exact h₁ e (by rwa [comp_lift] at he)
     · rw [Category.comp_id]
       refine h₂ e ((ratCat_relates _ _).mpr ?_)
       obtain ⟨V, d, _, α, β, -, hα, hβ, -⟩ := exists_rat_lifts (e ≫ a) (e ≫ b) (e ≫ a)
@@ -670,10 +670,10 @@ def ratOrder : RationalOrder truthRepresentation.{u, v} (sigmaTruth.{u, v} p) wh
       refine holds_of_cover d ?_
       rw [comp_lift, ← hβ, ← hα, factors_ratLe]
       intro w
-      have := eq_false_of_neg (fun z => decide (z.1 ≤ z.2)) leCode (tracked_leCode p)
-        leCode_eq α β k w
-      simp only [decide_eq_false_iff_not, not_le] at this
-      exact this.le
+      have := eq_false_of_neg (fun z => decide (z.1 < z.2)) ltCode (tracked_ltCode p)
+        ltCode_eq α β k w
+      simp only [decide_eq_false_iff_not, not_lt] at this
+      exact this
   exists_lt {_} b := by
     obtain ⟨V, d, hd, α, -, -, hα, -, -⟩ := exists_rat_lifts b b b
     refine ⟨_, d, hd, Assembly.quotientMap (α ≫ ratHom (fun x => x - 1) predCode

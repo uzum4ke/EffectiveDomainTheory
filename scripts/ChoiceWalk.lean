@@ -6,14 +6,18 @@ import EffectiveDomainTheory.Realizers.ModestSearch
 import EffectiveDomainTheory.Realizers.ModestPartialMaps
 import EffectiveDomainTheory.Realizers.ModestPresentation
 import EffectiveDomainTheory.Programs.ModestIndexLift
+import EffectiveDomainTheory.Programs.SourceRefinements
+import EffectiveDomainTheory.Semidecidability.ModestWitness
+import EffectiveDomainTheory.Semidecidability.ChoiceFreeNative
 
 /-!
-# The choice-free dependency walk (milestone S4)
+# The choice-free dependency walk (milestones S4 and R3)
 
 Run with `lake env lean scripts/ChoiceWalk.lean`. The axiom audit cannot separate external choice
 from the `Classical.choice` that Mathlib uses everywhere. This walk does. Its **roots** are the
-declarations of the S4 modules, except `exists_section_of_partitioned_projectivity`, which
-derives a section from upstream projectivity on purpose (the converse in Remark 4.5). It
+declarations of the S4 modules and of the three modules that R3 added: two for Lemma 35.4 and
+Theorem 38.5, and one with choice-free proofs of the upstream facts about `Eff` that these use. The only exception is `exists_section_of_partitioned_projectivity`, which
+derives a section from upstream projectivity on purpose (the converse in Remark 4.5). The walk
 follows every constant used in a root's type or value, transitively.
 
 * **Substitutions.** Some general lemmas have proofs through `exists_lift_of_partitioned`. The
@@ -24,7 +28,10 @@ follows every constant used in a root's type or value, transitively.
   lift. The manuscript uses the cartesian closed structure of `Eff` as background (§2). The walk
   records these two constants and does not enter them.
 * **Conditional substitutions.** For each of the last three pairs the walk lists the roots that
-  reach the substitute and reports those whose statement does not assume `Nontrivial`.
+  reach the substitute and reports those whose statement neither assumes `Nontrivial` nor is about
+  `Eff`, whose algebra is nontrivial.
+* **Failure.** The run fails if a forbidden constant is reached or a conditional substitution is
+  used without its assumption.
 * **Report.** The walk reports any path to `Assembly.realizer` or `exists_lift_of_partitioned`,
   the frontier constants reached with the number of roots that reach them, and every local
   constant whose own term uses a choice operator.
@@ -57,6 +64,12 @@ set_option linter.auxLemma false in
 example {A : Type u} (p : EffectiveTopos.Computability.RelativePCA A)
     (T : CoherentSignature.Theory) (M : ExtModel.{u, v} p T) (a : T.Axiom) :
     Relative.ExtModel.toModel._proof_3 p T M a = ChoiceFree.ExtModel.toModel_valid M a := rfl
+example : EffectiveTopos.Partiality.rosoliniDominance.{v} =
+    ChoiceFree.native_rosoliniDominance.{v} := rfl
+example : EffectiveTopos.RealizabilityObject.natural_recursion_exists.{v} =
+    ChoiceFree.natural_recursion_exists.{v} := rfl
+example : @EffectiveTopos.Partiality.exists_bitCases.{v} =
+    @ChoiceFree.native_exists_bitCases.{v} := rfl
 example {A : Type u} (p : EffectiveTopos.Computability.RelativePCA A) [Nontrivial A] :
     @Relative.semidecidable_denoteRaw_iff.{u, v} A p =
       @ChoiceFree.semidecidable_denoteRaw_iff.{u, v} A p _ := rfl
@@ -103,6 +116,12 @@ def substTable : List (Name × Name) := [
    `EffectiveDomainTheory.Relative.ChoiceFree.PartialPresentation.test_transfer),
   (`EffectiveDomainTheory.Relative.ExtModel.toModel._proof_3,
    `EffectiveDomainTheory.Relative.ChoiceFree.ExtModel.toModel_valid),
+  (`EffectiveTopos.Partiality.rosoliniDominance,
+   `EffectiveDomainTheory.Relative.ChoiceFree.native_rosoliniDominance),
+  (`EffectiveTopos.RealizabilityObject.natural_recursion_exists,
+   `EffectiveDomainTheory.Relative.ChoiceFree.natural_recursion_exists),
+  (`EffectiveTopos.Partiality.exists_bitCases,
+   `EffectiveDomainTheory.Relative.ChoiceFree.native_exists_bitCases),
   (`EffectiveDomainTheory.Relative.semidecidable_denoteRaw_iff,
    `EffectiveDomainTheory.Relative.ChoiceFree.semidecidable_denoteRaw_iff),
   (`EffectiveDomainTheory.Relative.instIsRegularEpiRealizabilityObjectEvaluator,
@@ -111,18 +130,26 @@ def substTable : List (Name × Name) := [
    `EffectiveDomainTheory.Relative.ChoiceFree.overt_iff_splitSearchPresentation)]
 
 /-- Substitutes whose statements assume `[Nontrivial A]`. Every root reaching one of them must
-assume it too; the walk checks this. -/
+assume it too, or be about `Eff`, whose algebra `K₁` on `ℕ` is nontrivial. The walk checks this. -/
 def conditional : List Name :=
   [`EffectiveDomainTheory.Relative.ChoiceFree.semidecidable_denoteRaw_iff,
    `EffectiveDomainTheory.Relative.ChoiceFree.isRegularEpi_evaluator,
    `EffectiveDomainTheory.Relative.ChoiceFree.overt_iff_splitSearchPresentation]
+
+/-- The category `Eff`, in the statements about it. -/
+def effNames : List Name :=
+  [`EffectiveDomainTheory.EffectiveToposModel.E,
+   `EffectiveTopos.Computability.TuringMachine.nativeAlgebra]
+
+example : Nontrivial ℕ := inferInstance
 
 /-- Upstream's exponential universal property: recorded, not entered. -/
 def frontier : List Name :=
   [`EffectiveTopos.Assembly.InternalEquivalence.uncurry_surjective,
    `EffectiveTopos.Assembly.InternalEquivalence.exists_functionFamily]
 
-def s4Modules : List Name :=
+/-- The modules whose declarations are the roots. -/
+def rootModules : List Name :=
   [`EffectiveDomainTheory.Semidecidability.ModestLift,
    `EffectiveDomainTheory.Semidecidability.ChoiceFreeTruth,
    `EffectiveDomainTheory.Semidecidability.ChoiceFreeCovers,
@@ -131,9 +158,12 @@ def s4Modules : List Name :=
    `EffectiveDomainTheory.Realizers.ModestSearch,
    `EffectiveDomainTheory.Realizers.ModestPartialMaps,
    `EffectiveDomainTheory.Realizers.ModestPresentation,
-   `EffectiveDomainTheory.Programs.ModestIndexLift]
+   `EffectiveDomainTheory.Programs.ModestIndexLift,
+   `EffectiveDomainTheory.Semidecidability.ModestWitness,
+   `EffectiveDomainTheory.Programs.SourceRefinements,
+   `EffectiveDomainTheory.Semidecidability.ChoiceFreeNative]
 
-/-- Declarations of the S4 modules that are not roots. -/
+/-- Declarations of the root modules that are not roots. -/
 def excluded : List Name :=
   [`EffectiveDomainTheory.Relative.exists_section_of_partitioned_projectivity]
 
@@ -188,7 +218,7 @@ def reaching (env : Environment) (subst : Std.HashMap Name Name) (closure : List
 elab "#choiceWalk" : command => do
   let env ← getEnv
   let subst : Std.HashMap Name Name := Std.HashMap.ofList substTable
-  let idxs := s4Modules.filterMap env.getModuleIdx?
+  let idxs := rootModules.filterMap env.getModuleIdx?
   let mut roots : List Name := []
   for (n, _) in env.constants.toList do
     if let some i := env.getModuleIdxFor? n then
@@ -201,6 +231,7 @@ elab "#choiceWalk" : command => do
   for f in forbidden do
     if parent.contains f then hits := hits.push s!"{f}\n  via {pathTo parent f}"
   logInfo m!"forbidden constants reached: {hits.size}\n{"\n".intercalate hits.toList}"
+  let mut failures := hits.size
   for f in frontier do
     if parent.contains f then
       let r := reaching env subst closure [f]
@@ -210,10 +241,13 @@ elab "#choiceWalk" : command => do
     let r := reaching env subst closure [c]
     let rs := roots.filter r.contains
     let bad := rs.filter fun n => match env.find? n with
-      | some ci => !ci.type.getUsedConstants.contains ``Nontrivial
+      | some ci =>
+        let cs := ci.type.getUsedConstants
+        !cs.contains ``Nontrivial && !effNames.any cs.contains
       | none => true
-    logInfo m!"conditional {c}: reached by {rs.length} roots, {bad.length} without Nontrivial \
-      {bad.toArray}"
+    logInfo m!"conditional {c}: reached by {rs.length} roots, {bad.length} neither about Eff nor \
+      with Nontrivial {bad.toArray}"
+    failures := failures + bad.length
   let mut users : Array String := #[]
   for n in closure do
     if localPrefix n then
@@ -226,6 +260,7 @@ elab "#choiceWalk" : command => do
             | .inductInfo _ => "ind" | .ctorInfo _ => "ctor" | _ => "other"
           users := users.push s!"{n} [{kind}] {ops}"
   logInfo m!"local choice users ({users.size}):\n{"\n".intercalate (users.qsort (· < ·)).toList}"
+  unless failures == 0 do throwError "the choice walk fails"
 
 end ChoiceWalk
 

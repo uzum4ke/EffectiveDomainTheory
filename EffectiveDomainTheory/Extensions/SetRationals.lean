@@ -50,11 +50,11 @@ def rationalOrder : RationalOrder truthRepresentation.{0} sigma.{0} where
   lt_of_lt_of_le h h' := (ratLt_iff _ _).mpr fun γ =>
     lt_of_lt_of_le ((ratLt_iff _ _).mp h γ) ((ofOrder_relates _ _).mp h' γ)
   irrefl a h _ e _ := (holds_iff _).mpr fun s => absurd ((ratLt_iff _ _).mp h (e s)) (lt_irrefl _)
-  total a b P h₁ h₂ := by
+  lt_or_le a b P h₁ h₂ := by
     apply (factors_iff_points P (𝟙 _)).mpr
     intro γ
-    rcases le_total (a γ) (b γ) with hab | hba
-    · exact h₁ (point γ) ((ofOrder_relates _ _).mpr fun _ => hab)
+    rcases lt_or_ge (a γ) (b γ) with hab | hba
+    · exact h₁ (point γ) ((ratLt_iff _ _).mpr fun _ => hab)
     · exact h₂ (point γ) ((ofOrder_relates _ _).mpr fun _ => hba)
   exists_lt b := Locally.here ⟨TypeCat.ofHom fun γ => b γ - 1,
     (ratLt_iff _ _).mpr fun γ => sub_one_lt (b γ)⟩

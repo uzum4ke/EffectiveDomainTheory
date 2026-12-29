@@ -128,7 +128,8 @@ namespace Truth
 
 /-- A pointed decidable subobject is a retract: the other elements go to the given member. -/
 theorem exists_retraction {D : Subobject Y} (hD : IsDecidable ρ D) (d₀ : 𝟙_ C ⟶ (D : C)) :
-    ∃ r : Y ⟶ (D : C), D.arrow ≫ r = 𝟙 _ := by
+    ∃ r : Y ⟶ (D : C), D.arrow ≫ r = 𝟙 _ ∧
+      ∀ ⦃T : C⦄ (x : T ⟶ Y), (neg ρ D).Factors x → x ≫ r = toUnit T ≫ d₀ := by
   have h : D.Factors (cond hD (𝟙 Y) (toUnit Y ≫ d₀ ≫ D.arrow)) := by
     refine hD.by_cases (𝟙 Y) (fun S e he => ?_) (fun S e he => ?_)
     · rw [Category.comp_id] at he
@@ -136,16 +137,24 @@ theorem exists_retraction {D : Subobject Y} (hD : IsDecidable ρ D) (d₀ : 𝟙
     · rw [Category.comp_id] at he
       rw [cond_neg _ _ _ he, ← Category.assoc, ← Category.assoc]
       exact Subobject.factors_comp_arrow _
-  refine ⟨D.factorThru _ h, (cancel_mono D.arrow).mp ?_⟩
-  rw [Category.assoc, Subobject.factorThru_arrow, cond_pos _ _ _ (Subobject.factors_self D),
-    Category.comp_id, Category.id_comp]
+  refine ⟨D.factorThru _ h, (cancel_mono D.arrow).mp ?_, fun T x hx =>
+    (cancel_mono D.arrow).mp ?_⟩
+  · rw [Category.assoc, Subobject.factorThru_arrow, cond_pos _ _ _ (Subobject.factors_self D),
+      Category.comp_id, Category.id_comp]
+  · rw [Category.assoc, Subobject.factorThru_arrow, cond_neg _ _ _ hx, ← Category.assoc,
+      ← Category.assoc, toUnit_unique (x ≫ toUnit Y) (toUnit T)]
 
 /-- The retraction onto a pointed decidable subobject. -/
 def retraction {D : Subobject Y} (hD : IsDecidable ρ D) (d₀ : 𝟙_ C ⟶ (D : C)) : Y ⟶ (D : C) :=
   (exists_retraction hD d₀).choose
 
 theorem arrow_retraction {D : Subobject Y} (hD : IsDecidable ρ D) (d₀ : 𝟙_ C ⟶ (D : C)) :
-    D.arrow ≫ retraction hD d₀ = 𝟙 _ := (exists_retraction hD d₀).choose_spec
+    D.arrow ≫ retraction hD d₀ = 𝟙 _ := (exists_retraction hD d₀).choose_spec.1
+
+/-- The retraction sends the elements outside the subobject to the given member. -/
+theorem retraction_of_neg {D : Subobject Y} (hD : IsDecidable ρ D) (d₀ : 𝟙_ C ⟶ (D : C)) {T : C}
+    {x : T ⟶ Y} (hx : (neg ρ D).Factors x) : x ≫ retraction hD d₀ = toUnit T ≫ d₀ :=
+  (exists_retraction hD d₀).choose_spec.2 x hx
 
 instance isRegularEpi_retraction {D : Subobject Y} (hD : IsDecidable ρ D)
     (d₀ : 𝟙_ C ⟶ (D : C)) : IsRegularEpi (retraction hD d₀) :=

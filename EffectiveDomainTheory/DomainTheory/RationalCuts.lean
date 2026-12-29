@@ -67,9 +67,9 @@ structure RationalOrder (ρ : SubobjectRepresentableBy Ω) (σ : Subobject Ω) w
     lt.Factors (lift a b) → Q.relates b c → lt.Factors (lift a c)
   /-- `¬ (a < a)`. -/
   irrefl {Γ : C} (a : Γ ⟶ Q.carrier) : lt.Factors (lift a a) → Truth.Degenerate ρ Γ
-  /-- Totality `a ≤ b ∨ b ≤ a`, in elimination form. -/
-  total {Γ : C} (a b : Γ ⟶ Q.carrier) (P : Subobject Γ) :
-    (∀ ⦃S : C⦄ (e : S ⟶ Γ), Q.relates (e ≫ a) (e ≫ b) → P.Factors e) →
+  /-- The order is decidable and linear, `a < b ∨ b ≤ a`, in elimination form. -/
+  lt_or_le {Γ : C} (a b : Γ ⟶ Q.carrier) (P : Subobject Γ) :
+    (∀ ⦃S : C⦄ (e : S ⟶ Γ), lt.Factors (lift (e ≫ a) (e ≫ b)) → P.Factors e) →
     (∀ ⦃S : C⦄ (e : S ⟶ Γ), Q.relates (e ≫ b) (e ≫ a) → P.Factors e) → P.Factors (𝟙 Γ)
   /-- There is no least rational. -/
   exists_lt {Γ : C} (b : Γ ⟶ Q.carrier) :
@@ -91,6 +91,14 @@ structure RationalOrder (ρ : SubobjectRepresentableBy Ω) (σ : Subobject Ω) w
 namespace RationalOrder
 
 variable (O : RationalOrder ρ σ)
+
+omit [MonoidalClosed C] in
+/-- Totality `a ≤ b ∨ b ≤ a`, in elimination form. -/
+theorem total (a b : Γ ⟶ O.Q.carrier) (P : Subobject Γ)
+    (h₁ : ∀ ⦃S : C⦄ (e : S ⟶ Γ), O.Q.relates (e ≫ a) (e ≫ b) → P.Factors e)
+    (h₂ : ∀ ⦃S : C⦄ (e : S ⟶ Γ), O.Q.relates (e ≫ b) (e ≫ a) → P.Factors e) :
+    P.Factors (𝟙 Γ) :=
+  O.lt_or_le a b P (fun _ e h => h₁ e (O.le_of_lt h)) h₂
 
 omit [MonoidalClosed C] in
 theorem lt_trans {a b c : Γ ⟶ O.Q.carrier} (h : O.lt.Factors (lift a b))
