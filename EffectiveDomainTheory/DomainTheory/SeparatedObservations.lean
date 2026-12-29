@@ -9,8 +9,9 @@ comparison. Pullback along `π` identifies the ideals (`Ideal.separationIso`, Le
 semidecidable upper predicates, and since `π` is epic the pairing of an ideal with an upper
 predicate is unchanged (`Admitted.pairing_pullSeparation`).
 
-* `semanticFree_separation`: **`F π : F B ≅ F (B_sep)` is an isomorphism of effective dcpos** whose
-  underlying map is the isomorphism `Ideal.separationIso` of ideals.
+* `isIso_semanticFree_separation`, `semanticFree_separation`: **`F π : F B ≅ F (B_sep)` is an
+  isomorphism of effective dcpos** whose underlying map is the isomorphism `Ideal.separationIso` of
+  ideals.
 * `semanticFree_observations`: **the extended observations agree**: `V` is an observation of
   `F (B_sep)` exactly when its inverse image is an observation of `F B`.
 * `semanticFree_separation_principal`: the identification sends `↓b` to `↓[b]`;
