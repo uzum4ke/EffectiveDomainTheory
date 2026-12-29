@@ -1,0 +1,480 @@
+# source-sha256: 569bcc22b87d8315d270a173226e85ba33842eb50ecde5d5af36ead6c100961f
+label	number	kind	title	fingerprint
+sec:introduction	1	section	Introduction	-
+	1.1	subsection	Approximation and semidecision	-
+	1.2	subsection	The functor of effective points	-
+sec:main-results	1.3	subsection	Computing with admitted suprema	-
+main:A	A	theorem	Admitted completion and execution	202da13c26e4
+	1.4	subsection	Recovering domains and their maps	-
+main:B	B	theorem	Semantic and numerical presentations	b8c683405b30
+	1.5	subsection	Computability on the domain of partial functions	-
+	1.6	subsection	Programs as data	-
+main:C	C	theorem	Names, implementations and terms	3592761be3c5
+sec:scope-of-data	1.7	subsection	Organization	-
+part:computability	I	part	Semidecidability in the effective topos	-
+sec:internalconventions	2	section	Internal logic, classified families, and local data	-
+def:localrepresentative	2.1	definition	Local representatives	c9f6c6890cca
+lem:localrepresentatives	2.2	lemma	Local representatives and descent	8e85553dda96
+	2.1	subsection	Pullback along a monomorphism	-
+thm:admissibility-coreflection	2.3	theorem	Pullback along a monomorphism	49f4c6ba5910
+sec:dominance	3	section	Semidecidable truth values	-
+def:dominance	3.1	definition	Dominance and the Rosolini condition	e2584b78c5a3
+def:finitehit	3.2	definition	The Rosolini dominance	b301cf690758
+lem:finiteclosure	3.3	lemma	Closure under finite meets and joins	786e699eb30c
+prop:dominancecriterion	3.4	proposition	Composition criterion	06d894e14773
+def:overt	3.5	definition	Overtness	112266cfccf2
+subsec:numerical-foundation	3.1	subsection	The universal register interpreter	-
+con:register	3.6	construction	The universal register interpreter	da1c2c0160a7
+eq:universal	(3.1)	display		a2f0a85678bd
+sec:realizability	4	section	Partitioned assemblies and semidecidable predicates	-
+def:application	4.1	definition	Numerical application	065ee91f88e3
+def:partitioned	4.2	definition	Partitioned assemblies and trackers	cf1718efe458
+con:common	4.3	construction	Common refinements	51e399f8ad12
+def:assemblies	4.4	definition	Assemblies and modesty	0bf187040ffe
+rem:external-projectivity	4.5	remark	External projectivity and canonical covers	ddd612702be8
+lem:modest-target-lift	4.6	lemma	Lifting to a modest name object	a18776f52e2e
+def:per-presentation	4.7	definition	Partial equivalence relations	930780bf9b67
+prop:per	4.8	proposition	PER presentations and extensional trackers	76bdbf9b95e7
+lem:modestclosure	4.9	lemma	Function names and subobjects	56ffdc3e51c3
+def:hit-support	4.10	definition	Hit assemblies and support	3457dfdf714f
+lem:hitsearch	4.11	lemma	First-hit search	e890b7c075c9
+lem:support	4.12	lemma	Support order	de1b2b11e19f
+subsec:finite-hit-witnesses-and-descent	4.1	subsection	Hits and descent	-
+def:saturation	4.13	definition	Saturation of a stream	d29b2a8ceea4
+thm:finitehit	4.14	theorem	Semidecidable predicates on modest objects	9ca0f6d5b3dd
+thm:relativefoundation	4.15	theorem	Dominance and overtness of the numerals	cb243d1c5af9
+	4.2	subsection	Finite execution certificates	-
+thm:operational-certificates	4.16	theorem	Finite runs witness termination	081da3795b59
+sec:classified-partiality	5	section	$\Sigma$-partial maps and their classifier	-
+def:partial-map	5.1	definition	\unichar{931}-partial maps and their classifier	700bd38cb8f0
+eq:lift	(5.1)	display		66a3c65434b4
+subsec:universal-domain-of-definition	5.1	subsection	The universal domain of definition	-
+prop:partialmonad	5.2	proposition	Classification, composition and strength	532202e5e626
+eq:partial-composite-extent	(5.2)	display		10ce1e4e64ed
+rem:partiality-not-option	5.3	remark	Partiality versus an option object	78d0f00e8174
+prop:restrictions	5.4	proposition	Restriction and substitution	1b05897f8f9e
+sec:overt	6	section	Overt objects and semidecidable relations	-
+lem:overtclosure	6.1	lemma	Closure of overt objects	7b751dbb9cbc
+eq:sigmacomposition	(6.1)	display		39f49e372982
+app:quantifiers	6.1	subsection	Dependent quantifiers and parameter coherence	-
+def:relative-compact	6.2	definition	Relative compactness	e0c77a1a6e0e
+eq:bc-predicates	(6.2)	display		fa6bf51870a2
+lem:predicate-bc	6.3	lemma	Substitution and Frobenius	5d2aba2e07f8
+subsec:laws-of-restricted-existential-quantification	6.2	subsection	The laws of restricted existential quantification	-
+prop:overtlaws	6.4	proposition	Restricted existential laws	273ad8582173
+prop:quantifier-closure	6.5	proposition	Closure of semidecidable quantifiers	3ee774c97ae0
+lem:finite-compact	6.6	lemma	Finite dependent conjunction	28ddefc8c46b
+prop:finite-quantifiers	6.7	proposition	Quantification over finite families	c64a0cc4e996
+part:enrichment	II	part	Order theory enriched over $\Omega$	-
+sec:omegainternal	7	section	Internal enrichment, variance, and flat weights	-
+def:internalpreorder	7.1	definition	Internal preorders and separation	36ffe1bd3d43
+def:separation	7.2	definition	The separated quotient	088824460071
+def:distributor	7.3	definition	Distributors	8348085671e1
+def:weights	7.4	definition	Lower and upper predicates	ef6de41068cf
+def:internalframe	7.5	definition	Internal frames	3e181188b485
+sec:ideal	8	section	Ideal completion	-
+def:ideals	8.1	definition	Ideals	1926f35eef69
+subsec:upper-predicates-and-characters	8.1	subsection	Upper predicates and characters	-
+prop:characters	8.2	proposition	The upper-predicate dual adjunction	6cb199bd0151
+prop:characterideals	8.3	proposition	Characters are ideals	6424a7ff710b
+subsec:completion	8.2	subsection	The completion and its algebras	-
+prop:idealmonad	8.4	proposition	Ordinary ideal monad	a60617656966
+eq:idealmonad	(8.1)	display		1a4c7027f333
+thm:ordinaryalgebras	8.5	theorem	Dcpos as algebras	c67ae66db1ac
+prop:freeextension	8.6	proposition	Free directed completion	eaf499157e01
+def:ideal-extension	8.7	definition	Ideal-valued maps and Kleisli extension	d4c253c689dc
+eq:kleisli	(8.2)	display		61e2c89cc117
+subsec:function-objects-and-domain-category	8.3	subsection	Function objects in the underlying domain category	-
+prop:ordinaryexponential	8.8	proposition	Cartesian closure of dcpos	71447f699c38
+eq:dagger	(8.3)	display		ad6933916cfe
+def:scott-open	8.9	definition	Scott opens and restriction to generators	c0669c87c6b2
+lem:tracefree	8.10	lemma	Trace and extension	fc9c51f0799d
+sec:ordinaryapproximation	9	section	Ordinary approximation, compactness, and splittings	-
+def:ordinarycontinuous	9.1	definition	Way-below and continuity	c5b8283f0f81
+prop:ordinaryapproxadjunction	9.2	proposition	Approximation adjunction	6f2146247b73
+lem:ordinaryinterpolation	9.3	lemma	Interpolation and basic opens	70b8ba3698ad
+prop:ordinarycompactrecognition	9.4	proposition	Free algebraic completion	f79d08dde96e
+def:karoubi	9.5	definition	Kleisli arrows and the Karoubi envelope	fd440ac07849
+thm:ordinarykaroubi	9.6	theorem	Ordinary continuous completion	820258b1d277
+part:completion	III	part	Effective domain theory	-
+sec:restriction-of-ideal-weights	10	section	Admitted ideals	-
+def:upper-tests	10.1	definition	Semidecidable upper predicates	5241191f1e73
+jd:def:J	10.2	definition	Admitted ideals	0db79f7acff1
+jd:thm:J	10.3	theorem	The monad of admitted ideals	f57935ee9713
+jd:eq:flatten	(10.1)	display		0f1d0d808982
+lem:Jpreorders	10.4	lemma	The same monad on preorders	862ae380d14d
+jd:prop:maximal	10.5	proposition	Universal property of the restriction	81fd6339a5ed
+sec:algebraicity-and-approx-as-adjunctions	11	section	Algebras, algebraicity, and approximation as adjunctions	-
+def:computationalalgebra	11.1	definition	Algebras for admitted ideals	710b3ec4b4ea
+jd:prop:continuous	11.2	proposition	Categorical continuity	dae2892de74a
+subsec:way-below	11.1	subsection	Way-below by a universal property	-
+def:admitted-approximation	11.3	definition	Approximation by admitted ideals	93d3ae4862b4
+jd:eq:wayuniv	(11.1)	display		97df39252d8e
+subsec:compactness-and-algebraicity	11.2	subsection	Compactness and algebraicity	-
+jd:prop:compact	11.4	proposition	Compact elements and free algebras	6be9188f9981
+sec:cartesian-closure	12	section	Cartesian closure of the category of algebras	-
+jd:lem:products	12.1	lemma	Finite products of admitted ideals	1a78154f9ad4
+jd:thm:ccc	12.2	theorem	Cartesian closure of the category of algebras	19547589db07
+sec:observations	13	section	Observation structures and the lifted monad	-
+def:obs	13.1	definition	Observation structures	45b66318a79a
+lem:obshull	13.2	lemma	Least observation structure	280ae26187fb
+thm:lifted	13.3	theorem	Lifted ideal completion	522d522316ed
+eq:lifted	(13.1)	display		2a67e58abcda
+eq:liftchecks	(13.2)	display		21f7b9a3b5cb
+def:effective-dcpo	13.4	definition	Effective dcpos as algebras	fbe7237f6e59
+thm:recognition	13.5	theorem	Characterization of effective dcpos	4239aec5358e
+eq:scottobs	(13.3)	display		bb02d8103430
+subsec:what-factors-through-the-dominance	13.1	subsection	What factors through the dominance	-
+prop:effectivefreeextension	13.6	proposition	Effective free extension	18d38cf7263f
+sec:points	14	section	Effective points and finite limits	-
+def:points	14.1	definition	The effective-point pullback	d82dc1561742
+prop:pointsfunctor	14.2	proposition	Functoriality and observation naturality	553a1eeb5c0c
+lem:testinggenerators	14.3	lemma	Testing generators in context	596dc0a508cc
+prop:initial-observation-points	14.4	proposition	Effective points of an initial observation structure	e9d066604c16
+prop:finitelimits	14.5	proposition	Finite limits and their preservation	6a07bd880b12
+sec:continuity	15	section	Algebraicity, continuity, and their categorical forms	-
+thm:algebraic	15.1	theorem	Characterization of algebraic effective dcpos	af3a49dd4159
+sec:algebraicpresentations	15.1	subsection	Algebraic domains and their maps	-
+def:alged	15.2	definition	Algebraic effective dcpos	88be112c0334
+thm:algebraicpresentation	15.3	theorem	Algebraic presentation equivalence	f28dce1a25f2
+eq:algebraicmatrix	(15.1)	display		f377e6e41814
+ex:pointforgetting	15.4	example	Observation information beyond effective points	5bc29bcb9a04
+thm:continuous	15.5	theorem	Characterization of continuous effective dcpos	670c9fae50df
+eq:approxobs	(15.2)	display		e51fd975fc88
+ex:noncontinuous	15.6	example	A noncontinuous effective dcpo	02da3ef99f30
+subsec:continuous-domains-as-an-idempoten-completion	15.2	subsection	Continuous domains as an idempotent completion	-
+def:conted	15.7	definition	Continuous effective dcpos	bc8c95880d3e
+thm:karoubi	15.8	theorem	Idempotent-completion description	ceca19a0cff2
+sec:directedcovers	16	section	Dcpo presentations of general effective dcpos	-
+def:directedcover	16.1	definition	Observed dcpo presentation	0a36262d523c
+eq:covercompatible	(16.1)	display		8abb5f9387fe
+lem:covercompletion	16.2	lemma	Internal directed-cover completion	a6d1d87627b0
+eq:covertrace	(16.2)	display		78ab750ac101
+thm:observedcovers	16.3	theorem	Observed cover universal property	7ca5ad0c6fd8
+thm:allcoverpresentations	16.4	theorem	Presentation of effective dcpos by generators and covers	e9bb3d1dcc5b
+prop:algebraiccoequalizer	16.5	proposition	Algebras as coequalizers of free algebras	c3586c5246c6
+sec:categorydictionary	17	section	A dictionary for the three completion categories	-
+sec:semantic-comparison	18	section	The effective-point adjunction	-
+jd:thm:adjunction	18.1	theorem	Effective-point adjunction	149da1a4a782
+jd:thm:splitcomparison	18.2	theorem	Continuous comparison	299e947f4fc8
+jd:prop:waycomparison	18.3	proposition	Comparison of approximation	ca93e5d1fa18
+dom:sec:rounded	19	section	Bases with semidecidable approximation	-
+def:approx	19.1	definition	Abstract bases	0807bb097f11
+eq:rho	(19.1)	display		7226daaf8a1d
+def:rounded	19.2	definition	Rounded ideals	c923a99eba4e
+thm:rounded	19.3	theorem	Rounded completion	f7ef8e8a90e1
+eq:roundedreconstruct	(19.2)	display		646e5d308793
+app:matrices	19.1	subsection	Scott-continuous maps as approximable relations	-
+thm:rounded-matrix	19.4	theorem	Maps as approximable relations	333bf90487d4
+ex:continuous-not-searchable	19.5	example	A continuous dcpo without an effective basis	fec3cc9ffce7
+prop:roundedtrace	19.6	proposition	Rounded trace representation	87c28fa9bfab
+eq:traces	(19.3)	display		ea99ca1e9d86
+eq:coordinate-expansion	(19.4)	display		f3a8cb33ba09
+def:O-serachable-presentation	19.7	definition	Observations on the completion of an effective basis	142d021c5615
+lem:roundedobs	19.8	lemma	Rounded observations and coordinates	320e040d8580
+prop:effectivesplitting	19.9	proposition	Splitting for the lifted monad	5aef62333c5e
+thm:compatibility	19.10	theorem	Compatibility of effective points	d701e1e6c5f0
+eq:pointcompat	(19.5)	display		bc09fea8fbc3
+lem:roundedadmission	19.11	lemma	Admission of rounded ideals	1524cb3062ce
+subsec:reconstruction	19.2	subsection	Concrete bases and reconstruction	-
+eq:scottbasis	(19.6)	display		6a3271e49d36
+thm:concretebasis	19.12	theorem	Reconstruction from a Scott basis	a5054456f4b0
+ex:lowerreals	19.13	example	An effective continuous domain that is not algebraic	ad8b2af3e20b
+prop:effective-lower-reals	19.14	proposition	Global effective lower reals	1f76d976193f
+sec:relations	20	section	Effective maps and approximable relations	-
+thm:relations	20.1	theorem	Characterization of effective maps	e6ad6ab70eda
+eq:roundedmap	(20.1)	display		8d1dda076c54
+eq:inverseobs	(20.2)	display		3bd05712b6c2
+prop:roundedhomcomparison	20.2	proposition	The morphisms in the comparison	f634b3325b84
+app:searchable-products	20.1	subsection	Products of effective bases	-
+prop:productpresentation	20.3	proposition	Products of effective bases	75319ffd6c8f
+rem:exact-bases	20.4	remark	Exact bases	219698897d81
+subsec:separation-and-determination-by-basic-points	20.2	subsection	Separation and determination by basic points	-
+prop:observationseparation	20.5	proposition	Order separation and determination on basic points	4e52b7aed861
+sec:searchable-bases-and-two-positive-spectra	21	section	Effective bases and two spectra	-
+jd:prop:basis	21.1	proposition	Semidecidable order and semidecidable ideals	45561400da91
+subsec:rounded-approximation-without-semidecidable-order	21.1	subsection	Rounded approximation without semidecidable order	-
+jd:thm:spectra	21.2	theorem	Two-spectrum reconstruction	2d9b9ad0af4e
+jd:eq:gen1	(21.1)	display		fc6ceebd090b
+jd:eq:gen2	(21.2)	display		d8e1b475d19f
+jd:eq:gen3	(21.3)	display		c5018fb677c9
+jd:cor:duality	21.3	corollary	Duality for observations	338576638a87
+sec:domainlift	22	section	Domain lifting and effective partiality	-
+lem:ordinarylift	22.1	lemma	Free pointed dcpo	7d5ab95749f1
+thm:effectivelift	22.2	theorem	Domain lifting and its effective points	6029c53c9a0a
+eq:liftcomparison	(22.1)	display		e935fda44079
+prop:domainstrength	22.3	proposition	Strength of domain lifting	48450c185c7d
+subsec:the-monad-comparison-on-partial-computations	22.1	subsection	The monad comparison on partial computations	-
+sec:partiality-as-a-distributive law	23	section	Partiality as a distributive law	-
+jd:thm:distributive	23.1	theorem	Distributive law	b0d43f7f35a5
+jd:cor:lift	23.2	corollary	Lift to the category of algebras	ffa8ff829e26
+part:relative	IV	part	Presentations by realizers	-
+sec:modestcompletion	24	section	Modest objects and the names of completed points	-
+lem:sigmamodest	24.1	lemma	Names for semidecidable truth values	2560166676ea
+thm:modestpoints	24.2	theorem	Modesty and covers of effective rounded ideals	481907dccc02
+sec:extraction	25	section	Projective extraction of witnesses	-
+subsec:extensional proof-name covers	25.1	subsection	Extensional membership-witness covers	-
+prop:extensionalcover	25.1	proposition	Extensional cover criterion	37b3319bf502
+lem:extraction	25.2	lemma	Witness extraction	19707ba41032
+proof-objects-for-formulas	25.2	subsection	Witness objects for formulas	-
+lem:formulacovers	25.3	lemma	Formula covers	cfa67502ccf0
+cor:sequents	25.4	corollary	Lifting inclusions of presented relations	4df003bdf3ab
+lem:modest-proof-covers	25.5	lemma	Modest proof-name covers	25cd2b4fb5ea
+subsec:search-as-a-witnessed-existential-operation	25.3	subsection	Search as a witnessed existential operation	-
+eq:splitsearch	(25.1)	display		e3f198c6d906
+prop:searchpresentation	25.6	proposition	Split search and overtness	5bd59a7a58c8
+subsec:substitution-and-composition-of-search-witnesses	25.4	subsection	Substitution and composition of search witnesses	-
+subsec:operation-congruence	25.5	subsection	Equality witnesses for operations	-
+lem:operation-descent	25.7	lemma	Descent of operations through equality covers	67dae1d4c58e
+eq:operation-congruence	(25.2)	display		891e3cd93a28
+sec:presentationtheorem	26	section	The presentation theorem	-
+subsec:morphisms-and-their-equality	26.1	subsection	Morphisms and their equality	-
+thm:geometric	26.1	theorem	Presentation theorem for modest carriers	f829d9dd63fe
+rem:modest-presentation-choice	26.2	remark	Witnesses in the presentation theorem for modest carriers	cc79c37a243d
+sec:generalrealizability	26.2	subsection	Exact-completion presentations without modestness	-
+lem:generalsearchpresentation	26.3	lemma	Search on a general carrier	49dddba84c63
+thm:generalgeometric	26.4	theorem	Presentation theorem for arbitrary carriers	52e6591a98e7
+sec:trackedcovers	26.3	subsection	Tracked presentations of all algebraic and general domains	-
+thm:fulladequacy	26.5	theorem	General and algebraic realizability characterizations	53f7c11a41ab
+subsec:application-to-approximation-presentations	26.4	subsection	Application to abstract bases	-
+cor:approxcomparison	26.6	corollary	Tracked effective bases	f3a0103ab3a1
+subsec:the-witnesses-for-a-rounded-relation	26.5	subsection	Witnesses for an approximable relation	-
+subsec:general-algebras-and-higher-order-structure	26.6	subsection	General algebras and higher-order structure	-
+prop:generalpresentation	26.7	proposition	Transport of general algebra presentations	c8bcbd5ffe9b
+subsec:the-algebra-equations-on-names	26.7	subsection	The algebra equations on names	-
+sec:adequacy	27	section	Partial-map adequacy	-
+thm:partialadequacy	27.1	theorem	Partial-map adequacy	76d7c7c10089
+prop:modest-partial-implementation	27.2	proposition	Implementation with modest target names	bec50f0d9eb4
+cor:presented-execution-witnesses	27.3	corollary	Finite execution witnesses on presented carriers	1f4b4feda6a5
+subsec:names for partial elements and multiplication	27.1	subsection	Names for partial elements and multiplication	-
+sec:examples	28	section	Numerical semidecision and overt carriers	-
+ex:nonovert	28.1	example	Externally countable carriers need not be overt	8d468f27327d
+sec:adequacycomparison	29	section	Adequacy of completion and its computational structure	-
+thm:adequacycomparison	29.1	theorem	Adequacy characterization	86869754c7b4
+cor:canonicalrecognition	29.2	corollary	Characterization by the compact part	9f9023a061a9
+prop:changebasis	29.3	proposition	Change of basis	a51bf353b9aa
+part:synthetic	V	part	Computability on the domain of partial functions	-
+def:based	29.4	definition	Domains with an effective basis	f14a39cbd290
+sec:programdomain	30	section	The domain of partial functions	-
+def:graph-basis	30.1	definition	The finite graph basis	15603b03d514
+def:numerical-domain	30.2	definition	The numerical function domain	d9a6b8b32a7b
+eq:programdomain	(30.1)	display		dc83297f77d8
+prop:graphrepresentation	30.3	proposition	Partial numerical graphs	49094a2bdc87
+eq:programpts	(30.2)	display		5424c9bcc425
+eq:graphopen	(30.3)	display		7c7fafc20663
+thm:numericalexp	30.4	theorem	Effective numerical exponential	ac5de16380fc
+eq:currying	(30.4)	display		ca6b936de07f
+def:semantic-eval	30.5	definition	The program object and semantic evaluation	c4772e15f7ad
+	30.1	subsection	Typed composition and totality	-
+ex:totality	30.6	example	Totality is not an observation	bdf73469b1cf
+sec:enumerablesemantic	30.2	subsection	The subset domain and its effective points	-
+def:subsets	30.7	definition	The finite-subset domain	01a674219eaf
+sec:intrinsic	31	section	Extending maps from effective points	-
+	31.1	subsection	The two representable functors	-
+ex:observation-structure-input	31.1	example	The observation structure is extra data	ad14a1c88708
+prop:representable	31.2	proposition	Representability of points and observations	efee460e5ab1
+eq:obsnaturality	(31.1)	display		3d1170f469cf
+	31.2	subsection	Separation and the Chu representation	-
+thm:chu	31.3	theorem	Extension criterion and Chu representation	9a6c0a610786
+eq:extensioncriterion	(31.2)	display		893af0263da6
+eq:chumatrix	(31.3)	display		aa821fec2fe5
+rem:notautomatic	31.4	remark	The role of the observation structure	0ad451d0ce04
+sec:syntheticfinite	32	section	Finite witnesses and observable decisions	-
+thm:intrinsicfinite	32.1	theorem	Observations are determined on basic points	ce58457c13d3
+eq:intrinsicfinite	(32.1)	display		e8047898dd7b
+thm:syntheticrice	32.2	theorem	Rice's theorem for observable decisions	adc01b2f76a4
+sec:transformers	33	section	Partial computation and predicate transformers	-
+app:partial	33.1	subsection	Tests on partial values	-
+prop:partial-observation	33.1	proposition	Substitution of partial observations	dbe098d17278
+prop:transformers	33.2	proposition	Contravariant calculus of computation	b44f035df0d1
+	33.2	subsection	Contextuality and substitution	-
+prop:indexed	33.3	proposition	Indexed semantics	e8d5bac5fd6e
+sec:intrinsicrecursion	34	section	Recursion, guarded execution, and interaction	-
+def:pointed	34.1	definition	Pointed effective dcpos	6f79d260e93d
+thm:lfp	34.2	theorem	Kleene's least fixed-point theorem with parameters	e8c5742ea386
+eq:lfpobs	(34.1)	display		a67492e921bd
+prop:lfpparameters	34.3	proposition	Parameters and witnesses for recursion	2116e7059062
+	34.1	subsection	Conway identities and simultaneous recursion	-
+thm:conway	34.4	theorem	Conway recursion and trace	4e4f7c3a1a1c
+eq:trace	(34.2)	display		ffe1cb886918
+eq:dinatural	(34.3)	display		90d05ba87cb7
+prop:bekic	34.5	proposition	Beki\'c decomposition	e84da809c6d7
+prop:strictsimulation	34.6	proposition	Strict simulation	2ee1559ab76a
+	34.2	subsection	Finite sums and the least-fixed-point operator	-
+exec:lem:sums	34.7	lemma	Disjoint sums of algebras	0e808be8f382
+prop:intrinsiclpf	34.8	proposition	The least-fixed-point operator on algebras	980d852f7fa2
+	34.3	subsection	Returns after finitely many steps	-
+exec:def:exact-return	34.9	definition	Return objects	a74088039dfc
+exec:lem:return	34.10	lemma	Return after finitely many steps	e9d459c0b370
+exec:eq:unfold	(34.4)	display		93d2e6a3dbea
+	34.4	subsection	Complete Elgot partiality	-
+exec:thm:elgot	34.11	theorem	Complete Elgot structure	d35585a6c627
+exec:eq:fix	(34.5)	display		d699e85d58f6
+exec:eq:nat	(34.6)	display		26f0ac582147
+exec:eq:codiag	(34.7)	display		194cfcd84e68
+exec:eq:uniform	(34.8)	display		8ab044227be6
+exec:rem:least-iteration	34.12	remark	Least iteration and continuing solutions	e4c5f5b0afc4
+	34.5	subsection	Coproduct feedback and its observations	-
+exec:thm:trace	34.13	theorem	Traced symmetric monoidal structure of finite execution	356a14a807ca
+exec:eq:trace	(34.9)	display		a5b04eef9a5f
+exec:eq:paths	(34.10)	display		7c87ef49d06d
+lem:discrete	34.14	lemma	Discrete algebras and feedback	3cadff006a02
+lem:tracehistories	34.15	lemma	Iteration as feedback	fb85c0d1b508
+exec:cor:observe	34.16	corollary	Finite evidence for feedback	96cb5492bf49
+exec:sec:guarded	34.6	subsection	Guarded recursion in the topos of trees	-
+def:local-introspection	34.17	definition	Local introspection	c2ccb2238e57
+int:con:temporal	34.18	construction	The topos of trees and its indexed theory	3270af22141b
+int:thm:temporal;exec:prop:guardfix	34.19	theorem	Local introspection and guarded fixed points	db8e4cfd45c8
+lem:stage-algebras	34.20	lemma	Algebras at the stages	53ded040ce07
+def:internal-ideals	34.21	definition	Admission in the topos of trees	471e6c8b1806
+	34.7	subsection	Guarded running processes and their eventual results	-
+exec:prop:running	34.22	proposition	Guarded execution and its normal form	fd493dd25121
+exec:eq:normal	(34.11)	display		6e6d60d643a1
+exec:def:fincomp	34.23	definition	Eventual result of a running family	72e5e7618d1c
+exec:thm:comparison	34.24	theorem	Guarded execution, iteration, and feedback agree	63564e1597b8
+exec:eq:guardtrace	(34.12)	display		e930b5ecb75d
+exec:ex:loop	34.25	example	A loop and its stages	4f434871ac6e
+exec:sec:interaction	34.8	subsection	The interaction category	-
+con:interaction	34.26	construction	The interaction category	2a6bb5014545
+exec:eq:inthom	(34.13)	display		eccd9d34ea6e
+exec:cor:int	34.27	corollary	Compact-closed interaction semantics	1a4870fe13d8
+sec:recursion-summary	34.9	subsection	Summary of the recursion operations	-
+sec:lawvere	35	section	Lawvere fixed points and synthetic continuity	-
+	35.1	subsection	The solution object and the diagonal	-
+thm:lawvere	35.1	theorem	Lawvere's fixed-point theorem in internal form	36d9d5ee60d6
+	35.2	subsection	Bauer's theorems in the effective topos	-
+def:bauer-domains	35.2	definition	Bauer's domains	886d72357c56
+lem:weak-open	35.3	lemma	Weak sequential openness	0f8d8e6ac7de
+lem:relative-witness	35.4	lemma	Witnesses in a modest object	1065573d57c9
+thm:syntheticmodel	35.5	theorem	Bauer's fixed-point and continuity theorems	0c5ecba7063f
+def:countable-ideals	35.6	definition	Countable ideals	80d1d9cfe21c
+lem:Jomega	35.7	lemma	Admitted ideals are the countable ideals	120c43155539
+lem:cofinalchain	35.8	lemma	Cofinal chains from ideal enumerations	a4ebfe2db1cb
+prop:omegaidentification	35.9	proposition	The function domain as a countable-ideal completion	d3ad1d46687a
+sec:extensionaltheorems	36	section	Halting, Rice, Rice--Shapiro and Myhill--Shepherdson without indices	-
+	36.1	subsection	Rice's theorem and the halting problem	-
+lem:fprice	36.1	lemma	Fixed points and decidable partitions	e384a220f365
+thm:intrinsichalting	36.2	theorem	Rice's theorem and halting without indices	0d6ccc545a08
+	36.2	subsection	Observation fullness and effective extension	-
+thm:observationfullness	36.3	theorem	Rice--Shapiro without indices (observation fullness)	452a944f32cd
+thm:syntheticms	36.4	corollary	Myhill--Shepherdson without indices (automatic effective extension)	02222867527e
+cor:intrinsicnonpositive	36.5	corollary	Totality and bottom are not semidecidable	a652ce5e8084
+sec:guardedhistories	36.3	subsection	Guarded histories and finite observations	-
+def:compatible-families	36.6	definition	Compatible families	ceb8b8e27a25
+def:histories	36.7	definition	Increasing histories	5b23f22a75a2
+lem:prefix-ideals	36.8	lemma	Ideals of finite prefixes	9826ccc1f853
+prop:greatesthistory	36.9	proposition	Greatest causal realization	f50abbeca09a
+thm:timedrs	36.10	theorem	Rice--Shapiro at a finite stage	cc6cf108ab9a
+eq:timedrs	(36.1)	display		57cf8b3a10ce
+thm:timedms	36.11	theorem	Myhill--Shepherdson for causal maps	1daa501345f9
+eq:timedms	(36.2)	display		e53570ddbe5c
+sec:guardedleast	36.4	subsection	Guarded feedback and least solutions	-
+thm:guardedleast	36.12	theorem	Least solutions from guarded feedback	313e1312c322
+eq:guardedleast	(36.3)	display		7a4e850c0320
+prop:trace-comparison	36.13	proposition	Comparison with the cartesian trace	aab607c220e4
+prop:extend-guarded	36.14	proposition	Extension before taking suprema	29250a939e7b
+sec:extensionalclocks	36.5	subsection	What an extensional clock can measure	-
+thm:extensionalclock	36.15	theorem	Rice's theorem for extensional clocks	cddc6a183c62
+cor:evaluationclock	36.16	corollary	Clocks for evaluation	e0f3afc31686
+eq:evaluationclock	(36.4)	display		9e336b07b0ba
+sec:relationalrecursion	37	section	Relational recursion and transport to presentations	-
+prop:relationaltransport	37.1	proposition	Relational recursion on presentations	370c36105001
+part:coding	VI	part	Program indices and the classical theorems	-
+sec:pres	38	section	Tracked presentations and realizer exposure	-
+def:name-presentations	38.1	definition	Name presentations	4c609b9a8ab7
+prop:fibration	38.2	proposition	Cartesian reindexing	2582a3a53e47
+prop:refined-implementation	38.3	proposition	Implementation after refinement	2dc396b29cd2
+thm:refinement-quotient	38.4	theorem	The refinement quotient	b4c823308680
+thm:partial-refinement-quotient	38.5	theorem	Partial maps by covered spans	e9801b5423c4
+prop:refined-finite-returns	38.6	proposition	Finite execution by covered spans	93fc6b0a309b
+lem:projectivelift	38.7	lemma	Fixed-source projective lift	fcac6f8d90dc
+	38.1	subsection	Change of presentation and contextual codes	-
+prop:presentationdescent	38.8	proposition	Kernel-pair descent of a map on names	00158c090acd
+obs:subsec:presentation-descent	38.2	subsection	Effective descent and twisted name presentations	-
+obs:prop:descent	38.9	proposition	Descent of names and implemented diagrams	ee27adbc5ac1
+obs:prop:forms	38.10	proposition	Forms of a naming system	f78d80dea153
+int:sec:exposure	38.3	subsection	Tracked assemblies and realizer exposure	-
+rel:lem:abstraction	38.11	lemma	Bracket abstraction	b3420837f062
+int:def:tracked	38.12	definition	The P-category of tracked assemblies	d5450c11540a
+int:con:cartesian	38.13	construction	Chosen cartesian presentations	40ad12fdaa92
+int:def:exposure	38.14	definition	Realizer exposure	34d062ac25f7
+int:thm:exposure	38.15	theorem	The realizer exposure is cartesian and comonadic	e1bcb64219b6
+int:ex:terminal	38.16	example	Exposure depends on the chosen presentations	436492db66fe
+int:prop:presentations	38.17	proposition	Exposed names and change of presentation	d2b130cb092b
+	38.4	subsection	Presented domains and their implementations	-
+def:presentation-fibration	38.18	definition	The fibration of domain presentations	55da56c231fc
+eq:presentationfibration	(38.1)	display		c27b1c8e8b93
+def:presented-domain	38.19	definition	Presented domains and implementation arrows	f1bf5e3e19d1
+eq:implement	(38.2)	display		0f763258a6d8
+def:implemented-presentation	38.20	definition	Implemented signatures	38e2ee2c729d
+thm:presentationconservative;thm:generalpresentationenhancement	38.21	theorem	Implementations modulo denotation	60c2b7a71990
+eq:lfpimplementation	(38.3)	display		2c8e4ccd7b37
+	38.5	subsection	Implementation in context	-
+eq:adequacysquare	(38.4)	display		1a0b076b8c5e
+sec:canonicalcoding	39	section	Implementations of the signature	-
+thm:canonicalcoding	39.1	theorem	Implementations of the signature	5a40f5155999
+	39.1	subsection	Evaluation and specialization	-
+	39.2	subsection	Implementing iteration and interaction	-
+exec:thm:codefeedback	39.2	theorem	Coding preserves iteration and feedback	02f9a566f176
+	39.3	subsection	Descent of extensional decisions and semidecisions	-
+prop:decisiondescent	39.3	proposition	Descent of extensional decisions and semidecisions	505b8e7f1527
+sec:relativecodes	40	section	Terms, substitution and interpretation	-
+	40.1	subsection	Bracket abstraction and compilers	-
+rel:prop:compilers	40.1	proposition	Constant, composition and specialization programs	7562ba3d1bcb
+int:sec:syntax	40.2	subsection	The free term monad	-
+int:con:syntax	40.2	construction	Terms with variable carriers	d81e78feb684
+int:prop:syntax;rel:prop:trees	40.3	proposition	The term monad	8bb9b2f19a73
+int:con:interpretation	40.4	construction	Interpretation on partial values	18e0072f4764
+int:eq:liftedoperation	(40.1)	display		eb1afa1cec8d
+int:prop:substitution	40.5	proposition	Interpretation and substitution	e7e902829e98
+int:eq:treealgebra	(40.2)	display		570f514e122d
+int:eq:substitution	(40.3)	display		6849f11a024c
+int:thm:exactsyntax	40.6	theorem	Interpretation of terms on names and on values	808811aa6a3c
+int:eq:exactalgebra	(40.4)	display		e7952558f555
+int:thm:refinement	40.7	theorem	Invariance under common refinement	b0aa6c7f3fbf
+int:eq:refinement	(40.5)	display		0765a3b2bc3a
+	40.3	subsection	A uniform fixed-point combinator for Kleene's first algebra	-
+rel:thm:recursion	40.8	theorem	Kleene's second recursion theorem in applicative form	6f79954893f7
+rel:rem:delayed-equation	40.9	remark	What the equation proves	23f5f220c9a9
+rel:sec:weak	40.10	proposition	Application and represented partial domains	76319f52f193
+sec:numericalcodes	41	section	Program indices, universal evaluation and the s-m-n theorem	-
+eq:qcodes	(41.1)	display		e93295afbabb
+prop:codecover	41.1	proposition	The program cover and the numbering of partial computable functions	e74328493356
+int:prop:programcover	41.2	proposition	The program cover is an exposure counit	8d3df7977c50
+	41.1	subsection	The name translations in the program cover	-
+prop:compilers	41.3	proposition	The s-m-n theorem and composition	760ef374b175
+eq:smn	(41.2)	display		62721c96d788
+eq:compilercomposition	(41.3)	display		e8f48a9d3831
+	41.2	subsection	Composition as a map of presented domains	-
+eq:compositionmatrix	(41.4)	display		28f015ca7ae0
+sec:recursion	42	section	The halting problem and Kleene's second recursion theorem	-
+thm:halting	42.1	theorem	Undecidability of the diagonal halting problem	a30afcf4cdc0
+cor:nonsemidecidableorder	42.2	corollary	Nonhalting and graph inclusion are not semidecidable	26540f456cf8
+thm:recursion;int:thm:ifp	42.3	theorem	Kleene's second recursion theorem with parameters	eff36a9a7b55
+int:eq:ifp	(42.1)	display		f3095f2bdb8b
+eq:paramrecursion	(42.2)	display		25de993a46bd
+sec:finiteinformation	43	section	The Rice--Shapiro theorem for program indices	-
+lem:automaticmonotone	43.1	lemma	Monotonicity from extensionality	72415065be69
+lem:finitewitness	43.2	lemma	Finite witness extraction	b5d08a54c9da
+thm:finiteinformation	43.3	theorem	Rice--Shapiro theorem	9ec62b63629a
+eq:rice-shapiro	(43.1)	display		b349c154cabb
+eq:observationiso	(43.2)	display		2e8869133cf8
+	43.1	subsection	Uniform witnesses for Rice--Shapiro	-
+prop:finite-information-parameters	43.4	proposition	Uniform witness transformations for Rice--Shapiro	3aef482d8392
+	43.2	subsection	Rice--Shapiro for computably enumerable sets	-
+cor:rssets	43.5	corollary	Rice--Shapiro for computably enumerable sets	0adafa4de769
+sec:rice-ms	44	section	Rice's theorem and the Myhill--Shepherdson theorem	-
+thm:rice	44.1	theorem	Rice's theorem	79ec5a8cfd5e
+thm:ms	44.2	theorem	Myhill--Shepherdson theorem	7d37d31101be
+eq:operatorbijection	(44.1)	display		764224f4828e
+eq:operatorrelation	(44.2)	display		c35836ad16b5
+eq:msextension	(44.3)	display		17474ab29252
+cor:mssets	44.3	corollary	Myhill--Shepherdson for computably enumerable sets	539482b43d86
+	44.1	subsection	Worked observations and operators	-
+ex:directimage	44.4	example	A direct-image operator	e6d62a30366c
+ex:nonalgebraic-observation	44.5	example	A nonalgebraic observation	c1a1617bc869
+sec:computability-recovery	45	section	From domain constructions to classical computability theorems	-
+part:computability-models	A	part	Related work and notation	-
+sec:literature	A.1	section	Related work	-
+rem:abstract-stone-duality	A.1.1	remark	Comparison with Abstract Stone Duality	412b0c652cd9
+sec:notationreference	A.2	section	Notation	-

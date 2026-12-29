@@ -1,0 +1,285 @@
+# Revision plan: matching the library to the revised manuscript
+
+The manuscript has been reorganized and extended. This plan reorganizes the Lean library to follow it, and adds what is missing, so that the repository says exactly what the manuscript says. It replaces the earlier revision plan.
+
+**In short.** Most of the mathematics is already in Lean. The names, numbers and file layout belong to the old draft, so the first half of the work is reorganization. Thirteen new statements, on the topos of trees and on guarded histories, have no Lean counterpart and are the main new mathematics.
+
+| | Old draft | Revised manuscript |
+| --- | --- | --- |
+| SHA-256 of the LaTeX source | `ad62fd3aa1fd7cec208146521e761fd6a016fe6d99c9da8b004d4513b011cf09` | `569bcc22b87d8315d270a173226e85ba33842eb50ecde5d5af36ead6c100961f` |
+| Pages | 150 | 177 |
+| Numbered statements | 222 | 269 |
+| Numbered displays | 71 | 76 |
+
+The library, its docstrings and the [index](standalone-index.md) still describe the old draft. The counts below come from compiling both sources and matching statements by LaTeX label. The Lean side comes from the index and from searching declarations; no Lean was built for this plan.
+
+## Where the library stands
+
+### Statements
+
+| Group | Count | What they need |
+| --- | --- | --- |
+| Text unchanged, 30 of them with a new title | 109 | a new number at most |
+| Reworded, same mathematics as far as the comparison shows | 95 | a new number at most, and new words in the docstring |
+| Reworded, with a new claim | 14 | a Lean addition ([R3](#r3--short-additions), [R4](#r4--the-topos-of-trees), [R5](#r5--return-tags)) |
+| Theorems A–C, restated | 3 | new statements in Lean ([R9](#r9--theorems-ac)) |
+| New, a Lean counterpart was found | 27 | an index row, after comparing the two texts |
+| New, short proof from existing results | 8 | [R3](#r3--short-additions) |
+| New mathematics | 13 | [R4](#r4--the-topos-of-trees), [R6](#r6--guarded-histories), [R7](#r7--timed-theorems-feedback-and-clocks) |
+
+One statement is gone: the old Lemma 16.4 on interpolation. Its Lean proof stays, as a lemma without a row.
+
+The 27 new statements with a counterpart are definitions and constructions that the old draft left unnumbered: 4.3, 4.4, 4.7, 4.10, 4.13, 6.2, 7.2, 8.1, 8.7, 8.9, 10.1, 11.3, 15.2, 15.7, 19.2, 29.4, 30.1, 30.2, 30.5, 30.7, 34.1, 34.17, 34.26, 35.2, 35.6, 38.18 and 38.19. They were matched by name, so R1 must still read each one against the text.
+
+Four statements look new but are already covered, because Lean proved more than the old text said:
+
+| Statement | Lean |
+| --- | --- |
+| 20.1, either rounded equation is enough | `ApproximationPresentation.isRoundedArrow_iff`, `isRoundedArrow_iff_extend` |
+| 26.4, operations and maps act on equality witnesses | the fields `op_ext` and `name_ext` in RelativeGeneralPresentation |
+| 36.3, the formula at effective points | `ModelPrinciples.factors_iff_principal` |
+| 43.4, descent along every parameter cover | `Relative.CodeData.trace_descend`, `Relative.existsUnique_descent_param` |
+
+### Layout and vocabulary
+
+- **Files.** All 385 modules sit in one directory, so nothing shows which part of the manuscript a file belongs to.
+- **Numbers.** Section 10 became Section 17, and Sections 11–17 became 10–16. In the docstrings, 1,318 of 2,675 statement citations now point to the wrong number, as do 46 of 407 display citations and 37 of 503 section citations, in 204 files. The [appendix](#appendix-renumbering) lists every change.
+- **Words.** The manuscript dropped much of its old vocabulary. "Searchable" went from 81 uses to 2 and "positive" from 192 to 8, while "semidecidable" went from 44 to 244. Lean still uses the old words.
+
+## Ground rules
+
+The rules of the [formalization plan](formalization-plan.md#ground-rules) still apply. For this revision:
+
+- **Reuse first.** Search this library and EffectiveTopos before adding a declaration. Nothing is reproved because the manuscript's proof changed.
+- **Say what the text says.** Each clause has a Lean statement about `Eff`, valid in every parameter context. "Uniform in `n`" means a generic `n : N` in `Eff`.
+- **Close differences or show them.** If Lean states something in another form, either derive the manuscript's form or record the difference in the index.
+- **Assume nothing.** No `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by` or `extern`. The only axioms are `propext`, `Classical.choice` and `Quot.sound`. No hypothesis or structure field contains what the manuscript proves.
+- **Check choice separately.** Claims of "without external choice" are checked by [`ChoiceWalk.lean`](../scripts/ChoiceWalk.lean), because the axiom list cannot show them.
+- **Prove the counterexamples.** Where the text says that something fails, Lean proves that it fails.
+- **Report gaps.** A statement that cannot be proved as written goes back to the author. Lean does not prove a weaker one in its place.
+
+A milestone closes when its rows are complete, the root library builds, `IndexAudit` passes, and its branch is pushed. `main` changes only when the author merges.
+
+## Milestones
+
+| | Milestone | Depends on | Kind of work |
+| --- | --- | --- | --- |
+| R0 | Source and statement map | — | tooling |
+| R1 | Index against the new text | R0 | reading and documentation |
+| R2 | Reorganize the library | R1 | moves, numbers and names; no new proofs |
+| R3 | Short additions | R2 | short proofs from existing results |
+| R4 | The topos of trees | R2 | new mathematics |
+| R5 | Return tags | R2 | new, on the existing runs |
+| R6 | Guarded histories | R4, R5 | new mathematics |
+| R7 | Timed theorems, feedback and clocks | R3, R6 | new, on existing general theorems |
+| R8 | Claims in the running text | R3–R7 | short proofs and examples |
+| R9 | Theorems A–C | R3, R5 | restatement |
+| R10 | Final audit | all | audit |
+
+R3, R4 and R5 are independent of one another.
+
+### R0 — Source and statement map
+
+**Done.**
+
+- The LaTeX source and the PDF in [`manuscript/`](manuscript/) are the revised version.
+- [`statement_map.py`](../scripts/statement_map.py) lists every section, statement and display with its label, number, title and a fingerprint of its text. Its output is [`statement-map.tsv`](statement-map.tsv) for the revised manuscript and [`statement-map-ad62fd3a.tsv`](statement-map-ad62fd3a.tsv) for the old draft. All numbers in both agree with LaTeX's own.
+- [`renumber.py`](../scripts/renumber.py) moves the numbers in docstrings from one map to another. It changes comments only, and leaves alone the numbers of other papers and of the earlier manuscript. A comment in the root module records which draft the numbers follow, so it cannot run twice by mistake. It lists 21 numbers to read by hand.
+
+For a later draft, replace the source, run `statement_map.py --compare` to see what changed, then run `renumber.py`.
+
+### R1 — Index against the new text
+
+- Rebuild the index with one row per clause, under the new part titles. Keep every pointer to Lean that still applies.
+- Read all 269 statements and 76 displays against their Lean statements. Correct this plan where that reading disagrees with it.
+- Add rows for claims in the running text ([R8](#r8--claims-in-the-running-text)), so that they are tracked like numbered ones.
+- Extend `IndexAudit` to fail when a label in the source has no row.
+- Update the source hash and the links in the [README](../README.md).
+
+### R2 — Reorganize the library
+
+One branch, in three steps, with no change to any proof idea. Every module path changes, so everything rebuilds. Doing the three steps together means that happens once.
+
+**1. Move the files into one folder per part.** Lean namespaces stay as they are, so only `import` lines change.
+
+| Folder | Manuscript | Modules (first placement) |
+| --- | --- | --- |
+| `Semidecidability/` | Part I, §§2–6 | 43 |
+| `OrderTheory/` | Part II, §§7–9 | 29 |
+| `DomainTheory/` | Part III, §§10–23 | 76 |
+| `Realizers/` | Part IV, §§24–29 | 34 |
+| `PartialFunctions/` | Part V, §§30–37 | 120 |
+| `Programs/` | Part VI, §§38–45 | 73 |
+| `Foundations/` | shared tools with no statement of their own | from the rows above, and most of the 10 unplaced modules |
+| `MainTheorems/` | Theorems A–C | from the rows above |
+| `Extensions/` | results that are not in the manuscript | from the rows above |
+
+- The counts come from each module's title and index rows. Borderline modules are placed by hand.
+- Section 34 alone has 61 modules, so `PartialFunctions/` gets subfolders: `Recursion/`, `Guarded/` and, later, `Histories/`.
+- 71 of the 762 imports run from an earlier part to a later one, mostly in modules that state examples or comparisons in `Eff`. Lean allows this as long as there is no cycle. Each module goes where its statement is.
+- `Extensions/` holds the oracle, graph-model, function-realizability, sets and one-element results. A reader can then see at once what the manuscript does not claim.
+- File names stay unique, because `IndexAudit` finds modules by their short name.
+
+**2. Renumber the docstrings** with `renumber.py`, then settle the 21 numbers that it lists for reading by hand. After this, `statement-map-ad62fd3a.tsv` can go.
+
+**3. Rename what the manuscript renamed.** Only names that would mislead a reader change:
+
+| Manuscript | Lean now | Lean after |
+| --- | --- | --- |
+| effective basis | `SearchablePresentation` | `EffectiveBasis` |
+| abstract basis | `ApproximationPresentation` | `AbstractBasis` |
+| approximable relation | `IsRoundedArrow` | `IsApproximable` |
+| semidecidable (was "positive") | `PreservesPositive`, `IsPositiveBasis` | `PreservesSemidecidable`, `IsSemidecidableBasis` |
+| submonad of ideal completion | `IdealDoctrine` | `IdealSubmonad` |
+| eventual result | `finComp` | `eventualResult` |
+| terms | modules ExactDescriptions, DescriptionsEff | TermInterpretation, TermsEff |
+
+Modules named after the old words follow the same table. The index gets a short glossary for the names that stay.
+
+### R3 — Short additions
+
+**Statements**
+
+| Statement | Already in Lean | To add |
+| --- | --- | --- |
+| 3.6, 4.1 `K₁` from the register interpreter | `NativeComparison.registerRealization`; upstream `ApplicationTranslation`, `Assembly.retargetEquivalence`, `RealizabilityObject.completionEquivalence` | the algebra with application `φ_e(n)` and the two index translations; upstream then gives the equivalence with `Eff` |
+| 3.5 overtness in a slice | `RelativelyOvert`, the slice dominance | the Rosolini dominance of a slice is the pullback of Σ |
+| 4.2 `Eff ≃ PAsm(K₁)_ex` | upstream partitioned covers and projectivity | the equivalence |
+| 4.12 hit support | `Relative.support_order`, `Relative.hitProj_image` | the classified subobject is the hit support with its inherited names |
+| 7.4 flat lower predicates | the pairing | the definition, and the proof in §8 that flat means ideal |
+| 14.5 finite limits | the limits, and preservation by `Pt` | preservation by `U`, the "if and only if" for limiting cones, and creation by `U_obs` |
+| 15.4 | `DiscreteDcpo.twoToConstant` | `U` does not reflect finite limits |
+| 19.13 | the rational cuts; upstream `semidecidable_stable` | a semidecidable cut with no greatest element is rounded |
+| 25.7, display (25.2) | `Relative.exists_genDesc` | the converse |
+| 34.12 | `FiniteReturns.iterate_least`, `AlgebraIteration.continue_solution` | every solution agrees with `v_k` on `R_k`; every constant solves the equation of a total continuation |
+| 34.14 discrete algebras | `IdealDoctrine.discreteAlgebra`, coproducts and trace on algebras | the embedding is fully faithful and preserves coproducts and trace |
+| 34.15 | `FiniteReturns.traceMap`, `TraceHistory.valid_returnsIn` | `Tr([f, f]) = f‡`, and the count of passages |
+| 35.3 weak sequential openness | the argument inside `ModelPrinciples.sigma_inductive` | the lemma by itself |
+| 35.4 witnesses in a modest object | `Relative.exists_modest_lift` | the version for a relation |
+| 38.5 | `Relative.exists_trPartial`, `ChoiceFree.exists_hitWitness` | a partial map is implemented on a refinement of all of `C`, without external choice; `L` then preserves regular epimorphisms |
+| 38.20 | `Relative.TrPartial` | the form that keeps the stream and the value on hits |
+| 40.7 | `PartialSemantics.Refinement.eval_eq` | the label projections `R_V`, `R'_V`, `R^X_V` |
+
+**Recorded differences that can now be closed**
+
+| Lean today | Manuscript | To add |
+| --- | --- | --- |
+| `Eff` is built from Turing machines | `K₁` is defined by the register interpreter | the 3.6 row above |
+| finite graphs are finite subsets | 30.1 now fixes sorted lists | the isomorphism between the two |
+| 4.8 is proved in three parts | modest objects *are equivalent to* PER presentations | one `Equivalence` |
+| 8.10 and (16.2) are bijections of families | isomorphisms of objects | the isomorphisms, by Yoneda |
+| 15.5(3) is a retract | the splitting of a deflationary idempotent | the splitting |
+| 38.13 uses the pairing of `K₁` | a computable bijective pairing | the isomorphism between the two products |
+
+The other differences listed in the index are kept and stated there: the order object `2`, the form of `L Y`, `Γ ⊣ ∇` in 15.6, the cut in 19.14, and results proved in greater generality.
+
+### R4 — The topos of trees
+
+**Already in Lean.** `InverseDiagram` has finite limits, exponentials in every slice, `▷`, guarded recursion with the Conway identities and the trace, and local introspection.
+
+- **34.19.** Guarded solutions in every slice, compatible with pullback. Lean has only slices over constant diagrams, which is all the old draft claimed.
+- **34.20.** `J^st` as a monad, its algebras, and guarded solutions of stagewise algebra morphisms. `StagedAlgebra` gives the algebras.
+- **34.21.** `J^int`. The library defines `J` in any regular cartesian closed category with a subobject classifier. So 𝒯 needs two new instances, regularity and the classifier, and `J^int` is then the existing `J`.
+- **Running text.** `ΔΣ` as the stream dominance, the monic monad morphism `κ : J^st → J^int`, the ideal `I^p` showing that the internal unit on `▷ΔΣ` has no retraction, and Löb induction.
+
+The subobject classifier of 𝒯 is the largest risk in this plan, so it comes first.
+
+### R5 — Return tags
+
+**Already in Lean.** `FiniteReturns.Run` with its uniqueness and normal form, `GExec`, the eventual result, and the comparison with iteration and trace.
+
+- The diagram `Q(Y)`, the isomorphism `θ`, and the return observation `o_f` with its values on each stratum.
+- **34.23, 34.24.** The tags recover each `R_k(f)` with its output. The eventual result is read from them, for `Run` and for `GExec`.
+- **34.25.** Two processes with the same underlying diagram and different tags; the countdown with tag `k`.
+- **Running text.** The guarded classifier, with `G ↪ ΔX` classified by `ΔΣ` exactly when the step is total. The number of passages `ℓ_h`, and the failure of yanking when it is kept.
+
+### R6 — Guarded histories
+
+- **36.6, 36.7.** Compatible families, `Hist X`, `s_X`, causal maps and realization.
+- **36.8.** Finite prefixes `C_n K` as finite data, uniformly in `n`.
+- **36.9.** The greatest causal realization, and the condition on delaying input.
+- **Running text.** Recovering `F` from `A`, the first-entry decomposition, the guarded term for finite returns (from R5), the bound `A(x)_n ≤ F(x_n)`, and the internal unit on `Hist Σ` that cannot split (from R4).
+
+The uniformity in 36.8 is the second risk. The general theorems take one fixed basis, but here the basis varies with `n`. First try to put all the prefix posets into one, by adding a least element to `Σ_n C_n K`, and use the theorems as they are. If that fails, prove the model principles in the slice `Eff/N`.
+
+### R7 — Timed theorems, feedback and clocks
+
+**Already in Lean.** Rice–Shapiro and Myhill–Shepherdson for any finite data (`ModelPrinciples.exists_unique_observation`, `ModelPrinciples.exists_unique_extension`), least fixed points as an algebra morphism, the cartesian trace, and guarded recursion.
+
+- **36.10, 36.11.** Apply the general theorems to finite prefixes. Then prove what is specific to time: persistence and truncation.
+- **36.12.** Least solutions from guarded feedback. A delay exists exactly when there is a least element, and the second bound can be strict.
+- **Running text.** The version where the input is given all at once, `ΔX → Hist Y`, and the least-solution operator as a composite of algebra morphisms.
+- **36.13, 36.14.** The comparison with the cartesian trace, and extension before taking suprema.
+- **36.15, 36.16.** Clocks as labellings of finite graphs, the factorization `t(f, i) = c(i, f(i))`, and the countdown that realizes every `c`. Choosing the first successful stage does not give a clock.
+
+### R8 — Claims in the running text
+
+The manuscript also makes claims outside numbered statements. Those tied to R4–R7 are listed there. The rest:
+
+| Section | Claim | Lean |
+| --- | --- | --- |
+| §6 | the assembly `T`: an overt subobject that is not semidecidable | to add |
+| §7 | the graph and cograph of a monotone map are adjoint | `companion_unit` and `companion_counit` in Distributors |
+| §16 | the two-chain dcpo is presented by its chain covers and the ideals `I_{x,r}`; the chain covers alone are not enough | `Nabla.nablaTwoChain` gives the dcpo; the presentation and counterexample are to add |
+| §18 | `O_D ≅ Alg(J)(Pt D, Σ)` | `observationOrderIso` |
+| §18 | for a preorder `B`, `F B` is `F` of its separated quotient, with the same observations | the ideals and admission are in PreorderPresentations; the observations are to add |
+| §20 | on `{0 < 1}` the commuting square does not give roundedness | to add |
+| §22 | the extent of a lifted ideal can be any `p : Ω` | to add |
+| §23 | the ideal of an increasing chain is admitted | `NumeralObject.chainIdeal_admitted` |
+| §25 | agreement on global elements is not enough for descent | to add |
+| §27 | flattening of nested partial elements | `Relative.NestedPresentation.toPartial_flatten` |
+| §27 | `L X_τ` is modest | to add |
+| §29 | `M^Z` is modest; an effective basis can be replaced by a modest one | `Relative.IsModestObject.exponential` gives the first; the replacement is to add |
+| §30 | the observation of a composite | CompositionMatrix |
+| §34 | the higher-order `fix` rule | `InverseDiagram.fix_rule` |
+| §38 | the first-hit section; an effective dcpo on `2` with `O_D = {U \| U(0) ∈ Σ}` | `Relative.hitSection` gives the first; the second is to add |
+| §39 | the transition `h_count`, which keeps the count | to add |
+| §40 | uniformly tracked families against maps tracked one component at a time | to add |
+| §40 | substitution and the strict `let` differ | to add |
+| §44 | the finite trigger operator | `finiteTrigger` |
+
+"To add" means that a search of names and docstrings found nothing. R1 confirms this before any proof is written.
+
+### R9 — Theorems A–C
+
+Restate `TheoremAEff`, `TheoremBEff` and `TheoremCEff` with one field per numbered part, quoting the new introduction.
+
+- **A** has four parts. Part 4 needs the return tags from R5.
+- **B** has three parts, which the existing results should cover.
+- **C** has five parts. Part 2 needs the refinement of partial maps from R3.
+
+### R10 — Final audit
+
+- Full root build, then `IndexAudit` and `ChoiceWalk`.
+- Put each new Lean statement into words without looking at the manuscript, then compare. This catches statements that are true but weaker than the text.
+- Update the [verification audit](verification-audit.md), the [choice-free audit](choice-free-audit.md) and the README. Mark the formalization plan as the record of the old draft.
+
+## Appendix: renumbering
+
+Old number → new number. Statements and sections not listed kept their numbers. Section 17 has no numbered statements.
+
+| Section | New statements | Renumbered |
+| --- | --- | --- |
+| 3 | 3.6 | 3.3 → 3.1, 3.1–3.2 → 3.2–3.3 |
+| 4 | 4.1, 4.2, 4.3, 4.4, 4.7, 4.10, 4.13 | 4.1–4.2 → 4.5–4.6, 4.3–4.4 → 4.8–4.9, 4.5–4.6 → 4.11–4.12, 4.7–4.9 → 4.14–4.16 |
+| 6 | 6.2 | 6.2–6.6 → 6.3–6.7 |
+| 7 | 7.2, 7.4 | 7.2 → 7.3, 7.3 → 7.5 |
+| 8 | 8.1, 8.7, 8.9 | 8.1–8.5 → 8.2–8.6, 8.6 → 8.8, 8.7 → 8.10 |
+| 10 | 10.1 | 11.1–11.4 → 10.2–10.5 |
+| 11 | 11.3 | 12.1–12.2 → 11.1–11.2, 12.3 → 11.4 |
+| 12 | — | 13.1–13.2 → 12.1–12.2 |
+| 13 | — | 14.1–14.6 → 13.1–13.6 |
+| 14 | — | 15.1–15.5 → 14.1–14.5 |
+| 15 | 15.2, 15.7 | 16.1 → 15.1, 16.2–16.3 → 15.3–15.4, 16.5–16.6 → 15.5–15.6, 16.7 → 15.8 |
+| 16 | — | 17.1–17.5 → 16.1–16.5 |
+| 19 | 19.2 | 19.2–19.13 → 19.3–19.14 |
+| 25 | 25.7 | — |
+| 29 | 29.4 | — |
+| 30 | 30.1, 30.2, 30.5, 30.7 | 30.1–30.2 → 30.3–30.4, 30.3 → 30.6 |
+| 34 | 34.1, 34.14, 34.17, 34.20, 34.21, 34.26 | 34.1–34.12 → 34.2–34.13, 34.13–34.14 → 34.15–34.16, 34.15–34.16 → 34.18–34.19, 34.17–34.20 → 34.22–34.25, 34.21 → 34.27 |
+| 35 | 35.2, 35.3, 35.4, 35.6 | 35.2 → 35.5, 35.3–35.5 → 35.7–35.9 |
+| 36 | 36.6, 36.7, 36.8, 36.9, 36.10, 36.11, 36.12, 36.13, 36.14, 36.15, 36.16 | — |
+| 38 | 38.18, 38.19 | 40.1 → 38.11, 38.11–38.16 → 38.12–38.17, 38.17–38.18 → 38.20–38.21 |
+| 40 | — | 40.2–40.11 → 40.1–40.10 |
+
+**Displays.** New: (25.2), (36.1), (36.2), (36.3), (36.4). Renumbered: (11.1) → (10.1), (12.1) → (11.1), (14.1) → (13.1), (14.2) → (13.2), (14.3) → (13.3), (16.1) → (15.1), (16.2) → (15.2), (17.1) → (16.1), (17.2) → (16.2).

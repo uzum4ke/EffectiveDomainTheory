@@ -366,3 +366,15 @@ import EffectiveDomainTheory.ParameterTraces
 import EffectiveDomainTheory.ComparisonsEff
 import EffectiveDomainTheory.DecidableTwo
 import EffectiveDomainTheory.CompilersEff
+
+/-!
+# Effective domain theory in the effective topos
+
+The library formalizes *Synthetic Computability via Effective Domain Theory*
+(`docs/manuscript/`). The index `docs/standalone-index.md` lists the Lean declarations of each
+statement.
+
+Numbers in docstrings follow the manuscript source ad62fd3a, whose statements are listed in
+`docs/statement-map-ad62fd3a.tsv`. The current source is listed in `docs/statement-map.tsv`, and
+`scripts/renumber.py` moves the numbers from one to the other.
+-/
