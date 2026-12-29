@@ -45,17 +45,6 @@ open InverseDiagram
 
 /-! ## Marked diagrams -/
 
-/-- A commutative square is a pullback when it has the universal property for elements. -/
-theorem isPullback_of_elements {D : Type*} [Category D] {P A B E : D} {p : P ⟶ A} {q : P ⟶ B}
-    {a : A ⟶ E} {b : B ⟶ E} (w : p ≫ a = q ≫ b)
-    (h : ∀ (T : D) (x : T ⟶ A) (y : T ⟶ B), x ≫ a = y ≫ b →
-      ∃ t : T ⟶ P, t ≫ p = x ∧ t ≫ q = y ∧ ∀ t' : T ⟶ P, t' ≫ p = x → t' ≫ q = y → t' = t) :
-    IsPullback p q a b :=
-  ⟨⟨w⟩, ⟨PullbackCone.IsLimit.mk w (fun s => (h _ s.fst s.snd s.condition).choose)
-    (fun s => (h _ s.fst s.snd s.condition).choose_spec.1)
-    (fun s => (h _ s.fst s.snd s.condition).choose_spec.2.1)
-    fun s m h₁ h₂ => (h _ s.fst s.snd s.condition).choose_spec.2.2 m h₁ h₂⟩⟩
-
 namespace RunningFamily
 
 variable {𝒩 : NumeralObject C}
