@@ -74,6 +74,17 @@ theorem mapPrefix_relates {x y : T ⟶ 𝒩.Prefix P} (h : (𝒩.prefixOrder P).
   · rw [← Category.assoc, ← Category.assoc, entry_mapPrefix, entry_mapPrefix]
     exact f.map_rel (h.2 e i)
 
+/-- The image of a truncation is the truncation of the image. -/
+theorem _root_.EffectiveDomainTheory.NumeralObject.Takes.map {w w' : T ⟶ 𝒩.Prefix P}
+    {m : T ⟶ 𝒩.N} (h : Takes w m w') :
+    Takes (w ≫ 𝒩.mapPrefixArrow f) m (w' ≫ 𝒩.mapPrefixArrow f) where
+  le := by
+    rw [Category.assoc, mapPrefixArrow_len]
+    exact h.le
+  len := by rw [Category.assoc, mapPrefixArrow_len, h.len]
+  entry S e i hi := by
+    rw [← Category.assoc, ← Category.assoc, entry_mapPrefix, entry_mapPrefix, h.entry e i hi]
+
 variable (𝒩) in
 /-- The monotone map `C_n f`, uniformly in `n`. -/
 def mapPrefix : 𝒩.prefixOrder P ⟶ 𝒩.prefixOrder Q :=
@@ -283,6 +294,30 @@ def admittedPrefixesIso : 𝒩.prefixOrder ((Admitted.submonad ρ σ).obj K) ≅
 
 @[simp] theorem admittedPrefixesIso_hom :
     (admittedPrefixesIso hM hK hb).hom = 𝒩.admittedPrefix hM hK hb := rfl
+
+/-- **The second comparison respects truncation**: the ideal of the truncation of `I` to length `m`
+is the lower image of the ideal of `I` along truncation of prefixes. -/
+theorem mem_admittedPrefix_takes {I I' : T ⟶ 𝒩.Prefix ((Admitted.submonad ρ σ).obj K)}
+    {m : T ⟶ 𝒩.N} (h : Takes I m I') (g : T ⟶ 𝒩.Prefix K) :
+    (Admitted.submonad ρ σ).Mem (𝒩.prefixOrder K) g (I' ≫ (𝒩.admittedPrefix hM hK hb).arrow) ↔
+      Locally T fun S e => ∃ w w' : S ⟶ 𝒩.Prefix K,
+        (Admitted.submonad ρ σ).Mem (𝒩.prefixOrder K) w
+          (e ≫ I ≫ (𝒩.admittedPrefix hM hK hb).arrow) ∧ Takes w (e ≫ m) w' ∧
+            (𝒩.prefixOrder K).relates (e ≫ g) w' := by
+  have key : ∀ {S : C} (w : S ⟶ 𝒩.Prefix K) (J : S ⟶ 𝒩.Prefix ((Admitted.submonad ρ σ).obj K)),
+      (Admitted.submonad ρ σ).Mem (𝒩.prefixOrder K) w (J ≫ (𝒩.admittedPrefix hM hK hb).arrow) ↔
+        Ideal.Mem (𝒩.prefixOrder K) w
+          ((J ≫ 𝒩.mapPrefixArrow ((Admitted.submonad ρ σ).incl K)) ≫ prefixIdeal hb) := by
+    intro S w J
+    refine iff_of_eq (congrArg (Ideal.Mem (𝒩.prefixOrder K) w) ?_)
+    exact (Category.assoc _ _ _).trans ((congrArg (J ≫ ·) (congrArg OmegaFunctor.arrow
+      (admittedPrefix_incl hM hK hb))).trans (Category.assoc _ _ _).symm)
+  rw [key]
+  refine (mem_prefixIdeal_takes hb (h.map ((Admitted.submonad ρ σ).incl K)) g).trans
+    (iff_of_eq (congrArg (Locally T) ?_))
+  funext S e
+  refine propext (exists_congr fun w => exists_congr fun w' => and_congr_left' ?_)
+  rw [← Category.assoc e I, key, Category.assoc e I, Category.assoc e]
 
 end Admission
 
