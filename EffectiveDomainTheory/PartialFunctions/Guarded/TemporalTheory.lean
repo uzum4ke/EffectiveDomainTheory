@@ -3,7 +3,7 @@ import EffectiveDomainTheory.PartialFunctions.Guarded.PriorLater
 import EffectiveDomainTheory.PartialFunctions.Guarded.SliceExponentials
 import EffectiveDomainTheory.PartialFunctions.Guarded.LaterProducts
 import EffectiveDomainTheory.PartialFunctions.Guarded.InverseSlices
-import EffectiveDomainTheory.PartialFunctions.Guarded.SliceRecursion
+import EffectiveDomainTheory.PartialFunctions.Guarded.GuardedSlices
 
 /-!
 # The temporal indexed theory (Construction 34.18, Theorem 34.19)

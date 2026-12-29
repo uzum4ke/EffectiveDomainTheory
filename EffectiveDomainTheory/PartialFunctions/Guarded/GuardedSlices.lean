@@ -8,11 +8,12 @@ import EffectiveDomainTheory.DomainTheory.LiftOrder
 /-!
 # Guarded recursion in every slice of the topos of trees (Theorem 34.19)
 
-* **The shift of a predicate** (`InverseDiagram.shift`). For `P ↪ S` it is `S₀` at zero and
-  `(rₙ)⁻¹Pₙ` at `n + 1` (`InverseDiagram.at_shift_zero`, `InverseDiagram.at_shift_succ`). It is the
-  delayed fibre `R_S F_S(P)` (`InverseDiagram.shift_eq_delayed`).
+* **The shift of a predicate** (`InverseDiagram.shiftPredicate`). For `P ↪ S` it is `S₀` at zero and
+  `(rₙ)⁻¹Pₙ` at `n + 1` (`InverseDiagram.at_shiftPredicate_zero`,
+  `InverseDiagram.at_shiftPredicate_succ`). It is the
+  delayed fibre `R_S F_S(P)` (`InverseDiagram.shiftPredicate_eq_delayed`).
 * **Löb induction** (`InverseDiagram.loeb`): `R_S F_S(P) ⊆ P` implies `P = S`, also after pullback
-  (`InverseDiagram.shift_pull`, `InverseDiagram.loeb_pull`).
+  (`InverseDiagram.shiftPredicate_pull`, `InverseDiagram.loeb_pull`).
 * **The delayed fibres** (`InverseDiagram.delayed_zero`, `InverseDiagram.delayed_succ`). For
   `q : A → S` the fibre of `▷_S(q)` over `s ∈ Sₙ₊₁` is `Aₙ(rₙ s)`, and at zero it is terminal
   over `S₀`.
@@ -59,24 +60,24 @@ instance mono_laterMap {A B : InverseDiagram 𝒩 X} (f : A ⟶ B) [Mono f] : Mo
 variable {S Y A : InverseDiagram 𝒩 X}
 
 /-- **The shift of a predicate** `P ↪ S`: the elements `s` with `next s ∈ ▷P`. -/
-def shift (P : Subobject S) : Subobject S :=
+def shiftPredicate (P : Subobject S) : Subobject S :=
   (Subobject.pullback (next ρ S)).obj (Subobject.mk (laterMap ρ P.arrow))
 
-theorem at_shift (P : Subobject S) (s : T ⟶ S.total) : At (shift ρ P) s ↔
+theorem at_shiftPredicate (P : Subobject S) (s : T ⟶ S.total) : At (shiftPredicate ρ P) s ↔
     ∃ w : T ⟶ (later ρ (P : InverseDiagram 𝒩 X)).total,
       w ≫ (laterMap ρ P.arrow).arrow = s ≫ (next ρ S).arrow := by
-  rw [shift, at_pull, at_mk]
+  rw [shiftPredicate, at_pull, at_mk]
 
 /-- At stage zero the shift of `P` is `S₀`. -/
-theorem at_shift_zero (P : Subobject S) {s : T ⟶ S.total} (hs : s ≫ S.stage = 𝒩.zeroAt T) :
-    At (shift ρ P) s :=
-  (at_shift ρ P s).mpr ⟨(s ≫ S.base) ≫ laterZero ρ _, by
+theorem at_shiftPredicate_zero (P : Subobject S) {s : T ⟶ S.total} (hs : s ≫ S.stage = 𝒩.zeroAt T) :
+    At (shiftPredicate ρ P) s :=
+  (at_shiftPredicate ρ P s).mpr ⟨(s ≫ S.base) ≫ laterZero ρ _, by
     rw [Category.assoc, laterZero_map, next_zero ρ hs]⟩
 
 /-- At stage `n + 1` the shift of `P` is `(rₙ)⁻¹Pₙ`. -/
-theorem at_shift_succ (P : Subobject S) {s s' : T ⟶ S.total} {n : T ⟶ 𝒩.N}
-    (hs : s ≫ S.stage = n ≫ 𝒩.succ) (hr : S.Res s n s') : At (shift ρ P) s ↔ At P s' := by
-  rw [at_shift, next_succ ρ hs hr, at_iff]
+theorem at_shiftPredicate_succ (P : Subobject S) {s s' : T ⟶ S.total} {n : T ⟶ 𝒩.N}
+    (hs : s ≫ S.stage = n ≫ 𝒩.succ) (hr : S.Res s n s') : At (shiftPredicate ρ P) s ↔ At P s' := by
+  rw [at_shiftPredicate, next_succ ρ hs hr, at_iff]
   constructor
   · rintro ⟨w, hw⟩
     have hst : w ≫ (later ρ (P : InverseDiagram 𝒩 X)).stage = n ≫ 𝒩.succ := by
@@ -88,36 +89,37 @@ theorem at_shift_succ (P : Subobject S) {s s' : T ⟶ S.total} {n : T ⟶ 𝒩.N
     exact ⟨b ≫ laterSucc ρ _, by rw [Category.assoc, laterSucc_map, Category.assoc]⟩
 
 /-- The shift commutes with pullback. -/
-theorem shift_pull (f : Y ⟶ S) (P : Subobject S) :
-    shift ρ ((Subobject.pullback f).obj P) = (Subobject.pullback f).obj (shift ρ P) := by
+theorem shiftPredicate_pull (f : Y ⟶ S) (P : Subobject S) :
+    shiftPredicate ρ ((Subobject.pullback f).obj P) =
+      (Subobject.pullback f).obj (shiftPredicate ρ P) := by
   refine ext_at fun T y => ?_
   rw [at_pull]
   constructor
   · intro h
     refine 𝒩.cases_on ρ (y ≫ Y.stage) (fun U e he => ?_) (fun U e k he => ?_)
-    · refine at_shift_zero ρ P ?_
+    · refine at_shiftPredicate_zero ρ P ?_
       rw [Category.assoc, stage_comp, he]
     · have hs : (e ≫ y) ≫ Y.stage = k ≫ 𝒩.succ := by rw [Category.assoc, he]
       obtain ⟨y', hy'⟩ := exists_res (A := Y) (a := e ≫ y) (m := k)
         (by rw [hs]; exact 𝒩.le_succ (𝒩.le_refl k))
-      have k₁ := (at_shift_succ ρ _ hs hy').mp (holds_precomp h e)
+      have k₁ := (at_shiftPredicate_succ ρ _ hs hy').mp (holds_precomp h e)
       rw [← Category.assoc]
-      refine (at_shift_succ ρ P (by rw [stage_comp, hs]) (f.natural hy')).mpr ?_
+      refine (at_shiftPredicate_succ ρ P (by rw [stage_comp, hs]) (f.natural hy')).mpr ?_
       rwa [at_pull] at k₁
   · intro h
     refine 𝒩.cases_on ρ (y ≫ Y.stage) (fun U e he => ?_) (fun U e k he => ?_)
-    · exact at_shift_zero ρ _ (by rw [Category.assoc, he])
+    · exact at_shiftPredicate_zero ρ _ (by rw [Category.assoc, he])
     · have hs : (e ≫ y) ≫ Y.stage = k ≫ 𝒩.succ := by rw [Category.assoc, he]
       obtain ⟨y', hy'⟩ := exists_res (A := Y) (a := e ≫ y) (m := k)
         (by rw [hs]; exact 𝒩.le_succ (𝒩.le_refl k))
-      refine (at_shift_succ ρ _ hs hy').mpr ?_
+      refine (at_shiftPredicate_succ ρ _ hs hy').mpr ?_
       rw [at_pull]
-      refine (at_shift_succ ρ P (by rw [stage_comp, hs]) (f.natural hy')).mp ?_
+      refine (at_shiftPredicate_succ ρ P (by rw [stage_comp, hs]) (f.natural hy')).mp ?_
       have k₁ := holds_precomp h e
       rwa [← Category.assoc] at k₁
 
 /-- **Löb induction**: a predicate which contains its shift is everything. -/
-theorem loeb {P : Subobject S} (h : shift ρ P ≤ P) : P = ⊤ := by
+theorem loeb {P : Subobject S} (h : shiftPredicate ρ P ≤ P) : P = ⊤ := by
   let A : Subobject (𝒩.N ⊗ S.total) := equalizerSubobject (snd _ _ ≫ S.stage) (fst _ _)
   have hA : ∀ {T : C} (n : T ⟶ 𝒩.N) (s : T ⟶ S.total),
       A.Factors (lift n s) ↔ s ≫ S.stage = n := by
@@ -130,19 +132,20 @@ theorem loeb {P : Subobject S} (h : shift ρ P ≤ P) : P = ⊤ := by
   refine ext_at fun T s => ⟨fun _ => at_top s, fun _ => ?_⟩
   refine (hQ (s ≫ S.stage) s).mp (𝒩.induction_forall ρ A _ (fun T s hs => ?_)
     (fun T n ih s hs => ?_) _ _ ((hA _ s).mpr rfl))
-  · exact (hQ _ s).mpr (le_iff_at.mp h s (at_shift_zero ρ P ((hA _ s).mp hs)))
+  · exact (hQ _ s).mpr (le_iff_at.mp h s (at_shiftPredicate_zero ρ P ((hA _ s).mp hs)))
   · have hs := (hA _ s).mp hs
     obtain ⟨s', hs'⟩ := exists_res (A := S) (a := s) (m := n)
       (by rw [hs]; exact 𝒩.le_succ (𝒩.le_refl n))
     have k := ih (𝟙 T) s'
     rw [Category.id_comp] at k
     exact (hQ _ s).mpr (le_iff_at.mp h s
-      ((at_shift_succ ρ P hs hs').mpr ((hQ _ s').mp (k ((hA _ s').mpr hs'.stage)))))
+      ((at_shiftPredicate_succ ρ P hs hs').mpr ((hQ _ s').mp (k ((hA _ s').mpr hs'.stage)))))
 
 /-- **Löb induction after pullback**: `f*(R_S F_S(P)) ⊆ f*P` implies that `f` lies in `P`. -/
 theorem loeb_pull (f : Y ⟶ S) {P : Subobject S}
-    (h : (Subobject.pullback f).obj (shift ρ P) ≤ (Subobject.pullback f).obj P) : P.Factors f := by
-  have k := loeb ρ (P := (Subobject.pullback f).obj P) (by rwa [shift_pull])
+    (h : (Subobject.pullback f).obj (shiftPredicate ρ P) ≤ (Subobject.pullback f).obj P) :
+    P.Factors f := by
+  have k := loeb ρ (P := (Subobject.pullback f).obj P) (by rwa [shiftPredicate_pull])
   have k' : ((Subobject.pullback f).obj P).Factors (𝟙 Y) := by
     rw [k]
     exact Subobject.top_factors _
@@ -153,8 +156,9 @@ variable (X 𝒩) in
 theorem loebRule : LoebRule (nextNat ρ X 𝒩) := by
   intro Z P h
   refine loeb ρ ?_
-  let Q : Subobject Z := shift ρ P
-  obtain ⟨w, hw⟩ := (at_shift ρ P Q.arrow.arrow).mp ((at_iff _ _).mpr ⟨𝟙 _, Category.id_comp _⟩)
+  let Q : Subobject Z := shiftPredicate ρ P
+  obtain ⟨w, hw⟩ :=
+    (at_shiftPredicate ρ P Q.arrow.arrow).mp ((at_iff _ _).mpr ⟨𝟙 _, Category.id_comp _⟩)
   have hf : (Subobject.mk (laterMap ρ P.arrow)).Factors (Q.arrow ≫ next ρ Z) :=
     (pullback_factors_iff _ _ _).mp (Subobject.factors_self Q)
   obtain ⟨g, hg⟩ := (Subobject.mk_factors_iff _ _).mp hf
@@ -176,9 +180,9 @@ def sliceLaterIso (S : InverseDiagram 𝒩 X) : priorPullback (priorPNat X 𝒩)
     exact h.symm) S
 
 /-- The shift of a predicate is its delayed fibre. -/
-theorem shift_eq_delayed (P : Subobject S) :
+theorem shiftPredicate_eq_delayed (P : Subobject S) :
     ∃ _ : Mono ((sliceLater ρ X 𝒩 S).obj (Over.mk P.arrow)).hom,
-      shift ρ P = Subobject.mk ((sliceLater ρ X 𝒩 S).obj (Over.mk P.arrow)).hom := by
+      shiftPredicate ρ P = Subobject.mk ((sliceLater ρ X 𝒩 S).obj (Over.mk P.arrow)).hom := by
   have sq := delayed_isPullback (nextNat ρ X 𝒩) (Over.mk P.arrow)
   have hm : Mono ((laterFunctor ρ X 𝒩).map (Over.mk P.arrow).hom) :=
     inferInstanceAs (Mono (laterMap ρ P.arrow))
@@ -189,9 +193,10 @@ theorem shift_eq_delayed (P : Subobject S) :
   refine ⟨h, le_antisymm ?_ ?_⟩
   · refine Subobject.le_of_factors ((Subobject.mk_factors_iff _ _).mpr ?_)
     obtain ⟨g, hg⟩ := (Subobject.mk_factors_iff _ _).mp
-      ((pullback_factors_iff _ _ _).mp (Subobject.factors_self (shift ρ P)))
-    exact ⟨sq.lift g (shift ρ P).arrow hg, sq.lift_snd _ _ _⟩
-  · refine Subobject.mk_le_of_comm ((shift ρ P).factorThru _ ?_) (Subobject.factorThru_arrow _ _ _)
+      ((pullback_factors_iff _ _ _).mp (Subobject.factors_self (shiftPredicate ρ P)))
+    exact ⟨sq.lift g (shiftPredicate ρ P).arrow hg, sq.lift_snd _ _ _⟩
+  · refine Subobject.mk_le_of_comm ((shiftPredicate ρ P).factorThru _ ?_)
+      (Subobject.factorThru_arrow _ _ _)
     exact (pullback_factors_iff _ _ _).mpr ((Subobject.mk_factors_iff _ _).mpr ⟨_, sq.w⟩)
 
 section Fibres

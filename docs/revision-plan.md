@@ -94,7 +94,7 @@ For a later draft, replace the source, run `statement_map.py --compare` to see w
 **Done.**
 
 - The [index](standalone-index.md) follows the new text. It has a table for the statements, one for the 76 displays and one for the claims in the running text. A statement has several rows when its clauses differ in proof or status.
-- Every open row names the milestone that closes it. All 269 statements have a row, and 17 of them have an open one. The index counts the open rows by milestone.
+- Every open row names the milestone that closes it. All 269 statements have a row, and 14 of them have an open one. The index counts the open rows by milestone.
 - [`IndexAudit`](../scripts/IndexAudit.lean) now fails when a statement or display has no row, when a number differs from the manuscript, or when a row is open without a milestone.
 - The [README](../README.md) names the new source.
 
@@ -117,9 +117,9 @@ The reading corrected this plan in five places:
 | `Foundations/` | shared tools: the internal logic, the numerals, lists and finite subsets | 13 |
 | `Semidecidability/` | Part I, §§2–6 | 44 |
 | `OrderTheory/` | Part II, §§7–9 | 32 |
-| `DomainTheory/` | Part III, §§10–23 | 84 |
-| `Realizers/` | Part IV, §§24–29 | 34 |
-| `PartialFunctions/` | Part V, §§30–37, with `Slices/`, `Recursion/` and `Guarded/` | 114 |
+| `DomainTheory/` | Part III, §§10–23 | 85 |
+| `Realizers/` | Part IV, §§24–29 | 35 |
+| `PartialFunctions/` | Part V, §§30–37, with `Slices/`, `Recursion/` and `Guarded/` | 129 |
 | `Programs/` | Part VI, §§38–45 | 71 |
 | `MainTheorems/` | Theorems A–C | 6 |
 | `Extensions/` | results that are not in the manuscript | 17 |
@@ -189,14 +189,18 @@ The other differences listed in the index are kept and stated there: the order o
 
 ### R4 — The topos of trees
 
-**Already in Lean.** `InverseDiagram` has finite limits, exponentials in every slice, `▷`, guarded recursion with the Conway identities and the trace, and local introspection.
+**Done.** The new modules are in [`Guarded`](../EffectiveDomainTheory/PartialFunctions/Guarded). The constructions hold for every model in the scope of the library.
 
-- **34.19.** Guarded solutions in every slice, compatible with pullback. Lean has only slices over constant diagrams, which is all the old draft claimed.
-- **34.20.** `J^st` as a monad, its algebras, and guarded solutions of stagewise algebra morphisms. `StagedAlgebra` gives the algebras.
-- **34.21.** `J^int`. The library defines `J` in any regular cartesian closed category with a subobject classifier. So 𝒯 needs two new instances, regularity and the classifier, and `J^int` is then the existing `J`.
-- **Running text.** `ΔΣ` as the stream dominance, the monic monad morphism `κ : J^st → J^int`, the ideal `I^p` showing that the internal unit on `▷ΔΣ` has no retraction, and Löb induction.
-
-The subobject classifier of 𝒯 is the largest risk in this plan, so it comes first.
+| Statement | Added | Where |
+| --- | --- | --- |
+| 34.18, 34.19 the temporal theory | regular structure and the subobject classifier of 𝒯; the clauses of 34.19 in one theorem, also in `Eff` | InverseImages, InverseClassifier, TemporalTheory, TemporalEff |
+| 34.19 in every slice | the delayed fibre `R_S F_S`, Löb induction, unique guarded solutions with the Conway identities and the trace, and their stability under pullback | SliceConway, GuardedSlices |
+| 34.20 | `J^st` as a monad on diagrams of posets, the equivalence of its algebras with diagrams of `J`-algebras, and guarded solutions as algebra morphisms | StagedOrders, StagedIdeals, StagedMonad, StagedMonadAlgebras |
+| 34.21 | `J^int`, which is the library's `J` in 𝒯 at the dominance `ΔΣ`, with ideals, upper tests and admission described by stages | InternalIdeals, InternalAdmission |
+| `ΔΣ` as the stream dominance | the numerals `ΔN`, the exponential `(Δ2)^{ΔN} ≅ Δ(2^N)`, the hit predicate, and the criterion for admissible monos | InverseConstants |
+| `κ : J^st → J^int` | the monic monad morphism and its three equations | StagedComparison |
+| the ideal `I^p` | its admission for `J^int`, its failure for `J^st`, and the retraction that would give a map `Ω → Σ` fixing both endpoints | ShiftedConstants, EndpointIdeals, ComparisonExample |
+| no such map in `Eff` | the argument by a partitioned assembly whose two elements have the same name; so the internal unit on `▷ΔΣ` has no retraction in `Eff`, and `κ` is not invertible there | EndpointRetraction, ComparisonEff |
 
 ### R5 — Return tags
 

@@ -490,4 +490,26 @@ example : Nontrivial ℕ := inferInstance
 /-- The object `2` of decidable truth values is `1 + 1` in `Eff`. -/
 noncomputable example := Relative.twoCoproduct.{0, 0} (p := K₁)
 
+/-- The slices of `Eff` and its inverse diagrams are cartesian closed, and the topos of trees over
+`Eff` has a subobject classifier. -/
+noncomputable example (S : RealizabilityObject.{0, 0} K₁) : MonoidalClosed (Over S) :=
+  Slice.monoidalClosed RealizabilityObject.truthRepresentation S
+
+noncomputable example (X : RealizabilityObject.{0, 0} K₁) :
+    MonoidalClosed (InverseDiagram (Relative.modelNumerals.{0, 0} K₁) X) :=
+  InverseDiagram.monoidalClosed RealizabilityObject.truthRepresentation X _
+
+noncomputable example (X : RealizabilityObject.{0, 0} K₁) :=
+  InverseDiagram.truthRepresentation X (Relative.modelNumerals.{0, 0} K₁)
+    RealizabilityObject.truthRepresentation
+
+/-- The comparison of the two ideal monads. -/
+noncomputable example (X : RealizabilityObject.{0, 0} K₁) :=
+  letI := InverseDiagram.monoidalClosed RealizabilityObject.truthRepresentation X
+    (Relative.modelNumerals.{0, 0} K₁)
+  letI := fun S : RealizabilityObject.{0, 0} K₁ =>
+    Slice.monoidalClosed RealizabilityObject.truthRepresentation S
+  InverseDiagram.kappaHom RealizabilityObject.truthRepresentation X
+    (Relative.modelNumerals.{0, 0} K₁) (Relative.sigmaTruth.{0, 0} K₁)
+
 end EffInstances
