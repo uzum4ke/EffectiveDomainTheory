@@ -9,9 +9,9 @@ import EffectiveDomainTheory.PartialFunctions.Guarded.TimedExtension
   `F_n : X → Y`**, for every object `X` of the base topos, with parameters.
 * `InverseDiagram.constantExtension F`: the causal map `A(x)_n = F_n(x_n)`, when every `F_n` is
   monotone. It extends the given map along the constant histories
-  (`InverseDiagram.constants_constantExtension`), and it is **the greatest causal map lying
-  below `F_n` on constant histories** (`InverseDiagram.le_constantExtension_iff`), by comparison with
-  the constant prefix at `x_n`.
+  (`InverseDiagram.constantHistories_constantExtension`), and it is **the greatest causal map lying
+  below `F_n` on constant histories** (`InverseDiagram.le_constantExtension_iff`), by comparison
+  with the constant prefix at `x_n`.
 * `InverseDiagram.constantExtension_realizes`: **it realizes `F = ⋁ₙ F_n`**, by
   `⋁ₙ F_n(x_n) = ⋁ᵢ ⋁ⱼ Fᵢ(xⱼ) = F(s_X(x))` (`InverseDiagram.diagonal_isChainSup`).
 * `ModelPrinciples.constantInput_realizes`: for algebras of `JΣ` with values in a domain the
@@ -42,30 +42,30 @@ namespace InverseDiagram
 /-! ## Maps out of constant diagrams -/
 
 /-- The history `n ↦ F_n(d)` of a map `ΔP → Hist E`. -/
-def constantFamily (B : const X 𝒩 P ⟶ historyDiagram X 𝒩 E) : P ⊗ X ⟶ Complete X 𝒩 E :=
+def inputFamily (B : const X 𝒩 P ⟶ historyDiagram X 𝒩 E) : P ⊗ X ⟶ Complete X 𝒩 E :=
   ((familiesEquiv (ρ := ρ) (snd P X)).symm (familyEquiv (snd P X) B)).val
 
-theorem constantFamily_base (B : const X 𝒩 P ⟶ historyDiagram X 𝒩 E) :
-    constantFamily B ≫ familiesBase ρ _ = snd P X :=
+theorem inputFamily_base (B : const X 𝒩 P ⟶ historyDiagram X 𝒩 E) :
+    inputFamily B ≫ familiesBase ρ _ = snd P X :=
   ((familiesEquiv (ρ := ρ) (snd P X)).symm (familyEquiv (snd P X) B)).property
 
-theorem familyAt_constantFamily (B : const X 𝒩 P ⟶ historyDiagram X 𝒩 E) (w : T ⟶ P ⊗ X)
-    (n : T ⟶ 𝒩.N) : familyAt (w ≫ constantFamily B) n =
+theorem familyAt_inputFamily (B : const X 𝒩 P ⟶ historyDiagram X 𝒩 E) (w : T ⟶ P ⊗ X)
+    (n : T ⟶ 𝒩.N) : familyAt (w ≫ inputFamily B) n =
       (lift n w : T ⟶ 𝒩.N ⊗ (P ⊗ X)) ≫ B.arrow := by
   have k := congrArg Subtype.val
     ((familiesEquiv (ρ := ρ) (snd P X)).apply_symm_apply (familyEquiv (snd P X) B))
-  exact (familyArrow_app (constantFamily B) w n).symm.trans
+  exact (familyArrow_app (inputFamily B) w n).symm.trans
     (congrArg ((lift n w : T ⟶ 𝒩.N ⊗ (P ⊗ X)) ≫ ·) k)
 
 /-- **The maps `F_n : P → E` of a map `ΔP → Hist E`**: `F_n(d)` is the entry at `n` of the value at
 the stage `n`. -/
 def stageValues (B : const X 𝒩 P ⟶ historyDiagram X 𝒩 E) : 𝒩.N ⊗ (P ⊗ X) ⟶ E.carrier :=
-  terms (constantFamily B)
+  terms (inputFamily B)
 
 theorem stageValues_app (B : const X 𝒩 P ⟶ historyDiagram X 𝒩 E) (w : T ⟶ P ⊗ X)
     (n : T ⟶ 𝒩.N) : lift n w ≫ stageValues B =
       lastOf (prefixOf ((lift n w : T ⟶ 𝒩.N ⊗ (P ⊗ X)) ≫ B.arrow)) := by
-  rw [stageValues, terms_app, term, upTo, familyAt_constantFamily]
+  rw [stageValues, terms_app, term, upTo, familyAt_inputFamily]
 
 theorem stageValues_increasing (B : const X 𝒩 P ⟶ historyDiagram X 𝒩 E) :
     𝒩.IsIncreasing E (stageValues B) := terms_increasing _
@@ -76,9 +76,9 @@ theorem stageValues_bijective : Function.Bijective
         {a : 𝒩.N ⊗ (P ⊗ X) ⟶ E.carrier // 𝒩.IsIncreasing E a}) := by
   constructor
   · intro B B' h
-    have h' : terms (constantFamily B) = terms (constantFamily B') := congrArg Subtype.val h
-    have k : constantFamily B = constantFamily B' :=
-      history_ext ((constantFamily_base B).trans (constantFamily_base B').symm) fun S e n => by
+    have h' : terms (inputFamily B) = terms (inputFamily B') := congrArg Subtype.val h
+    have k : inputFamily B = inputFamily B' :=
+      history_ext ((inputFamily_base B).trans (inputFamily_base B').symm) fun S e n => by
         rw [← terms_app, ← terms_app, h']
     exact (familyEquiv (snd P X)).injective
       ((familiesEquiv (ρ := ρ) (snd P X)).symm.injective (Subtype.ext k))
@@ -86,10 +86,10 @@ theorem stageValues_bijective : Function.Bijective
     obtain ⟨φ, hφ, hv⟩ := exists_history ha (snd P X)
     refine ⟨(familyEquiv (snd P X)).symm (familiesEquiv (ρ := ρ) (snd P X) ⟨φ, hφ⟩),
       Subtype.ext ?_⟩
-    have k : constantFamily ((familyEquiv (snd P X)).symm
+    have k : inputFamily ((familyEquiv (snd P X)).symm
         (familiesEquiv (ρ := ρ) (snd P X) ⟨φ, hφ⟩)) = φ := by
-      rw [constantFamily, Equiv.apply_symm_apply, Equiv.symm_apply_apply]
-    change terms (constantFamily _) = a
+      rw [inputFamily, Equiv.apply_symm_apply, Equiv.symm_apply_apply]
+    change terms (inputFamily _) = a
     rw [k, hv]
 
 variable (X 𝒩 P E) in
@@ -106,18 +106,19 @@ theorem constantInputEquiv_apply (B : const X 𝒩 P ⟶ historyDiagram X 𝒩 E
 
 variable (X 𝒩 D) in
 /-- **The constant histories** `ΔD → Hist D`, `d ↦ d̄`. -/
-def constants : const X 𝒩 D.carrier ⟶ historyDiagram X 𝒩 D :=
+def constantHistories : const X 𝒩 D.carrier ⟶ historyDiagram X 𝒩 D :=
   (constantInputEquiv X D.carrier 𝒩 D).symm ⟨snd _ _ ≫ fst _ _, fun T n γ => by
     rw [lift_snd_assoc, lift_snd_assoc]
     exact D.refl _⟩
 
-theorem constantFamily_constants : constantFamily (constants X 𝒩 D) = constantHistory X 𝒩 D := by
-  have k : stageValues (constants X 𝒩 D) = snd _ _ ≫ fst _ _ :=
+theorem inputFamily_constantHistories :
+    inputFamily (constantHistories X 𝒩 D) = constantHistory X 𝒩 D := by
+  have k : stageValues (constantHistories X 𝒩 D) = snd _ _ ≫ fst _ _ :=
     congrArg Subtype.val ((constantInputEquiv X D.carrier 𝒩 D).apply_symm_apply _)
   have hc : ∀ {T : C} (w : T ⟶ D.carrier ⊗ X), w = lift (w ≫ fst _ _) (w ≫ snd _ _) := fun w => by
     rw [← comp_lift, lift_fst_snd, Category.comp_id]
   refine history_ext ?_ fun S e n => ?_
-  · rw [constantFamily_base]
+  · rw [inputFamily_base]
     have k := constantHistory_base (𝒩 := 𝒩) (fst D.carrier X) (snd D.carrier X)
     rw [lift_fst_snd, Category.id_comp] at k
     exact k.symm
@@ -125,18 +126,18 @@ theorem constantFamily_constants : constantFamily (constants X 𝒩 D) = constan
     refine (congrArg (lift n e ≫ ·) k).trans ?_
     rw [lift_snd_assoc, hc e, constantHistory_term, lift_fst]
 
-theorem constantFamily_comp (B : const X 𝒩 P ⟶ historyDiagram X 𝒩 D) (A : Causal X 𝒩 D E) :
-    constantFamily (B ≫ A) = constantFamily B ≫ onComplete A := by
+theorem inputFamily_comp (B : const X 𝒩 P ⟶ historyDiagram X 𝒩 D) (A : Causal X 𝒩 D E) :
+    inputFamily (B ≫ A) = inputFamily B ≫ onComplete A := by
   refine family_ext fun S e n => ?_
-  rw [familyAt_constantFamily, comp_arrow, ← Category.assoc, ← familyAt_constantFamily,
+  rw [familyAt_inputFamily, comp_arrow, ← Category.assoc, ← familyAt_inputFamily,
     ← Category.assoc, familyAt_map]
 
 /-- On constant histories a causal map is the map `ΔD → Hist E` with
 `F_n(d) = A(d̄)_n`. -/
-theorem stageValues_constants_comp (A : Causal X 𝒩 D E) (n : T ⟶ 𝒩.N) (d : T ⟶ D.carrier)
-    (x : T ⟶ X) : lift n (lift d x) ≫ stageValues (constants X 𝒩 D ≫ A) =
+theorem stageValues_constantHistories_comp (A : Causal X 𝒩 D E) (n : T ⟶ 𝒩.N) (d : T ⟶ D.carrier)
+    (x : T ⟶ X) : lift n (lift d x) ≫ stageValues (constantHistories X 𝒩 D ≫ A) =
       term (lift d x ≫ constantHistory X 𝒩 D ≫ onComplete A) n := by
-  rw [stageValues, terms_app, constantFamily_comp, constantFamily_constants]
+  rw [stageValues, terms_app, inputFamily_comp, inputFamily_constantHistories]
 
 /-! ## The greatest causal extension -/
 
@@ -189,13 +190,13 @@ theorem constantExtension_constant (d : T ⟶ D.carrier) (x : T ⟶ X) (n : T �
   rw [← Category.assoc, term_constantExtension, constantHistory_term, constantHistory_base]
 
 /-- **It extends the given map `ΔD → Hist E`** along the constant histories. -/
-theorem constants_constantExtension :
-    constants X 𝒩 D ≫ constantExtension F hF hm =
+theorem constantHistories_constantExtension :
+    constantHistories X 𝒩 D ≫ constantExtension F hF hm =
       (constantInputEquiv X D.carrier 𝒩 E).symm ⟨F, hF⟩ := by
   apply (constantInputEquiv X D.carrier 𝒩 E).injective
   rw [Equiv.apply_symm_apply]
   refine Subtype.ext ?_
-  have k := stageValues_constants_comp (constantExtension F hF hm) (fst 𝒩.N (D.carrier ⊗ X))
+  have k := stageValues_constantHistories_comp (constantExtension F hF hm) (fst 𝒩.N (D.carrier ⊗ X))
     (snd _ _ ≫ fst _ _) (snd _ _ ≫ snd _ _)
   rw [constantExtension_constant, ← comp_lift, lift_fst_snd, Category.comp_id, lift_fst_snd,
     Category.id_comp] at k

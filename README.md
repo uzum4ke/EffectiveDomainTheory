@@ -6,8 +6,8 @@ A Lean 4 formalization of Conor Sheridan's *Synthetic Computability via Effectiv
 
 The library follows the revised manuscript, LaTeX source `569bcc22`. The [index](docs/standalone-index.md) maps each of its 269 numbered statements, its 76 displays and its main unnumbered claims to the Lean declarations that prove them. For each open row it names the milestone of the [revision plan](docs/revision-plan.md) that closes it.
 
-- **Proved.** Everything outside Sections 34 and 36, in `Eff` or for every model in the scope of the library. Theorems A–C are stated in `Eff` (`theoremA_eff`, `theoremB_eff`, `theoremC_eff`), still in the form of the previous draft.
-- **Open.** 7 statements have at least one open clause, 36.10–36.16: Rice–Shapiro and Myhill–Shepherdson for causal maps, least solutions from guarded feedback, and clocks. Some claims in the running text are open too, and Theorems A–C have to be restated.
+- **Proved.** Every numbered statement and every display, in `Eff` or for every model in the scope of the library. Theorems A–C are stated in `Eff` (`theoremA_eff`, `theoremB_eff`, `theoremC_eff`), still in the form of the previous draft.
+- **Open.** Some claims in the running text, and Theorems A–C have to be restated.
 
 The modules are in one folder for each part of the manuscript, and their docstrings use its numbers. Shared tools are in [`Foundations`](EffectiveDomainTheory/Foundations) and Theorems A–C in [`MainTheorems`](EffectiveDomainTheory/MainTheorems). Results that the manuscript does not state, such as those about oracles, are in [`Extensions`](EffectiveDomainTheory/Extensions), which no other folder imports.
 

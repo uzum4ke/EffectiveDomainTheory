@@ -94,7 +94,7 @@ For a later draft, replace the source, run `statement_map.py --compare` to see w
 **Done.**
 
 - The [index](standalone-index.md) follows the new text. It has a table for the statements, one for the 76 displays and one for the claims in the running text. A statement has several rows when its clauses differ in proof or status.
-- Every open row names the milestone that closes it. All 269 statements have a row, and 7 of them have an open one. The index counts the open rows by milestone.
+- Every open row names the milestone that closes it. All 269 statements have a row, and 0 of them have an open one. The index counts the open rows by milestone.
 - [`IndexAudit`](../scripts/IndexAudit.lean) now fails when a statement or display has no row, when a number differs from the manuscript, or when a row is open without a milestone.
 - The [README](../README.md) names the new source.
 
@@ -119,7 +119,7 @@ The reading corrected this plan in five places:
 | `OrderTheory/` | Part II, §§7–9 | 32 |
 | `DomainTheory/` | Part III, §§10–23 | 86 |
 | `Realizers/` | Part IV, §§24–29 | 35 |
-| `PartialFunctions/` | Part V, §§30–37, with `Slices/`, `Recursion/` and `Guarded/` | 164 |
+| `PartialFunctions/` | Part V, §§30–37, with `Slices/`, `Recursion/` and `Guarded/` | 187 |
 | `Programs/` | Part VI, §§38–45 | 71 |
 | `MainTheorems/` | Theorems A–C | 6 |
 | `Extensions/` | results that are not in the manuscript | 17 |
@@ -237,13 +237,20 @@ The uniformity in 36.8 needs no change of topos. All prefixes, of every length, 
 
 ### R7 — Timed theorems, feedback and clocks
 
-**Already in Lean.** Rice–Shapiro and Myhill–Shepherdson for any finite data (`ModelPrinciples.exists_unique_observation`, `ModelPrinciples.exists_unique_extension`), least fixed points as an algebra morphism, the cartesian trace, and guarded recursion.
+**Done.** The new modules are in [`Guarded`](../EffectiveDomainTheory/PartialFunctions/Guarded).
 
-- **36.10, 36.11.** Apply the general theorems to finite prefixes. Then prove what is specific to time: persistence and truncation.
-- **36.12.** Least solutions from guarded feedback. A delay exists exactly when there is a least element, and the second bound can be strict.
-- **Running text.** The version where the input is given all at once, `ΔX → Hist Y`, and the least-solution operator as a composite of algebra morphisms.
-- **36.13, 36.14.** The comparison with the cartesian trace, and extension before taking suprema.
-- **36.15, 36.16.** Clocks as labellings of finite graphs, the factorization `t(f, i) = c(i, f(i))`, and the countdown that realizes every `c`. Choosing the first successful stage does not give a clock.
+| Statement | Added | Where |
+| --- | --- | --- |
+| §36.4 the objects | finite products of `P`, `W`, `Σ`, `1` with their generating posets, finite prefixes and semantic completions | ComputationBases |
+| 36.10 | (36.1), persistence, and the bijection with the predicates `S_n` | TimedObservations |
+| 36.11 | (36.2), the unique extension, effectivity for finite prefixes, the relations `m_n`, functoriality, and algebra morphisms on the prefix algebras | CausalParameters, FinitaryMaps, TimedExtension, TimedEffectivity |
+| §36.4 text | maps `ΔX → Hist Y` and their greatest causal extension | ConstantInputs |
+| 36.12 | histories of a product, delays and least elements, the unique solution, both bounds, the least solution, and the cases of equality | HistoryProducts, ValueDelays, GuardedLeast |
+| §36.5 text | the second bound can be strict; the least-solution operator is a composite of algebra morphisms | StrictBound, StageMorphisms, StageImages, LeastOperator |
+| 36.13 | the extension at stage zero, the semantic completions as objects of `C⊥`, and the two squares | StageZero, SemanticDomains, TraceComparison |
+| 36.14 | the map which drops the first entry, the delay on the completion, and extension commutes with feedback and with the guarded trace | DropFirst, ScottDelays, ExtendGuarded |
+| 36.15 | clocks are the labellings of finite graphs which agree on compatible pairs; clocks on total inputs are constant | ExtensionalClocks |
+| 36.16 | (36.4), the number of passages, the countdown which realizes every `c`, and the first successful stage | CountedReturns, EvaluationClocks |
 
 ### R8 — Claims in the running text
 

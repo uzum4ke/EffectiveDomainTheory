@@ -81,37 +81,41 @@ section Values
 
 variable [HasFiniteCoproducts C]
 
-/-- The stage one. -/
-abbrev oneAt (𝒩 : NumeralObject C) (T : C) : T ⟶ 𝒩.N := 𝒩.zeroAt T ≫ 𝒩.succ
+/-- The length one. -/
+abbrev lengthOne (𝒩 : NumeralObject C) (T : C) : T ⟶ 𝒩.N := 𝒩.zeroAt T ≫ 𝒩.succ
 
 /-- **The history `x = (⊥, t, t, …)`.** -/
 def discloseInput (t : T ⟶ K.A.carrier) (z : T ⟶ Z) : T ⟶ Complete Z 𝒩 K.A :=
-  lift (lift (oneAt 𝒩 T) t) z ≫ delayed hb
+  lift (lift (lengthOne 𝒩 T) t) z ≫ delayed hb
 
+omit [HasFiniteCoproducts C] in
 theorem discloseInput_zero (t : T ⟶ K.A.carrier) (z : T ⟶ Z) :
     term (discloseInput (𝒩 := 𝒩) K hb t z) (𝒩.zeroAt T) = toUnit T ≫ b := by
-  have k := (isDelayed_delayed (X := Z) hb (oneAt 𝒩 T) t z).before (𝟙 T) (𝒩.zeroAt T)
+  have k := (isDelayed_delayed (X := Z) hb (lengthOne 𝒩 T) t z).before (𝟙 T) (𝒩.zeroAt T)
     (by rw [Category.id_comp]; exact 𝒩.lt_succ_self _)
   rwa [Category.id_comp] at k
 
+omit [HasFiniteCoproducts C] in
 theorem discloseInput_one (t : T ⟶ K.A.carrier) (z : T ⟶ Z) :
-    term (discloseInput (𝒩 := 𝒩) K hb t z) (oneAt 𝒩 T) = t := by
-  have k := (isDelayed_delayed (X := Z) hb (oneAt 𝒩 T) t z).after (𝟙 T) (oneAt 𝒩 T)
+    term (discloseInput (𝒩 := 𝒩) K hb t z) (lengthOne 𝒩 T) = t := by
+  have k := (isDelayed_delayed (X := Z) hb (lengthOne 𝒩 T) t z).after (𝟙 T) (lengthOne 𝒩 T)
     (by rw [Category.id_comp]; exact 𝒩.le_refl _)
   rwa [Category.id_comp, Category.id_comp] at k
 
+omit [HasFiniteCoproducts C] in
 theorem discloseInput_base (t : T ⟶ K.A.carrier) (z : T ⟶ Z) :
     discloseInput (𝒩 := 𝒩) K hb t z ≫ familiesBase ρ _ = z :=
-  (isDelayed_delayed (X := Z) hb (oneAt 𝒩 T) t z).base
+  (isDelayed_delayed (X := Z) hb (lengthOne 𝒩 T) t z).base
 
 omit [HasFiniteCoproducts C] in
 theorem comp_pairBottom (z : T ⟶ Z) : z ≫ toUnit Z ≫ lift b b =
     lift (toUnit T ≫ b) (toUnit T ≫ b) := by
   rw [← Category.assoc, toUnit_unique (z ≫ toUnit Z) (toUnit T), comp_lift]
 
+omit [HasFiniteCoproducts C] in
 /-- **`z₁ = (t, ⊥)`.** -/
 theorem disclose_stageBound (t : T ⟶ K.A.carrier) (z : T ⟶ Z) :
-    lift (oneAt 𝒩 T) (discloseInput (𝒩 := 𝒩) K hb t z) ≫
+    lift (lengthOne 𝒩 T) (discloseInput (𝒩 := 𝒩) K hb t z) ≫
       stageBound (X := K.A) (D := K.A.product K.A) 𝒩 (discloseMap Z K) (toUnit Z ≫ lift b b) =
         lift t (toUnit T ≫ b) := by
   have h₀ := stageBound_zero (X := K.A) (D := K.A.product K.A) (𝒩 := 𝒩) (discloseMap Z K)
@@ -122,9 +126,10 @@ theorem disclose_stageBound (t : T ⟶ K.A.carrier) (z : T ⟶ Z) :
   rw [h₀, discloseInput_base, discloseInput_one, applyAt_disclose] at h₁
   exact h₁
 
+omit [HasFiniteCoproducts C] in
 /-- **`F_t²(⊥) = (t, t)`.** -/
 theorem disclose_iterates (t : T ⟶ K.A.carrier) (z : T ⟶ Z) :
-    lift (oneAt 𝒩 T ≫ 𝒩.succ) (lift t z) ≫
+    lift (lengthOne 𝒩 T ≫ 𝒩.succ) (lift t z) ≫
       iterates (X := K.A) (D := K.A.product K.A) 𝒩 (discloseMap Z K) (toUnit Z ≫ lift b b) =
         lift t t := by
   have h₀ := iterates_zero (X := K.A) (D := K.A.product K.A) (𝒩 := 𝒩) (discloseMap Z K)
@@ -134,7 +139,7 @@ theorem disclose_iterates (t : T ⟶ K.A.carrier) (z : T ⟶ Z) :
     (toUnit Z ≫ lift b b) (𝒩.zeroAt T) t z
   rw [h₀, applyAt_disclose] at h₁
   have h₂ := iterates_succ (X := K.A) (D := K.A.product K.A) (𝒩 := 𝒩) (discloseMap Z K)
-    (toUnit Z ≫ lift b b) (oneAt 𝒩 T) t z
+    (toUnit Z ≫ lift b b) (lengthOne 𝒩 T) t z
   rw [h₁, applyAt_disclose] at h₂
   exact h₂
 
@@ -143,7 +148,7 @@ theorem disclose_output (t : T ⟶ K.A.carrier) (z : T ⟶ Z) :
     term (discloseInput (𝒩 := 𝒩) K hb t z ≫ onComplete (feedback
       (prepend Z 𝒩 (M := K.A.product K.A) fun _ a => pairBottom_le K hb a)
         (historyPairMap 𝒩 (X := K.A) (D := K.A.product K.A) (discloseMap Z K)
-          (isMonotoneOver_disclose K)))) (oneAt 𝒩 T) = lift t (toUnit T ≫ b) :=
+          (isMonotoneOver_disclose K)))) (lengthOne 𝒩 T) = lift t (toUnit T ≫ b) :=
   (feedback_eq_stageBound _ _ _ _ _).trans (disclose_stageBound K hb t z)
 
 omit [HasFiniteCoproducts C] in
@@ -197,18 +202,18 @@ theorem second_bound_strict (hT : ¬ Truth.Degenerate ρ T) (z : T ⟶ Z) :
     let x := discloseInput (𝒩 := 𝒩) K hb t z
     let l := prepend Z 𝒩 (M := D) fun _ a => pairBottom_le K hb a
     let A := historyPairMap 𝒩 (X := K.A) (D := D) (discloseMap Z K) (isMonotoneOver_disclose K)
-    let z₁ := lift (oneAt 𝒩 T) x ≫ stageBound (X := K.A) (D := D) 𝒩 (discloseMap Z K)
+    let z₁ := lift (lengthOne 𝒩 T) x ≫ stageBound (X := K.A) (D := D) 𝒩 (discloseMap Z K)
       (delayPoint l)
-    let f₂ := lift (oneAt 𝒩 T ≫ 𝒩.succ) (lift (term x (oneAt 𝒩 T)) (x ≫ familiesBase ρ _)) ≫
+    let f₂ := lift (lengthOne 𝒩 T ≫ 𝒩.succ) (lift (term x (lengthOne 𝒩 T)) (x ≫ familiesBase ρ _)) ≫
       iterates (X := K.A) (D := D) 𝒩 (discloseMap Z K) (delayPoint l)
-    term (x ≫ onComplete (feedback l A)) (oneAt 𝒩 T) = z₁ ∧
+    term (x ≫ onComplete (feedback l A)) (lengthOne 𝒩 T) = z₁ ∧
       z₁ = lift t (toUnit T ≫ Endpoint.sigmaBot hbot) ∧ f₂ = lift t t ∧
         D.relates z₁ f₂ ∧ ¬ D.relates f₂ z₁ := by
   intro K D t hb x l A z₁ f₂
   have e : delayPoint l = toUnit Z ≫ lift (Endpoint.sigmaBot hbot) (Endpoint.sigmaBot hbot) :=
     delayPoint_prepend (D := D) fun _ a => pairBottom_le K hb a
   have h₁ : z₁ = lift t (toUnit T ≫ Endpoint.sigmaBot hbot) :=
-    (congrArg (fun d => lift (oneAt 𝒩 T) x ≫ stageBound (X := K.A) (D := D) 𝒩
+    (congrArg (fun d => lift (lengthOne 𝒩 T) x ≫ stageBound (X := K.A) (D := D) 𝒩
       (discloseMap Z K) d) e).trans (disclose_stageBound K hb t z)
   have h₂ : f₂ = lift t t := by
     refine Eq.trans ?_ (disclose_iterates (𝒩 := 𝒩) (b := Endpoint.sigmaBot hbot) K t z)
@@ -257,9 +262,9 @@ theorem second_bound_strict_eff :
       let A := historyPairMap (modelNumerals.{0, v} K₁) (X := effSigmaAlgebra.{v}.A) (D := D)
         F (isMonotoneOver_disclose effSigmaAlgebra.{v})
       let y₁ := term (x ≫ onComplete (feedback (discloseDelay hb) A))
-        (oneAt (modelNumerals.{0, v} K₁) (𝟙_ _))
-      let f₂ := lift (oneAt (modelNumerals.{0, v} K₁) (𝟙_ _) ≫ (modelNumerals.{0, v} K₁).succ)
-          (lift (term x (oneAt (modelNumerals.{0, v} K₁) (𝟙_ _)))
+        (lengthOne (modelNumerals.{0, v} K₁) (𝟙_ _))
+      let f₂ := lift (lengthOne (modelNumerals.{0, v} K₁) (𝟙_ _) ≫ (modelNumerals.{0, v} K₁).succ)
+          (lift (term x (lengthOne (modelNumerals.{0, v} K₁) (𝟙_ _)))
             (x ≫ familiesBase truthRepresentation _)) ≫
         iterates (X := effSigmaAlgebra.{v}.A) (D := D) (modelNumerals.{0, v} K₁) F
           (delayPoint (discloseDelay hb))
