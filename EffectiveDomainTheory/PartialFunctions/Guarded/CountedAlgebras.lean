@@ -636,7 +636,8 @@ theorem copair_count_value (f : T ⟶ (equations L hD X Y).A.carrier) (x : T ⟶
           (parametrized hD (family L hD X Y hb))) := by
     rw [← lift_whiskerRight, Category.assoc, ← traceFamily_count, traceFamily_substitute,
       countFamily_substitute, traceFamily_count, copairMorphism_family]
-  rw [TraceHistory.returnsIn_iff_valid, ← TraceHistory.pathMap_value hD hb, ← countedTrace_value hD hb hN, ← e₂]
+  rw [TraceHistory.returnsIn_iff_valid, ← TraceHistory.pathMap_value hD hb,
+    ← countedTrace_value hD hb hN, ← e₂]
   exact iff_of_eq (congrArg (· = lift n y ≫ (L (𝒩.N ⊗ Y.A.carrier)).defined) e₁)
 
 /-- **§39, for iteration, uniformly in `f`**: forgetting the count of `[f, f]` gives `f‡`. -/
