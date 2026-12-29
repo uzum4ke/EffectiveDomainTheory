@@ -424,10 +424,13 @@ import EffectiveDomainTheory.Programs.CoveredReturns
 import EffectiveDomainTheory.Programs.CoveredSpanAssemblies
 import EffectiveDomainTheory.Programs.CoveredSpans
 import EffectiveDomainTheory.Programs.DescentEff
+import EffectiveDomainTheory.Programs.DisplayedInterpretation
+import EffectiveDomainTheory.Programs.DisplayedTerms
 import EffectiveDomainTheory.Programs.ExposedPresentations
 import EffectiveDomainTheory.Programs.ExtensionalDecisions
 import EffectiveDomainTheory.Programs.FamilyPoints
 import EffectiveDomainTheory.Programs.FiniteBounds
+import EffectiveDomainTheory.Programs.FinitePositions
 import EffectiveDomainTheory.Programs.FiniteTrees
 import EffectiveDomainTheory.Programs.FormsEff
 import EffectiveDomainTheory.Programs.FormsIsom
@@ -436,8 +439,10 @@ import EffectiveDomainTheory.Programs.HitImplementations
 import EffectiveDomainTheory.Programs.ImplementedOperations
 import EffectiveDomainTheory.Programs.InteractionTransport
 import EffectiveDomainTheory.Programs.LabelRefinements
+import EffectiveDomainTheory.Programs.MatchingTrees
 import EffectiveDomainTheory.Programs.ModestIndexLift
 import EffectiveDomainTheory.Programs.ModestSorts
+import EffectiveDomainTheory.Programs.NamedSignatures
 import EffectiveDomainTheory.Programs.NumericalApproximations
 import EffectiveDomainTheory.Programs.NumericalCompilers
 import EffectiveDomainTheory.Programs.NumericalCover
@@ -490,6 +495,10 @@ import EffectiveDomainTheory.Programs.TrackedAssemblies
 import EffectiveDomainTheory.Programs.TrackedPrograms
 import EffectiveDomainTheory.Programs.TreeInterpretation
 import EffectiveDomainTheory.Programs.TypedTrees
+import EffectiveDomainTheory.Programs.UniformInterpretation
+import EffectiveDomainTheory.Programs.UniformInterpretationEff
+import EffectiveDomainTheory.Programs.UniformSyntax
+import EffectiveDomainTheory.Programs.UniformTermMonad
 import EffectiveDomainTheory.MainTheorems.TheoremA
 import EffectiveDomainTheory.MainTheorems.TheoremAEff
 import EffectiveDomainTheory.MainTheorems.TheoremB

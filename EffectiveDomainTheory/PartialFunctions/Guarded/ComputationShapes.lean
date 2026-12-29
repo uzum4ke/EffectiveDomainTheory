@@ -17,6 +17,8 @@ For the finite-observation results `X, Y, D` range over the finite products of `
 * `NumeralObject.leastGenerator s`: the least generator is the empty graph, the empty set, the lower
   truth value, the unique element, and tuples of these. Its principal ideal is least
   (`leastGenerator_principal`), since every ideal is inhabited and lower.
+* `NumeralObject.computationAlgebra s`, `NumeralObject.computationApproximation s`: the computation
+  object as an algebra of admitted ideals, and its approximation map, left adjoint to suprema.
 * `IdealSubmonad.compactPartIso`, `NumeralObject.computationCompactsIso`: **the compact part
   `K(X_s)`, computed by the equalizer of the approximation map and the unit, is the generating
   poset** `K_s`.
@@ -68,6 +70,34 @@ theorem compactPartIso_inclusion (φ : D.obj K ≅ X.A) (sep : K.IsSeparated)
 /-- Such an algebra is algebraic. -/
 theorem isAlgebraic_of_iso (φ : D.obj K ≅ X.A) (sep : K.IsSeparated) : D.IsAlgebraic X :=
   ⟨K, sep, ⟨D.algebraIsoOfIso (X := D.monad.free.obj K) (Y := X) φ⟩⟩
+
+variable (D) in
+/-- An algebra structure transported along an isomorphism of ordered objects. -/
+def algebraOfIso {P : OmegaCat ρ} {X : D.Algebra} (φ : P ≅ X.A) : D.Algebra :=
+  D.algebraOfSup ((D.map φ.hom ≫ X.a) ≫ φ.inv) (fun T x y h h' => by
+      have e : φ.hom.arrow ≫ φ.inv.arrow = 𝟙 _ := congrArg OmegaFunctor.arrow φ.hom_inv_id
+      have k := congrArg (· ≫ φ.inv.arrow) (D.algebra_separated X (φ.hom.map_rel h)
+        (φ.hom.map_rel h'))
+      have hx : ∀ z : T ⟶ P.carrier, (z ≫ φ.hom.arrow) ≫ φ.inv.arrow = z := fun z =>
+        (Category.assoc ..).trans ((congrArg (z ≫ ·) e).trans (Category.comp_id z))
+      exact (hx x).symm.trans (k.trans (hx y)))
+    (by
+      have h₁ : IsAdjoint (D.map φ.hom ≫ X.a) (D.unit X.A ≫ D.map φ.inv) :=
+        Ideal.adjoint_comp (D.adjoint_map (OmegaFunctor.isAdjoint_of_iso φ))
+          (D.algebra_sup_adjoint X)
+      have h₂ := Ideal.adjoint_comp h₁ (OmegaFunctor.isAdjoint_of_iso φ.symm)
+      have e : φ.hom ≫ D.unit X.A ≫ D.map φ.inv = D.unit P := by
+        have hn : φ.inv ≫ D.unit P = D.unit X.A ≫ D.map φ.inv := D.monad.η.naturality φ.inv
+        rw [← hn, Iso.hom_inv_id_assoc]
+      rw [← e]
+      exact h₂)
+
+variable (D) in
+/-- The transported algebra has a left adjoint of its structure map when the given one has. -/
+theorem algebraOfIso_adjoint {P : OmegaCat ρ} (φ : P ≅ X.A) (ht : IsAdjoint t X.a) :
+    IsAdjoint (φ.hom ≫ t ≫ D.map φ.inv) (D.algebraOfIso φ).a :=
+  Ideal.adjoint_comp (OmegaFunctor.isAdjoint_of_iso φ)
+    (Ideal.adjoint_comp ht (D.adjoint_map (OmegaFunctor.isAdjoint_of_iso φ.symm)))
 
 end IdealSubmonad
 
@@ -314,14 +344,45 @@ def computationIso : ∀ s, (Admitted.submonad ρ σ).obj (generators ρ 𝒩 s)
   | .unit => Admitted.unitIso ρ σ
   | .prod s t => Admitted.productIso ρ σ _ _ ≪≫ productCongr (computationIso s) (computationIso t)
 
+/-- **The computation objects are algebras of admitted ideals**: `P`, `W`, `Σ`, `1` and their
+products, with their orders. The structure is unique, since it is left adjoint to the unit. -/
+def computationAlgebra (s : ComputationShape) : (Admitted.submonad ρ σ).Algebra :=
+  (Admitted.submonad ρ σ).algebraOfIso
+    (X := (Admitted.submonad ρ σ).monad.free.obj (generators ρ 𝒩 s)) (computationIso hM s).symm
+
+theorem computationAlgebra_A (s : ComputationShape) :
+    (computationAlgebra hM s).A = computationObject 𝒩 hM.dominance s := rfl
+
+/-- **The approximation map** `X → JΣ X` of a computation object. -/
+def computationApproximation (s : ComputationShape) :
+    computationObject 𝒩 hM.dominance s ⟶
+      (Admitted.submonad ρ σ).obj (computationObject 𝒩 hM.dominance s) :=
+  (computationIso hM s).inv ≫
+    (Admitted.submonad ρ σ).map ((Admitted.submonad ρ σ).unit (generators ρ 𝒩 s)) ≫
+      (Admitted.submonad ρ σ).map (computationIso hM s).hom
+
+/-- The approximation map is left adjoint to the supremum map. -/
+theorem computationApproximation_adjoint (s : ComputationShape) :
+    IsAdjoint (computationApproximation hM s) (computationAlgebra hM s).a :=
+  (Admitted.submonad ρ σ).algebraOfIso_adjoint
+    (X := (Admitted.submonad ρ σ).monad.free.obj (generators ρ 𝒩 s)) (computationIso hM s).symm
+    ((Admitted.submonad ρ σ).free_adjoint (generators ρ 𝒩 s))
+
 /-- **The compact part `K_X = K(X)`** of a computation object, computed by the equalizer of the
 approximation map and the unit, **is the generating poset**. -/
-def computationCompactsIso (s : ComputationShape) {X : (Admitted.submonad ρ σ).Algebra}
-    (hX : X.A = computationObject 𝒩 hM.dominance s) {t : X.A ⟶ (Admitted.submonad ρ σ).obj X.A}
-    (ht : IsAdjoint t X.a) :
-    generators ρ 𝒩 s ≅ (Admitted.submonad ρ σ).compacts X t :=
-  IdealSubmonad.compactPartIso (computationIso hM s ≪≫ eqToIso hX.symm)
-    (𝒩.isFiniteData_generators ρ s).separated ht
+def computationCompactsIso (s : ComputationShape) :
+    generators ρ 𝒩 s ≅ (Admitted.submonad ρ σ).compacts (computationAlgebra hM s)
+      (computationApproximation hM s) :=
+  IdealSubmonad.compactPartIso (X := computationAlgebra hM s) (computationIso hM s)
+    (𝒩.isFiniteData_generators ρ s).separated (computationApproximation_adjoint hM s)
+
+/-- The compact elements are the principal ideals of the generators. -/
+theorem computationCompactsIso_inclusion (s : ComputationShape) :
+    (computationCompactsIso hM s).hom ≫ (Admitted.submonad ρ σ).compactInclusion
+        (computationAlgebra hM s) (computationApproximation hM s) =
+      (Admitted.submonad ρ σ).unit (generators ρ 𝒩 s) ≫ (computationIso hM s).hom :=
+  IdealSubmonad.compactPartIso_inclusion (X := computationAlgebra hM s) (computationIso hM s)
+    (𝒩.isFiniteData_generators ρ s).separated (computationApproximation_adjoint hM s)
 
 /-- **The computation objects are domains.** -/
 theorem isDomain_computationObject [HasFiniteCoproducts C] (s : ComputationShape) :

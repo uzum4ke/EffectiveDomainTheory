@@ -16,7 +16,9 @@ element is permitted.
 * **Construction 38.13.** The terminal assembly `terminalStar` has one point with the unique
   realizer `numeral 0`, and its terminal maps are tracked by the constant-zero program. Products
   are `Assembly.product` with realizers `⟨a, b⟩`, projections tracked by `first` and `second`,
-  pairing by `fanout`. The universal properties hold up to `∼`.
+  pairing by `fanout`. The universal properties hold up to `∼`. The associator, symmetry and
+  unitors have tracked inverses, are natural, and satisfy the pentagon, triangle and hexagon, all
+  up to `∼`.
 * **Definition 38.14.** `exposed X = {(x, a) : a ⊩ x}` named by `a` (upstream's
   `Assembly.partitionedCover`, whose pairs are written `(a, x)`), `expose (f, r) (x, a) =
   (f x, r a)` with retained tracker `r`, counit `exposureCounit` and duplication
@@ -267,6 +269,88 @@ def leftUnitor : TrArrow (Assembly.product (terminalStar.{u, v} p) X) X := snd _
 variable (X) in
 /-- The right unitor `X × 1_* → X`, by the projection program. -/
 def rightUnitor : TrArrow (Assembly.product X (terminalStar.{u, v} p)) X := fst X _
+
+variable (X Y Z) in
+/-- The inverse associator `X × (Y × Z) → (X × Y) × Z`, by the reverse reassociation program. -/
+def assocInv : TrArrow (Assembly.product X (Assembly.product Y Z))
+    (Assembly.product (Assembly.product X Y) Z) :=
+  pair (pair (fst X _) ((snd X _).comp (fst Y Z))) ((snd X _).comp (snd Y Z))
+
+variable (X) in
+/-- The inverse left unitor `X → 1_* × X`, by pairing with the constant-zero program. -/
+def leftUnitorInv : TrArrow X (Assembly.product (terminalStar.{u, v} p) X) :=
+  pair (toTerminal X) (id X)
+
+variable (X) in
+/-- The inverse right unitor `X → X × 1_*`, by pairing with the constant-zero program. -/
+def rightUnitorInv : TrArrow X (Assembly.product X (terminalStar.{u, v} p)) :=
+  pair (id X) (toTerminal X)
+
+/-! ### The coherence maps are isomorphisms up to `∼` -/
+
+/-- **Construction 38.13**: the associator is an isomorphism. -/
+theorem assocHom_inv : (assocHom X Y Z).comp (assocInv X Y Z) ≈ id _ := rfl
+
+theorem assocInv_hom : (assocInv X Y Z).comp (assocHom X Y Z) ≈ id _ := rfl
+
+/-- **Construction 38.13**: the symmetry is an isomorphism, inverse to the opposite symmetry. -/
+theorem braid_braid : (braid X Y).comp (braid Y X) ≈ id _ := rfl
+
+/-- **Construction 38.13**: the left unitor is an isomorphism. -/
+theorem leftUnitor_inv : (leftUnitor X).comp (leftUnitorInv X) ≈ id _ := rfl
+
+theorem leftUnitorInv_hom : (leftUnitorInv X).comp (leftUnitor X) ≈ id X := rfl
+
+/-- **Construction 38.13**: the right unitor is an isomorphism. -/
+theorem rightUnitor_inv : (rightUnitor X).comp (rightUnitorInv X) ≈ id _ := rfl
+
+theorem rightUnitorInv_hom : (rightUnitorInv X).comp (rightUnitor X) ≈ id X := rfl
+
+/-! ### Product maps are functorial and the coherence maps natural, up to `∼` -/
+
+section Coherence
+
+variable {X'' Y'' Z' : Assembly.{u, v} p}
+
+/-- Product maps preserve `∼`. -/
+theorem prod_congr {f f' : TrArrow X X'} {g g' : TrArrow Y Y'} (hf : f ≈ f') (hg : g ≈ g') :
+    prod f g ≈ prod f' g' := by
+  change (fun z : X × Y => (f.toFun z.1, g.toFun z.2)) = fun z => (f'.toFun z.1, g'.toFun z.2)
+  rw [show f.toFun = f'.toFun from hf, show g.toFun = g'.toFun from hg]
+
+theorem prod_id : prod (id X) (id Y) ≈ id _ := rfl
+
+theorem prod_comp (f : TrArrow X X') (f' : TrArrow X' X'') (g : TrArrow Y Y')
+    (g' : TrArrow Y' Y'') : prod (f.comp f') (g.comp g') ≈ (prod f g).comp (prod f' g') := rfl
+
+theorem assocHom_natural (f : TrArrow X X') (g : TrArrow Y Y') (h : TrArrow Z Z') :
+    (prod (prod f g) h).comp (assocHom X' Y' Z') ≈
+      (assocHom X Y Z).comp (prod f (prod g h)) := rfl
+
+theorem braid_natural (f : TrArrow X X') (g : TrArrow Y Y') :
+    (prod f g).comp (braid X' Y') ≈ (braid X Y).comp (prod g f) := rfl
+
+theorem leftUnitor_natural (f : TrArrow X X') :
+    (prod (id _) f).comp (leftUnitor X') ≈ (leftUnitor X).comp f := rfl
+
+theorem rightUnitor_natural (f : TrArrow X X') :
+    (prod f (id _)).comp (rightUnitor X') ≈ (rightUnitor X).comp f := rfl
+
+/-- The pentagon, up to `∼`. -/
+theorem pentagon : (prod (assocHom W X Y) (id Z)).comp
+      ((assocHom W (Assembly.product X Y) Z).comp (prod (id W) (assocHom X Y Z))) ≈
+    (assocHom (Assembly.product W X) Y Z).comp (assocHom W X (Assembly.product Y Z)) := rfl
+
+/-- The triangle, up to `∼`. -/
+theorem triangle : (assocHom X (terminalStar.{u, v} p) Y).comp (prod (id X) (leftUnitor Y)) ≈
+    prod (rightUnitor X) (id Y) := rfl
+
+/-- The hexagon, up to `∼`; the second one follows because the symmetry is its own inverse. -/
+theorem hexagon : (assocHom X Y Z).comp
+      ((braid X (Assembly.product Y Z)).comp (assocHom Y Z X)) ≈
+    (prod (braid X Y) (id Z)).comp ((assocHom Y X Z).comp (prod (id Y) (braid X Z))) := rfl
+
+end Coherence
 
 end TrArrow
 

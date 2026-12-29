@@ -15,7 +15,9 @@ Let `y : 𝒜 → E` be a full and faithful functor into an exact category whose
 regular-projective and cover every object. The quotient of the image of `y R ⇉ y P` gives a functor
 `𝒜_ex → E` (`ExactLex.realize`), and it is an equivalence (`ExactLex.equivalence`). It is full
 and faithful because maps out of `y P` lift through regular epimorphisms, and essentially surjective
-because the kernel pair of a cover `y P ↠ Z` is itself covered.
+because the kernel pair of a cover `y P ↠ Z` is itself covered. Sending `P` to its diagonal relation
+embeds `𝒜` in `𝒜_ex` (`ExactLex.inclusion`), and there the equivalence is `y`
+(`ExactLex.inclusionIso`).
 
 The partitioned assemblies are full in `RT(B, A)`, are projective by the external choice of
 the manuscript's remark on projectivity, and cover every object. Hence `RT(B, A) ≃ PAsm_ex`
@@ -139,6 +141,39 @@ theorem homMk_surjective (φ : X ⟶ Y) : ∃ f hf, homMk (X := X) (Y := Y) f hf
 
 theorem homMk_eq_iff {f g : X.base ⟶ Y.base} (hf : Respects X Y f) (hg : Respects X Y g) :
     homMk f hf = homMk g hg ↔ Y.Related f g := Quotient.eq (r := setoid X Y)
+
+/-- The object `P` of `𝒜` with its diagonal relation. -/
+def diagonal (P : 𝒜) : ExactLex 𝒜 where
+  base := P
+  rel := P
+  fst := 𝟙 P
+  snd := 𝟙 P
+  refl := ⟨𝟙 P, Category.comp_id _, Category.comp_id _⟩
+  symm := ⟨𝟙 P, Category.comp_id _, Category.comp_id _⟩
+  trans _ x _ h := ⟨x, rfl, h⟩
+
+theorem diagonal_related {P T : 𝒜} (a b : T ⟶ P) : (diagonal P).Related a b ↔ a = b := by
+  constructor
+  · rintro ⟨h, h₁, h₂⟩
+    exact h₁.symm.trans h₂
+  · exact fun h => Related.of_eq h
+
+variable (𝒜) in
+/-- **The inclusion `𝒜 → 𝒜_ex`**, which sends `P` to its diagonal relation. -/
+def inclusion : 𝒜 ⥤ ExactLex 𝒜 where
+  obj := diagonal
+  map {P Q} f := homMk (X := diagonal P) (Y := diagonal Q) f (Related.of_eq rfl)
+  map_id _ := rfl
+  map_comp _ _ := rfl
+
+instance : (inclusion 𝒜).Full where
+  map_surjective φ := by
+    obtain ⟨f, _, h⟩ := homMk_surjective φ
+    exact ⟨f, h⟩
+
+instance : (inclusion 𝒜).Faithful where
+  map_injective {_ _ f g} h :=
+    (diagonal_related f g).mp ((homMk_eq_iff (Related.of_eq rfl) (Related.of_eq rfl)).mp h)
 
 end Category
 
@@ -448,6 +483,24 @@ def equivalence : ExactLex 𝒜 ≌ E :=
   have : (realize y hproj hcov).IsEquivalence := { }
   (realize y hproj hcov).asEquivalence
 
+/-- The quotient of `y P` by its diagonal relation is `y P`. -/
+theorem isIso_cover_diagonal (P : 𝒜) : IsIso (cover y hcov (diagonal P)) := by
+  have : Mono (cover y hcov (diagonal P)) := ⟨fun {T} a b h => by
+    have k := (factors_image y (diagonal P) a b).mp ((comp_cover_eq_iff y hcov _ _).mp h)
+    obtain ⟨S, e, he, c, h₁, h₂⟩ := k
+    apply (cancel_epi e).mp
+    exact h₁.symm.trans h₂⟩
+  exact isIso_of_mono_of_strongEpi _
+
+/-- **The equivalence `𝒜_ex ≃ E` restricts to `y` on `𝒜`.** -/
+def inclusionIso : inclusion 𝒜 ⋙ (equivalence y hproj hcov).functor ≅ y :=
+  (NatIso.ofComponents
+    (fun P => have := isIso_cover_diagonal y hcov P
+      asIso (cover y hcov (diagonal P)))
+    (fun {P Q} f =>
+      (cover_descend y hproj hcov (X := diagonal P) (Y := diagonal Q) (f := f)
+        (Related.of_eq rfl)).symm)).symm
+
 end Comparison
 
 end ExactLex
@@ -475,12 +528,27 @@ def partitionedEquivalence : ExactLex (PAsm.{u, v} p) ≌ RealizabilityObject.{u
     (fun Z => let P := partitionedPresentation Z
       ⟨⟨P.base, P.partitioned⟩, P.quotient, P.regularEpi⟩)
 
+/-- The equivalence restricts to the embedding of the partitioned assemblies. -/
+def partitionedEquivalence_inclusion :
+    ExactLex.inclusion (PAsm.{u, v} p) ⋙ (partitionedEquivalence.{u, v} p).functor ≅
+      partitionedEmbedding.{u, v} p :=
+  ExactLex.inclusionIso _ _ _
+
 end Relative
 
-/-- **Definition 4.2**: `Eff ≃ PAsm(K₁)_ex`. -/
+/-- **Definition 4.2**: `Eff ≃ PAsm(K₁)_ex`. On the partitioned assemblies it is their embedding in
+`Eff` (`effPartitionedEquivalence_inclusion`). -/
 def effPartitionedEquivalence :
     EffectiveTopos.NativeExactCompletion.{v} ≌
       ExactLex (Relative.PAsm.{0, v} Computability.TuringMachine.nativeAlgebra.absolute) :=
   (Relative.partitionedEquivalence.{0, v} _).symm
+
+/-- The equivalence of Definition 4.2 sends a partitioned assembly, with its diagonal relation, to
+the object of `Eff` which it presents. -/
+def effPartitionedEquivalence_inclusion :
+    ExactLex.inclusion (Relative.PAsm.{0, v} Computability.TuringMachine.nativeAlgebra.absolute) ⋙
+        effPartitionedEquivalence.{v}.inverse ≅
+      Relative.partitionedEmbedding.{0, v} Computability.TuringMachine.nativeAlgebra.absolute :=
+  Relative.partitionedEquivalence_inclusion.{0, v} _
 
 end EffectiveDomainTheory

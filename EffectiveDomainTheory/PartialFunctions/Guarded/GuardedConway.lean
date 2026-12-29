@@ -12,7 +12,8 @@ solutions are unique (`GuardedFixedPoints`).
   identity (`GuardedFixedPoints.param`), the composition identity
   (`GuardedFixedPoints.composition`), dinaturality (`GuardedFixedPoints.dinatural`), the
   double-dagger identity (`GuardedFixedPoints.diagonal`), the Bekić identity
-  (`GuardedFixedPoints.bekic`) and uniformity (`GuardedFixedPoints.uniform`).
+  (`GuardedFixedPoints.bekic`) and uniformity (`GuardedFixedPoints.uniform`). Together:
+  `GuardedConwayIdentities`, `GuardedFixedPoints.conway`.
 * **The guarded cartesian trace** (`GuardedFixedPoints.trace`) is
 
     `Tr(f) = π_Y f ⟨id, p (π_U f)†⟩`   for `f : X × ▷U → Y × U`.
@@ -57,6 +58,35 @@ structure GuardedFixedPoints (L : D ⥤ D) (p : 𝟭 D ⟶ L) where
   /-- Solutions are unique. -/
   unique : ∀ {X A : D} (F : X ⊗ L.obj A ⟶ A) (g : X ⟶ A),
     lift (𝟙 X) (g ≫ pointing p A) ≫ F = g → g = dagger F
+
+/-- **The guarded Conway identities** for an operation `F ↦ F†` on the guarded equations
+`F : X × ▷A → A`. -/
+structure GuardedConwayIdentities (L : D ⥤ D) (p : 𝟭 D ⟶ L)
+    (dagger : ∀ {X A : D}, (X ⊗ L.obj A ⟶ A) → (X ⟶ A)) : Prop where
+  /-- The fixed-point identity `F† = F ⟨id, p F†⟩`. -/
+  fixed : ∀ {X A : D} (F : X ⊗ L.obj A ⟶ A), lift (𝟙 X) (dagger F ≫ pointing p A) ≫ F = dagger F
+  /-- The parameter identity `(F (h × ▷A))† = F† h`. -/
+  param : ∀ {X Y A : D} (h : Y ⟶ X) (F : X ⊗ L.obj A ⟶ A),
+    dagger (h ▷ L.obj A ≫ F) = h ≫ dagger F
+  /-- The composition identity `(g f)† = g (f (X × ▷g))†`. -/
+  composition : ∀ {X A B : D} (f : X ⊗ L.obj A ⟶ B) (g : B ⟶ A),
+    dagger (f ≫ g) = dagger (X ◁ L.map g ≫ f) ≫ g
+  /-- Dinaturality `(g ⟨π, p f⟩)† = g ⟨id, p (f ⟨π, p g⟩)†⟩`. -/
+  dinatural : ∀ {X A B : D} (f : X ⊗ L.obj A ⟶ B) (g : X ⊗ L.obj B ⟶ A),
+    dagger (lift (fst X (L.obj A)) (f ≫ pointing p B) ≫ g) =
+      lift (𝟙 X) (dagger (lift (fst X (L.obj B)) (g ≫ pointing p A) ≫ f) ≫ pointing p B) ≫ g
+  /-- The double-dagger identity `(h†)† = (h (id × Δ))†`. -/
+  diagonal : ∀ {X A : D} (h : (X ⊗ L.obj A) ⊗ L.obj A ⟶ A),
+    dagger (dagger h) = dagger (lift (𝟙 (X ⊗ L.obj A)) (snd X (L.obj A)) ≫ h)
+  /-- The Bekić identity: simultaneous guarded recursion is nested guarded recursion. -/
+  bekic : ∀ {X A B : D} (f : (X ⊗ L.obj A) ⊗ L.obj B ⟶ A) (g : (X ⊗ L.obj A) ⊗ L.obj B ⟶ B),
+    dagger (X ◁ laterComparison L A B ≫ (α_ X (L.obj A) (L.obj B)).inv ≫ lift f g) =
+      lift (dagger (lift (𝟙 _) (dagger g ≫ pointing p B) ≫ f))
+        (lift (𝟙 X) (dagger (lift (𝟙 _) (dagger g ≫ pointing p B) ≫ f) ≫ pointing p A) ≫
+          dagger g)
+  /-- Uniformity: a morphism of guarded equations maps solutions to solutions. -/
+  uniform : ∀ {X A B : D} (F : X ⊗ L.obj A ⟶ A) (G : X ⊗ L.obj B ⟶ B) (k : A ⟶ B),
+    F ≫ k = X ◁ L.map k ≫ G → dagger G = dagger F ≫ k
 
 /-- **A guarded trace** for the cartesian product. The feedback variable is available in the next
 step only. -/
@@ -156,6 +186,16 @@ theorem uniform (F : X ⊗ L.obj A ⟶ A) (G : X ⊗ L.obj B ⟶ B) (k : A ⟶ B
       lift (𝟙 X) (K.dagger F ≫ pointing p A) ≫ X ◁ L.map k := by
     rw [lift_whiskerLeft, Category.assoc, pointing_natural, Category.assoc]
   rw [e, Category.assoc, ← h, ← Category.assoc, K.fixed]
+
+/-- **The guarded Conway identities hold for the unique solutions.** -/
+theorem conway : GuardedConwayIdentities L p K.dagger where
+  fixed := K.fixed
+  param := K.param
+  composition := K.composition
+  dinatural := K.dinatural
+  diagonal := K.diagonal
+  bekic := K.bekic
+  uniform := K.uniform
 
 /-! ## The guarded trace -/
 

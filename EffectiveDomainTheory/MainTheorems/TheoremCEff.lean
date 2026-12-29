@@ -4,6 +4,7 @@ import EffectiveDomainTheory.Programs.ModestSorts
 import EffectiveDomainTheory.Programs.OperationTerms
 import EffectiveDomainTheory.Programs.SourceRefinements
 import EffectiveDomainTheory.Programs.TermsEff
+import EffectiveDomainTheory.Programs.UniformInterpretationEff
 import EffectiveDomainTheory.Semidecidability.ModestLift
 import EffectiveDomainTheory.Semidecidability.RelativeNative
 import EffectiveDomainTheory.DomainTheory.RoundedSeparation
@@ -413,7 +414,8 @@ structure Terms (L : ∀ Y : Effₑ, PartialMapClassifier ρₑ σₑ Y) : Prop 
   /-- "Interpreting a term on names agrees with interpreting it on the elements named, including its
   domain of definition." This holds for every implemented presentation `I` of a signature, every
   family of its operations with selectable names, such as a finite family, and every assignment
-  `w` of partial names to the variables. -/
+  `w` of partial names to the variables. A term contains finitely many operations. The form for all
+  operations at once is `interpretation_uniform`. -/
   interpretation : ∀ {S : ComputationalSignature.{w₁, w₂}} {M : SemanticModel L S}
     (I : ImplementedPresentation hDₑ L M) {J : Type} {R : Type v} {P : J → Type v} [Named K₁ J]
     [∀ j, Named K₁ (P j)] [Named K₁ R] [Selectable K₁ R] [Selectable K₁ J] (ops : R → S.Op)
@@ -437,6 +439,31 @@ structure Terms (L : ∀ Y : Effₑ, PartialMapClassifier ρₑ σₑ Y) : Prop 
     (termAlgebra (p := K₁) G P).bind σ s ≫ 𝒳.eval hDₑ (termAlgebra (p := K₁) G P) w s =
       𝒳.eval hDₑ (termAlgebra (p := K₁) G P)
         (fun s => σ s ≫ 𝒳.eval hDₑ (termAlgebra (p := K₁) G P) w s) s
+  /-- Interpretation on names and on elements, uniformly in the operation: `G` has any number of
+  operation symbols, with sorting data computed from their names, and the implementation is one
+  partial map on constructors with their arguments (§40.2: "Universal application therefore
+  evaluates the supplied implementation uniformly in the operation name"). The two interpretations
+  agree with their domains, and both respect substitution. -/
+  interpretation_uniform : ∀ {J : Type} {R : Type v} {G : TreeSignature J R} [Named K₁ J]
+    [Named K₁ R] [Named K₁ G.Srt] (hG : TrackedSignature K₁ G)
+    {Λ X Y V W : Over (sortObject.{0, v} K₁ G)}
+    {𝒞 : PartialModel hDₑ L (namedSignature.{0, v} hG) Λ Y}
+    {𝒳 : PartialModel hDₑ L (namedSignature.{0, v} hG) Λ X} {q : Y ⟶ X}
+    (_ : PartialModel.Implements 𝒞 𝒳 q) (w : W ⟶ partialFamily hDₑ L Y)
+    (s : V ⟶ (familyTerms hG Λ).obj W),
+    let onNames := 𝒞.eval (relativelyCompact_positions hG) (familyTerms hG Λ) w
+    let onElements := 𝒳.eval (relativelyCompact_positions hG) (familyTerms hG Λ)
+      (w ≫ partialMap hDₑ L q)
+    onNames ≫ partialMap hDₑ L q = onElements ∧
+    domainOf L (partialVal hDₑ L onNames.left) = domainOf L (partialVal hDₑ L onElements.left) ∧
+    (∀ ⦃Z : Effₑ⦄ (n : Z ⟶ ((familyTerms hG Λ).obj W).left) (x : Z ⟶ X.left),
+      n ≫ partialVal hDₑ L onElements.left = x ≫ (L X.left).defined ↔
+        ∃ c : Z ⟶ Y.left, n ≫ partialVal hDₑ L onNames.left = c ≫ (L Y.left).defined ∧
+          c ≫ q.left = x) ∧
+    (familyTerms hG Λ).bind s ≫ onNames =
+      𝒞.eval (relativelyCompact_positions hG) (familyTerms hG Λ) (s ≫ onNames) ∧
+    (familyTerms hG Λ).bind s ≫ onElements =
+      𝒳.eval (relativelyCompact_positions hG) (familyTerms hG Λ) (s ≫ onElements)
 
 /-! ## (5) Uniform self-reference -/
 
@@ -569,6 +596,9 @@ theorem terms_eff : Terms.{v, w₁, w₂} L where
     ⟨I.eval_terms ops lits val _ w s, I.domainOf_eval_terms ops lits val _ w s,
       fun _ n x => I.eval_terms_value ops lits val _ w s n x⟩
   interpretation_substitution 𝒳 _ _ σ w s := (eval_bind_eff L 𝒳 σ w s).left
+  interpretation_uniform _ _ _ _ _ _ 𝒞 𝒳 _ hq w s :=
+    ⟨hq.eval_square _ _ w, hq.domainOf_eval _ _ w, fun _ n x => hq.eval_value _ _ w n x,
+      𝒞.eval_bind _ _ s w, 𝒳.eval_bind _ _ s _⟩
 
 /-- **Theorem C(5) in `Eff`**: Theorem 40.8. -/
 theorem selfReference_eff : SelfReference where

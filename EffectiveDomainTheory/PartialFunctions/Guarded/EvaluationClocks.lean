@@ -235,27 +235,6 @@ section Realization
 open Admitted IdealSubmonad DiscreteFeedback AlgebraTrace
 open Partial (algebraMonad)
 
-/-- An algebra structure transported along an isomorphism of ordered objects. -/
-def _root_.EffectiveDomainTheory.IdealSubmonad.algebraOfIso (D : IdealSubmonad ρ) {P : OmegaCat ρ}
-    {X : D.Algebra} (φ : P ≅ X.A) : D.Algebra :=
-  D.algebraOfSup ((D.map φ.hom ≫ X.a) ≫ φ.inv) (fun T x y h h' => by
-      have e : φ.hom.arrow ≫ φ.inv.arrow = 𝟙 _ := congrArg OmegaFunctor.arrow φ.hom_inv_id
-      have k := congrArg (· ≫ φ.inv.arrow) (D.algebra_separated X (φ.hom.map_rel h)
-        (φ.hom.map_rel h'))
-      have hx : ∀ z : T ⟶ P.carrier, (z ≫ φ.hom.arrow) ≫ φ.inv.arrow = z := fun z =>
-        (Category.assoc ..).trans ((congrArg (z ≫ ·) e).trans (Category.comp_id z))
-      exact (hx x).symm.trans (k.trans (hx y)))
-    (by
-      have h₁ : IsAdjoint (D.map φ.hom ≫ X.a) (D.unit X.A ≫ D.map φ.inv) :=
-        Ideal.adjoint_comp (D.adjoint_map (OmegaFunctor.isAdjoint_of_iso φ))
-          (D.algebra_sup_adjoint X)
-      have h₂ := Ideal.adjoint_comp h₁ (OmegaFunctor.isAdjoint_of_iso φ.symm)
-      have e : φ.hom ≫ D.unit X.A ≫ D.map φ.inv = D.unit P := by
-        have hn : φ.inv ≫ D.unit P = D.unit X.A ≫ D.map φ.inv := D.monad.η.naturality φ.inv
-        rw [← hn, Iso.hom_inv_id_assoc]
-      rw [← e]
-      exact h₂)
-
 /-- **The algebra `P`**: the partial functions with their inclusion order and the suprema of
 admitted ideals. -/
 def programs : (submonad ρ σ).Algebra :=

@@ -336,21 +336,23 @@ structure TemporalTheorem : Prop where
         toSlice X 𝒩 ⋙ sliceLater ρ (𝟙_ C) 𝒩 (delta X 𝒩))) ∧
     ∀ {X' : C} (u : X' ⟶ X) {Z A : InverseDiagram 𝒩 X} (h : Z ⊗ later ρ A ⟶ A),
       baseChangeMap u (sharp ρ h) = sharp ρ (equationBaseChange ρ u h)
-  /-- "… and gives the guarded Conway identities": `h ↦ h♯` is a unique guarded fixed-point
-  operator, in `T` and in every slice. So the identities `GuardedFixedPoints.param`,
-  `GuardedFixedPoints.composition`, `GuardedFixedPoints.dinatural`, `GuardedFixedPoints.diagonal`,
-  `GuardedFixedPoints.bekic` and `GuardedFixedPoints.uniform` hold for it. -/
-  conway : (∃ K : GuardedFixedPoints (laterFunctor ρ X 𝒩) (nextNat ρ X 𝒩),
-      ∀ {Z A : InverseDiagram 𝒩 X} (h : Z ⊗ later ρ A ⟶ A), K.dagger h = sharp ρ h) ∧
+  /-- "… and gives the guarded Conway identities" (`GuardedConwayIdentities`), for the operation
+  `h ↦ h♯` in `T` and for the unique solutions in every slice. -/
+  conway : GuardedConwayIdentities (laterFunctor ρ X 𝒩) (nextNat ρ X 𝒩) (fun h => sharp ρ h) ∧
     ∀ S : InverseDiagram 𝒩 X,
-      Nonempty (GuardedFixedPoints (sliceLater ρ X 𝒩 S) (delayedNext (nextNat ρ X 𝒩) S))
-  /-- "… and a guarded cartesian trace", `Tr(t) = π_B t ⟨id, next_A (π_A t)♯⟩`, in `T` and in every
-  slice. -/
+      ∃ K : GuardedFixedPoints (sliceLater ρ X 𝒩 S) (delayedNext (nextNat ρ X 𝒩) S),
+        GuardedConwayIdentities (sliceLater ρ X 𝒩 S) (delayedNext (nextNat ρ X 𝒩) S) K.dagger
+  /-- "… and a guarded cartesian trace", `Tr(t) = π_B t ⟨id, next_A (π_A t)♯⟩`, in `T` and, with
+  the unique solutions there, in every slice. -/
   trace : (∃ K : GuardedTrace (laterFunctor ρ X 𝒩) (nextNat ρ X 𝒩),
       ∀ {Z B : InverseDiagram 𝒩 X} (A : InverseDiagram 𝒩 X) (t : Z ⊗ later ρ A ⟶ B ⊗ A),
         K.trace A t = lift (𝟙 Z) (sharp ρ (t ≫ snd B A) ≫ next ρ A) ≫ t ≫ fst B A) ∧
     ∀ S : InverseDiagram 𝒩 X,
-      Nonempty (GuardedTrace (sliceLater ρ X 𝒩 S) (delayedNext (nextNat ρ X 𝒩) S))
+      ∃ (K : GuardedFixedPoints (sliceLater ρ X 𝒩 S) (delayedNext (nextNat ρ X 𝒩) S))
+        (R : GuardedTrace (sliceLater ρ X 𝒩 S) (delayedNext (nextNat ρ X 𝒩) S)),
+        ∀ {Z B : Over S} (A : Over S) (t : Z ⊗ (sliceLater ρ X 𝒩 S).obj A ⟶ B ⊗ A),
+          R.trace A t = lift (𝟙 Z) (K.dagger (t ≫ snd B A) ≫
+            pointing (delayedNext (nextNat ρ X 𝒩) S) A) ≫ t ≫ fst B A
 
 variable (X 𝒩) in
 /-- **Theorem 34.19.** -/
@@ -369,8 +371,10 @@ theorem temporalTheorem : TemporalTheorem ρ X 𝒩 where
     exact (sliceFixedPoints ρ Y).fixed _
   constantSlices := ⟨⟨⟨sliceEquivalence X 𝒩⟩, ⟨laterSliceIso ρ X 𝒩⟩⟩,
     fun u _ _ h => baseChange_sharp ρ u h⟩
-  conway := ⟨⟨guardedFixedPoints ρ X 𝒩, fun _ => rfl⟩, fun S => ⟨sliceFixedPoints ρ S⟩⟩
-  trace := ⟨⟨guardedTrace ρ X 𝒩, fun _ _ => rfl⟩, fun S => ⟨sliceTrace ρ S⟩⟩
+  conway := ⟨(guardedFixedPoints ρ X 𝒩).conway,
+    fun S => ⟨sliceFixedPoints ρ S, (sliceFixedPoints ρ S).conway⟩⟩
+  trace := ⟨⟨guardedTrace ρ X 𝒩, fun _ _ => rfl⟩,
+    fun S => ⟨sliceFixedPoints ρ S, sliceTrace ρ S, fun _ _ => rfl⟩⟩
 
 end Theorem
 
