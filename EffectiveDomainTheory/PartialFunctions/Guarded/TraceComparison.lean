@@ -15,8 +15,8 @@ Let `X`, `Y` and `D` be computation objects with generating posets, `F : X × D 
   (`ComputationBasis.iterates_pairExtension`), so `F̂†` extends `F†`
   (`ComputationBasis.stageExtension_solution`).
 * `ComputationBasis.ExtendsPair`: an effective map `h : X^all × D^all → Y^all × D^all` which
-  restricts to `⟨G, F⟩`. There is exactly one (`ComputationBasis.existsUnique_extendsPair`), and **its
-  cartesian trace (34.2) in `C⊥` is `H`** (`ComputationBasis.trace_apply`).
+  restricts to `⟨G, F⟩`. There is exactly one (`ComputationBasis.existsUnique_extendsPair`), and
+  **its cartesian trace (34.2) in `C⊥` is `H`** (`ComputationBasis.trace_apply`).
 * `ComputationBasis.trace_comparison`: **Proposition 36.13**. The two squares
   `Φ(Hist j_Y) Φ(T) = Φ(T̂) Φ(Hist j_X)` and `s_{Y'} Φ(T̂) = H s_{X'}` commute.
 * `ComputationBasis.trace_comparison_history`: the case `A = Hist F` and `λ = σ_D`.
