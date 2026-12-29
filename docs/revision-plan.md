@@ -301,9 +301,19 @@ C(2) says that the quotients need no external choice. [`ChoiceWalk.lean`](../scr
 
 ### R10 — Final audit
 
-- Full root build, then `IndexAudit` and `ChoiceWalk`.
-- Put each new Lean statement into words without looking at the manuscript, then compare. This catches statements that are true but weaker than the text.
-- Update the [verification audit](verification-audit.md), the [choice-free audit](choice-free-audit.md) and the README. Mark the formalization plan as the record of the old draft.
+**Done.** The [verification audit](verification-audit.md) records the final runs of the root build, `IndexAudit` and `ChoiceWalk`, and what was reviewed. The [choice-free audit](choice-free-audit.md) and the README are up to date.
+
+The review put Lean statements into words and compared them with the text. It found statements that were true but weaker than the text, or about a different object. These needed new Lean:
+
+| Statement | Added | Where |
+| --- | --- | --- |
+| 23.1, 34.7 | the statements for internal posets; before, they were for preorders | the rows of 23.1 and 34.7 |
+| 26.6, 29.1 | the lifting of domains on the semantic side | the rows of 26.6 and 29.1 |
+| 40.3–40.7, C(4) | terms, interpretation and invariance under refinement for every tracked signature, uniformly in the operation symbols; before, the symbols had to be distinguishable, for example finitely many | DisplayedTerms, DisplayedInterpretation, NamedSignatures, UniformSyntax, MatchingTrees, UniformTermMonad, FinitePositions, UniformInterpretation, UniformInterpretationEff, TheoremCEff |
+| 38.13 | inverses, naturality and coherence of the structure maps of products | TrackedAssemblies |
+| 36.8 | the algebra structure and the approximation map of each computation object | ComputationShapes |
+| 34.19 | the guarded Conway identities as a clause of the theorem, and the formula of the trace in every slice | GuardedConway, TemporalTheory |
+| 4.2 | the inclusion of partitioned assemblies in the completion | ExactLexCompletion |
 
 ## Appendix: renumbering
 

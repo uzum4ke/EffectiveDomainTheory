@@ -19,7 +19,7 @@ lake build
 lake env lean scripts/ChoiceWalk.lean
 ```
 
-The script [`scripts/ChoiceWalk.lean`](../scripts/ChoiceWalk.lean) uses Lean `v4.37.0-rc1` and EffectiveTopos at commit `b037068f0bdd7b4e9591458f12b909f8901ad632`. The results below are for milestone R9, which added Theorem 38.4, Theorem 39.1(2) and Theorem C(2) to the audit. The run fails if a forbidden constant is reached, or if a conditional substitution is used without its assumption.
+The script [`scripts/ChoiceWalk.lean`](../scripts/ChoiceWalk.lean) uses Lean `v4.37.0-rc1` and EffectiveTopos at commit `b037068f0bdd7b4e9591458f12b909f8901ad632`. The results below are for the commit named in the [verification audit](verification-audit.md). Milestone R9 added Theorem 38.4, Theorem 39.1(2) and Theorem C(2) to the audit. The run fails if a forbidden constant is reached, or if a conditional substitution is used without its assumption.
 
 ## The walk
 
