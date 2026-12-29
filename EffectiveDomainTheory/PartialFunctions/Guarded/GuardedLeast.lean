@@ -19,7 +19,7 @@ delay for which `L = λ next` realizes `id_D`. Everything has parameters in an o
 * For `A = Hist F` and `λ = σ_D` the first bound is attained on every history
   (`InverseDiagram.feedback_eq_stageBound`) and both are attained on constant histories
   (`InverseDiagram.stageBound_constant`).
-* `ModelPrinciples.guarded_least`: the theorem for algebras of `JΣ`.
+* `InverseDiagram.guarded_least`: the theorem for algebras of `JΣ`.
 * `ComputationBasis.leastPoint`: the least element of a computation object, from its least
   generator, and so the delay `σ_D`.
 -/
