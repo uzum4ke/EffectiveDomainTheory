@@ -2,23 +2,24 @@
 
 A Lean 4 formalization of Conor Sheridan's *Synthetic Computability via Effective Domain Theory — Internal Ω-Enrichment in Hyland's Effective Topos*. It is built on [EffectiveTopos](https://github.com/uzum4ke/EffectiveTopos), a Lean formalization of Hyland's effective topos.
 
-## Status
+## Overview
 
-The library follows the revised manuscript, LaTeX source `569bcc22`. The [index](docs/standalone-index.md) maps each of its 269 numbered statements, its 76 displays and its main unnumbered claims to the Lean declarations that prove them. The [revision plan](docs/revision-plan.md) records how the library was brought into this form.
+The formalization is complete. The [index](docs/standalone-index.md) maps each of the manuscript's 269 numbered statements, its 76 displays and its main unnumbered claims to the Lean declarations that prove them.
 
-Every numbered statement, every display and the claims in the running text are proved, in `Eff` or for every model in the scope of the library. Theorems A–C are stated in `Eff`, part by part as in the introduction: `theoremA_eff`, `theoremB_eff` and `theoremC_eff`. No row of the index is open.
+Each of them is proved in `Eff`, or for a class of models that contains it. Theorems A–C are stated in `Eff`, part by part as in the introduction: `theoremA_eff`, `theoremB_eff` and `theoremC_eff`. In a few places the Lean form differs from the printed one, for example in how finite graphs are represented; the index [lists them](docs/standalone-index.md#where-the-lean-form-differs-from-the-statement).
 
 The modules are in one folder for each part of the manuscript, and their docstrings use its numbers. Shared tools are in [`Foundations`](EffectiveDomainTheory/Foundations) and Theorems A–C in [`MainTheorems`](EffectiveDomainTheory/MainTheorems). Results that the manuscript does not state, such as those about oracles, are in [`Extensions`](EffectiveDomainTheory/Extensions), which no other folder imports.
 
-## Sources
+## Documentation
 
-Every draft is dated 20 October 2026, so the source revisions below are what identify each one.
+| Document | Content |
+| --- | --- |
+| Manuscript | [PDF](docs/manuscript/Synthetic_Computability_via_Effective_Domain_Theory.pdf) and [LaTeX source](docs/manuscript/Synthetic_Computability_via_Effective_Domain_Theory.tex), with SHA-256 `569bcc22b87d8315d270a173226e85ba33842eb50ecde5d5af36ead6c100961f` |
+| [Index](docs/standalone-index.md) | the Lean declarations for each statement of the manuscript |
+| [Verification audit](docs/verification-audit.md) | the checks of the library and the index, with their results |
+| [Choice-free audit](docs/choice-free-audit.md) | the claims of the manuscript that a construction uses no external choice |
 
-| Manuscript | Source revision | Lean map |
-| --- | --- | --- |
-| *Synthetic Computability via Effective Domain Theory* | LaTeX source with SHA-256 `569bcc22b87d8315d270a173226e85ba33842eb50ecde5d5af36ead6c100961f`: [PDF](docs/manuscript/Synthetic_Computability_via_Effective_Domain_Theory.pdf), [LaTeX](docs/manuscript/Synthetic_Computability_via_Effective_Domain_Theory.tex) | [index](docs/standalone-index.md), [revision plan](docs/revision-plan.md), [verification audit](docs/verification-audit.md), [choice-free audit](docs/choice-free-audit.md) |
-| The previous draft | LaTeX source with SHA-256 `ad62fd3aa1fd7cec208146521e761fd6a016fe6d99c9da8b004d4513b011cf09`, at commit [`fb0b625`](https://github.com/uzum4ke/EffectiveDomainTheory/tree/fb0b625/docs/manuscript) | [index](https://github.com/uzum4ke/EffectiveDomainTheory/blob/fb0b625/docs/standalone-index.md), [formalization plan](docs/formalization-plan.md), [verification audit](https://github.com/uzum4ke/EffectiveDomainTheory/blob/fb0b625/docs/verification-audit.md) |
-| *Synthetic Algorithmic Information and Randomness*, Part I | The [PDF](https://github.com/uzum4ke/EffectiveDomainTheory/blob/6c36b558fadbc3654e580068719c29440028603d/docs/manuscript/Synthetic_Algorithmic_Probability_and_Randomness.pdf) at commit `6c36b55` | [Part I ledger](https://github.com/uzum4ke/EffectiveDomainTheory/blob/6c36b558fadbc3654e580068719c29440028603d/docs/part-i-formalization-plan.md) |
+Some modules in [`Extensions`](EffectiveDomainTheory/Extensions) use the numbering of an earlier manuscript, *Synthetic Algorithmic Information and Randomness* ([PDF](https://github.com/uzum4ke/EffectiveDomainTheory/blob/6c36b558fadbc3654e580068719c29440028603d/docs/manuscript/Synthetic_Algorithmic_Probability_and_Randomness.pdf)), and their docstrings say so.
 
 ## Building
 
@@ -42,4 +43,4 @@ lake env lean scripts/IndexAudit.lean   # labels and numbers, index names, rows,
 lake env lean scripts/ChoiceWalk.lean   # the claims of "without external choice"
 ```
 
-`IndexAudit` fails when a statement or display of the manuscript has no row, or when a row is open without a milestone. The [verification audit](docs/verification-audit.md) records the results and the commit they were obtained at. Every constant of the library depends only on `propext`, `Classical.choice` and `Quot.sound`.
+`IndexAudit` fails when a statement or display of the manuscript has no row, or when a row names no declaration. The [verification audit](docs/verification-audit.md) records the results and the commit they were obtained at. Every constant of the library depends only on `propext`, `Classical.choice` and `Quot.sound`.

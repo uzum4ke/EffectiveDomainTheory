@@ -541,5 +541,5 @@ The folders follow the parts of the manuscript:
 * `Extensions`: results that the manuscript does not state. No other folder imports them.
 
 Numbers in docstrings follow the manuscript source 569bcc22, whose statements are listed in
-`docs/statement-map.tsv`. For a later draft, `scripts/renumber.py` moves them.
+`docs/statement-map.tsv`.
 -/

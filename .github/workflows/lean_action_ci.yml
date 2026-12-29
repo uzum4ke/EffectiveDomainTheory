@@ -23,5 +23,5 @@ jobs:
       - uses: leanprover-community/docgen-action@v1
         if: github.event.repository.has_pages
         with:
-          # The default, `docs`, is this repository's plan and manuscript, not a Jekyll site.
+          # The default, `docs`, is this repository's index and manuscript, not a Jekyll site.
           homepage: home_page

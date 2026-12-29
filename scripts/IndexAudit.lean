@@ -20,10 +20,9 @@ The run fails if a check below fails.
   in parentheses must be declared in that module. The index gives the file name of a module; no two
   modules share one.
 * **Folders.** No module outside `Extensions` imports one of `Extensions`.
-* **Rows.** A complete row names a constant in its Lean column. An open row names the milestones
-  that close it, such as `R3` or `R5, R9`; the report counts them. A complete row whose model is
-  `Eff` names a constant stated about `Eff`: its type mentions `K₁`
-  (`TuringMachine.nativeAlgebra`), directly or through the definitions of the library it uses.
+* **Rows.** Every row names a constant in its Lean column. A row whose model is `Eff` names a
+  constant stated about `Eff`: its type mentions `K₁` (`TuringMachine.nativeAlgebra`), directly or
+  through the definitions of the library it uses.
 * **Axioms.** Lean's `collectAxioms` runs on every constant of the library and on every constant
   the index names. An independent walk through the bodies of the whole library repeats the
   library check. Only `propext`, `Classical.choice` and `Quot.sound` may occur.
@@ -175,18 +174,8 @@ structure Row where
   labels : Array String
   number : String
   model : String
-  remaining : String
   lean : String
   table : Table
-
-/-- The milestones that an open row names, or `none` if the cell does not name milestones. -/
-def milestones (s : String) : Option (List String) :=
-  let ms := (s.splitOn ",").map fun m => String.ofList (trim m.toList)
-  let ok (m : String) : Bool :=
-    match m.toList with
-    | 'R' :: ds => !ds.isEmpty && ds.all Char.isDigit
-    | _ => false
-  if ms.all ok then some ms else none
 
 /-- One line of the statement map: labels, number and kind. -/
 structure Entry where
@@ -233,7 +222,7 @@ run_cmd do
           labels := (items (cs.getD 0 "")).filterMap fun
             | .code s => some s
             | .paren _ => none
-          remaining := col "Remaining", lean := col "Lean",
+          lean := col "Lean",
           table := if header.contains "Claim" then .running
             else if header.contains "Model" then .statement else .display }
     else
@@ -328,20 +317,11 @@ run_cmd do
         if extensions.isPrefixOf imp.module then
           failures := failures.push s!"{m} imports the extension {imp.module}"
   IO.println s!"library modules {library.size}, of which extensions {inExtensions}"
-  -- Rows: complete or with a milestone, with a constant, with module attributions that match.
-  let mut incomplete := 0
-  let mut byMilestone : Std.HashMap String Nat := {}
+  -- Rows: with a constant, and with module attributions that match.
   let mut empty : Array String := #[]
   let mut mismatched : Array String := #[]
   let mut indexed : Std.HashSet Name := {}
   for r in rows do
-    if r.remaining != "—" then
-      incomplete := incomplete + 1
-      match milestones r.remaining with
-      | some ms => for m in ms do byMilestone := byMilestone.insert m (byMilestone.getD m 0 + 1)
-      | none =>
-        failures := failures.push
-          s!"line {r.line} {r.number}: open, but names no milestone: {r.remaining}"
     let mut pending : Array Name := #[]
     let mut nConst := 0
     for it in items r.lean do
@@ -367,11 +347,9 @@ run_cmd do
               mismatched := mismatched.push s!"line {r.line} {r.number}: `{t}` is not in {m} \
                 but in {(best t).map (moduleOf env ·)}"
           pending := #[]
-    if nConst == 0 && r.remaining == "—" then empty := empty.push s!"line {r.line} {r.number}"
-  IO.println s!"open rows {incomplete}, by milestone: \
-    {(byMilestone.toArray.qsort (·.1 < ·.1)).toList}"
-  IO.println s!"complete rows without a constant {empty.size}"
-  failures := failures ++ empty.map (· ++ ": complete, but names no declaration") ++ mismatched
+    if nConst == 0 then empty := empty.push s!"line {r.line} {r.number}"
+  IO.println s!"rows without a constant {empty.size}"
+  failures := failures ++ empty.map (· ++ ": names no declaration") ++ mismatched
   IO.println s!"module attributions that do not match {mismatched.size}"
   for m in mismatched do IO.println s!"  {m}"
   -- Rows whose model is `Eff`.
@@ -389,11 +367,11 @@ run_cmd do
             cache := cache'
             if b then stated := true
     if stated && r.table == .statement then withEff := withEff + 1
-    if r.model.startsWith "Eff" && r.remaining == "—" then
+    if r.model.startsWith "Eff" then
       effRows := effRows + 1
       unless stated do notEff := notEff.push s!"line {r.line} {r.number}"
   IO.println s!"statement rows naming a constant stated in Eff {withEff}"
-  IO.println s!"complete rows with model Eff {effRows}; without a constant stated in Eff \
+  IO.println s!"rows with model Eff {effRows}; without a constant stated in Eff \
     {notEff.size}"
   failures := failures ++ notEff.map (· ++ ": model Eff, but no declaration stated in Eff")
   -- Axioms by Lean's `collectAxioms`.
@@ -437,7 +415,8 @@ run_cmd do
       | _ => pure ()
   IO.println s!"walk through the bodies: {seen.size} constants reachable; axioms \
     {axioms.toList.map (·.toString)}"
-  for c in oLib ++ oIdx do failures := failures.push s!"`{c}` uses an axiom outside the standard three"
+  for c in oLib ++ oIdx do
+    failures := failures.push s!"`{c}` uses an axiom outside the standard three"
   for a in axioms.toList do
     unless standard.contains a do failures := failures.push s!"axiom `{a}` is reachable"
   unless failures.isEmpty do

@@ -1,6 +1,6 @@
 # The choice-free audit
 
-This audit checks the claims of the standalone that certain constructions use no external choice. It covers Remark 4.5, Lemma 4.6, Theorems 4.14–4.15, Lemma 25.5, Proposition 25.6, Remark 26.2, Theorem 27.1, Proposition 27.2, Corollary 27.3, Lemma 35.4, Theorems 38.4–38.5, Theorem 39.1(2) and (4), Theorem 39.2, the index lift of Theorem 44.2 and Theorem C(2). The rows of these statements in the [index](standalone-index.md) name the Lean declarations.
+This audit checks the claims of the manuscript that certain constructions use no external choice. It covers Remark 4.5, Lemma 4.6, Theorems 4.14–4.15, Lemma 25.5, Proposition 25.6, Remark 26.2, Theorem 27.1, Proposition 27.2, Corollary 27.3, Lemma 35.4, Theorems 38.4–38.5, Theorem 39.1(2) and (4), Theorem 39.2, the index lift of Theorem 44.2 and Theorem C(2). The rows of these statements in the [index](standalone-index.md) name the Lean declarations.
 
 ## What the manuscript claims
 
@@ -19,7 +19,7 @@ lake build
 lake env lean scripts/ChoiceWalk.lean
 ```
 
-The script [`scripts/ChoiceWalk.lean`](../scripts/ChoiceWalk.lean) uses Lean `v4.37.0-rc1` and EffectiveTopos at commit `b037068f0bdd7b4e9591458f12b909f8901ad632`. The results below are for the commit named in the [verification audit](verification-audit.md). Milestone R9 added Theorem 38.4, Theorem 39.1(2) and Theorem C(2) to the audit. The run fails if a forbidden constant is reached, or if a conditional substitution is used without its assumption.
+The script [`scripts/ChoiceWalk.lean`](../scripts/ChoiceWalk.lean) uses Lean `v4.37.0-rc1` and EffectiveTopos at commit `b037068f0bdd7b4e9591458f12b909f8901ad632`. The results below are for the commit named in the [verification audit](verification-audit.md). The run fails if a forbidden constant is reached, or if a conditional substitution is used without its assumption.
 
 ## The walk
 

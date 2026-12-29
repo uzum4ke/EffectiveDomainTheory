@@ -34,7 +34,7 @@ All constructions are in a nondegenerate algebra, where the stream object is mod
   of an implemented partial operation is classified by a stream lifted through the modest stream
   object, and its value lifts to the modest target names on the hit assembly. The resulting
   finite-hit span represents the operation (`ChoiceFree.exists_represents_hits`, with
-  `CovPres.represents_hits` of milestone S3). `ChoiceFree.hitWitness_change`: changing the
+  `CovPres.represents_hits` of `CoveredWitnesses`). `ChoiceFree.hitWitness_change`: changing the
   stream representative transports hits by first-hit search, and changing the output name leaves
   a witness in the kernel pair of the output cover.
 * **Theorem 39.1(4)**, second sentence. For a modest target name cover, the compiler maps of
