@@ -2,7 +2,7 @@
 
 This audit checks the library and the [index](standalone-index.md) of *Synthetic Computability via Effective Domain Theory* as a whole against the manuscript (LaTeX source `569bcc22`), and records the results.
 
-**Commit tested:** `d5195c59cb04fef3f31811d59da0194915149dec`, with Lean `v4.37.0-rc1`, Mathlib `v4.37.0-rc1` and EffectiveTopos at `b037068f0bdd7b4e9591458f12b909f8901ad632`. Every number below is for that commit.
+**Commit tested:** `ecacfee4ed8b84be5491afe75fa6a15a719e0af2`, with Lean `v4.37.0-rc1`, Mathlib `v4.37.0-rc1` and EffectiveTopos at `b037068f0bdd7b4e9591458f12b909f8901ad632`. Every number below is for that commit.
 
 **Summary.**
 - The root build passes.
@@ -28,8 +28,8 @@ This audit checks the library and the [index](standalone-index.md) of *Synthetic
 | Labels of statements and displays with a row | 349 of 349 |
 | Rows | 456: 340 statements, 76 displays, 40 claims of the running text |
 | Rows that name no constant | 0 |
-| Backticked names that are constants (matched as a suffix of the full name) | 3478 of 3509 |
-| Backticked names that are neither constants nor modules | 30, all notation, file names or commits: `K₁`, `Eff`, `TrAsm`, `I_α`, `fb0b625`, … |
+| Backticked names that are constants (matched as a suffix of the full name) | 3477 of 3507 |
+| Backticked names that are neither constants nor modules | 29, all notation or file names: `K₁`, `Eff`, `TrAsm`, `I_α`, … |
 | Constants attributed to a module, in parentheses, that does not declare them | 0 |
 | Rows with model `Eff` | 36, each naming a constant stated about `Eff` |
 | Statement rows naming a constant stated about `Eff` | 89 |
